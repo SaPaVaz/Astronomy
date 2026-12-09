@@ -1,0 +1,57 @@
+{
+  "progressVersion": 2,
+  "xp": 648,
+  "coins": 163,
+  "stars": 1,
+  "lives": 5,
+  "livesDate": "2026-12-08",
+  "completed": [
+    1
+  ],
+  "questionRewards": [
+    "2:0",
+    "2:1"
+  ],
+  "discoveries": [
+    "sun",
+    "milky-way",
+    "andromeda",
+    "kepler-186f",
+    "exoplanet",
+    "sagittarius-a",
+    "crab",
+    "orion",
+    "sirius",
+    "cmb",
+    "polaris",
+    "triton",
+    "pluto",
+    "neptune",
+    "uranus",
+    "enceladus",
+    "titan",
+    "saturn",
+    "callisto",
+    "ganymede",
+    "europa",
+    "io",
+    "jupiter",
+    "comet",
+    "ceres",
+    "asteroids",
+    "mars",
+    "venus",
+    "moon",
+    "earth",
+    "mercury"
+  ],
+  "achievements": [
+    "star",
+    "first",
+    "collector"
+  ],
+  "dailyDate": "2026-12-08",
+  "dailyDone": false,
+  "dailyStreak": 1,
+  "lastDailyDate": "2026-11-29"
+}

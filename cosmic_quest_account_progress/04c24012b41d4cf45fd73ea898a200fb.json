@@ -1,0 +1,19 @@
+{
+  "progressVersion": 2,
+  "xp": 90,
+  "coins": 30,
+  "stars": 0,
+  "lives": 5,
+  "livesDate": "2026-11-29",
+  "completed": [],
+  "questionRewards": [
+    "1:0",
+    "1:1"
+  ],
+  "discoveries": [],
+  "achievements": [],
+  "dailyDate": "2026-11-29",
+  "dailyDone": false,
+  "dailyStreak": 0,
+  "lastDailyDate": ""
+}

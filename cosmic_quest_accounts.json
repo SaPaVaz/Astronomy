@@ -1,0 +1,49 @@
+{
+  "users": {
+    "0835b9a40ea6c78a6401f0093d3277767397faa846a10572b99aacd2a5f110a4": {
+      "name": "Astronaut",
+      "email": "test@example.com",
+      "photo": null
+    },
+    "5ecf06c945c5fc363ad8f0cf490684a4": {
+      "username": "someonehavenewaccoun12344321@gmail.com",
+      "name": "someone ??",
+      "password_salt": "a9392a9bf8a8dd9e8750ba602fbfc86a",
+      "password_hash": "416ad67e90241df7671a6a0fb3dabf43e676360fc1b8b74c45b851c44d606bc4",
+      "photo": "jpg"
+    },
+    "04c24012b41d4cf45fd73ea898a200fb": {
+      "username": "eza94861@gmail.com",
+      "name": "Eza Ganteng",
+      "password_salt": "46fbc49149db8e5a8ea9ea2b88670e18",
+      "password_hash": "c76a9bfe2d281e1b0950acd192a4b22912de58109db855e538f6f5dc1e3e1eb7",
+      "photo": "jpg"
+    }
+  },
+  "sessions": {
+    "36f9f8bf4651ca82e8d7fe4f07bde0d941265a410436907dfac6f75ae3eebf9c": {
+      "user_id": "0835b9a40ea6c78a6401f0093d3277767397faa846a10572b99aacd2a5f110a4",
+      "expires_at": 1798507032
+    },
+    "9d175c27a02b0e9f4658c2a4851953779ebd1e6ff7705d8d9942abde652d4596": {
+      "user_id": "04c24012b41d4cf45fd73ea898a200fb",
+      "expires_at": 1798509911
+    },
+    "da537c6d71509a067252edba2c393ece9bb22bf948344febe58fa28c2d95d05c": {
+      "user_id": "5ecf06c945c5fc363ad8f0cf490684a4",
+      "expires_at": 1798526738
+    },
+    "8e35c7e7781fa1f695eb5c27dbf2a0a79a4b6dcbd0125139984aba02816f1011": {
+      "user_id": "5ecf06c945c5fc363ad8f0cf490684a4",
+      "expires_at": 1798551662
+    },
+    "542cae9eeb40ac6da167197e8dc8f0ccdc315170e7d4f79da04aee14b0876e96": {
+      "user_id": "5ecf06c945c5fc363ad8f0cf490684a4",
+      "expires_at": 1799315592
+    },
+    "ab2377d43fc8f7ec331e358ca2388805461ba8637263ca8940e40bb958fe0722": {
+      "user_id": "5ecf06c945c5fc363ad8f0cf490684a4",
+      "expires_at": 1799315834
+    }
+  }
+}
