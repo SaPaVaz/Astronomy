@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar System Orbit Visualizer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", sans-serif;
+      background: #070b16;
+      color: #e8eefb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 48% 42%, #14213b 0, #090f20 42%, #070b16 78%);
+    }
+
+    .app {
+      width: min(1200px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: .02em; }
+    .subtitle, .note { color: #9aa9c5; }
+    .subtitle { margin: 6px 0 0; }
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .nav-link { color: #9fcaff; text-decoration: none; }
+    .nav-link:hover { color: #e8eefb; text-decoration: underline; }
+
+    .toolbar, .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar {
+      padding: 12px 14px;
+      border: 1px solid #26334c;
+      border-radius: 12px;
+      background: #111a2bdb;
+    }
+
+    button {
+      border: 1px solid #344463;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #1a2840;
+      color: #e8eefb;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover { background: #263a5b; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #79b8ff; outline-offset: 2px; }
+    label { color: #bfcae0; font-size: 14px; }
+    input[type="range"] { width: 110px; accent-color: #7ab8ff; vertical-align: middle; }
+    output { display: inline-block; min-width: 38px; color: #9fcaff; }
+
+    .stage {
+      flex: 1;
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      overflow: hidden;
+      border: 1px solid #26334c;
+      border-radius: 14px;
+      background: #070d1b99;
+    }
+
+    canvas { display: block; width: 100%; height: 100%; min-height: 440px; }
+
+    aside {
+      padding: 18px 14px;
+      border-left: 1px solid #26334c;
+      background: #0c1424d9;
+    }
+
+    h2 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+    #planet-list { display: grid; gap: 7px; }
+    .planet-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 12px 1fr;
+      gap: 9px;
+      align-items: center;
+      text-align: left;
+      padding: 8px;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .planet-item[aria-pressed="false"] { opacity: .42; }
+    .planet-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .planet-name { display: block; font-size: 13px; }
+    .planet-data { display: block; margin-top: 2px; color: #8e9bb4; font-size: 11px; }
+    .note { margin: 14px 0 0; font-size: 12px; line-height: 1.5; }
+    .planet-facts { padding: 20px; border: 1px solid #26334c; border-radius: 14px; background: #0c1424d9; }
+    .planet-facts > p { margin: 0 0 16px; color: #9aa9c5; line-height: 1.6; }
+    .planet-facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .planet-fact-card { min-width: 0; padding: 14px; border: 1px solid #263957; border-radius: 12px; background: #101b2f; }
+    .planet-fact-card h3 { margin: 0 0 10px; font-size: 15px; }
+    .planet-fact-card dl { display: grid; gap: 8px; margin: 0; }
+    .planet-fact-card dl div { display: grid; gap: 2px; }
+    .planet-fact-card dt { color: #8e9bb4; font-size: 11px; }
+    .planet-fact-card dd { margin: 0; color: #dce6f8; font-size: 13px; line-height: 1.45; }
+    .planet-spin-direction { margin: 10px 0 0; color: #9fcaff; font-size: 11px; line-height: 1.45; }
+    .orbit-explanation { margin-top: 16px; padding: 16px; border: 1px solid #344463; border-radius: 12px; background: #111a2b; }
+    .orbit-explanation h3 { margin: 0 0 8px; font-size: 16px; }
+    .orbit-explanation p, .orbit-explanation li { color: #c3cee0; line-height: 1.65; }
+    .orbit-explanation p { margin: 0 0 12px; }
+    .orbit-explanation ol { margin: 0; padding-left: 22px; }
+    .orbit-explanation li + li { margin-top: 6px; }
+    footer { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+
+    @media (max-width: 720px) {
+      .app { padding: 16px; }
+      header { align-items: flex-start; flex-direction: column; }
+      .stage { grid-template-columns: 1fr; }
+      canvas { min-height: 360px; }
+      aside { border-left: 0; border-top: 1px solid #26334c; }
+      #planet-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .planet-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .planet-facts { padding: 14px; }
+      .planet-facts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Solar System</h1>
+        <p class="subtitle">Visualizer orbit delapan planet mengelilingi Matahari</p>
+      </div>
+      <div class="header-actions">
+        <a class="nav-link" href="/game">COSMIC QUEST</a>
+        <a class="nav-link" href="/satellite">Game rakit satelit</a>
+        <a class="nav-link" href="/learn">Panduan astronomi</a>
+        <a class="nav-link" href="/lessons">Pelajaran astronomi</a>
+        <div id="sim-time" aria-live="polite">Waktu simulasi: 0.00 tahun</div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Kontrol simulasi">
+      <div class="control-group">
+        <button id="pause" type="button">Jeda</button>
+        <button id="reset" type="button">Ulangi</button>
+      </div>
+      <div class="control-group">
+        <label for="speed">Kecepatan</label>
+        <input id="speed" type="range" min="0.2" max="5" step="0.1" value="1">
+        <output id="speed-value" for="speed">1.0x</output>
+      </div>
+      <div class="control-group">
+        <label for="zoom">Zoom</label>
+        <input id="zoom" type="range" min="0.7" max="12" step="0.1" value="1">
+        <output id="zoom-value" for="zoom">1.0x</output>
+      </div>
+      <div class="control-group">
+        <label><input id="trails" type="checkbox" checked> Jejak orbit</label>
+        <label><input id="labels" type="checkbox" checked> Nama planet</label>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Animasi tata surya">
+      <canvas id="space" aria-label="Animasi orbit planet"></canvas>
+      <aside>
+        <h2>Planet (klik untuk tampil/sembunyi)</h2>
+        <div id="planet-list"></div>
+        <p class="note">Jarak rata-rata dari Matahari dalam AU. Orbit dan ukuran planet disederhanakan agar mudah dilihat.</p>
+        <p class="note"><strong>Hukum Kepler:</strong><br>1. Orbit berbentuk elips dengan Matahari di satu fokus.<br>2. Planet menyapu luas sama dalam waktu sama.<br>3. T² sebanding dengan a³.</p>
+      </aside>
+    </section>
+
+    <section class="planet-facts" aria-labelledby="planet-facts-title">
+      <h2 id="planet-facts-title">Rotasi dan orbit planet</h2>
+      <p>Rotasi adalah putaran planet pada porosnya; orbit (revolusi) adalah perjalanan planet mengelilingi Matahari. Angka berikut merupakan perkiraan.</p>
+      <div id="planet-facts-list" class="planet-facts-grid"></div>
+      <article class="orbit-explanation">
+        <h3>Mengapa planet berputar?</h3>
+        <p>Planet terbentuk dari piringan gas dan debu yang sudah bergerak. Saat materi berkumpul, kekekalan momentum sudut mempertahankan putaran itu. Tumbukan dan gaya pasang surut kemudian mengubah kecepatan atau kemiringan putarannya. Hukum Kepler tidak menyebabkan rotasi poros; hukum itu menjelaskan gerak orbit planet mengelilingi Matahari.</p>
+        <h3>Tiga hukum Kepler untuk orbit</h3>
+        <ol>
+          <li><strong>Hukum I:</strong> orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus.</li>
+          <li><strong>Hukum II:</strong> garis penghubung planet–Matahari menyapu luas yang sama dalam waktu yang sama; planet bergerak lebih cepat saat lebih dekat ke Matahari.</li>
+          <li><strong>Hukum III:</strong> kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor (<strong>T² ∝ a³</strong>). Karena itu, planet yang lebih jauh umumnya memerlukan waktu lebih lama untuk mengorbit Matahari.</li>
+        </ol>
+      </article>
+    </section>
+
+    <footer>
+      <span>Model orbit melingkar dengan periode orbit pendekatan.</span>
+      <span>Tekan Ctrl+C di terminal untuk menutup visualizer.</span>
+      <span>By AlifFirstzy</span>
+    </footer>
+  </main>
+  <script>
+    const planets = [
+      { name: "Merkurius", distance: 0.387, period: 0.241, rotation: "58,6 hari Bumi", orbitPeriod: "87,97 hari Bumi", direction: "Searah rotasi mayoritas planet", color: "#b9a58b", size: 3, phase: -1.1 },
+      { name: "Venus", distance: 0.723, period: 0.615, rotation: "243 hari Bumi", orbitPeriod: "224,7 hari Bumi", direction: "Retrograde: berlawanan arah rotasi mayoritas planet", color: "#f2c078", size: 5, phase: 1.8 },
+      { name: "Bumi", distance: 1, period: 1, rotation: "23 jam 56 menit", orbitPeriod: "365,26 hari Bumi", direction: "Searah rotasi mayoritas planet", color: "#55a8ff", size: 5, phase: 0.4 },
+      { name: "Mars", distance: 1.524, period: 1.881, rotation: "24 jam 37 menit", orbitPeriod: "686,98 hari Bumi", direction: "Searah rotasi mayoritas planet", color: "#f07852", size: 4, phase: 2.4 },
+      { name: "Jupiter", distance: 5.203, period: 11.86, rotation: "9 jam 56 menit", orbitPeriod: "11,86 tahun Bumi", direction: "Searah rotasi mayoritas planet", color: "#e5bd91", size: 9, phase: -2.2 },
+      { name: "Saturnus", distance: 9.537, period: 29.46, rotation: "Sekitar 10 jam 33 menit", orbitPeriod: "29,46 tahun Bumi", direction: "Searah rotasi mayoritas planet", color: "#e7d19a", size: 8, phase: 0.9 },
+      { name: "Uranus", distance: 19.191, period: 84.01, rotation: "Sekitar 17 jam 14 menit", orbitPeriod: "84,01 tahun Bumi", direction: "Retrograde; sumbu rotasinya miring sekitar 98°", color: "#85d9dc", size: 7, phase: -0.5 },
+      { name: "Neptunus", distance: 30.07, period: 164.8, rotation: "Sekitar 16 jam 6 menit", orbitPeriod: "164,8 tahun Bumi", direction: "Searah rotasi mayoritas planet", color: "#668cff", size: 7, phase: 2.9 }
+    ];
+
+    const canvas = document.getElementById("space");
+    const ctx = canvas.getContext("2d");
+    const speed = document.getElementById("speed");
+    const zoom = document.getElementById("zoom");
+    const trailsToggle = document.getElementById("trails");
+    const labelsToggle = document.getElementById("labels");
+    const pauseButton = document.getElementById("pause");
+    const simTime = document.getElementById("sim-time");
+    let width = 0;
+    let height = 0;
+    let stars = [];
+    let paused = false;
+    let simulationYears = 0;
+    let previousFrame = 0;
+    let lastTimeUpdate = 0;
+
+    function resizeCanvas() {
+      const bounds = canvas.getBoundingClientRect();
+      const pixelRatio = window.devicePixelRatio || 1;
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      stars = Array.from({ length: 150 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.3 + 0.2,
+        alpha: Math.random() * 0.65 + 0.2
+      }));
+    }
+
+    function buildPlanetList() {
+      const list = document.getElementById("planet-list");
+      for (const planet of planets) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "planet-item";
+        button.setAttribute("aria-pressed", "true");
+        button.setAttribute("aria-label", `Sembunyikan ${planet.name}`);
+        button.innerHTML =
+          `<span class="planet-dot" style="background:${planet.color}"></span>` +
+          `<span><span class="planet-name">${planet.name}</span>` +
+          `<span class="planet-data">${planet.distance} AU · ${planet.period} th</span></span>`;
+        button.addEventListener("click", () => {
+          const visible = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(visible));
+          button.setAttribute("aria-label", `${visible ? "Sembunyikan" : "Tampilkan"} ${planet.name}`);
+          planet.visible = visible;
+        });
+        planet.visible = true;
+        list.appendChild(button);
+      }
+    }
+
+    function buildPlanetExplanations() {
+      const list = document.getElementById("planet-facts-list");
+      for (const planet of planets) {
+        const card = document.createElement("article");
+        card.className = "planet-fact-card";
+        card.innerHTML =
+          `<h3><span class="planet-dot" style="display:inline-block;background:${planet.color};margin-right:8px"></span>${planet.name}</h3>` +
+          `<dl><div><dt>Rotasi pada poros</dt><dd>${planet.rotation}</dd></div>` +
+          `<div><dt>Satu orbit mengelilingi Matahari</dt><dd>${planet.orbitPeriod}</dd></div></dl>` +
+          `<p class="planet-spin-direction">${planet.direction}</p>`;
+        list.appendChild(card);
+      }
+    }
+
+    function draw(now) {
+      const elapsed = previousFrame ? Math.min((now - previousFrame) / 1000, 0.1) : 0;
+      previousFrame = now;
+      if (!paused) simulationYears += elapsed * Number(speed.value) * 0.2;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#050b18";
+      ctx.fillRect(0, 0, width, height);
+
+      for (const star of stars) {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(210,225,255,${star.alpha})`;
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const zoomFactor = Number(zoom.value);
+      const scale = Math.min(width, height) * 0.45 / 30.07 * zoomFactor;
+
+      for (const planet of planets) {
+        if (!planet.visible) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(151, 174, 215, 0.2)";
+        ctx.lineWidth = 1;
+        ctx.arc(centerX, centerY, planet.distance * scale, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const positions = planets.map(planet => {
+        const angle = planet.phase + simulationYears * Math.PI * 2 / planet.period;
+        return {
+          x: centerX + Math.cos(angle) * planet.distance * scale,
+          y: centerY + Math.sin(angle) * planet.distance * scale
+        };
+      });
+
+      if (trailsToggle.checked) {
+        planets.forEach((planet, index) => {
+          if (!planet.visible) return;
+          ctx.beginPath();
+          ctx.strokeStyle = `${planet.color}66`;
+          ctx.lineWidth = Math.max(1, 1.5 / Math.sqrt(zoomFactor));
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          const currentAngle = planet.phase + simulationYears * Math.PI * 2 / planet.period;
+          const trailLength = Math.min(1.15, 0.55 + zoomFactor * 0.05);
+          for (let step = 0; step <= 36; step++) {
+            const angle = currentAngle - trailLength + trailLength * step / 36;
+            const pointX = centerX + Math.cos(angle) * planet.distance * scale;
+            const pointY = centerY + Math.sin(angle) * planet.distance * scale;
+            if (step === 0) ctx.moveTo(pointX, pointY);
+            else ctx.lineTo(pointX, pointY);
+          }
+          ctx.stroke();
+          ctx.lineCap = "butt";
+          ctx.lineJoin = "miter";
+        });
+      } else {
+        for (const planet of planets) planet.trail = [];
+      }
+
+      const sunRadius = 8;
+      const sunGlowRadius = 28;
+      const sunGlow = ctx.createRadialGradient(centerX, centerY, 2, centerX, centerY, sunGlowRadius);
+      sunGlow.addColorStop(0, "rgba(255, 202, 91, 0.45)");
+      sunGlow.addColorStop(1, "rgba(255, 202, 91, 0)");
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, sunGlowRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffd166";
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, sunRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      planets.forEach((planet, index) => {
+        if (!planet.visible) return;
+        const point = positions[index];
+        ctx.fillStyle = planet.color;
+        ctx.shadowColor = planet.color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, planet.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        if (labelsToggle.checked) {
+          ctx.font = "12px Segoe UI, sans-serif";
+          ctx.fillStyle = "#dce6f8";
+          ctx.fillText(planet.name, point.x + planet.size + 5, point.y - planet.size - 2);
+        }
+      });
+
+      if (now - lastTimeUpdate > 250) {
+        simTime.textContent = `Waktu simulasi: ${simulationYears.toFixed(2)} tahun`;
+        lastTimeUpdate = now;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    speed.addEventListener("input", () => {
+      document.getElementById("speed-value").value = `${Number(speed.value).toFixed(1)}x`;
+    });
+    zoom.addEventListener("input", () => {
+      document.getElementById("zoom-value").value = `${Number(zoom.value).toFixed(1)}x`;
+      for (const planet of planets) planet.trail = [];
+    });
+    pauseButton.addEventListener("click", () => {
+      paused = !paused;
+      pauseButton.textContent = paused ? "Lanjutkan" : "Jeda";
+      pauseButton.setAttribute("aria-pressed", String(paused));
+    });
+    document.getElementById("reset").addEventListener("click", () => {
+      simulationYears = 0;
+      for (const planet of planets) planet.trail = [];
+    });
+
+    buildPlanetList();
+    buildPlanetExplanations();
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    requestAnimationFrame(draw);
+    const ambientButton = document.createElement("button");
+    ambientButton.type = "button";
+    ambientButton.id = "ambient-sound";
+    ambientButton.setAttribute("aria-label", "Aktifkan backsound");
+    ambientButton.title = "Aktifkan backsound";
+    ambientButton.textContent = "🔇";
+    ambientButton.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:1000;width:48px;height:48px;padding:0;border-radius:50%;font-size:22px;border:1px solid #526b8e;background:#17243a;color:#fff;box-shadow:0 8px 24px #0008;cursor:pointer;";
+    document.body.appendChild(ambientButton);
+    let ambientContext=null, ambientGain=null, ambientPlaying=false;
+    function createAmbientSound() {
+      ambientContext = new (window.AudioContext || window.webkitAudioContext)();
+      ambientGain = ambientContext.createGain();
+      ambientGain.gain.value = 0;
+      const filter = ambientContext.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 820;
+      ambientGain.connect(filter);
+      filter.connect(ambientContext.destination);
+      const echo = ambientContext.createDelay(2);
+      const feedback = ambientContext.createGain();
+      const echoGain = ambientContext.createGain();
+      echo.delayTime.value = .75;
+      feedback.gain.value = .2;
+      echoGain.gain.value = .18;
+      filter.connect(echo);
+      echo.connect(feedback);
+      feedback.connect(echo);
+      echo.connect(echoGain);
+      echoGain.connect(ambientContext.destination);
+      [55,82.41,110,164.81,220].forEach((frequency,index)=>{
+        const oscillator = ambientContext.createOscillator();
+        const voiceGain = ambientContext.createGain();
+        oscillator.type = index===0||index===2?"sine":"triangle";
+        oscillator.frequency.value = frequency;
+        oscillator.detune.value = [-3,4,0,-4,3][index];
+        voiceGain.gain.value = index===0?.34:.22;
+        oscillator.connect(voiceGain);
+        voiceGain.connect(ambientGain);
+        oscillator.start();
+      });
+      const lfo = ambientContext.createOscillator();
+      const lfoGain = ambientContext.createGain();
+      lfo.frequency.value = 0.08;
+      lfoGain.gain.value = 130;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      lfo.start();
+    }
+    ambientButton.addEventListener("click", async ()=>{
+      if(!ambientContext) createAmbientSound();
+      await ambientContext.resume();
+      ambientPlaying=!ambientPlaying;
+      const now=ambientContext.currentTime;
+      ambientGain.gain.cancelScheduledValues(now);
+      ambientGain.gain.setValueAtTime(ambientGain.gain.value,now);
+      ambientGain.gain.linearRampToValueAtTime(ambientPlaying?.18:0,now+.8);
+      ambientButton.textContent=ambientPlaying?"🔊":"🔇";
+      ambientButton.setAttribute("aria-label",ambientPlaying?"Nonaktifkan backsound":"Aktifkan backsound");
+      ambientButton.title=ambientPlaying?"Nonaktifkan backsound":"Aktifkan backsound";
+      localStorage.setItem("astronomyAmbientEnabled",ambientPlaying?"true":"false");
+    });
+  </script>
+</body>
+</html>

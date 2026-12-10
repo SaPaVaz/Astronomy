@@ -1,0 +1,146 @@
+import fsp from "node:fs/promises";
+import path from "node:path";
+import { createMutex, getAccountProgressDir, getGuestProgressPath, writeJsonAtomic } from "./storage";
+
+export const MAX_GAME_LEVELS = 30;
+export const QUESTIONS_PER_LEVEL = 15;
+
+export interface SavedProgress {
+  progressVersion: number;
+  xp: number;
+  coins: number;
+  stars: number;
+  lives: number;
+  livesDate: string;
+  completed: number[];
+  questionRewards: string[];
+  discoveries: string[];
+  achievements: string[];
+  dailyDate: string;
+  dailyDone: boolean;
+  dailyStreak: number;
+  lastDailyDate: string;
+}
+
+export const withProgressLock = createMutex();
+
+export function isValidQuestionReward(value: unknown): value is string {
+  if (typeof value !== "string" || value.length > 5 || !/^[0-9]+:[0-9]+$/.test(value)) {
+    return false;
+  }
+  const [levelStr, questionStr] = value.split(":");
+  const level = Number(levelStr);
+  const questionIndex = Number(questionStr);
+  return (
+    `${level}:${questionIndex}` === value &&
+    level >= 1 &&
+    level <= MAX_GAME_LEVELS &&
+    questionIndex >= 0 &&
+    questionIndex < QUESTIONS_PER_LEVEL
+  );
+}
+
+export function validateProgressPayload(
+  progress: Record<string, unknown>
+): { data: SavedProgress } | { error: string } {
+  for (const field of ["xp", "coins", "stars"] as const) {
+    const value = progress[field];
+    if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+      return { error: `Nilai ${field} tidak valid.` };
+    }
+  }
+
+  const dailyStreak = progress.dailyStreak ?? 0;
+  const lastDailyDate = progress.lastDailyDate ?? "";
+  const lives = progress.lives ?? 5;
+  const livesDate = progress.livesDate ?? "";
+  const progressVersion = progress.progressVersion ?? 1;
+  const completed = progress.completed;
+  const questionRewards = progress.questionRewards ?? [];
+  const discoveries = progress.discoveries;
+  const achievements = progress.achievements;
+  const dailyDate = progress.dailyDate ?? "";
+  const dailyDone = progress.dailyDone ?? false;
+
+  if (
+    !Array.isArray(completed) ||
+    completed.some(
+      (level) => typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > MAX_GAME_LEVELS
+    ) ||
+    !Array.isArray(questionRewards) ||
+    questionRewards.length > MAX_GAME_LEVELS * QUESTIONS_PER_LEVEL ||
+    questionRewards.some((item) => !isValidQuestionReward(item)) ||
+    !Array.isArray(discoveries) ||
+    discoveries.some((item) => typeof item !== "string" || item.length > 80) ||
+    !Array.isArray(achievements) ||
+    achievements.some((item) => typeof item !== "string" || item.length > 80) ||
+    typeof progressVersion !== "number" ||
+    !Number.isInteger(progressVersion) ||
+    (progressVersion !== 1 && progressVersion !== 2) ||
+    typeof dailyDate !== "string" ||
+    typeof dailyDone !== "boolean" ||
+    typeof dailyStreak !== "number" ||
+    !Number.isInteger(dailyStreak) ||
+    dailyStreak < 0 ||
+    dailyStreak > 36500 ||
+    typeof lastDailyDate !== "string" ||
+    lastDailyDate.length > 10 ||
+    typeof lives !== "number" ||
+    !Number.isInteger(lives) ||
+    lives < 0 ||
+    lives > 5 ||
+    typeof livesDate !== "string" ||
+    livesDate.length > 10
+  ) {
+    return { error: "Daftar progress atau tantangan harian tidak valid." };
+  }
+
+  return {
+    data: {
+      progressVersion,
+      xp: progress.xp as number,
+      coins: progress.coins as number,
+      stars: progress.stars as number,
+      lives,
+      livesDate,
+      completed: Array.from(new Set(completed as number[])).sort((a, b) => a - b),
+      questionRewards: Array.from(new Set(questionRewards as string[])),
+      discoveries: Array.from(new Set(discoveries as string[])),
+      achievements: Array.from(new Set(achievements as string[])),
+      dailyDate,
+      dailyDone,
+      dailyStreak,
+      lastDailyDate,
+    },
+  };
+}
+
+function resolveProgressPath(accountId: string | null): string {
+  return accountId
+    ? path.join(getAccountProgressDir(), `${accountId}.json`)
+    : getGuestProgressPath();
+}
+
+export async function readProgress(accountId: string | null): Promise<unknown> {
+  const progressPath = resolveProgressPath(accountId);
+  return withProgressLock(async () => {
+    try {
+      const raw = await fsp.readFile(progressPath, "utf-8");
+      return JSON.parse(raw);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException)?.code === "ENOENT") {
+        return null;
+      }
+      throw new Error(
+        `Progress tidak dapat dibaca: ${error instanceof Error ? error.message : String(error)}`
+      );
+    }
+  });
+}
+
+export async function writeProgress(accountId: string | null, data: SavedProgress): Promise<void> {
+  const progressPath = resolveProgressPath(accountId);
+  await withProgressLock(async () => {
+    await writeJsonAtomic(progressPath, data);
+  });
+}

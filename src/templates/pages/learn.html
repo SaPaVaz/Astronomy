@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan Astronomi</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", sans-serif;
+      background: #070b16;
+      color: #e8eefb;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 0, #14213b 0, #090f20 42%, #070b16 78%);
+    }
+
+    a { color: #9fcaff; }
+    a:hover { color: #e8eefb; }
+
+    .app {
+      width: min(1050px, 100%);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar, .topnav, .hero-meta, .resource-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar { margin-bottom: 32px; }
+    .brand { color: #e8eefb; font-weight: 650; text-decoration: none; }
+    .topnav { justify-content: flex-end; }
+    .topnav a { text-decoration: none; }
+    .topnav .active { color: #e8eefb; }
+
+    .hero {
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid #293956;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #162440e8, #10192be8);
+    }
+
+    .eyebrow { color: #89baff; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: clamp(32px, 6vw, 52px); }
+    h2 { margin: 0 0 14px; font-size: clamp(21px, 3vw, 28px); }
+    h3 { margin: 20px 0 8px; font-size: 17px; }
+    p { line-height: 1.75; color: #c1cce0; }
+    .hero p { max-width: 760px; margin-bottom: 0; }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0 28px;
+    }
+
+    .toc a, .back-link {
+      display: inline-block;
+      padding: 8px 12px;
+      border: 1px solid #2c3b57;
+      border-radius: 999px;
+      background: #101a2d;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    section.topic {
+      margin: 18px 0;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid #26334c;
+      border-radius: 14px;
+      background: #0e1728e8;
+      scroll-margin-top: 18px;
+    }
+
+    .topic p:first-of-type { margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .fact, .person {
+      padding: 16px;
+      border: 1px solid #263650;
+      border-radius: 11px;
+      background: #111d31;
+    }
+
+    .fact h3, .person h3 { margin-top: 0; }
+    .formula {
+      display: block;
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 14px;
+      border: 1px solid #304463;
+      border-radius: 9px;
+      background: #08111f;
+      color: #b7d8ff;
+      font: 15px Consolas, "Courier New", monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 14px 0 8px;
+      padding: 18px;
+      border: 1px solid #304463;
+      border-radius: 10px;
+      background: #070d18;
+      color: #d3e2f7;
+      font: 13px/1.65 Consolas, "Courier New", monospace;
+      tab-size: 4;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-left: 3px solid #76b8ff;
+      background: #13223a;
+      color: #c1cce0;
+      line-height: 1.7;
+    }
+    .person p, .fact p { margin-bottom: 0; }
+    .years { color: #91a7c7; font-size: 13px; }
+    .resource-links { flex-wrap: wrap; justify-content: flex-start; }
+    .resource-links a { padding: 9px 12px; border: 1px solid #304463; border-radius: 8px; text-decoration: none; }
+    footer { display: flex; justify-content: space-between; gap: 12px; margin: 24px 0 8px; color: #8e9bb4; font-size: 12px; }
+
+    @media (max-width: 650px) {
+      .app { padding: 16px; }
+      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 22px; }
+      .topnav { justify-content: flex-start; }
+      .grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="/solar">SOLAR SYSTEM</a>
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="/solar">Visualizer orbit</a>
+        <a class="active" href="/learn" aria-current="page">Panduan astronomi</a>
+        <a href="/lessons">Pelajaran astronomi</a>
+        <a href="/game">COSMIC QUEST</a>
+        <a href="/satellite">Game rakit satelit</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="eyebrow">Belajar membaca langit</div>
+      <h1>Panduan Astronomi</h1>
+      <p>Kenali sistem koordinat langit, orbit, lubang hitam, arsip data astronomi, dan perbedaan astronomi dengan astrologi.</p>
+    </div>
+
+    <nav class="toc" aria-label="Daftar isi">
+      <a href="#koordinat">Koordinat langit</a>
+      <a href="#ekliptika">Ekliptika</a>
+      <a href="#kepler">Kepler & gravitasi</a>
+      <a href="#blackhole">Lubang hitam</a>
+      <a href="#python">Python: orbit elips</a>
+      <a href="#arsip">Arsip data</a>
+      <a href="#zodiak">Zodiak</a>
+      <a href="#ilmuwan">Ilmuwan</a>
+    </nav>
+
+    <section class="topic" id="koordinat">
+      <div class="eyebrow">01 · Posisi benda langit</div>
+      <h2>Right Ascension dan Declination</h2>
+      <p>Astronom memakai sistem koordinat ekuatorial untuk menyatakan posisi di bola langit. Bayangkan garis lintang dan bujur pada Bumi, tetapi diproyeksikan ke langit.</p>
+      <div class="grid">
+        <article class="fact">
+          <h3>Right Ascension (RA)</h3>
+          <p>Asensio rekta adalah koordinat seperti bujur langit. Titik nolnya berada di titik ekuinoks vernal; nilainya bertambah ke arah timur dan biasanya ditulis dalam jam, menit, detik. Satu putaran 360° sama dengan 24 jam RA.</p>
+        </article>
+        <article class="fact">
+          <h3>Declination (Dec)</h3>
+          <p>Deklinasi adalah koordinat seperti lintang langit, diukur dari ekuator langit. Rentangnya −90° sampai +90°: nilai positif di utara ekuator langit dan negatif di selatan.</p>
+        </article>
+      </div>
+      <div class="callout">RA/Dec bukan koordinat horizontal Altitude/Azimuth yang berubah mengikuti lokasi dan waktu pengamat. Katalog juga dapat menyebut epoch, misalnya J2000, karena kerangka langit berubah perlahan akibat presesi.</div>
+      <div class="callout"><strong>Contoh:</strong> Nebula Orion berada kira-kira pada RA 5 jam 35 menit dan Dec −5° 23′. Angka ini membantu teleskop menunjuk ke arah objek; RA bukan jam setempat dan Dec bukan ketinggian objek di atas horizon.</div>
+    </section>
+
+    <section class="topic" id="ekliptika">
+      <div class="eyebrow">02 · Jalur tampak Matahari</div>
+      <h2>Apa itu lintasan ekliptika?</h2>
+      <p>Ekliptika adalah garis pada bola langit yang dilalui Matahari sepanjang tahun jika dilihat dari Bumi. Secara geometri, garis itu merupakan proyeksi bidang orbit Bumi ke langit. Bidang ekuator langit miring sekitar 23,4° terhadap ekliptika.</p>
+      <p>Planet-planet utama bergerak dekat bidang ekliptika, tetapi tidak tepat di atasnya: setiap orbit punya inklinasi sendiri. Bulan juga mengorbit dekat, tetapi bidang orbitnya miring beberapa derajat.</p>
+      <div class="callout">Ekliptika adalah acuan astronomi untuk posisi di langit. Ia tidak menyatakan bahwa bintang-bintang di belakang Matahari berada pada jarak yang sama; rasi bintang hanya pola arah pandang dari Bumi.</div>
+      <div class="callout"><strong>Contoh:</strong> Gerhana Matahari tidak terjadi setiap bulan baru. Orbit Bulan miring sekitar 5° terhadap ekliptika, sehingga Bulan biasanya melintas sedikit di atas atau di bawah Matahari; gerhana terjadi saat bulan baru dekat titik perpotongan kedua bidang orbit.</div>
+    </section>
+
+    <section class="topic" id="kepler">
+      <div class="eyebrow">03 · Gerak dan gaya</div>
+      <h2>Hukum Kepler dan gravitasi Newton</h2>
+      <div class="grid">
+        <article class="fact">
+          <h3>Hukum I · Orbit elips</h3>
+          <p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus, bukan di pusat elips. Lingkaran adalah kasus khusus elips dengan eksentrisitas nol.</p>
+        </article>
+        <article class="fact">
+          <h3>Hukum II · Luas yang sama</h3>
+          <p>Garis yang menghubungkan planet dan Matahari menyapu luas yang sama dalam selang waktu yang sama. Planet bergerak lebih cepat saat dekat Matahari (perihelion) dan lebih lambat saat jauh (aphelion).</p>
+        </article>
+        <article class="fact">
+          <h3>Hukum III · Periode orbit</h3>
+          <p>Untuk benda-benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor orbit.</p>
+          <code class="formula">T² ∝ a³</code>
+          <p>Untuk orbit planet mengelilingi Matahari, jika T dalam tahun dan a dalam AU, pendekatannya T² ≈ a³.</p>
+        </article>
+        <article class="fact">
+          <h3>Gravitasi Newton</h3>
+          <p>Setiap dua massa saling tarik-menarik. Gaya bertambah dengan massa dan berkurang dengan kuadrat jarak.</p>
+          <code class="formula">F = G m₁m₂ / r²</code>
+        </article>
+      </div>
+      <h3>Bentuk umum Hukum III</h3>
+      <code class="formula">T² = 4π² a³ / [G (M + m)]</code>
+      <p>Di sini M adalah massa benda pusat dan m massa pengorbit. Hukum Kepler adalah gambaran gerak orbit; gravitasi Newton menjelaskan gaya yang menghasilkan gerak itu. Untuk orbit dua benda relatif, percepatan gravitasinya dapat ditulis <code>a⃗ = −G(M + m) r⃗ / |r⃗|³</code>.</p>
+      <div class="callout"><strong>Contoh:</strong> Jika sumbu semi-mayor Mars sekitar 1,52 AU, maka T ≈ √(1,52³) ≈ 1,87 tahun. Mars membutuhkan kira-kira 1,88 tahun Bumi untuk sekali mengelilingi Matahari.</div>
+    </section>
+
+    <section class="topic" id="blackhole">
+      <div class="eyebrow">04 · Objek ekstrem di alam semesta</div>
+      <h2>Apa itu black hole (lubang hitam)?</h2>
+      <p>Black hole adalah wilayah ruang-waktu tempat materi terkonsentrasi begitu rapat sehingga, setelah melewati batas yang disebut horizon peristiwa, tidak ada materi atau cahaya yang dapat kembali keluar. Horizon peristiwa bukan permukaan padat; ia adalah batas di sekitar black hole.</p>
+      <div class="grid">
+        <article class="fact">
+          <h3>Bagaimana terbentuk?</h3>
+          <p>Black hole bermassa bintang dapat terbentuk ketika inti bintang masif runtuh pada akhir evolusinya. Black hole supermasif yang massanya jutaan hingga miliaran kali massa Matahari ditemukan di pusat banyak galaksi. Asal-usul semua black hole supermasif masih diteliti.</p>
+        </article>
+        <article class="fact">
+          <h3>Bagaimana dideteksi?</h3>
+          <p>Black hole tidak memancarkan cahaya dari dalam horizon, tetapi pengaruhnya dapat diamati: bintang mengorbit objek tak terlihat, gas panas di sekitarnya memancarkan radiasi, gelombang gravitasi muncul saat objek padat bergabung, atau gravitasi membelokkan cahaya latar.</p>
+        </article>
+      </div>
+      <h3>Horizon dan ukuran</h3>
+      <p>Untuk model sederhana black hole yang tidak berotasi dan tidak bermuatan, jari-jari Schwarzschild memberi ukuran horizon peristiwa:</p>
+      <code class="formula">Rₛ = 2GM / c²</code>
+      <p>Di sini G adalah konstanta gravitasi, M massa black hole, dan c kecepatan cahaya. Black hole nyata dapat berotasi, jadi rumus ini adalah pendekatan sederhana.</p>
+      <div class="callout">Black hole bukan “penyedot kosmis” yang menarik semua benda dari jarak tak terbatas. Dari jauh, gravitasinya bergantung pada massa dan jarak seperti benda lain. Cakram akresi yang berpijar adalah gas panas di luar horizon, bukan cahaya yang keluar dari dalam black hole.</div>
+      <div class="callout"><strong>Contoh:</strong> Jika Matahari diganti black hole dengan massa yang sama, orbit Bumi dari jarak jauh hampir tidak berubah karena massanya tetap sama. Bumi akan kehilangan cahaya dan panas Matahari, bukan langsung tersedot.</div>
+      <p><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca penjelasan black hole dari NASA ↗</a></p>
+    </section>
+
+    <section class="topic" id="python">
+      <div class="eyebrow">05 · Eksperimen komputasi</div>
+      <h2>Menggambar orbit elips dengan Python</h2>
+      <p>Contoh berikut menggambar orbit Mars dengan sumbu semi-mayor a dan eksentrisitas e. Matahari diletakkan di fokus (0, 0), bukan di pusat elips. Kode juga menghitung periode perkiraan dari Hukum III Kepler.</p>
+      <pre><code>import math
+import matplotlib
+matplotlib.use("Agg")  # simpan gambar; tidak membuka jendela Tk
+import matplotlib.pyplot as plt
+import numpy as np
+
+a = 1.524       # sumbu semi-mayor Mars, AU
+e = 0.0934      # eksentrisitas orbit Mars
+b = a * math.sqrt(1 - e**2)
+E = np.linspace(0, 2 * math.pi, 720)
+
+# Koordinat elips dengan Matahari pada fokus (0, 0)
+x = a * (np.cos(E) - e)
+y = b * np.sin(E)
+
+fig, ax = plt.subplots(figsize=(6, 6))
+ax.plot(x, y, label="Orbit Mars")
+ax.scatter([0], [0], color="gold", s=100, label="Matahari (fokus)")
+ax.set_aspect("equal", adjustable="box")
+ax.set_xlabel("x (AU)")
+ax.set_ylabel("y (AU)")
+ax.grid(alpha=0.25)
+ax.legend()
+fig.savefig("orbit_mars.png", dpi=160, bbox_inches="tight")
+
+periode_tahun = math.sqrt(a**3)  # massa pusat Matahari, a dalam AU
+print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
+      <div class="callout">Contoh ini menggambar bentuk orbit dan menghitung periodenya; belum mengintegrasikan gaya gravitasi langkah demi langkah. <code>matplotlib.use("Agg")</code> dipasang sebelum <code>pyplot</code>, supaya hasil disimpan sebagai PNG tanpa membuka jendela Tk.</div>
+      <div class="callout"><strong>Hasil yang diharapkan:</strong> Nilai periode Mars sekitar 1,88 tahun. Jika nilai <code>a</code> diganti menjadi 1 AU dan <code>e</code> mendekati nol, gambar menjadi hampir lingkaran dan periodenya sekitar 1 tahun.</div>
+    </section>
+
+    <section class="topic" id="arsip">
+      <div class="eyebrow">06 · Data terbuka</div>
+      <h2>Arsip untuk penelitian astronomi</h2>
+      <div class="grid">
+        <article class="fact">
+          <h3>Mikulski Archive for Space Telescopes (MAST)</h3>
+          <p>Arsip yang dikelola Space Telescope Science Institute, dengan data astronomi terutama pada panjang gelombang ultraviolet, optik, dan inframerah dekat. Koleksinya mencakup misi seperti Hubble, JWST, TESS, dan Roman. Pengguna dapat mencari data observasi, citra, spektrum, dan katalog.</p>
+          <p><a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">Buka arsip MAST ↗</a></p>
+        </article>
+        <article class="fact">
+          <h3>ESA Gaia Archive</h3>
+          <p>Arsip katalog dari misi Gaia milik ESA. Data rilisnya mencakup pengukuran posisi dan kecerlangan bintang; katalog tertentu juga menyediakan paralaks, gerak diri, dan kecepatan radial. Data ini membantu astronom mengukur jarak dan gerak bintang serta memetakan Bima Sakti.</p>
+          <p><a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">Buka ESA Gaia Archive ↗</a></p>
+        </article>
+      </div>
+      <div class="callout">Katalog arsip adalah hasil pengamatan dengan metadata dan ketidakpastian. Periksa dokumentasi serta kolom data sebelum menarik kesimpulan ilmiah.</div>
+      <div class="callout"><strong>Contoh penggunaan:</strong> Katalog Gaia mencatat paralaks bintang. Jika paralaksnya 10 milidetik busur (0,010 detik busur), jarak perkiraannya 1 ÷ 0,010 = 100 parsec, sebelum memperhitungkan ketidakpastian pengukuran.</div>
+    </section>
+
+    <section class="topic" id="zodiak">
+      <div class="eyebrow">07 · Sains dan budaya</div>
+      <h2>Apa hubungan zodiak dengan astronomi?</h2>
+      <p>Hubungan astronominya adalah geometri langit: ekliptika melewati wilayah rasi-rasi yang dikenal sebagai zodiak. Dalam batas rasi modern, lintasan Matahari melewati 13 rasi, termasuk Ophiuchus. Rasi-rasi itu memiliki ukuran dan batas yang tidak sama.</p>
+      <p>Astrologi membagi zodiak menjadi 12 tanda yang sama besar dan mengaitkannya dengan kepribadian atau ramalan. Pembagian itu bukan peta rasi modern; presesi sumbu Bumi juga mengubah posisi ekuinoks terhadap latar bintang selama ribuan tahun.</p>
+      <div class="callout">Astronomi mengukur posisi dan gerak benda langit dengan observasi serta model yang dapat diuji. Klaim bahwa tanda zodiak menentukan karakter atau meramalkan kejadian tidak didukung bukti ilmiah yang konsisten.</div>
+      <div class="callout"><strong>Contoh:</strong> Ekliptika melewati 13 rasi menurut batas resmi rasi modern, termasuk Ophiuchus. Ini berbeda dari astrologi populer yang membagi jalur Matahari menjadi 12 tanda dengan ukuran sama.</div>
+    </section>
+
+    <section class="topic" id="ilmuwan">
+      <div class="eyebrow">08 · Orang-orang di balik pengetahuan</div>
+      <h2>Ilmuwan astronomi</h2>
+      <p>Pengetahuan astronomi berkembang lintas zaman dan budaya. Berikut beberapa tokoh yang kontribusinya membantu membangun astronomi modern.</p>
+      <div class="grid">
+        <article class="person">
+          <h3>Hipparchus</h3>
+          <span class="years">sekitar 190–120 SM</span>
+          <p>Tokoh astronomi Yunani kuno yang dikaitkan dengan katalog bintang dan pengenalan presesi ekuinoks melalui perbandingan pengamatan langit.</p>
+        </article>
+        <article class="person">
+          <h3>Al-Battani</h3>
+          <span class="years">sekitar 858–929</span>
+          <p>Astronom dan matematikawan yang membuat pengamatan serta tabel astronomi teliti dan mengembangkan penggunaan trigonometri dalam perhitungan langit.</p>
+        </article>
+        <article class="person">
+          <h3>Nicolaus Copernicus</h3>
+          <span class="years">1473–1543</span>
+          <p>Mengusulkan model tata surya dengan Matahari dekat pusat, yang mengubah cara para ilmuwan menyusun gerak planet.</p>
+        </article>
+        <article class="person">
+          <h3>Tycho Brahe</h3>
+          <span class="years">1546–1601</span>
+          <p>Mengumpulkan pengukuran posisi planet yang sangat teliti sebelum teleskop digunakan; datanya menjadi landasan penting bagi analisis Kepler.</p>
+        </article>
+        <article class="person">
+          <h3>Johannes Kepler</h3>
+          <span class="years">1571–1630</span>
+          <p>Merumuskan tiga hukum gerak planet, termasuk orbit elips dan hubungan antara periode dengan ukuran orbit.</p>
+        </article>
+        <article class="person">
+          <h3>Galileo Galilei</h3>
+          <span class="years">1564–1642</span>
+          <p>Pengamatan teleskopiknya menemukan satelit besar Jupiter dan menunjukkan fase Venus, bukti penting untuk memahami tata surya.</p>
+        </article>
+        <article class="person">
+          <h3>Isaac Newton</h3>
+          <span class="years">1642–1727</span>
+          <p>Hukum gerak dan gravitasi universalnya memberi penjelasan fisika yang menyatukan gerak di Bumi dan orbit benda langit.</p>
+        </article>
+        <article class="person">
+          <h3>Henrietta Swan Leavitt</h3>
+          <span class="years">1868–1921</span>
+          <p>Menemukan hubungan periode–luminositas bintang Cepheid, yang memungkinkan astronom memperkirakan jarak ke galaksi jauh.</p>
+        </article>
+        <article class="person">
+          <h3>Vera Rubin</h3>
+          <span class="years">1928–2016</span>
+          <p>Pengukuran kurva rotasi galaksinya memberikan bukti kuat bahwa materi yang terlihat saja tidak cukup menjelaskan gerak bintang di galaksi.</p>
+        </article>
+      </div>
+      <div class="callout"><strong>Contoh cara sains berkembang:</strong> Pengamatan Tycho Brahe yang teliti memberi data bagi Kepler untuk merumuskan orbit elips. Galileo kemudian melihat empat satelit besar Jupiter—bukti bahwa tidak semua benda langit mengorbit Bumi.</div>
+    </section>
+
+    <section class="topic" id="rujukan">
+      <div class="eyebrow">Bacaan lanjutan</div>
+      <h2>Sumber dan arsip</h2>
+      <div class="resource-links">
+        <a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" target="_blank" rel="noopener noreferrer">NASA: Hukum Kepler ↗</a>
+        <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">NASA: Black holes ↗</a>
+        <a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">MAST ↗</a>
+        <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia Archive ↗</a>
+        <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">International Astronomical Union ↗</a>
+      </div>
+      <h3>Video penjelasan di YouTube</h3>
+      <div class="resource-links">
+        <a href="https://www.youtube.com/results?search_query=astronomy+right+ascension+declination+explained" target="_blank" rel="noopener noreferrer">Koordinat langit ↗</a>
+        <a href="https://www.youtube.com/results?search_query=NASA+ecliptic+plane+explained" target="_blank" rel="noopener noreferrer">Ekliptika ↗</a>
+        <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+of+planetary+motion" target="_blank" rel="noopener noreferrer">Hukum Kepler ↗</a>
+        <a href="https://www.youtube.com/results?search_query=NASA+black+hole+explained" target="_blank" rel="noopener noreferrer">Lubang hitam ↗</a>
+        <a href="https://www.youtube.com/results?search_query=NASA+astronomy+archives+Gaia+parallax" target="_blank" rel="noopener noreferrer">Arsip dan jarak bintang ↗</a>
+        <a href="https://www.youtube.com/results?search_query=astronomy+constellations+zodiac+ecliptic+explained" target="_blank" rel="noopener noreferrer">Rasi dan zodiak ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <a class="back-link" href="/solar">Kembali ke visualizer orbit</a>
+      <span>Materi edukasi ringkas; orbit dan angka pada contoh merupakan pendekatan.</span>
+      <span>By AlifFirstzy</span>
+    </footer>
+  </main>
+  <script>
+    const ambientButton = document.createElement("button");
+    ambientButton.type = "button";
+    ambientButton.id = "ambient-sound";
+    ambientButton.setAttribute("aria-label", "Aktifkan backsound");
+    ambientButton.title = "Aktifkan backsound";
+    ambientButton.textContent = "🔇";
+    ambientButton.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:1000;width:48px;height:48px;padding:0;border-radius:50%;font-size:22px;border:1px solid #526b8e;background:#17243a;color:#fff;box-shadow:0 8px 24px #0008;cursor:pointer;";
+    document.body.appendChild(ambientButton);
+    let ambientContext=null, ambientGain=null, ambientPlaying=false;
+    function createAmbientSound() {
+      ambientContext = new (window.AudioContext || window.webkitAudioContext)();
+      ambientGain = ambientContext.createGain();
+      ambientGain.gain.value = 0;
+      const filter = ambientContext.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 820;
+      ambientGain.connect(filter);
+      filter.connect(ambientContext.destination);
+      const echo = ambientContext.createDelay(2);
+      const feedback = ambientContext.createGain();
+      const echoGain = ambientContext.createGain();
+      echo.delayTime.value = .75;
+      feedback.gain.value = .2;
+      echoGain.gain.value = .18;
+      filter.connect(echo);
+      echo.connect(feedback);
+      feedback.connect(echo);
+      echo.connect(echoGain);
+      echoGain.connect(ambientContext.destination);
+      [55,82.41,110,164.81,220].forEach((frequency,index)=>{
+        const oscillator = ambientContext.createOscillator();
+        const voiceGain = ambientContext.createGain();
+        oscillator.type = index===0||index===2?"sine":"triangle";
+        oscillator.frequency.value = frequency;
+        oscillator.detune.value = [-3,4,0,-4,3][index];
+        voiceGain.gain.value = index===0?.34:.22;
+        oscillator.connect(voiceGain);
+        voiceGain.connect(ambientGain);
+        oscillator.start();
+      });
+      const lfo = ambientContext.createOscillator();
+      const lfoGain = ambientContext.createGain();
+      lfo.frequency.value = 0.08;
+      lfoGain.gain.value = 130;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      lfo.start();
+    }
+    ambientButton.addEventListener("click", async ()=>{
+      if(!ambientContext) createAmbientSound();
+      await ambientContext.resume();
+      ambientPlaying=!ambientPlaying;
+      const now=ambientContext.currentTime;
+      ambientGain.gain.cancelScheduledValues(now);
+      ambientGain.gain.setValueAtTime(ambientGain.gain.value,now);
+      ambientGain.gain.linearRampToValueAtTime(ambientPlaying?.18:0,now+.8);
+      ambientButton.textContent=ambientPlaying?"🔊":"🔇";
+      ambientButton.setAttribute("aria-label",ambientPlaying?"Nonaktifkan backsound":"Aktifkan backsound");
+      ambientButton.title=ambientPlaying?"Nonaktifkan backsound":"Aktifkan backsound";
+      localStorage.setItem("astronomyAmbientEnabled",ambientPlaying?"true":"false");
+    });
+  </script>
+</body>
+</html>
