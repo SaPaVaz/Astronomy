@@ -213,7 +213,11 @@
     .admin-member-info small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; overflow-wrap: anywhere; }
     .admin-role-pill { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid #456085; color: #c7dcfa; background: rgba(69, 96, 133, 0.25); }
     .admin-role-pill.admin { border-color: #f3cf83; color: #ffe3a3; background: rgba(243, 207, 131, 0.16); }
-    .admin-member-actions { display: flex; flex: 0 0 auto; gap: 8px; flex-wrap: wrap; }
+    .admin-mod-pill { display: inline-block; margin: 6px 0 0 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid #d45d6d; color: #ffc5cd; background: rgba(212, 93, 109, 0.2); }
+    .admin-member-actions { display: flex; flex: 0 0 auto; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn-kick { border-color: #e6a84c; background: rgba(230, 168, 76, 0.16); color: #ffe0a8; }
+    .btn-ban { border-color: #d95c6c; background: rgba(217, 92, 108, 0.2); color: #ffd0d6; }
+    .btn-unban { border-color: #5bc295; background: rgba(91, 194, 149, 0.18); color: #c7f7e0; }
     @media (max-width: 600px) { .admin-member-row { flex-wrap: wrap; } .admin-member-actions { width: 100%; } .admin-member-actions button { flex: 1 1 auto; } }
     .briefing p { margin: 5px 0; font-size: 13px; }
     .question { margin: 19px 0 13px; font-size: 18px; font-weight: 650; }
@@ -1496,18 +1500,27 @@
                 ? `<img src="${escapeHtml(m.photoUrl)}?v=${Date.now()}" alt="${escapeHtml(m.name)}" onerror="this.parentElement.textContent='👤'">`
                 : "👤";
               const roleText = m.isOwner ? "👑 OWNER · ADMIN" : m.role === "admin" ? "👑 ADMIN" : "👤 MEMBER";
+              const modBadgeText = typeof window.__astronomyFormatModerationBadge === "function" ? window.__astronomyFormatModerationBadge(m.moderation) : "";
+              const modPillHtml = modBadgeText ? `<span class="admin-mod-pill">${escapeHtml(modBadgeText)}</span>` : "";
               const userLabel = m.username.includes("@") ? m.username : `@${m.username}`;
-              const actionHtml = m.isOwner
-                ? `<button type="button" disabled>Owner Utama</button>`
-                : m.role === "admin"
+              let actionHtml = `<button type="button" disabled>Owner Utama</button>`;
+              if (!m.isOwner) {
+                const roleBtn = m.role === "admin"
                   ? `<button type="button" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="member">⬇ Jadikan Member</button>`
-                  : `<button type="button" class="clue-btn" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="admin">⬆ Angkat jadi Admin</button>`;
+                  : `<button type="button" class="clue-btn" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="admin">⬆ Angkat Admin</button>`;
+                const isSelf = m.id === activeAccountId;
+                const modBtns = isSelf
+                  ? ""
+                  : `<button type="button" class="btn-kick" data-action="kick-member" data-id="${escapeHtml(m.id)}">⚡ Kick (2 mnt)</button><button type="button" class="btn-ban" data-action="ban-member" data-id="${escapeHtml(m.id)}">⛔ Ban</button>` +
+                    (modBadgeText ? `<button type="button" class="btn-unban" data-action="unban-member" data-id="${escapeHtml(m.id)}">🔓 Unban</button>` : "");
+                actionHtml = roleBtn + modBtns;
+              }
               return `<article class="admin-member-row ${m.role === "admin" ? "is-admin" : ""}">
                 <div class="admin-member-avatar">${avatarHtml}</div>
                 <div class="admin-member-info">
                   <strong>${escapeHtml(m.name)}</strong>
                   <small>${escapeHtml(userLabel)}</small>
-                  <span class="admin-role-pill ${m.role === "admin" ? "admin" : ""}">${roleText}</span>
+                  <span class="admin-role-pill ${m.role === "admin" ? "admin" : ""}">${roleText}</span>${modPillHtml}
                 </div>
                 <div class="admin-member-actions">${actionHtml}</div>
               </article>`;
@@ -1581,6 +1594,40 @@
             await loadAdminMembers(true);
           }).catch(err => {
             notify(err.message || "Gagal mengubah tingkatan.");
+            button.disabled = false;
+          });
+          break;
+        }
+        case "kick-member": {
+          if (!isAdmin() || typeof window.__astronomyModerateMember !== "function") break;
+          button.disabled = true;
+          window.__astronomyModerateMember({ userId: id, action: "kick" }).then(async out => {
+            notify(out.message || "Akun berhasil di-kick selama 2 menit.");
+            await loadAdminMembers(true);
+          }).catch(err => {
+            notify(err.message || "Gagal kick akun.");
+            button.disabled = false;
+          });
+          break;
+        }
+        case "ban-member": {
+          if (!isAdmin() || typeof window.__astronomyOpenBanDialog !== "function") break;
+          const target = adminMembersList.find(m => m.id === id);
+          if (!target) break;
+          window.__astronomyOpenBanDialog(target, async out => {
+            notify(out.message || "Akun berhasil di-banned.");
+            await loadAdminMembers(true);
+          });
+          break;
+        }
+        case "unban-member": {
+          if (!isAdmin() || typeof window.__astronomyModerateMember !== "function") break;
+          button.disabled = true;
+          window.__astronomyModerateMember({ userId: id, action: "unban" }).then(async out => {
+            notify(out.message || "Akun berhasil di-unban.");
+            await loadAdminMembers(true);
+          }).catch(err => {
+            notify(err.message || "Gagal unban akun.");
             button.disabled = false;
           });
           break;

@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 import {
+  formatModerationMessage,
+  getActiveModeration,
   hashPassword,
   isSameOrigin,
   issueSessionCookie,
@@ -59,11 +61,21 @@ export async function POST(request: Request) {
       ) {
         return { unauthorized: true as const };
       }
+      const moderation = getActiveModeration(user);
+      if (moderation) {
+        return { blocked: true as const, moderation };
+      }
       const cookieHeader = issueSessionCookie(store, userId, request);
       await writeAccountStore(store);
-      return { unauthorized: false as const, cookieHeader };
+      return { unauthorized: false as const, blocked: false as const, cookieHeader };
     });
 
+    if ("blocked" in result && result.blocked) {
+      return jsonResponse(403, {
+        error: formatModerationMessage(result.moderation),
+        moderation: result.moderation,
+      });
+    }
     if (result.unauthorized) {
       return jsonResponse(401, { error: "Nama pengguna atau kata sandi salah." });
     }

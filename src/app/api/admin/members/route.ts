@@ -1,4 +1,5 @@
 import {
+  getActiveModeration,
   getAuthenticatedUser,
   isOwnerAccount,
   readAccountStore,
@@ -43,6 +44,7 @@ export async function GET(request: Request) {
           const role = resolveUserRole(user);
           const isOwner = isOwnerAccount(user.username, user.email);
           const hasPhoto = typeof user.photo === "string" && Boolean(user.photo);
+          const moderation = getActiveModeration(user);
           return {
             id,
             name,
@@ -51,6 +53,7 @@ export async function GET(request: Request) {
             isOwner,
             hasPhoto,
             photoUrl: hasPhoto ? `/api/admin/members/${encodeURIComponent(id)}/photo` : null,
+            moderation,
           };
         })
         .sort((a, b) => {

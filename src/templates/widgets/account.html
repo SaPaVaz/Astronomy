@@ -80,15 +80,60 @@
     font-size: 10.5px; font-weight: 700; border: 1px solid #456085; color: #c7dcfa; background: rgba(69, 96, 133, 0.25);
   }
   .member-role-pill.admin { border-color: #f3cf83; color: #ffe3a3; background: rgba(243, 207, 131, 0.16); }
+  .member-mod-pill {
+    display: inline-block; margin: 5px 0 0 6px; padding: 2px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; border: 1px solid #d45d6d; color: #ffc5cd; background: rgba(212, 93, 109, 0.2);
+  }
+  .member-actions-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; flex: 0 0 auto; max-width: 240px; }
   .member-action-btn {
-    flex: 0 0 auto; min-height: 36px; padding: 7px 12px; border: 1px solid #4c6c99;
-    border-radius: 10px; background: #182b4a; color: #eef4ff; font: 600 12px "Segoe UI",sans-serif; cursor: pointer;
+    flex: 0 0 auto; min-height: 34px; padding: 6px 10px; border: 1px solid #4c6c99;
+    border-radius: 9px; background: #182b4a; color: #eef4ff; font: 600 11.5px "Segoe UI",sans-serif; cursor: pointer;
   }
   .member-action-btn.promote { border-color: #f3cf83; background: rgba(243, 207, 131, 0.18); color: #ffe9b5; }
+  .member-action-btn.kick { border-color: #e6a84c; background: rgba(230, 168, 76, 0.16); color: #ffe0a8; }
+  .member-action-btn.ban { border-color: #d95c6c; background: rgba(217, 92, 108, 0.2); color: #ffd0d6; }
+  .member-action-btn.unban { border-color: #5bc295; background: rgba(91, 194, 149, 0.18); color: #c7f7e0; }
   .member-action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  #admin-ban-dialog, #moderation-alert-dialog {
+    width: min(460px, calc(100% - 28px)); max-width: none; padding: 22px;
+    border: 1px solid #526b8e; border-radius: 20px; background: #0c1527;
+    color: #eef4ff; font: 14px "Segoe UI",sans-serif; box-shadow: 0 20px 70px #000b;
+  }
+  #admin-ban-dialog::backdrop, #moderation-alert-dialog::backdrop { background: #020611cc; backdrop-filter: blur(6px); }
+  #admin-ban-dialog h2, #moderation-alert-dialog h2 { margin: 0 0 6px; font-size: 20px; }
+  #admin-ban-dialog .account-close {
+    float: right; width: 36px; min-height: 36px; padding: 0; font-size: 20px;
+    border: 1px solid #526b8e; border-radius: 10px; background: #17243a; color: #eef4ff; cursor: pointer;
+  }
+  .ban-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .ban-presets button {
+    padding: 6px 10px; border: 1px solid #415d86; border-radius: 999px;
+    background: #152540; color: #dbe9ff; font: 600 11.5px "Segoe UI",sans-serif; cursor: pointer;
+  }
+  .ban-presets button:hover { border-color: #7ab8ff; }
+  .ban-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+  .ban-grid label { display: block; font-size: 11px; color: #b4c6df; }
+  .ban-grid input {
+    width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #526b8e; border-radius: 9px;
+    background: #101c31; color: #eef4ff; font: 600 14px "Segoe UI",sans-serif; text-align: center;
+  }
+  .ban-grid input:disabled { opacity: 0.45; }
+  .ban-perm-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px; font-weight: 600; color: #ffd0d6; cursor: pointer; }
+  .ban-reason-input {
+    width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid #526b8e; border-radius: 9px;
+    background: #101c31; color: #eef4ff; font: 13px "Segoe UI",sans-serif;
+  }
+  .ban-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .ban-footer button {
+    min-height: 38px; padding: 8px 14px; border: 1px solid #526b8e; border-radius: 10px;
+    background: #17243a; color: #eef4ff; font: 600 13px "Segoe UI",sans-serif; cursor: pointer;
+  }
+  .ban-footer .ban-confirm { border-color: #e05d6e; background: linear-gradient(135deg, #b8293d, #8a1d2d); color: #fff; }
+  #admin-ban-error { min-height: 18px; margin: 8px 0 0; color: #ff8c9b; font-size: 12px; }
   @media (max-width: 520px) {
     .member-card { flex-wrap: wrap; }
-    .member-action-btn { width: 100%; }
+    .member-actions-wrap { max-width: none; width: 100%; justify-content: flex-start; }
+    .ban-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   #account-display-name { width: 100%; margin: 6px 0 12px; padding: 10px; border: 1px solid #526b8e; border-radius: 9px; background: #101c31; color: #eef4ff; font: 14px "Segoe UI",sans-serif; }
   .account-name-label { display: block; color: #c4d2e6; font-size: 12px; }
@@ -143,6 +188,39 @@
   <h2 id="admin-members-title">👑 Daftar Member &amp; Admin</h2>
   <p id="admin-members-status" role="status">Memuat daftar akun…</p>
   <div id="admin-members-list"></div>
+</dialog>
+<dialog id="admin-ban-dialog" aria-labelledby="admin-ban-title">
+  <button class="account-close" id="admin-ban-close" type="button" aria-label="Tutup">×</button>
+  <h2 id="admin-ban-title">⛔ Banned Akun</h2>
+  <p id="admin-ban-target" style="margin:4px 0 10px;color:#b7c9e2;font-size:13px"></p>
+  <div class="ban-presets">
+    <button type="button" data-ban-preset="0,0,0,30">30 Detik</button>
+    <button type="button" data-ban-preset="0,0,5,0">5 Menit</button>
+    <button type="button" data-ban-preset="0,1,0,0">1 Jam</button>
+    <button type="button" data-ban-preset="1,0,0,0">1 Hari</button>
+    <button type="button" data-ban-preset="7,0,0,0">7 Hari</button>
+    <button type="button" data-ban-preset="permanent">Selamanya</button>
+  </div>
+  <div class="ban-grid">
+    <label>Hari<input id="ban-days" type="number" min="0" max="36500" value="0"></label>
+    <label>Jam<input id="ban-hours" type="number" min="0" max="87600" value="0"></label>
+    <label>Menit<input id="ban-minutes" type="number" min="0" max="525600" value="10"></label>
+    <label>Detik<input id="ban-seconds" type="number" min="0" max="86400" value="0"></label>
+  </div>
+  <label class="ban-perm-row"><input id="ban-permanent" type="checkbox"> Banned Selamanya (Permanen)</label>
+  <label style="display:block;font-size:12px;color:#c4d2e6">Alasan (opsional)<input id="ban-reason" class="ban-reason-input" type="text" maxlength="140" placeholder="Contoh: Melanggar aturan…"></label>
+  <p id="admin-ban-error" role="alert"></p>
+  <div class="ban-footer">
+    <button id="admin-ban-cancel" type="button">Batal</button>
+    <button id="admin-ban-submit" class="ban-confirm" type="button">⛔ Terapkan Ban</button>
+  </div>
+</dialog>
+<dialog id="moderation-alert-dialog" aria-labelledby="moderation-alert-title">
+  <h2 id="moderation-alert-title">⛔ Akses Akun Dibatasi</h2>
+  <p id="moderation-alert-text" style="color:#ffd4da;line-height:1.6"></p>
+  <div class="ban-footer">
+    <button id="moderation-alert-ok" type="button">Mengerti</button>
+  </div>
 </dialog>
 <script>
 (() => {
@@ -252,6 +330,142 @@
   const membersDialog = document.getElementById("admin-members-dialog");
   const membersStatus = document.getElementById("admin-members-status");
   const membersList = document.getElementById("admin-members-list");
+  const banDialog = document.getElementById("admin-ban-dialog");
+  const banTargetEl = document.getElementById("admin-ban-target");
+  const banDaysEl = document.getElementById("ban-days");
+  const banHoursEl = document.getElementById("ban-hours");
+  const banMinutesEl = document.getElementById("ban-minutes");
+  const banSecondsEl = document.getElementById("ban-seconds");
+  const banPermEl = document.getElementById("ban-permanent");
+  const banReasonEl = document.getElementById("ban-reason");
+  const banErrorEl = document.getElementById("admin-ban-error");
+  const banSubmitBtn = document.getElementById("admin-ban-submit");
+  const modAlertDialog = document.getElementById("moderation-alert-dialog");
+  const modAlertTitle = document.getElementById("moderation-alert-title");
+  const modAlertText = document.getElementById("moderation-alert-text");
+
+  const formatModRemaining = ms => {
+    const totalSec = Math.max(1, Math.ceil(ms / 1000));
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const parts = [];
+    if (d > 0) parts.push(`${d}h`);
+    if (h > 0) parts.push(`${h}j`);
+    if (m > 0) parts.push(`${m}m`);
+    if (s > 0 || !parts.length) parts.push(`${s}d`);
+    return parts.join(" ");
+  };
+
+  window.__astronomyFormatModerationBadge = mod => {
+    if (!mod) return "";
+    if (mod.permanent) return "⛔ BANNED SELAMANYA";
+    const rem = mod.until ? Math.max(0, mod.until - Date.now()) : 0;
+    if (rem <= 0) return "";
+    return mod.type === "kick"
+      ? `⚡ KICK (sisa ${formatModRemaining(rem)})`
+      : `⛔ BANNED (sisa ${formatModRemaining(rem)})`;
+  };
+
+  window.__astronomyModerateMember = async payload => {
+    const res = await fetch("/api/admin/members/moderate", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || "Gagal memproses tindakan moderasi.");
+    return out;
+  };
+
+  let banTargetMember = null;
+  let banDoneCallback = null;
+  const syncBanInputsDisabled = () => {
+    const disabled = Boolean(banPermEl && banPermEl.checked);
+    [banDaysEl, banHoursEl, banMinutesEl, banSecondsEl].forEach(el => { if (el) el.disabled = disabled; });
+  };
+  if (banPermEl) banPermEl.addEventListener("change", syncBanInputsDisabled);
+  document.querySelectorAll("[data-ban-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.banPreset;
+      if (val === "permanent") {
+        banPermEl.checked = true;
+      } else {
+        banPermEl.checked = false;
+        const [d, h, m, s] = val.split(",").map(Number);
+        banDaysEl.value = String(d || 0);
+        banHoursEl.value = String(h || 0);
+        banMinutesEl.value = String(m || 0);
+        banSecondsEl.value = String(s || 0);
+      }
+      syncBanInputsDisabled();
+      banErrorEl.textContent = "";
+    });
+  });
+
+  window.__astronomyOpenBanDialog = (member, onDone) => {
+    if (!banDialog || !member) return;
+    banTargetMember = member;
+    banDoneCallback = typeof onDone === "function" ? onDone : null;
+    banTargetEl.textContent = `Target: ${member.name} (${member.username})`;
+    banDaysEl.value = "0";
+    banHoursEl.value = "0";
+    banMinutesEl.value = "10";
+    banSecondsEl.value = "0";
+    banPermEl.checked = false;
+    banReasonEl.value = "";
+    banErrorEl.textContent = "";
+    syncBanInputsDisabled();
+    if (!banDialog.open) banDialog.showModal();
+  };
+
+  const closeBanDialog = () => { if (banDialog && banDialog.open) banDialog.close(); };
+  const banCloseEl = document.getElementById("admin-ban-close");
+  const banCancelEl = document.getElementById("admin-ban-cancel");
+  if (banCloseEl) banCloseEl.addEventListener("click", closeBanDialog);
+  if (banCancelEl) banCancelEl.addEventListener("click", closeBanDialog);
+  if (banDialog) banDialog.addEventListener("click", e => { if (e.target === banDialog) closeBanDialog(); });
+  if (banSubmitBtn) {
+    banSubmitBtn.addEventListener("click", async () => {
+      if (!banTargetMember) return;
+      banErrorEl.textContent = "";
+      banSubmitBtn.disabled = true;
+      try {
+        const out = await window.__astronomyModerateMember({
+          userId: banTargetMember.id,
+          action: "ban",
+          permanent: Boolean(banPermEl.checked),
+          days: Number(banDaysEl.value) || 0,
+          hours: Number(banHoursEl.value) || 0,
+          minutes: Number(banMinutesEl.value) || 0,
+          seconds: Number(banSecondsEl.value) || 0,
+          reason: banReasonEl.value.trim(),
+        });
+        closeBanDialog();
+        if (banDoneCallback) await banDoneCallback(out);
+      } catch (err) {
+        banErrorEl.textContent = err.message || "Gagal menerapkan ban.";
+      } finally {
+        banSubmitBtn.disabled = false;
+      }
+    });
+  }
+
+  const modAlertOk = document.getElementById("moderation-alert-ok");
+  if (modAlertOk && modAlertDialog) {
+    modAlertOk.addEventListener("click", () => modAlertDialog.close());
+  }
+  const showModerationAlert = (moderation, message) => {
+    if (!modAlertDialog || !modAlertTitle || !modAlertText) return;
+    modAlertTitle.textContent = moderation && moderation.type === "kick"
+      ? "⚡ Kamu Di-Kick (2 Menit)"
+      : "⛔ Akun Kamu Di-Banned";
+    modAlertText.textContent = message || "Akses akun kamu sedang dibatasi oleh Admin.";
+    if (!modAlertDialog.open) modAlertDialog.showModal();
+  };
+
   const renderMembersDialog = async () => {
     if (!membersList || !membersStatus) return;
     membersStatus.textContent = "Memuat daftar member…";
@@ -292,17 +506,30 @@
         pill.className = "member-role-pill" + (m.role === "admin" ? " admin" : "");
         pill.textContent = m.isOwner ? "👑 OWNER · ADMIN" : m.role === "admin" ? "👑 ADMIN" : "👤 MEMBER";
         meta.append(nameEl, userEl, pill);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "member-action-btn" + (m.role === "member" ? " promote" : "");
+        const modText = window.__astronomyFormatModerationBadge(m.moderation);
+        if (modText) {
+          const modPill = document.createElement("span");
+          modPill.className = "member-mod-pill";
+          modPill.textContent = modText;
+          meta.appendChild(modPill);
+        }
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "member-actions-wrap";
         if (m.isOwner) {
-          btn.textContent = "Owner Utama";
-          btn.disabled = true;
+          const ownerBtn = document.createElement("button");
+          ownerBtn.type = "button";
+          ownerBtn.className = "member-action-btn";
+          ownerBtn.textContent = "Owner Utama";
+          ownerBtn.disabled = true;
+          actionsWrap.appendChild(ownerBtn);
         } else {
+          const roleBtn = document.createElement("button");
+          roleBtn.type = "button";
+          roleBtn.className = "member-action-btn" + (m.role === "member" ? " promote" : "");
           const nextRole = m.role === "admin" ? "member" : "admin";
-          btn.textContent = nextRole === "admin" ? "⬆ Angkat Admin" : "⬇ Jadikan Member";
-          btn.addEventListener("click", async () => {
-            btn.disabled = true;
+          roleBtn.textContent = nextRole === "admin" ? "⬆ Angkat Admin" : "⬇ Jadikan Member";
+          roleBtn.addEventListener("click", async () => {
+            roleBtn.disabled = true;
             try {
               const res = await fetch("/api/admin/members/role", {
                 method: "POST",
@@ -316,11 +543,59 @@
               window.dispatchEvent(new Event("cosmic-account-changed"));
             } catch (err) {
               membersStatus.textContent = err.message;
-              btn.disabled = false;
+              roleBtn.disabled = false;
             }
           });
+          actionsWrap.appendChild(roleBtn);
+
+          if (m.id !== currentUserId) {
+            const kickBtn = document.createElement("button");
+            kickBtn.type = "button";
+            kickBtn.className = "member-action-btn kick";
+            kickBtn.textContent = "⚡ Kick (2 mnt)";
+            kickBtn.addEventListener("click", async () => {
+              kickBtn.disabled = true;
+              try {
+                const out = await window.__astronomyModerateMember({ userId: m.id, action: "kick" });
+                membersStatus.textContent = out.message;
+                await renderMembersDialog();
+              } catch (err) {
+                membersStatus.textContent = err.message;
+                kickBtn.disabled = false;
+              }
+            });
+            const banBtn = document.createElement("button");
+            banBtn.type = "button";
+            banBtn.className = "member-action-btn ban";
+            banBtn.textContent = "⛔ Ban";
+            banBtn.addEventListener("click", () => {
+              window.__astronomyOpenBanDialog(m, async out => {
+                membersStatus.textContent = out.message;
+                await renderMembersDialog();
+              });
+            });
+            actionsWrap.append(kickBtn, banBtn);
+            if (modText) {
+              const unbanBtn = document.createElement("button");
+              unbanBtn.type = "button";
+              unbanBtn.className = "member-action-btn unban";
+              unbanBtn.textContent = "🔓 Unban";
+              unbanBtn.addEventListener("click", async () => {
+                unbanBtn.disabled = true;
+                try {
+                  const out = await window.__astronomyModerateMember({ userId: m.id, action: "unban" });
+                  membersStatus.textContent = out.message;
+                  await renderMembersDialog();
+                } catch (err) {
+                  membersStatus.textContent = err.message;
+                  unbanBtn.disabled = false;
+                }
+              });
+              actionsWrap.appendChild(unbanBtn);
+            }
+          }
         }
-        card.append(avatar, meta, btn);
+        card.append(avatar, meta, actionsWrap);
         membersList.appendChild(card);
       }
     } catch (err) {
@@ -356,9 +631,21 @@
       setUser(null);
       return false;
     }
+    if (result.blocked) {
+      setUser(null);
+      window.dispatchEvent(new Event("cosmic-account-changed"));
+      showModerationAlert(result.moderation, result.message);
+      setStatus(result.message || "Akun kamu sedang dibatasi oleh Admin.");
+      return false;
+    }
     setUser(result.authenticated ? result.user : null);
     return result.authenticated;
   };
+  setInterval(() => {
+    if (currentUserId && document.visibilityState === "visible") {
+      loadAccount().catch(() => {});
+    }
+  }, 30000);
   document.getElementById("account-open").addEventListener("click", async () => {
     dialog.showModal();
     authMode = "register";

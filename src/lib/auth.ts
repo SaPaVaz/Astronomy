@@ -9,6 +9,15 @@ export const OWNER_ADMIN_EMAIL = "someonehavenewaccoun12344321@gmail.com";
 
 export type UserRole = "admin" | "member";
 
+export interface ModerationStatus {
+  type: "kick" | "ban";
+  permanent: boolean;
+  until: number | null;
+  reason?: string;
+  by?: string;
+  createdAt: number;
+}
+
 export function isOwnerAccount(username?: string | null, email?: string | null): boolean {
   const u = typeof username === "string" ? username.trim().toLowerCase() : "";
   const e = typeof email === "string" ? email.trim().toLowerCase() : "";
@@ -21,6 +30,61 @@ export function resolveUserRole(
   if (!user) return "member";
   if (isOwnerAccount(user.username, user.email)) return "admin";
   return user.role === "admin" ? "admin" : "member";
+}
+
+export function getActiveModeration(user?: AccountUser | null): ModerationStatus | null {
+  if (!user || isOwnerAccount(user.username, user.email)) return null;
+  const mod = user.moderation;
+  if (!mod || typeof mod !== "object") return null;
+  if (mod.type !== "kick" && mod.type !== "ban") return null;
+  if (mod.permanent === true) {
+    return {
+      type: "ban",
+      permanent: true,
+      until: null,
+      reason: typeof mod.reason === "string" ? mod.reason : undefined,
+      by: typeof mod.by === "string" ? mod.by : undefined,
+      createdAt: typeof mod.createdAt === "number" ? mod.createdAt : Date.now(),
+    };
+  }
+  if (typeof mod.until === "number" && Number.isFinite(mod.until) && mod.until > Date.now()) {
+    return {
+      type: mod.type,
+      permanent: false,
+      until: Math.floor(mod.until),
+      reason: typeof mod.reason === "string" ? mod.reason : undefined,
+      by: typeof mod.by === "string" ? mod.by : undefined,
+      createdAt: typeof mod.createdAt === "number" ? mod.createdAt : Date.now(),
+    };
+  }
+  return null;
+}
+
+export function formatDurationRemaining(ms: number): string {
+  const totalSec = Math.max(1, Math.ceil(ms / 1000));
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  const seconds = totalSec % 60;
+  const parts: string[] = [];
+  if (days > 0) parts.push(`${days} hari`);
+  if (hours > 0) parts.push(`${hours} jam`);
+  if (minutes > 0) parts.push(`${minutes} menit`);
+  if (seconds > 0 || parts.length === 0) parts.push(`${seconds} detik`);
+  return parts.join(" ");
+}
+
+export function formatModerationMessage(mod: ModerationStatus): string {
+  const reasonSuffix = mod.reason ? ` Alasan: ${mod.reason}.` : "";
+  if (mod.type === "kick") {
+    const rem = mod.until ? formatDurationRemaining(mod.until - Date.now()) : "2 menit";
+    return `Akun kamu sedang di-kick oleh Admin. Coba masuk lagi dalam ${rem}.${reasonSuffix}`;
+  }
+  if (mod.permanent) {
+    return `Akun kamu telah di-banned SELAMANYA oleh Admin.${reasonSuffix}`;
+  }
+  const rem = mod.until ? formatDurationRemaining(mod.until - Date.now()) : "beberapa saat";
+  return `Akun kamu sedang di-banned oleh Admin. Sisa waktu: ${rem}.${reasonSuffix}`;
 }
 
 function getSessionSecret(): Buffer {
@@ -96,6 +160,7 @@ export interface AccountUser {
   email?: string;
   name: string;
   role?: UserRole;
+  moderation?: ModerationStatus | null;
   password_salt?: string;
   password_hash?: string;
   photo?: string | null;
@@ -312,6 +377,27 @@ export async function readJsonBody(
   return { body: parsed as Record<string, unknown> };
 }
 
+export async function getSessionModeration(
+  request: Request
+): Promise<ModerationStatus | null> {
+  const token = getSessionToken(request);
+  if (!token) return null;
+  const signed = verifySignedSession(token);
+  return withAccountLock(async () => {
+    const store = await readAccountStore();
+    let userId: string | null = signed ? signed.uid : null;
+    if (!userId) {
+      const sessionKey = crypto.createHash("sha256").update(token, "utf-8").digest("hex");
+      const session = store.sessions[sessionKey];
+      if (session && typeof session.user_id === "string") {
+        userId = session.user_id;
+      }
+    }
+    if (!userId) return null;
+    return getActiveModeration(store.users[userId]);
+  });
+}
+
 export async function getAuthenticatedUser(
   request: Request
 ): Promise<{
@@ -326,6 +412,9 @@ export async function getAuthenticatedUser(
     return withAccountLock(async () => {
       const store = await readAccountStore();
       const storedUser = store.users[signed.uid];
+      if (getActiveModeration(storedUser)) {
+        return null;
+      }
       const username =
         (storedUser && typeof storedUser.username === "string" ? storedUser.username : null) ??
         signed.un;
@@ -373,6 +462,9 @@ export async function getAuthenticatedUser(
       typeof user.username !== "string" ||
       typeof user.name !== "string"
     ) {
+      return null;
+    }
+    if (getActiveModeration(user)) {
       return null;
     }
     const role = resolveUserRole(user);
