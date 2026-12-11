@@ -22,6 +22,10 @@ function loadTemplate(relativePath: string): string {
 
 const SHARED_HEAD_TAGS = `
   <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <meta name="application-name" content="Astronomy">
+  <meta name="apple-mobile-web-app-title" content="Astronomy">
   <meta name="theme-color" content="#050916">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -123,6 +127,50 @@ const SHARED_HEAD_TAGS = `
     #mobile-fs-btn[hidden] { display: none !important; }
     @media (max-width: 560px) {
       #mobile-fs-btn { right: 62px; bottom: 10px; }
+    }
+    #pwa-install-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 9998;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #f37b2c;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(243, 90, 8, 0.22), rgba(16, 28, 49, 0.94));
+      color: #fff4ea;
+      font: 600 13px "Segoe UI", sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    #pwa-install-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    #pwa-install-btn img { width: 20px; height: 20px; border-radius: 5px; display: block; }
+    #pwa-install-btn[hidden] { display: none !important; }
+    #pwa-install-dialog {
+      width: min(420px, calc(100% - 28px));
+      padding: 22px;
+      border: 1px solid #526b8e;
+      border-radius: 18px;
+      background: #0c1527;
+      color: #eef4ff;
+      font: 14px "Segoe UI", sans-serif;
+      box-shadow: 0 20px 70px #000b;
+    }
+    #pwa-install-dialog::backdrop { background: #020611bd; backdrop-filter: blur(5px); }
+    #pwa-install-dialog h3 { margin: 0 0 8px; font-size: 18px; }
+    #pwa-install-dialog p { margin: 0 0 12px; color: #b7c8df; line-height: 1.6; }
+    #pwa-install-dialog button {
+      padding: 9px 14px;
+      border: 1px solid #526b8e;
+      border-radius: 10px;
+      background: #17243a;
+      color: #eef4ff;
+      font: 600 13px "Segoe UI", sans-serif;
+      cursor: pointer;
     }
   </style>`;
 
@@ -260,6 +308,72 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
   document.addEventListener("webkitfullscreenchange", updateUI);
   window.addEventListener("resize", updateUI);
   window.addEventListener("orientationchange", updateUI);
+})();
+</script>
+<button id="pwa-install-btn" type="button" hidden aria-label="Install Aplikasi Astronomy">
+  <img src="/icons/icon-192.png" alt="">
+  <span>Install App</span>
+</button>
+<dialog id="pwa-install-dialog" aria-labelledby="pwa-install-title">
+  <h3 id="pwa-install-title">Install Aplikasi Astronomy</h3>
+  <p id="pwa-install-instructions">Untuk memasang aplikasi Astronomy di perangkat Anda, buka menu browser lalu pilih <strong>Install App</strong> atau <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>.</p>
+  <button type="button" id="pwa-install-close">Mengerti</button>
+</dialog>
+<script>
+(() => {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+  const isWelcome = document.body.classList.contains("page-welcome");
+  const btn = document.getElementById("pwa-install-btn");
+  const dlg = document.getElementById("pwa-install-dialog");
+  const dlgText = document.getElementById("pwa-install-instructions");
+  const dlgClose = document.getElementById("pwa-install-close");
+  if (!btn || !dlg) return;
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches ||
+    window.navigator.standalone === true;
+  if (isStandalone) return;
+
+  let deferredPrompt = null;
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isWelcome) {
+    btn.hidden = false;
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (isWelcome) btn.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    btn.hidden = true;
+  });
+
+  btn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch {}
+      deferredPrompt = null;
+      return;
+    }
+    if (isIOS) {
+      dlgText.innerHTML = 'Di Safari iPhone/iPad: ketuk tombol <strong>Bagikan (Share ↑)</strong> di bagian bawah, lalu pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong> untuk memasang aplikasi <strong>Astronomy</strong>.';
+    } else {
+      dlgText.innerHTML = 'Di Chrome/Edge: ketuk ikon menu <strong>⋮</strong> (atau ikon install di bilah alamat), lalu pilih <strong>Install App / Tambahkan ke Layar Utama</strong> untuk memasang aplikasi <strong>Astronomy</strong>.';
+    }
+    if (!dlg.open) dlg.showModal();
+  });
+
+  if (dlgClose) dlgClose.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (event) => { if (event.target === dlg) dlg.close(); });
 })();
 </script>`;
 

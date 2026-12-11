@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Astronomy · Solar System & Cosmic Quest",
-  description: "Visualisasi Tata Surya, Pelajaran Astronomi, dan Game Cosmic Quest",
+  title: "Astronomy · Learn & Play",
+  description: "Astronomy — Learn & Play: Visualisasi Tata Surya, Pelajaran Astronomi, dan Cosmic Quest",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({

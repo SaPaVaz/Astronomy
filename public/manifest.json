@@ -1,9 +1,34 @@
 {
-  "name": "Astronomy · Solar System & Cosmic Quest",
+  "id": "/",
+  "name": "Astronomy",
   "short_name": "Astronomy",
+  "description": "Astronomy — Learn & Play: Solar System Visualizer, Astronomy Guides, and Cosmic Quest",
   "start_url": "/",
+  "scope": "/",
   "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "landscape",
   "background_color": "#050916",
-  "theme_color": "#050916"
+  "theme_color": "#050916",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
