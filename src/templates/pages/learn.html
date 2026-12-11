@@ -24,167 +24,281 @@
     a:hover { color: #e8eefb; }
 
     .app {
-      width: min(1050px, 100%);
+      width: min(1060px, 100%);
       margin: 0 auto;
-      padding: 24px;
+      padding: 22px 24px 88px;
     }
 
     .topbar, .topnav, .hero-meta, .resource-links {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
-    .topbar { margin-bottom: 32px; }
-    .brand { color: #e8eefb; font-weight: 650; text-decoration: none; }
-    .topnav { justify-content: flex-end; }
-    .topnav a { text-decoration: none; }
-    .topnav .active { color: #e8eefb; }
+    .topbar {
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e2c45;
+      flex-wrap: wrap;
+    }
+    .brand {
+      color: #eef4ff;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .topnav { justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+    .topnav a {
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13.5px;
+      color: #a9c7ef;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .topnav a:hover {
+      background: #14223b;
+      border-color: #2f476b;
+      color: #eef4ff;
+    }
+    .topnav .active {
+      background: #1a2d4e;
+      border-color: #4c74ab;
+      color: #eef4ff;
+      font-weight: 600;
+    }
 
     .hero {
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid #293956;
-      border-radius: 18px;
-      background: linear-gradient(120deg, #162440e8, #10192be8);
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid #2b3d5d;
+      border-radius: 16px;
+      background: linear-gradient(125deg, #162643ee, #0f182aee);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
     }
 
-    .eyebrow { color: #89baff; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 10px 0; font-size: clamp(32px, 6vw, 52px); }
-    h2 { margin: 0 0 14px; font-size: clamp(21px, 3vw, 28px); }
-    h3 { margin: 20px 0 8px; font-size: 17px; }
-    p { line-height: 1.75; color: #c1cce0; }
-    .hero p { max-width: 760px; margin-bottom: 0; }
+    .eyebrow { color: #89baff; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+    h2 { margin: 4px 0 12px; font-size: clamp(20px, 2.8vw, 25px); line-height: 1.25; }
+    h3 { margin: 16px 0 8px; font-size: 16px; color: #eef4ff; }
+    p { margin: 0 0 10px; line-height: 1.65; color: #c1cce0; font-size: 14.5px; }
+    p code, .callout code, .formula-notes span code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #12213b;
+      color: #cbe2ff;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .9em;
+    }
+    .hero p { max-width: 720px; margin-bottom: 0; }
     .toc {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin: 18px 0 28px;
+      gap: 8px;
+      margin: 16px 0 22px;
     }
 
     .toc a, .back-link {
       display: inline-block;
-      padding: 8px 12px;
-      border: 1px solid #2c3b57;
+      padding: 7px 13px;
+      border: 1px solid #2c3e5e;
       border-radius: 999px;
-      background: #101a2d;
+      background: #101b30;
       text-decoration: none;
       font-size: 13px;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .toc a:hover, .back-link:hover {
+      border-color: #6ea8ea;
+      background: #182946;
     }
     section.topic {
-      margin: 18px 0;
-      padding: clamp(20px, 4vw, 30px);
-      border: 1px solid #26334c;
+      margin: 16px 0;
+      padding: clamp(18px, 3.2vw, 26px);
+      border: 1px solid #253450;
       border-radius: 14px;
-      background: #0e1728e8;
+      background: #0d1627ee;
       scroll-margin-top: 18px;
     }
 
-    .topic p:first-of-type { margin-top: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .topic > p:last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fact, .person {
-      padding: 16px;
-      border: 1px solid #263650;
-      border-radius: 11px;
-      background: #111d31;
+      display: flex;
+      flex-direction: column;
+      padding: 15px 16px;
+      border: 1px solid #253653;
+      border-radius: 12px;
+      background: #111e33;
     }
 
-    .fact h3, .person h3 { margin-top: 0; }
+    .fact h3, .person h3 { margin: 0 0 6px; }
     .formula {
       display: block;
       overflow-x: auto;
-      margin: 12px 0;
-      padding: 14px;
-      border: 1px solid #304463;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border: 1px solid #334a6d;
       border-radius: 9px;
       background: #08111f;
-      color: #b7d8ff;
-      font: 15px Consolas, "Courier New", monospace;
+      color: #c7e1ff;
+      font: 600 14.5px/1.4 Consolas, "Courier New", monospace;
+      text-align: center;
+      letter-spacing: .01em;
     }
 
     .formula-notes {
       list-style: none;
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       padding: 0;
       display: grid;
       gap: 6px;
       color: #c1cce0;
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .formula-notes li {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
+      grid-template-columns: minmax(70px, auto) 1fr;
+      gap: 10px;
       align-items: baseline;
       padding: 6px 9px;
-      border-radius: 7px;
+      border-radius: 8px;
       background: #0b1526;
-      border: 1px solid #22324d;
+      border: 1px solid #21324e;
     }
 
-    .formula-notes code {
-      padding: 1px 6px;
+    .formula-notes li > code {
+      display: inline-block;
+      padding: 2px 7px;
       border-radius: 5px;
-      background: #132440;
-      color: #cbe2ff;
+      background: #152847;
+      color: #d4e8ff;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 12.5px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
       white-space: nowrap;
+    }
+
+    .formula-notes li > span {
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     details.detail-box {
       margin-top: 12px;
-      padding: 10px 14px;
-      border: 1px solid #2a3d5d;
-      border-radius: 10px;
-      background: #0d182b;
+      border: 1px solid #2a3f62;
+      border-radius: 12px;
+      background: #0c172a;
+      overflow: hidden;
     }
 
     details.detail-box summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
       cursor: pointer;
-      color: #9fcaff;
+      color: #b7d7ff;
       font-weight: 600;
       font-size: 14px;
+      list-style: none;
       user-select: none;
+      background: #101f37;
     }
-
-    details.detail-box[open] summary { margin-bottom: 10px; }
-    details.detail-box p { margin: 6px 0; font-size: 14px; line-height: 1.6; }
+    details.detail-box summary::-webkit-details-marker { display: none; }
+    details.detail-box summary::before {
+      content: "▸";
+      color: #7eb8ff;
+      font-size: 13px;
+      transition: transform .15s ease;
+    }
+    details.detail-box[open] summary::before { transform: rotate(90deg); }
+    details.detail-box summary:hover { background: #152847; color: #eef4ff; }
+    .detail-body { padding: 12px 15px 15px; }
+    .detail-body > p:first-child { margin-top: 0; }
+    .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .mini-card {
+      padding: 11px 13px;
+      border: 1px solid #223452;
+      border-radius: 9px;
+      background: #0a1323;
+    }
+    .mini-card strong { display: block; margin-bottom: 4px; color: #dcebff; font-size: 13.5px; }
+    .mini-card p { margin: 0; font-size: 13px; line-height: 1.55; }
 
     pre {
       overflow-x: auto;
-      margin: 14px 0 8px;
-      padding: 18px;
+      margin: 12px 0 8px;
+      padding: 16px;
       border: 1px solid #304463;
       border-radius: 10px;
       background: #070d18;
       color: #d3e2f7;
-      font: 13px/1.65 Consolas, "Courier New", monospace;
+      font: 13px/1.6 Consolas, "Courier New", monospace;
       tab-size: 4;
     }
 
     .callout {
-      margin-top: 14px;
-      padding: 12px 15px;
+      margin-top: 12px;
+      padding: 11px 14px;
       border-left: 3px solid #76b8ff;
-      background: #13223a;
-      color: #c1cce0;
-      line-height: 1.7;
+      border-radius: 0 8px 8px 0;
+      background: #122139;
+      color: #c7d4e8;
+      font-size: 13.5px;
+      line-height: 1.6;
     }
-    .person p, .fact p { margin-bottom: 0; }
-    .years { color: #91a7c7; font-size: 13px; }
-    .resource-links { flex-wrap: wrap; justify-content: flex-start; }
-    .resource-links a { padding: 9px 12px; border: 1px solid #304463; border-radius: 8px; text-decoration: none; }
-    footer { display: flex; justify-content: space-between; gap: 12px; margin: 24px 0 8px; color: #8e9bb4; font-size: 12px; }
+    .person p, .fact p { margin-bottom: 0; font-size: 13.5px; line-height: 1.58; }
+    .fact > p + .formula, .fact > p + .formula-notes { margin-top: 10px; }
+    .fact > p + p { margin-top: 8px; }
+    .years { display: inline-block; margin-bottom: 6px; color: #8fb0d8; font-size: 12px; font-weight: 600; }
+    .resource-links { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+    .resource-links a {
+      padding: 8px 12px;
+      border: 1px solid #304463;
+      border-radius: 8px;
+      background: #101c30;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .resource-links a:hover { border-color: #6ea8ea; background: #172844; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 8px;
+      color: #8e9bb4;
+      font-size: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     @media (max-width: 650px) {
-      .app { padding: 16px; }
-      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 22px; }
+      .app { padding: 14px 14px 82px; }
+      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
       .topnav { justify-content: flex-start; }
-      .grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; }
+      .grid, .grid-3, .mini-grid { grid-template-columns: 1fr; }
+      .formula-notes li { grid-template-columns: 1fr; gap: 4px; }
+      .formula-notes li > code { justify-self: start; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .app { padding: 12px 16px 70px; }
+      .topbar { margin-bottom: 14px; padding-bottom: 10px; }
+      .hero { padding: 16px 20px; }
+      h1 { font-size: 26px; }
+      section.topic { padding: 16px 18px; }
     }
   </style>
 </head>
@@ -291,9 +405,9 @@
           <p>Kuadrat periode orbit berbanding lurus dengan pangkat tiga jarak rata-ratanya.</p>
           <code class="formula">T² ∝ a³   →   T² = 4π²a³ / [G(M + m)]</code>
           <ul class="formula-notes">
-            <li><code>∝</code><span><strong>Sebanding dengan</strong> (proporsional): artinya <code>T² = k · a³</code> dengan rasio <code>k</code> tetap untuk benda yang mengorbit pusat yang sama.</span></li>
+            <li><code>∝</code><span><strong>Sebanding dengan</strong> (proporsional): artinya <code>T² = k · a³</code> dengan rasio <code>k</code> tetap untuk pusat sama.</span></li>
             <li><code>T, a</code><span>Periode 1 orbit (tahun/detik) &amp; sumbu semi-mayor (AU/meter).</span></li>
-            <li><code>4π²/[G(M+m)]</code><span>Konstanta <code>k</code> temuan Newton yang mengubah <code>∝</code> menjadi <code>=</code> (<code>M</code> massa pusat, <code>m</code> massa pengorbit).</span></li>
+            <li><code>k</code><span>Konstanta Newton <code>4π²/[G(M+m)]</code> yang mengubah <code>∝</code> menjadi <code>=</code> (<code>M</code> pusat, <code>m</code> pengorbit).</span></li>
             <li><code>T² ≈ a³</code><span>Pendekatan Tata Surya saat <code>T</code> dalam tahun &amp; <code>a</code> dalam AU (<code>≈</code> = kira-kira).</span></li>
           </ul>
         </article>
@@ -305,43 +419,73 @@
             <li><code>F</code><span>Gaya tarik gravitasi antara kedua benda (Newton, N).</span></li>
             <li><code>G</code><span>Konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</span></li>
             <li><code>m₁, m₂</code><span>Massa benda pertama &amp; kedua (kg), saling dikalikan.</span></li>
-            <li><code>r²</code><span>Kuadrat jarak antar pusat massa (m). Jarak 2× jauh → gaya tinggal <code>1/4</code>; jarak 3× jauh → tinggal <code>1/9</code>.</span></li>
+            <li><code>r²</code><span>Kuadrat jarak antar pusat massa (m). Jarak 2× jauh → gaya tinggal <code>1/4</code>; 3× jauh → tinggal <code>1/9</code>.</span></li>
           </ul>
         </article>
       </div>
 
-      <details class="detail-box" open>
+      <details class="detail-box">
         <summary>Detail lengkap: Cara kerja rumus Gravitasi Newton &amp; turunannya</summary>
-        <p>Hukum gravitasi Newton menyatukan fisika di Bumi (apel jatuh) dan di langit (orbit planet) dalam satu rumus yang sama:</p>
-        <ul class="formula-notes">
-          <li><code>Massa (m₁m₂)</code><span>Jika salah satu massa dijadikan 2× lebih besar, gaya tarik <code>F</code> langsung menjadi 2× lebih kuat. Gaya tarik Bumi pada Matahari sama besar dengan gaya tarik Matahari pada Bumi, hanya saja percepatan Bumi jauh lebih besar karena massanya jauh lebih kecil.</span></li>
-          <li><code>Kuadrat jarak (1/r²)</code><span>Inilah <em>hukum kuadrat terbalik</em>: pengaruh gravitasi menyebar ke luas bola (<code>4πr²</code>), sehingga kekuatannya melemah sebanding dengan <code>1/r²</code>.</span></li>
-          <li><code>g = GM / r²</code><span>Percepatan gravitasi di permukaan planet/bintang (tidak bergantung massa benda jatuh <code>m</code>). Di permukaan Bumi hasilnya <code>g ≈ 9,8 m/s²</code>.</span></li>
-          <li><code>a⃗ = −G(M+m)r⃗/|r⃗|³</code><span>Bentuk vektor orbit dua benda: panah (<code>⃗</code>) = punya arah; tanda <code>−</code> = selalu menarik menuju pusat; <code>r⃗/|r⃗|</code> = arah satuan (panjang 1) dikali <code>1/|r⃗|²</code> sehingga penyebutnya <code>|r⃗|³</code>.</span></li>
-        </ul>
+        <div class="detail-body">
+          <p>Satu rumus gravitasi Newton menyatukan jatuhnya benda di Bumi dan gerak orbit planet di angkasa:</p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <strong>Pengaruh massa (<code>m₁m₂</code>)</strong>
+              <p>Jika salah satu massa 2× lebih besar, gaya <code>F</code> menjadi 2× lebih kuat. Gaya tarik Bumi ke Matahari sama besar dengan Matahari ke Bumi, namun percepatan Bumi jauh lebih besar karena massanya kecil.</p>
+            </div>
+            <div class="mini-card">
+              <strong>Hukum kuadrat terbalik (<code>1/r²</code>)</strong>
+              <p>Pengaruh gravitasi menyebar ke luas bola (<code>4πr²</code>), sehingga kekuatannya melemah sebanding dengan <code>1/r²</code> saat jarak bertambah.</p>
+            </div>
+            <div class="mini-card">
+              <strong>Gravitasi permukaan (<code>g = GM / r²</code>)</strong>
+              <p>Percepatan jatuh bebas tidak bergantung massa benda jatuh <code>m</code>. Untuk Bumi, nilainya menghasilkan <code>g ≈ 9,8 m/s²</code>.</p>
+            </div>
+            <div class="mini-card">
+              <strong>Bentuk vektor (<code>a⃗ = −G(M+m)r⃗/|r⃗|³</code>)</strong>
+              <p>Panah (<code>⃗</code>) menandakan vektor; tanda <code>−</code> artinya selalu menarik ke pusat; <code>r⃗/|r⃗|</code> adalah arah satuan dikali <code>1/|r⃗|²</code> sehingga penyebutnya <code>|r⃗|³</code>.</p>
+            </div>
+          </div>
+        </div>
       </details>
 
       <details class="detail-box" open>
         <summary>Mengapa orbit planet berbentuk elips (bukan lingkaran sempurna)?</summary>
-        <p>Lingkaran sempurna (<code>e = 0</code>) justru kondisi yang sangat langka di alam, sedangkan <strong>elips</strong> adalah bentuk alami orbit terikat gravitasi:</p>
-        <ul class="formula-notes">
-          <li><code>1. Hukum 1/r²</code><span>Gaya gravitasi kuadrat terbalik selalu menghasilkan lintasan <em>irisan kerucut</em>: elips (<code>0 ≤ e &lt; 1</code>, energi negatif/terikat), parabola (<code>e = 1</code>), atau hiperbola (<code>e &gt; 1</code>, lepas dari Matahari).</span></li>
-          <li><code>2. Syarat kecepatan</code><span>Lingkaran sempurna menuntut kecepatan tepat <code>v = √(GM/r)</code> dengan sudut persis 90°. Jika sedikit lebih lambat/cepat (di bawah kecepatan lepas <code>√(2GM/r)</code>), planet berayun mendekat (cepat di perihelion) lalu menjauh (lambat di aphelion) → membentuk elips.</span></li>
-          <li><code>3. Asal pembentukan</code><span>Planet lahir dari tabrakan planetesimal yang tidak seragam sempurna, sehingga sejak awal sudah punya sedikit kelonjongan (<code>e &gt; 0</code>).</span></li>
-          <li><code>4. Perturbasi</code><span>Tarikan gravitasi planet lain (terutama Jupiter) terus menggoyang orbit sehingga tidak pernah diam di <code>e = 0</code>. Contoh <code>e</code>: Venus <code>0,007</code>, Bumi <code>0,017</code>, Mars <code>0,093</code>, Merkurius <code>0,206</code>, Komet Halley <code>0,967</code>.</span></li>
-        </ul>
+        <div class="detail-body">
+          <p>Lingkaran sempurna (<code>e = 0</code>) justru sangat langka di alam, sedangkan <strong>elips</strong> adalah bentuk alami orbit yang terikat gravitasi:</p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <strong>1. Sifat hukum gravitasi <code>1/r²</code></strong>
+              <p>Gaya kuadrat terbalik selalu membentuk <em>irisan kerucut</em>: elips (<code>0 ≤ e &lt; 1</code>, energi terikat <code>E &lt; 0</code>), parabola (<code>e = 1</code>), atau hiperbola (<code>e &gt; 1</code>, lepas).</p>
+            </div>
+            <div class="mini-card">
+              <strong>2. Syarat lingkaran terlalu sempit</strong>
+              <p>Lingkaran butuh kelajuan pas <code>v = √(GM/r)</code> di sudut 90°. Sedikit lebih lambat/cepat (di bawah <code>v_lepas = √(2GM/r)</code>) membuat planet berayun dekat–jauh membentuk elips.</p>
+            </div>
+            <div class="mini-card">
+              <strong>3. Sisa proses pembentukan</strong>
+              <p>Planet lahir dari miliaran tabrakan planetesimal yang tidak seragam sempurna, sehingga sejak awal sudah memiliki kelonjongan (<code>e &gt; 0</code>).</p>
+            </div>
+            <div class="mini-card">
+              <strong>4. Perturbasi antarplanet</strong>
+              <p>Tarikan planet lain (terutama Jupiter) terus menggoyang orbit. Contoh <code>e</code>: Venus <code>0,007</code>, Bumi <code>0,017</code>, Mars <code>0,093</code>, Merkurius <code>0,206</code>, Halley <code>0,967</code>.</p>
+            </div>
+          </div>
+        </div>
       </details>
 
       <details class="detail-box">
         <summary>Kamus cepat simbol matematika (∝, ≈, ≤, d/dt, →, |...|)</summary>
-        <ul class="formula-notes">
-          <li><code>∝</code><span>Sebanding / berbanding lurus (rasio sisi kiri &amp; kanan selalu tetap: <code>y = k · x</code>).</span></li>
-          <li><code>= / ≈</code><span>Sama dengan persis (<code>=</code>) dan kira-kira / pendekatan (<code>≈</code>).</span></li>
-          <li><code>≤ / &lt;</code><span>Lebih kecil atau sama dengan (<code>≤</code>) dan lebih kecil dari (<code>&lt;</code>).</span></li>
-          <li><code>², ³, √</code><span>Kuadrat (pangkat 2), kubik (pangkat 3), dan akar kuadrat.</span></li>
-          <li><code>dA/dt</code><span>Laju perubahan sangat kecil besaran <code>A</code> tiap waktu <code>t</code> (turunan).</span></li>
-          <li><code>r⃗, |r⃗|</code><span>Vektor (punya besar &amp; arah) dan panjang/nilai mutlak vektornya.</span></li>
-        </ul>
+        <div class="detail-body">
+          <ul class="formula-notes">
+            <li><code>∝</code><span>Sebanding / berbanding lurus (rasio sisi kiri &amp; kanan tetap: <code>y = k · x</code>).</span></li>
+            <li><code>= / ≈</code><span>Sama dengan persis (<code>=</code>) dan kira-kira / pendekatan (<code>≈</code>).</span></li>
+            <li><code>≤ / &lt;</code><span>Lebih kecil atau sama dengan (<code>≤</code>) dan lebih kecil dari (<code>&lt;</code>).</span></li>
+            <li><code>², ³, √</code><span>Kuadrat (pangkat 2), kubik (pangkat 3), dan akar kuadrat.</span></li>
+            <li><code>dA/dt</code><span>Laju perubahan sangat kecil besaran <code>A</code> tiap waktu <code>t</code> (turunan).</span></li>
+            <li><code>r⃗, |r⃗|</code><span>Vektor (punya besar &amp; arah) dan panjang/nilai mutlak vektornya.</span></li>
+          </ul>
+        </div>
       </details>
 
       <div class="callout"><strong>Contoh Hukum III:</strong> Sumbu semi-mayor Mars <code>a ≈ 1,52 AU</code> → <code>T ≈ √(1,52³) ≈ 1,87 tahun</code> (dekat dengan nilai aslinya 1,88 tahun).</div>
@@ -376,7 +520,9 @@
       </ul>
       <details class="detail-box">
         <summary>Fakta penting: Dilatasi waktu, spaghetifikasi, &amp; mitos penyedot</summary>
-        <p>Di dekat horizon, waktu melambat bagi pengamat jauh (<em>dilatasi waktu gravitasi</em>) dan beda tarikan gravitasi antar ujung benda sangat ekstrem (<em>spaghetifikasi</em>). Namun dari jauh, black hole bukan “penyedot kosmis”: jika Matahari diganti black hole bermassa sama, orbit Bumi tidak berubah—hanya menjadi gelap dan membeku.</p>
+        <div class="detail-body">
+          <p>Di dekat horizon, waktu melambat bagi pengamat jauh (<em>dilatasi waktu gravitasi</em>) dan beda tarikan gravitasi antar ujung benda sangat ekstrem (<em>spaghetifikasi</em>). Namun dari jauh, black hole bukan “penyedot kosmis”: jika Matahari diganti black hole bermassa sama, orbit Bumi tidak berubah—hanya menjadi gelap dan membeku.</p>
+        </div>
       </details>
       <p><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca penjelasan black hole dari NASA ↗</a></p>
     </section>
@@ -414,12 +560,14 @@ periode_tahun = math.sqrt(a**3)  # massa pusat Matahari, a dalam AU
 print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       <details class="detail-box">
         <summary>Penjelasan rumus di dalam kode Python</summary>
-        <ul class="formula-notes">
-          <li><code>b = a*sqrt(1-e²)</code><span>Menghitung sumbu semi-minor dari Hukum I Kepler.</span></li>
-          <li><code>E = 0..2π</code><span>720 titik sudut (anomali eksentrik) agar kurva elips halus.</span></li>
-          <li><code>x = a(cos E - e)</code><span>Menggeser elips sejauh <code>−ae</code> agar fokus Matahari tepat di <code>(0, 0)</code>; perihelion di <code>a(1−e)</code>, aphelion di <code>a(1+e)</code>.</span></li>
-          <li><code>sqrt(a³)</code><span>Hukum III Kepler <code>T ≈ √(a³)</code> → hasil Mars ~1,88 tahun.</span></li>
-        </ul>
+        <div class="detail-body">
+          <ul class="formula-notes">
+            <li><code>b</code><span><code>a * sqrt(1-e²)</code> — menghitung sumbu semi-minor dari Hukum I Kepler.</span></li>
+            <li><code>E</code><span>720 titik sudut (<code>0..2π</code>, anomali eksentrik) agar kurva elips halus.</span></li>
+            <li><code>x, y</code><span><code>x = a(cos E - e)</code> menggeser fokus Matahari tepat ke <code>(0, 0)</code>; perihelion di <code>a(1−e)</code>, aphelion di <code>a(1+e)</code>.</span></li>
+            <li><code>T</code><span><code>sqrt(a³)</code> — Hukum III Kepler → hasil Mars ~1,88 tahun.</span></li>
+          </ul>
+        </div>
       </details>
     </section>
 
@@ -467,7 +615,7 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       <div class="eyebrow">08 · Orang-orang di balik pengetahuan</div>
       <h2>Ilmuwan astronomi</h2>
       <p>Ilmu astronomi tumbuh dari rantai pengamatan, matematika, dan pengujian bukti lintas peradaban:</p>
-      <div class="grid">
+      <div class="grid grid-3">
         <article class="person">
           <h3>Hipparchus</h3>
           <span class="years">~190–120 SM</span>

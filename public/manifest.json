@@ -1,0 +1,9 @@
+{
+  "name": "Astronomy · Solar System & Cosmic Quest",
+  "short_name": "Astronomy",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050916",
+  "theme_color": "#050916"
+}
