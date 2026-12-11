@@ -95,6 +95,22 @@
       font-size: 15px;
       text-align: center;
     }
+    .formula-notes {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #c1cce0;
+    }
+    .formula-notes li { margin: 3px 0; }
+    .formula-notes code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #0a1426;
+      color: #cbe2ff;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+    }
     .callout {
       margin-top: 13px;
       padding: 12px 15px;
@@ -211,10 +227,49 @@
       <p>Orbit adalah gerak benda yang terus jatuh mengitari benda lain. Gravitasi mengubah arah geraknya; kecepatan menyamping membuat benda tidak langsung jatuh ke pusat.</p>
       <div class="callout"><strong>Contoh hitungan:</strong> Mars memiliki sumbu semi-mayor sekitar 1,52 AU. Dengan T² ≈ a³, periodenya sekitar √(1,52³) = 1,87 tahun Bumi, dekat dengan nilai sebenarnya 1,88 tahun. <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+orbits+explained" target="_blank" rel="noopener noreferrer">Video hukum Kepler ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Hukum Kepler I</h3><p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus. Lingkaran adalah bentuk khusus elips.</p><code class="formula">b² = a²(1 − e²)</code><p><strong>a</strong>, <strong>b</strong>, dan <strong>e</strong> berturut-turut adalah setengah sumbu panjang, setengah sumbu pendek, dan eksentrisitas orbit.</p></article>
-        <article class="lesson-card"><h3>Hukum Kepler II</h3><p>Garis planet–Matahari menyapu luas yang sama dalam waktu yang sama. Planet bergerak lebih cepat ketika dekat Matahari dan lebih lambat ketika jauh.</p><code class="formula">dA/dt = L/(2m)</code><p><strong>A</strong> adalah luas, <strong>t</strong> waktu, <strong>L</strong> momentum sudut, dan <strong>m</strong> massa planet. Nilai dA/dt tetap karena momentum sudut orbit kekal.</p></article>
-        <article class="lesson-card"><h3>Hukum Kepler III</h3><p>Untuk benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor: <strong>T² ∝ a³</strong>.</p><code class="formula">T² = 4π²a³/[G(M + m)]</code><p><strong>T</strong> periode, <strong>a</strong> sumbu semi-mayor, <strong>M</strong> massa benda pusat, dan <strong>m</strong> massa pengorbit.</p></article>
-        <article class="lesson-card"><h3>Newton dan rotasi planet</h3><p>Gravitasi Newton menjelaskan gaya yang mengatur orbit. Rotasi poros planet bukan akibat hukum Kepler; putaran awal dari piringan pembentuk planet dipertahankan oleh momentum sudut dan kemudian diubah tumbukan serta gaya pasang surut.</p></article>
+        <article class="lesson-card">
+          <h3>Hukum Kepler I</h3>
+          <p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus. Lingkaran adalah bentuk khusus elips.</p>
+          <code class="formula">b² = a²(1 − e²)  ·  c = ae</code>
+          <ul class="formula-notes">
+            <li><strong><code>a</code>:</strong> setengah sumbu panjang (sumbu semi-mayor / jarak rata-rata ke Matahari).</li>
+            <li><strong><code>b</code>:</strong> setengah sumbu pendek (lebar tersempit elips).</li>
+            <li><strong><code>e</code>:</strong> eksentrisitas orbit (<code>0 ≤ e &lt; 1</code>; <code>0</code> = lingkaran, mendekati <code>1</code> = makin lonjong).</li>
+            <li><strong><code>c = ae</code>:</strong> jarak pusat elips ke titik fokus tempat Matahari berada.</li>
+          </ul>
+        </article>
+        <article class="lesson-card">
+          <h3>Hukum Kepler II</h3>
+          <p>Garis planet–Matahari menyapu luas yang sama dalam waktu yang sama. Planet bergerak lebih cepat ketika dekat Matahari dan lebih lambat ketika jauh.</p>
+          <code class="formula">dA/dt = L/(2m)</code>
+          <ul class="formula-notes">
+            <li><strong><code>dA/dt</code>:</strong> laju penyapuan luas terhadap waktu (<code>d</code> = perubahan sangat kecil / diferensial).</li>
+            <li><strong><code>A</code> &amp; <code>t</code>:</strong> luas juring orbit yang disapu (m²) dan waktu tempuh (s).</li>
+            <li><strong><code>L</code> &amp; <code>m</code>:</strong> momentum sudut orbit planet (kekal karena gaya gravitasi sentral) dan massa planet. Karena <code>L</code> tetap, <code>dA/dt</code> selalu konstan.</li>
+          </ul>
+        </article>
+        <article class="lesson-card">
+          <h3>Hukum Kepler III</h3>
+          <p>Untuk benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor: <strong>T² ∝ a³</strong>.</p>
+          <code class="formula">T² ∝ a³   →   T² = 4π²a³ / [G(M + m)]</code>
+          <ul class="formula-notes">
+            <li><strong><code>∝</code> (“sebanding dengan” / “berbanding lurus dengan”):</strong> artinya rasio kedua sisi selalu tetap, yakni <code>T² = k · a³</code> dengan konstanta <code>k</code> yang sama untuk semua benda yang mengorbit massa pusat yang sama.</li>
+            <li><strong><code>T</code> &amp; <code>a</code>:</strong> <code>T</code> = periode 1 kali orbit (s atau tahun), <code>a</code> = sumbu semi-mayor (m atau AU).</li>
+            <li><strong><code>4π²</code> &amp; <code>G</code>:</strong> konstanta pembanding dari Newton yang mengubah <code>∝</code> menjadi <code>=</code>, dengan <code>π ≈ 3,14159</code> dan <code>G = 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>.</li>
+            <li><strong><code>M</code> &amp; <code>m</code>:</strong> massa benda pusat dan massa benda pengorbit (kg). Jika <code>T</code> dalam tahun dan <code>a</code> dalam AU untuk Tata Surya, pendekatannya <code>T² ≈ a³</code> (<code>≈</code> artinya kira-kira sama dengan).</li>
+          </ul>
+        </article>
+        <article class="lesson-card">
+          <h3>Gravitasi Newton &amp; rotasi planet</h3>
+          <p>Gravitasi Newton menjelaskan gaya tarik yang mengatur orbit. Rotasi poros planet bukan akibat hukum Kepler, melainkan sisa momentum sudut piringan pembentuk planet yang diubah tumbukan serta gaya pasang surut.</p>
+          <code class="formula">F = G m₁m₂ / r²</code>
+          <ul class="formula-notes">
+            <li><strong><code>F</code>:</strong> besar gaya tarik gravitasi antara dua benda (Newton).</li>
+            <li><strong><code>G</code>:</strong> konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</li>
+            <li><strong><code>m₁</code>, <code>m₂</code>:</strong> massa benda pertama dan kedua (kg).</li>
+            <li><strong><code>r²</code>:</strong> kuadrat jarak antar pusat massa (m); bila jarak 2× lebih jauh, gaya turun menjadi <code>1/4</code>-nya.</li>
+          </ul>
+        </article>
       </div>
     </section>
 

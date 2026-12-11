@@ -102,6 +102,24 @@
       font: 15px Consolas, "Courier New", monospace;
     }
 
+    .formula-notes {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #c1cce0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .formula-notes li { margin: 4px 0; }
+    .formula-notes code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #0a1426;
+      color: #cbe2ff;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+    }
+
     pre {
       overflow-x: auto;
       margin: 14px 0 8px;
@@ -201,30 +219,67 @@
         <article class="fact">
           <h3>Hukum I · Orbit elips</h3>
           <p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus, bukan di pusat elips. Lingkaran adalah kasus khusus elips dengan eksentrisitas nol.</p>
-          <code class="formula">b² = a²(1 − e²)</code>
-          <p><strong>a</strong> adalah setengah sumbu panjang, <strong>b</strong> setengah sumbu pendek, dan <strong>e</strong> eksentrisitas orbit (0 ≤ e &lt; 1 untuk elips). Jarak pusat elips ke fokus adalah c = ae.</p>
+          <code class="formula">b² = a²(1 − e²)   dan   c = ae</code>
+          <ul class="formula-notes">
+            <li><strong><code>a</code> (sumbu semi-mayor):</strong> setengah panjang sumbu terpanjang elips, sekaligus jarak rata-rata planet ke Matahari (satuan AU atau meter).</li>
+            <li><strong><code>b</code> (sumbu semi-minor):</strong> setengah lebar tersempit elips.</li>
+            <li><strong><code>e</code> (eksentrisitas):</strong> ukuran seberapa lonjong orbit, dengan syarat <code>0 ≤ e &lt; 1</code> untuk elips. Jika <code>e = 0</code> orbit berupa lingkaran sempurna (<code>b = a</code>); makin mendekati <code>1</code> orbit makin lonjong.</li>
+            <li><strong><code>c = ae</code>:</strong> jarak dari titik pusat elips ke salah satu titik fokus tempat Matahari berada.</li>
+            <li><strong><code>(1 − e²)</code> &amp; <code>²</code>:</strong> tanda <code>²</code> berarti kuadrat (dikalikan dengan dirinya sendiri); faktor <code>(1 − e²)</code> menunjukkan seberapa besar sumbu pendek menyusut akibat kelonjongan orbit.</li>
+          </ul>
         </article>
         <article class="fact">
           <h3>Hukum II · Luas yang sama</h3>
           <p>Garis yang menghubungkan planet dan Matahari menyapu luas yang sama dalam selang waktu yang sama. Planet bergerak lebih cepat saat dekat Matahari (perihelion) dan lebih lambat saat jauh (aphelion).</p>
           <code class="formula">dA/dt = L/(2m)</code>
-          <p><strong>A</strong> adalah luas yang disapu, <strong>t</strong> waktu, <strong>L</strong> momentum sudut planet, dan <strong>m</strong> massa planet. Karena <strong>L</strong> tetap, laju penyapuan luas dA/dt juga tetap.</p>
+          <ul class="formula-notes">
+            <li><strong><code>dA/dt</code> (laju penyapuan luas):</strong> turunan luas terhadap waktu (satuan m²/s). Huruf <code>d</code> melambangkan perubahan yang sangat kecil (diferensial), sehingga <code>dA/dt</code> berarti luas bidang yang disapu tiap satuan waktu.</li>
+            <li><strong><code>A</code>:</strong> luas juring orbit yang disapu oleh garis hubung planet–Matahari (m²).</li>
+            <li><strong><code>t</code>:</strong> waktu tempuh (detik).</li>
+            <li><strong><code>L</code> (momentum sudut orbit):</strong> ukuran gerak putar orbit planet (<code>L = m · r · v⊥</code>, satuan kg·m²/s).</li>
+            <li><strong><code>m</code>:</strong> massa planet (kg). Karena gaya gravitasi selalu mengarah ke pusat (Matahari), <code>L</code> kekal/tetap sehingga nilai <code>dA/dt</code> selalu konstan sepanjang orbit.</li>
+          </ul>
         </article>
         <article class="fact">
           <h3>Hukum III · Periode orbit</h3>
           <p>Untuk benda-benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor orbit.</p>
           <code class="formula">T² ∝ a³</code>
-          <p><strong>T</strong> adalah periode orbit dan <strong>a</strong> adalah sumbu semi-mayor. Untuk planet mengelilingi Matahari, jika T dalam tahun dan a dalam satuan AU, pendekatannya T² ≈ a³.</p>
+          <ul class="formula-notes">
+            <li><strong><code>∝</code> (simbol proporsionalitas, dibaca “sebanding dengan” / “berbanding lurus dengan”):</strong> menyatakan bahwa dua besaran berubah dengan rasio yang selalu tetap. Artinya <code>T² = k · a³</code> atau <code>T² / a³ = k</code>, dengan <code>k</code> adalah konstanta yang sama untuk semua benda yang mengorbit massa pusat yang sama.</li>
+            <li><strong><code>T</code> (periode orbit):</strong> waktu yang diperlukan planet untuk satu kali mengelilingi Matahari penuh (tahun atau detik), sehingga <code>T²</code> adalah kuadratnya (<code>T × T</code>).</li>
+            <li><strong><code>a</code> (sumbu semi-mayor):</strong> jarak rata-rata planet ke Matahari (AU atau meter), sehingga <code>a³</code> adalah pangkat tiganya (<code>a × a × a</code>).</li>
+            <li><strong><code>≈</code> (kira-kira sama dengan):</strong> khusus untuk planet mengelilingi Matahari, bila <code>T</code> memakai satuan <em>tahun Bumi</em> dan <code>a</code> memakai <em>AU</em> (1 AU = jarak rata-rata Bumi–Matahari), nilai konstantanya <code>k ≈ 1</code> sehingga rumusnya dapat ditulis ringkas menjadi <code>T² ≈ a³</code>.</li>
+          </ul>
         </article>
         <article class="fact">
           <h3>Gravitasi Newton</h3>
-          <p>Setiap dua massa saling tarik-menarik. Gaya bertambah dengan massa dan berkurang dengan kuadrat jarak.</p>
+          <p>Setiap dua benda bermassa saling tarik-menarik. Gaya bertambah besar bila massa makin besar, dan mengecil cepat bila jarak makin jauh.</p>
           <code class="formula">F = G m₁m₂ / r²</code>
+          <ul class="formula-notes">
+            <li><strong><code>F</code>:</strong> besar gaya tarik gravitasi antara kedua benda (satuan Newton, N).</li>
+            <li><strong><code>G</code> (konstanta gravitasi universal):</strong> tetapan alam bernilai <code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code> yang menentukan kuatnya interaksi gravitasi.</li>
+            <li><strong><code>m₁</code> dan <code>m₂</code>:</strong> massa benda pertama dan benda kedua (satuan kilogram, kg); penulisannya berdampingan (<code>m₁m₂</code>) berarti dikalikan.</li>
+            <li><strong><code>r</code>:</strong> jarak antara pusat massa kedua benda (satuan meter, m).</li>
+            <li><strong><code>/ r²</code> (hukum kuadrat terbalik):</strong> gaya berbanding terbalik dengan kuadrat jarak — jika jarak menjadi 2× lebih jauh, gayanya turun menjadi <code>1/4</code> (<code>1/2²</code>).</li>
+          </ul>
         </article>
       </div>
-      <h3>Bentuk umum Hukum III</h3>
+      <h3>Bentuk umum Hukum III (mengubah ∝ menjadi =)</h3>
       <code class="formula">T² = 4π² a³ / [G (M + m)]</code>
-      <p>Di sini M adalah massa benda pusat dan m massa pengorbit. Hukum Kepler adalah gambaran gerak orbit; gravitasi Newton menjelaskan gaya yang menghasilkan gerak itu. Untuk orbit dua benda relatif, percepatan gravitasinya dapat ditulis <code>a⃗ = −G(M + m) r⃗ / |r⃗|³</code>.</p>
+      <p>Dengan hukum gravitasi Newton, tanda sebanding <strong><code>∝</code></strong> pada <code>T² ∝ a³</code> bisa diubah menjadi tanda sama dengan <strong><code>=</code></strong> karena konstanta pembandingnya diketahui secara pasti, yaitu <code>k = 4π² / [G(M + m)]</code>:</p>
+      <ul class="formula-notes">
+        <li><strong><code>4π²</code>:</strong> konstanta geometri gerak orbit (<code>π ≈ 3,14159</code>, sehingga <code>4π² ≈ 39,478</code>).</li>
+        <li><strong><code>G</code>:</strong> konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</li>
+        <li><strong><code>M</code> dan <code>m</code>:</strong> <code>M</code> adalah massa benda pusat (misalnya Matahari) dan <code>m</code> massa benda pengorbit (misalnya planet), keduanya dalam kg. Bila <code>M</code> jauh lebih besar dari <code>m</code>, maka <code>M + m ≈ M</code>.</li>
+        <li><strong>Satuan SI:</strong> pada bentuk umum ini, gunakan <code>T</code> dalam detik (s) dan <code>a</code> dalam meter (m) agar cocok dengan satuan <code>G</code>.</li>
+      </ul>
+      <h3>Bentuk vektor percepatan gravitasi dua benda</h3>
+      <code class="formula">a⃗ = −G(M + m) r⃗ / |r⃗|³</code>
+      <ul class="formula-notes">
+        <li><strong>Tanda panah di atas huruf (<code>a⃗</code>, <code>r⃗</code>):</strong> menunjukkan <em>vektor</em> (besaran yang memiliki nilai sekaligus arah). <code>a⃗</code> adalah vektor percepatan gravitasi relatif dan <code>r⃗</code> adalah vektor posisi dari benda pusat ke benda pengorbit.</li>
+        <li><strong>Tanda minus (<code>−</code>):</strong> menunjukkan arah gaya/percepatan berlawanan dengan <code>r⃗</code>, artinya selalu menarik benda kembali <em>menuju</em> pusat gravitasi.</li>
+        <li><strong><code>|r⃗|</code> (garis tegak):</strong> panjang atau besar vektor posisi (jarak antar pusat massa). Penyebut berpangkat tiga (<code>|r⃗|³</code>) muncul karena <code>r⃗ / |r⃗|</code> adalah vektor satuan penunjuk arah (panjang = 1) yang dikalikan dengan hukum kuadrat terbalik <code>1 / |r⃗|²</code>.</li>
+      </ul>
       <div class="callout"><strong>Contoh:</strong> Jika sumbu semi-mayor Mars sekitar 1,52 AU, maka T ≈ √(1,52³) ≈ 1,87 tahun. Mars membutuhkan kira-kira 1,88 tahun Bumi untuk sekali mengelilingi Matahari.</div>
     </section>
 
@@ -245,7 +300,13 @@
       <h3>Horizon dan ukuran</h3>
       <p>Untuk model sederhana black hole yang tidak berotasi dan tidak bermuatan, jari-jari Schwarzschild memberi ukuran horizon peristiwa:</p>
       <code class="formula">Rₛ = 2GM / c²</code>
-      <p>Di sini G adalah konstanta gravitasi, M massa black hole, dan c kecepatan cahaya. Black hole nyata dapat berotasi, jadi rumus ini adalah pendekatan sederhana.</p>
+      <ul class="formula-notes">
+        <li><strong><code>Rₛ</code>:</strong> jari-jari Schwarzschild, yaitu jarak dari pusat ke horizon peristiwa (meter).</li>
+        <li><strong><code>2</code>:</strong> faktor konstanta dari solusi persamaan relativitas umum Einstein.</li>
+        <li><strong><code>G</code>:</strong> konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</li>
+        <li><strong><code>M</code>:</strong> massa black hole (kg).</li>
+        <li><strong><code>c</code> dan <code>c²</code>:</strong> kecepatan cahaya di ruang hampa (<code>≈ 2,998 × 10⁸ m/s</code>) dan kuadratnya. Black hole nyata dapat berotasi, sehingga rumus ini adalah model pendekatan dasar.</li>
+      </ul>
       <div class="callout">Black hole bukan “penyedot kosmis” yang menarik semua benda dari jarak tak terbatas. Dari jauh, gravitasinya bergantung pada massa dan jarak seperti benda lain. Cakram akresi yang berpijar adalah gas panas di luar horizon, bukan cahaya yang keluar dari dalam black hole.</div>
       <div class="callout"><strong>Contoh:</strong> Jika Matahari diganti black hole dengan massa yang sama, orbit Bumi dari jarak jauh hampir tidak berubah karena massanya tetap sama. Bumi akan kehilangan cahaya dan panas Matahari, bukan langsung tersedot.</div>
       <p><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca penjelasan black hole dari NASA ↗</a></p>
