@@ -5,6 +5,7 @@ const TEMPLATES_DIR = path.join(process.cwd(), "src", "templates");
 
 export type PageName =
   | "welcome"
+  | "download"
   | "solar"
   | "learn"
   | "formulas"
@@ -22,8 +23,8 @@ function loadTemplate(relativePath: string): string {
 
 const SHARED_HEAD_TAGS = `
   <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
   <meta name="application-name" content="Astronomy">
   <meta name="apple-mobile-web-app-title" content="Astronomy">
   <meta name="theme-color" content="#050916">
@@ -137,10 +138,10 @@ const SHARED_HEAD_TAGS = `
       align-items: center;
       gap: 8px;
       padding: 8px 14px;
-      border: 1px solid #f37b2c;
+      border: 1px solid #3ca6ff;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(243, 90, 8, 0.22), rgba(16, 28, 49, 0.94));
-      color: #fff4ea;
+      background: linear-gradient(135deg, rgba(19, 99, 223, 0.36), rgba(11, 24, 48, 0.94));
+      color: #eef6ff;
       font: 600 13px "Segoe UI", sans-serif;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
@@ -150,27 +151,15 @@ const SHARED_HEAD_TAGS = `
     #pwa-install-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
     #pwa-install-btn img { width: 20px; height: 20px; border-radius: 5px; display: block; }
     #pwa-install-btn[hidden] { display: none !important; }
-    #pwa-install-dialog {
-      width: min(420px, calc(100% - 28px));
-      padding: 22px;
-      border: 1px solid #526b8e;
-      border-radius: 18px;
-      background: #0c1527;
-      color: #eef4ff;
-      font: 14px "Segoe UI", sans-serif;
-      box-shadow: 0 20px 70px #000b;
+    body.is-installed-app #pwa-install-btn,
+    body.is-installed-app #welcome-download-wrap {
+      display: none !important;
     }
-    #pwa-install-dialog::backdrop { background: #020611bd; backdrop-filter: blur(5px); }
-    #pwa-install-dialog h3 { margin: 0 0 8px; font-size: 18px; }
-    #pwa-install-dialog p { margin: 0 0 12px; color: #b7c8df; line-height: 1.6; }
-    #pwa-install-dialog button {
-      padding: 9px 14px;
-      border: 1px solid #526b8e;
-      border-radius: 10px;
-      background: #17243a;
-      color: #eef4ff;
-      font: 600 13px "Segoe UI", sans-serif;
-      cursor: pointer;
+    @media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay) {
+      #pwa-install-btn,
+      #welcome-download-wrap {
+        display: none !important;
+      }
     }
   </style>`;
 
@@ -310,15 +299,10 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
   window.addEventListener("orientationchange", updateUI);
 })();
 </script>
-<button id="pwa-install-btn" type="button" hidden aria-label="Install Aplikasi Astronomy">
-  <img src="/icons/icon-192.png" alt="">
-  <span>Install App</span>
+<button id="pwa-install-btn" type="button" hidden aria-label="Download Aplikasi Astronomy untuk HP dan Laptop">
+  <img src="/icons/icon-192.png?v=2" alt="">
+  <span>Download App</span>
 </button>
-<dialog id="pwa-install-dialog" aria-labelledby="pwa-install-title">
-  <h3 id="pwa-install-title">Install Aplikasi Astronomy</h3>
-  <p id="pwa-install-instructions">Untuk memasang aplikasi Astronomy di perangkat Anda, buka menu browser lalu pilih <strong>Install App</strong> atau <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong>.</p>
-  <button type="button" id="pwa-install-close">Mengerti</button>
-</dialog>
 <script>
 (() => {
   if ("serviceWorker" in navigator) {
@@ -326,54 +310,105 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     });
   }
+  window.__astronomyDeferredInstallPrompt = null;
   const isWelcome = document.body.classList.contains("page-welcome");
   const btn = document.getElementById("pwa-install-btn");
-  const dlg = document.getElementById("pwa-install-dialog");
-  const dlgText = document.getElementById("pwa-install-instructions");
-  const dlgClose = document.getElementById("pwa-install-close");
-  if (!btn || !dlg) return;
-
+  const APP_SESSION_FLAG = "astronomy_running_as_app";
+  const urlParams = new URLSearchParams(window.location.search);
+  let wasAppSession = false;
+  try { wasAppSession = sessionStorage.getItem(APP_SESSION_FLAG) === "1"; } catch {}
   const isStandalone =
     window.matchMedia("(display-mode: standalone)").matches ||
     window.matchMedia("(display-mode: fullscreen)").matches ||
-    window.navigator.standalone === true;
-  if (isStandalone) return;
+    window.matchMedia("(display-mode: minimal-ui)").matches ||
+    window.matchMedia("(display-mode: window-controls-overlay)").matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith("android-app://") ||
+    urlParams.get("installed") === "1" ||
+    wasAppSession;
 
-  let deferredPrompt = null;
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const FRESH_INIT_FLAG = "astronomy_app_fresh_init_done";
+  const launchedFromApp = isStandalone;
 
-  if (isWelcome) {
+  if (launchedFromApp) {
+    document.body.classList.add("is-installed-app");
+    try { sessionStorage.setItem(APP_SESSION_FLAG, "1"); } catch {}
+  }
+
+  window.__astronomyResetFreshStart = async (markInstalledInit = false) => {
+    window.__astronomyFreshResetInFlight = true;
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+      if (markInstalledInit) {
+        localStorage.setItem(FRESH_INIT_FLAG, "1");
+        sessionStorage.setItem(APP_SESSION_FLAG, "1");
+      }
+    } catch {}
+    window.dispatchEvent(new Event("astronomy-force-logout"));
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+    } catch {}
+    window.__astronomyFreshResetInFlight = false;
+    window.dispatchEvent(new Event("astronomy-force-logout"));
+    window.dispatchEvent(new Event("cosmic-account-changed"));
+  };
+
+  if (launchedFromApp) {
+    let alreadyInitialized = false;
+    try {
+      alreadyInitialized = localStorage.getItem(FRESH_INIT_FLAG) === "1";
+    } catch {}
+    if (!alreadyInitialized) {
+      window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(true);
+    }
+    if (urlParams.has("installed")) {
+      urlParams.delete("installed");
+      const cleanQuery = urlParams.toString();
+      const cleanUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
+      try { window.history.replaceState({}, "", cleanUrl); } catch {}
+    }
+  }
+
+  if (btn && isWelcome && !isStandalone) {
     btn.hidden = false;
   }
 
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
-    deferredPrompt = event;
-    if (isWelcome) btn.hidden = false;
+    window.__astronomyDeferredInstallPrompt = event;
+    window.dispatchEvent(new Event("astronomy-install-ready"));
+    if (btn && isWelcome && !isStandalone) btn.hidden = false;
   });
 
   window.addEventListener("appinstalled", () => {
-    deferredPrompt = null;
-    btn.hidden = true;
+    window.__astronomyDeferredInstallPrompt = null;
+    window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
+    window.dispatchEvent(new Event("astronomy-installed"));
   });
 
-  btn.addEventListener("click", async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch {}
-      deferredPrompt = null;
-      return;
+  window.__astronomyTriggerDownload = async () => {
+    const promptEvent = window.__astronomyDeferredInstallPrompt;
+    if (promptEvent) {
+      promptEvent.prompt();
+      try {
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
+        }
+      } catch {}
+      window.__astronomyDeferredInstallPrompt = null;
+      return true;
     }
-    if (isIOS) {
-      dlgText.innerHTML = 'Di Safari iPhone/iPad: ketuk tombol <strong>Bagikan (Share ↑)</strong> di bagian bawah, lalu pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong> untuk memasang aplikasi <strong>Astronomy</strong>.';
-    } else {
-      dlgText.innerHTML = 'Di Chrome/Edge: ketuk ikon menu <strong>⋮</strong> (atau ikon install di bilah alamat), lalu pilih <strong>Install App / Tambahkan ke Layar Utama</strong> untuk memasang aplikasi <strong>Astronomy</strong>.';
-    }
-    if (!dlg.open) dlg.showModal();
-  });
+    window.location.href = "/download";
+    return false;
+  };
 
-  if (dlgClose) dlgClose.addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (event) => { if (event.target === dlg) dlg.close(); });
+  if (btn) {
+    btn.addEventListener("click", () => {
+      window.__astronomyTriggerDownload();
+    });
+  }
 })();
 </script>`;
 

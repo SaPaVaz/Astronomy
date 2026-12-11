@@ -95,6 +95,7 @@
   const openPhotoImg = document.getElementById("account-open-photo");
   const openPhotoPlaceholder = document.getElementById("account-open-placeholder");
   let currentUserId = null;
+  let loadAccountSeq = 0;
   let authMode = "register";
   const setStatus = message => { status.textContent = message; };
   const photoCacheKey = userId => `cosmicAccountPhoto:${userId}`;
@@ -167,9 +168,19 @@
     if (user) setStatus("Akun lokal tersambung. Nama tampilan dan foto profil bisa diatur di sini.");
   };
   const loadAccount = async () => {
+    const seq = ++loadAccountSeq;
+    if (window.__astronomyFreshResetPromise) {
+      try { await window.__astronomyFreshResetPromise; } catch {}
+    }
+    if (seq !== loadAccountSeq) return false;
     const response = await fetch("/api/account", {cache:"no-store", credentials:"same-origin"});
+    if (seq !== loadAccountSeq) return false;
     if (!response.ok) throw new Error("Status akun tidak dapat dimuat.");
     const result = await response.json();
+    if (seq !== loadAccountSeq || window.__astronomyFreshResetInFlight) {
+      setUser(null);
+      return false;
+    }
     setUser(result.authenticated ? result.user : null);
     return result.authenticated;
   };
@@ -272,6 +283,11 @@
       setStatus("Foto profil berhasil disimpan.");
     } catch (error) { setStatus(error.message); }
     finally { event.target.value = ""; }
+  });
+  window.addEventListener("astronomy-force-logout", () => {
+    loadAccountSeq += 1;
+    setUser(null);
+    setStatus("Kamu sudah keluar dari akun dan mulai dari awal.");
   });
   loadAccount().catch(error => setStatus(error.message));
 })();

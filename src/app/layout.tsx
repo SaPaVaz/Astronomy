@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   description: "Astronomy — Learn & Play: Visualisasi Tata Surya, Pelajaran Astronomi, dan Cosmic Quest",
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.png",
-    apple: "/icons/apple-touch-icon.png",
+    icon: "/favicon.png?v=2",
+    apple: "/icons/apple-touch-icon.png?v=2",
   },
 };
 

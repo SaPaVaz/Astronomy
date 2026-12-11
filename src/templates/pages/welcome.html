@@ -277,6 +277,38 @@
       font-size: 12px;
       line-height: 1.5;
     }
+    .download-cta-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+    .download-cta-wrap[hidden] { display: none !important; }
+    .download-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border: 1px solid #3ca6ff;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(24, 130, 242, 0.28), rgba(12, 32, 68, 0.92));
+      color: #eef6ff;
+      font: 650 14px "Segoe UI", sans-serif;
+      box-shadow: 0 10px 28px rgba(10, 42, 108, 0.42);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease;
+    }
+    .download-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+      border-color: #79ccff;
+    }
+    .download-cta img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: block;
+    }
     #ambient-sound {
       position: fixed;
       right: 18px;
@@ -401,6 +433,12 @@
         <a class="project" href="/lessons"><span class="project-icon">🔭</span><strong>Pelajaran Astronomi</strong><span>Jelajahi 12 tema utama astronomi</span></a>
         <a class="project" href="/satellite"><span class="project-icon">🛰️</span><strong>Rakit Satelit</strong><span>Susun komponen dalam misi interaktif</span></a>
       </div>
+      <div class="download-cta-wrap" id="welcome-download-wrap">
+        <button type="button" class="download-cta" id="welcome-download-btn">
+          <img src="/icons/icon-192.png?v=2" alt="">
+          <span>⬇ Download Aplikasi Astronomy (HP &amp; Laptop)</span>
+        </button>
+      </div>
     </section>
 
   </main>
@@ -445,6 +483,23 @@
         button.setAttribute("aria-label",`${expanded?"Tampilkan":"Sembunyikan"} nama ${button.querySelector(".zodiac-name").textContent}`);
       });
     });
+    (()=>{
+      const wrap=document.getElementById("welcome-download-wrap");
+      const btn=document.getElementById("welcome-download-btn");
+      let runningAsApp=false;
+      try{runningAsApp=sessionStorage.getItem("astronomy_running_as_app")==="1";}catch{}
+      const isStandalone=document.body.classList.contains("is-installed-app")||window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: minimal-ui)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.navigator.standalone===true||document.referrer.startsWith("android-app://")||new URLSearchParams(window.location.search).get("installed")==="1"||runningAsApp;
+      if(isStandalone&&wrap)wrap.hidden=true;
+      if(btn){
+        btn.addEventListener("click",()=>{
+          if(typeof window.__astronomyTriggerDownload==="function"){
+            window.__astronomyTriggerDownload();
+          }else{
+            window.location.href="/download";
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
