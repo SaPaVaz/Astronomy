@@ -126,10 +126,10 @@ export function validateProgressPayload(
     typeof streakClaimDate !== "string" ||
     streakClaimDate.length > 10 ||
     !Array.isArray(redeemedCodes) ||
-    redeemedCodes.length > 50 ||
+    redeemedCodes.length > 200 ||
     redeemedCodes.some((code) => typeof code !== "string" || code.length > 40) ||
     !Array.isArray(discountVouchers) ||
-    discountVouchers.length > 50 ||
+    discountVouchers.length > 200 ||
     discountVouchers.some((v) => !isValidVoucher(v)) ||
     typeof activeVoucherCode !== "string" ||
     activeVoucherCode.length > 40 ||
