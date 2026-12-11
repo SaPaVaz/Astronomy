@@ -81,7 +81,7 @@ export function formatModerationMessage(mod: ModerationStatus): string {
     return `Akun kamu sedang di-kick oleh Admin. Coba masuk lagi dalam ${rem}.${reasonSuffix}`;
   }
   if (mod.permanent) {
-    return `Akun kamu telah di-banned SELAMANYA oleh Admin.${reasonSuffix}`;
+    return `Akun Astronomy kamu telah di-banned SELAMANYA dan dihapus oleh Admin.${reasonSuffix}`;
   }
   const rem = mod.until ? formatDurationRemaining(mod.until - Date.now()) : "beberapa saat";
   return `Akun kamu sedang di-banned oleh Admin. Sisa waktu: ${rem}.${reasonSuffix}`;
@@ -171,9 +171,16 @@ export interface SessionRecord {
   expires_at: number;
 }
 
+export interface DeletedAccountRecord {
+  deletedAt: number;
+  reason?: string;
+  by?: string;
+}
+
 export interface AccountStore {
   users: Record<string, AccountUser>;
   sessions: Record<string, SessionRecord>;
+  deletedAccounts?: Record<string, DeletedAccountRecord>;
 }
 
 export const withAccountLock = createMutex();
@@ -394,6 +401,17 @@ export async function getSessionModeration(
       }
     }
     if (!userId) return null;
+    const deleted = store.deletedAccounts?.[userId];
+    if (deleted) {
+      return {
+        type: "ban",
+        permanent: true,
+        until: null,
+        reason: deleted.reason,
+        by: deleted.by,
+        createdAt: deleted.deletedAt,
+      };
+    }
     return getActiveModeration(store.users[userId]);
   });
 }
@@ -411,6 +429,9 @@ export async function getAuthenticatedUser(
   if (signed) {
     return withAccountLock(async () => {
       const store = await readAccountStore();
+      if (store.deletedAccounts?.[signed.uid]) {
+        return null;
+      }
       const storedUser = store.users[signed.uid];
       if (getActiveModeration(storedUser)) {
         return null;

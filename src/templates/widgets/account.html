@@ -207,7 +207,7 @@
     <label>Menit<input id="ban-minutes" type="number" min="0" max="525600" value="10"></label>
     <label>Detik<input id="ban-seconds" type="number" min="0" max="86400" value="0"></label>
   </div>
-  <label class="ban-perm-row"><input id="ban-permanent" type="checkbox"> Banned Selamanya (Permanen)</label>
+  <label class="ban-perm-row"><input id="ban-permanent" type="checkbox"> Banned Selamanya (Akun Astronomy langsung dihapus)</label>
   <label style="display:block;font-size:12px;color:#c4d2e6">Alasan (opsional)<input id="ban-reason" class="ban-reason-input" type="text" maxlength="140" placeholder="Contoh: Melanggar aturan…"></label>
   <p id="admin-ban-error" role="alert"></p>
   <div class="ban-footer">
@@ -385,6 +385,9 @@
   const syncBanInputsDisabled = () => {
     const disabled = Boolean(banPermEl && banPermEl.checked);
     [banDaysEl, banHoursEl, banMinutesEl, banSecondsEl].forEach(el => { if (el) el.disabled = disabled; });
+    if (banSubmitBtn) {
+      banSubmitBtn.textContent = disabled ? "🗑️ Ban Selamanya & Hapus Akun" : "⛔ Terapkan Ban";
+    }
   };
   if (banPermEl) banPermEl.addEventListener("change", syncBanInputsDisabled);
   document.querySelectorAll("[data-ban-preset]").forEach(btn => {
@@ -461,7 +464,9 @@
     if (!modAlertDialog || !modAlertTitle || !modAlertText) return;
     modAlertTitle.textContent = moderation && moderation.type === "kick"
       ? "⚡ Kamu Di-Kick (2 Menit)"
-      : "⛔ Akun Kamu Di-Banned";
+      : moderation && moderation.permanent
+        ? "🗑️ Akun Di-Banned Selamanya & Dihapus"
+        : "⛔ Akun Kamu Di-Banned";
     modAlertText.textContent = message || "Akses akun kamu sedang dibatasi oleh Admin.";
     if (!modAlertDialog.open) modAlertDialog.showModal();
   };
@@ -632,6 +637,13 @@
       return false;
     }
     if (result.blocked) {
+      const blockedUserId = currentUserId;
+      if (result.moderation && result.moderation.permanent && blockedUserId) {
+        try {
+          localStorage.removeItem(`cosmicQuestSpaceExplorerV1:account:${blockedUserId}`);
+          localStorage.removeItem(photoCacheKey(blockedUserId));
+        } catch {}
+      }
       setUser(null);
       window.dispatchEvent(new Event("cosmic-account-changed"));
       showModerationAlert(result.moderation, result.message);
