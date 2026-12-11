@@ -6,6 +6,71 @@ export const SESSION_COOKIE_NAME = "cosmic_session";
 export const SESSION_MAX_AGE = 30 * 24 * 60 * 60;
 export const PASSWORD_HASH_ITERATIONS = 310_000;
 
+function getSessionSecret(): Buffer {
+  const configured =
+    process.env.ASTRONOMY_SESSION_SECRET ||
+    process.env.SESSION_SECRET ||
+    "astronomy-cosmic-quest-session-key-v1";
+  return crypto.createHash("sha256").update(configured, "utf-8").digest();
+}
+
+interface SignedSessionPayload {
+  uid: string;
+  un: string;
+  nm: string;
+  ph: string | null;
+  exp: number;
+}
+
+function signSessionPayload(payload: SignedSessionPayload): string {
+  const encoded = Buffer.from(JSON.stringify(payload), "utf-8").toString("base64url");
+  const signature = crypto
+    .createHmac("sha256", getSessionSecret())
+    .update(encoded, "utf-8")
+    .digest("base64url");
+  return `v1.${encoded}.${signature}`;
+}
+
+function verifySignedSession(token: string): SignedSessionPayload | null {
+  if (!token.startsWith("v1.")) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [, encoded, sig] = parts;
+  if (!encoded || !sig) return null;
+  const expected = crypto
+    .createHmac("sha256", getSessionSecret())
+    .update(encoded, "utf-8")
+    .digest("base64url");
+  const sigBuf = Buffer.from(sig, "utf-8");
+  const expBuf = Buffer.from(expected, "utf-8");
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(encoded, "base64url").toString("utf-8")) as Partial<SignedSessionPayload>;
+    if (
+      !isValidHexId(parsed.uid) ||
+      typeof parsed.un !== "string" ||
+      typeof parsed.nm !== "string" ||
+      typeof parsed.exp !== "number" ||
+      !Number.isInteger(parsed.exp) ||
+      parsed.exp <= Math.floor(Date.now() / 1000)
+    ) {
+      return null;
+    }
+    const ph = typeof parsed.ph === "string" ? parsed.ph : null;
+    return {
+      uid: parsed.uid,
+      un: parsed.un,
+      nm: parsed.nm,
+      ph,
+      exp: parsed.exp,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export interface AccountUser {
   username?: string;
   email?: string;
@@ -115,12 +180,29 @@ function isSecureRequest(request: Request): boolean {
   }
 }
 
-export function issueSessionCookie(store: AccountStore, userId: string, request: Request): string {
-  const sessionToken = crypto.randomBytes(32).toString("base64url");
+export function issueSessionCookie(
+  store: AccountStore,
+  userId: string,
+  request: Request,
+  userOverride?: { username: string; name: string; photo?: string | null }
+): string {
+  const expiresAt = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE;
+  const storedUser = store.users[userId];
+  const username = userOverride?.username ?? storedUser?.username ?? "";
+  const name = userOverride?.name ?? storedUser?.name ?? username;
+  const photo =
+    userOverride && "photo" in userOverride
+      ? (userOverride.photo ?? null)
+      : (storedUser?.photo ?? null);
+
+  const sessionToken =
+    username && name
+      ? signSessionPayload({ uid: userId, un: username, nm: name, ph: photo, exp: expiresAt })
+      : crypto.randomBytes(32).toString("base64url");
   const sessionKey = crypto.createHash("sha256").update(sessionToken, "utf-8").digest("hex");
   store.sessions[sessionKey] = {
     user_id: userId,
-    expires_at: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE,
+    expires_at: expiresAt,
   };
   const secureFlag = isSecureRequest(request) ? "; Secure" : "";
   return `${SESSION_COOKIE_NAME}=${sessionToken}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_MAX_AGE}${secureFlag}`;
@@ -209,6 +291,28 @@ export async function getAuthenticatedUser(
 ): Promise<{ userId: string; user: AccountUser & { username: string; name: string } } | null> {
   const token = getSessionToken(request);
   if (!token) return null;
+
+  const signed = verifySignedSession(token);
+  if (signed) {
+    return withAccountLock(async () => {
+      const store = await readAccountStore();
+      const storedUser = store.users[signed.uid];
+      const mergedUser: AccountUser & { username: string; name: string } = {
+        ...(storedUser && typeof storedUser === "object" ? storedUser : {}),
+        username:
+          (storedUser && typeof storedUser.username === "string" ? storedUser.username : null) ??
+          signed.un,
+        name:
+          signed.nm ||
+          (storedUser && typeof storedUser.name === "string" ? storedUser.name : signed.un),
+        photo:
+          signed.ph ??
+          (storedUser && typeof storedUser.photo === "string" ? storedUser.photo : null),
+      };
+      return { userId: signed.uid, user: mergedUser };
+    });
+  }
+
   const sessionKey = crypto.createHash("sha256").update(token, "utf-8").digest("hex");
   return withAccountLock(async () => {
     const store = await readAccountStore();

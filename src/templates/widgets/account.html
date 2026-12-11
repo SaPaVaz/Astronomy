@@ -90,8 +90,52 @@
   const signedOut = document.getElementById("account-signed-out");
   const signedIn = document.getElementById("account-signed-in");
   const authForm = document.getElementById("local-auth-form");
+  const photoImg = document.getElementById("account-photo");
+  const photoPlaceholder = document.getElementById("account-photo-placeholder");
+  const openPhotoImg = document.getElementById("account-open-photo");
+  const openPhotoPlaceholder = document.getElementById("account-open-placeholder");
+  let currentUserId = null;
   let authMode = "register";
   const setStatus = message => { status.textContent = message; };
+  const photoCacheKey = userId => `cosmicAccountPhoto:${userId}`;
+  const showPhotoSource = source => {
+    const hasSource = Boolean(source);
+    photoImg.hidden = !hasSource;
+    photoPlaceholder.hidden = hasSource;
+    openPhotoImg.hidden = !hasSource;
+    openPhotoPlaceholder.hidden = hasSource;
+    if (hasSource) {
+      photoImg.src = source;
+      openPhotoImg.src = source;
+    } else {
+      photoImg.removeAttribute("src");
+      openPhotoImg.removeAttribute("src");
+    }
+  };
+  const handlePhotoError = () => {
+    showPhotoSource(null);
+  };
+  photoImg.addEventListener("error", handlePhotoError);
+  openPhotoImg.addEventListener("error", handlePhotoError);
+  const compressPhotoForCache = dataUrl => new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const size = 256;
+        const scale = Math.min(1, size / Math.max(img.width || 1, img.height || 1));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
+      } catch {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
   const renderAuthMode = () => {
     const registering = authMode === "register";
     document.getElementById("local-auth-submit").textContent = registering ? "Daftar dan masuk" : "Masuk";
@@ -100,6 +144,7 @@
     document.getElementById("local-password").autocomplete = registering ? "new-password" : "current-password";
   };
   const setUser = user => {
+    currentUserId = user ? user.id : null;
     signedOut.hidden = Boolean(user);
     signedIn.hidden = !user;
     document.getElementById("account-open-name").textContent = user ? user.name : "Create Account";
@@ -108,15 +153,16 @@
       ? user.username.includes("@") ? user.username : `@${user.username}`
       : "";
     document.getElementById("account-display-name").value = user ? user.name : "";
-    const hasPhoto = Boolean(user && user.photo);
-    document.getElementById("account-photo").hidden = !hasPhoto;
-    document.getElementById("account-photo-placeholder").hidden = hasPhoto;
-    document.getElementById("account-open-photo").hidden = !hasPhoto;
-    document.getElementById("account-open-placeholder").hidden = hasPhoto;
-    if (hasPhoto) {
-      const source = `/api/account/photo?v=${Date.now()}`;
-      document.getElementById("account-photo").src = source;
-      document.getElementById("account-open-photo").src = source;
+    let cachedPhoto = null;
+    if (user && user.id) {
+      try { cachedPhoto = localStorage.getItem(photoCacheKey(user.id)); } catch {}
+    }
+    if (cachedPhoto && cachedPhoto.startsWith("data:image/")) {
+      showPhotoSource(cachedPhoto);
+    } else if (user && user.photo) {
+      showPhotoSource(`/api/account/photo?v=${Date.now()}`);
+    } else {
+      showPhotoSource(null);
     }
     if (user) setStatus("Akun lokal tersambung. Nama tampilan dan foto profil bisa diatur di sini.");
   };
@@ -217,7 +263,13 @@
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Foto profil gagal disimpan.");
+      const cached = await compressPhotoForCache(dataUrl);
+      if (currentUserId) {
+        try { localStorage.setItem(photoCacheKey(currentUserId), cached); } catch {}
+      }
+      showPhotoSource(cached);
       await loadAccount();
+      setStatus("Foto profil berhasil disimpan.");
     } catch (error) { setStatus(error.message); }
     finally { event.target.value = ""; }
   });

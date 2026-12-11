@@ -66,18 +66,6 @@ const SHARED_HEAD_TAGS = `
     body.page-welcome #ambient-sound {
       z-index: 8;
     }
-    @media (min-width: 561px) {
-      body.page-welcome #account-open {
-        left: 18px;
-        top: 18px;
-        bottom: auto;
-      }
-      body.page-welcome #ambient-sound {
-        right: 18px;
-        top: 18px;
-        bottom: auto;
-      }
-    }
     #mobile-fs-banner {
       position: fixed;
       left: 50%;

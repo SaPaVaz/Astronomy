@@ -3,6 +3,7 @@ import path from "node:path";
 import {
   getAuthenticatedUser,
   isSameOrigin,
+  issueSessionCookie,
   readAccountStore,
   readJsonBody,
   withAccountLock,
@@ -74,23 +75,37 @@ export async function GET(request: Request) {
     return jsonResponse(404, { error: "Foto profil belum tersedia." });
   }
 
-  const photoPath = path.join(getProfilePhotoDir(), `${userId}.${extension}`);
-  try {
-    const photo = await fsp.readFile(photoPath);
-    return new Response(photo, {
-      status: 200,
-      headers: {
-        "Content-Type": mimeType,
-        "Content-Length": String(photo.byteLength),
-        "Cache-Control": "no-store",
-        "X-Content-Type-Options": "nosniff",
-      },
-    });
-  } catch (error) {
-    return jsonResponse(500, {
-      error: `Foto profil tidak dapat dibaca: ${error instanceof Error ? error.message : String(error)}`,
+  const candidatePaths = [
+    path.join(getProfilePhotoDir(), `${userId}.${extension}`),
+    path.join(process.cwd(), "data", "profile-photos", `${userId}.${extension}`),
+  ];
+  let photo: Buffer | null = null;
+  let lastError: unknown = null;
+  for (const candidate of candidatePaths) {
+    try {
+      photo = await fsp.readFile(candidate);
+      break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (!photo) {
+    const isNotFound = (lastError as NodeJS.ErrnoException)?.code === "ENOENT";
+    return jsonResponse(isNotFound ? 404 : 500, {
+      error: isNotFound
+        ? "Foto profil belum tersedia."
+        : `Foto profil tidak dapat dibaca: ${lastError instanceof Error ? lastError.message : String(lastError)}`,
     });
   }
+  return new Response(new Uint8Array(photo), {
+    status: 200,
+    headers: {
+      "Content-Type": mimeType,
+      "Content-Length": String(photo.byteLength),
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
 }
 
 export async function POST(request: Request) {
@@ -140,26 +155,38 @@ export async function POST(request: Request) {
   const photoDir = getProfilePhotoDir();
   const photoPath = path.join(photoDir, `${userId}.${format.extension}`);
 
+  let cookieHeader: string | undefined;
   try {
     await writeFileAtomic(photoPath, photo);
-    const oldExtension = await withAccountLock(async () => {
+    const updateResult = await withAccountLock(async () => {
       const store = await readAccountStore();
       const storedUser = store.users[userId];
-      if (!storedUser || typeof storedUser !== "object") {
-        throw new Error("Akun tidak ditemukan.");
+      const previous = storedUser && typeof storedUser === "object" ? storedUser.photo : null;
+      if (storedUser && typeof storedUser === "object") {
+        storedUser.photo = format.extension;
+      } else {
+        store.users[userId] = {
+          username: authenticated.user.username,
+          name: authenticated.user.name,
+          photo: format.extension,
+        };
       }
-      const previous = storedUser.photo;
-      storedUser.photo = format.extension;
+      const nextCookie = issueSessionCookie(store, userId, request, {
+        username: authenticated.user.username,
+        name: storedUser?.name ?? authenticated.user.name,
+        photo: format.extension,
+      });
       await writeAccountStore(store);
-      return previous;
+      return { previous, nextCookie };
     });
+    cookieHeader = updateResult.nextCookie;
 
     if (
-      typeof oldExtension === "string" &&
-      oldExtension in PHOTO_MIME_TYPES &&
-      oldExtension !== format.extension
+      typeof updateResult.previous === "string" &&
+      updateResult.previous in PHOTO_MIME_TYPES &&
+      updateResult.previous !== format.extension
     ) {
-      await fsp.unlink(path.join(photoDir, `${userId}.${oldExtension}`)).catch(() => {});
+      await fsp.unlink(path.join(photoDir, `${userId}.${updateResult.previous}`)).catch(() => {});
     }
   } catch (error) {
     return jsonResponse(500, {
@@ -167,5 +194,5 @@ export async function POST(request: Request) {
     });
   }
 
-  return jsonResponse(200, { ok: true });
+  return jsonResponse(200, { ok: true }, cookieHeader ? { "Set-Cookie": cookieHeader } : undefined);
 }

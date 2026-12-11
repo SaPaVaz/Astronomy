@@ -1,6 +1,7 @@
 import {
   getAuthenticatedUser,
   isSameOrigin,
+  issueSessionCookie,
   readAccountStore,
   readJsonBody,
   validateDisplayName,
@@ -44,26 +45,33 @@ export async function POST(request: Request) {
     });
   }
 
+  let cookieHeader: string | undefined;
   try {
-    const result = await withAccountLock(async () => {
+    cookieHeader = await withAccountLock(async () => {
       const store = await readAccountStore();
-      const user = store.users[authenticated.userId];
-      if (!user || typeof user !== "object") {
-        return { notFound: true as const };
+      const existing = store.users[authenticated.userId];
+      if (existing && typeof existing === "object") {
+        existing.name = name;
+      } else {
+        store.users[authenticated.userId] = {
+          username: authenticated.user.username,
+          name,
+          photo: authenticated.user.photo ?? null,
+        };
       }
-      user.name = name;
+      const nextCookie = issueSessionCookie(store, authenticated.userId, request, {
+        username: authenticated.user.username,
+        name,
+        photo: existing?.photo ?? authenticated.user.photo ?? null,
+      });
       await writeAccountStore(store);
-      return { notFound: false as const };
+      return nextCookie;
     });
-
-    if (result.notFound) {
-      return jsonResponse(401, { error: "Akun tidak ditemukan. Silakan masuk kembali." });
-    }
   } catch (error) {
     return jsonResponse(500, {
       error: `Nama akun tidak dapat disimpan: ${error instanceof Error ? error.message : String(error)}`,
     });
   }
 
-  return jsonResponse(200, { ok: true });
+  return jsonResponse(200, { ok: true }, cookieHeader ? { "Set-Cookie": cookieHeader } : undefined);
 }
