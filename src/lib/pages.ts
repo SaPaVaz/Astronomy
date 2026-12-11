@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { APP_VERSION } from "./version";
 
 const TEMPLATES_DIR = path.join(process.cwd(), "src", "templates");
 
@@ -27,6 +28,7 @@ const SHARED_HEAD_TAGS = `
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2">
   <meta name="application-name" content="Astronomy">
   <meta name="apple-mobile-web-app-title" content="Astronomy">
+  <meta name="astronomy-version" content="${APP_VERSION}">
   <meta name="theme-color" content="#050916">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -179,6 +181,51 @@ const SHARED_HEAD_TAGS = `
       cursor: pointer;
     }
     #pwa-install-toast[hidden] { display: none !important; }
+    #app-update-banner {
+      position: fixed;
+      left: 50%;
+      top: max(12px, env(safe-area-inset-top));
+      transform: translateX(-50%);
+      z-index: 10005;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: min(520px, calc(100vw - 24px));
+      padding: 10px 14px;
+      border: 1px solid #3ca6ff;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(13, 35, 74, 0.97), rgba(8, 17, 36, 0.97));
+      color: #eef6ff;
+      font: 500 13px/1.4 "Segoe UI", sans-serif;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+    }
+    #app-update-banner[hidden] { display: none !important; }
+    #app-update-banner img { width: 24px; height: 24px; border-radius: 6px; flex: 0 0 auto; }
+    #app-update-banner .upd-copy { flex: 1 1 180px; min-width: 0; }
+    #app-update-banner .upd-copy strong { display: block; font-size: 13.5px; color: #ffffff; }
+    #app-update-banner .upd-copy span { display: block; font-size: 11.5px; color: #b7d2f2; }
+    #app-update-banner .upd-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    #app-update-now {
+      padding: 7px 12px;
+      border: 1px solid #63c2ff;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1b78f2, #0c47cc);
+      color: #ffffff;
+      font: 700 12px "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+    #app-update-now:hover { filter: brightness(1.12); }
+    #app-update-later {
+      padding: 7px 10px;
+      border: 1px solid #415e87;
+      border-radius: 10px;
+      background: rgba(23, 38, 64, 0.9);
+      color: #cfe0f5;
+      font: 600 12px "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
     body.is-installed-app #pwa-install-btn,
     body.is-installed-app #welcome-download-wrap {
       display: none !important;
@@ -453,6 +500,123 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
       window.__astronomyTriggerDownload();
     });
   }
+})();
+</script>
+<div id="app-update-banner" hidden role="status" aria-live="polite">
+  <img src="/icons/icon-192.png?v=2" alt="">
+  <div class="upd-copy">
+    <strong id="app-update-title">Update baru tersedia!</strong>
+    <span id="app-update-note">Versi terbaru Astronomy siap dipakai.</span>
+  </div>
+  <div class="upd-actions">
+    <button id="app-update-now" type="button">Update Sekarang</button>
+    <button id="app-update-later" type="button">Nanti</button>
+  </div>
+</div>
+<script>
+(() => {
+  const banner = document.getElementById("app-update-banner");
+  const titleEl = document.getElementById("app-update-title");
+  const noteEl = document.getElementById("app-update-note");
+  const nowBtn = document.getElementById("app-update-now");
+  const laterBtn = document.getElementById("app-update-later");
+  const versionMeta = document.querySelector('meta[name="astronomy-version"]');
+  if (!banner || !versionMeta) return;
+
+  const SEEN_KEY = "astronomy_seen_version";
+  const currentVersion = (versionMeta.getAttribute("content") || "").trim();
+  let dismissedVersion = "";
+  let pendingVersion = "";
+  let checking = false;
+
+  const showUpdateBanner = (newVersion, note) => {
+    if (!newVersion || newVersion === dismissedVersion) return;
+    pendingVersion = newVersion;
+    titleEl.textContent = "Update baru tersedia! (v" + newVersion + ")";
+    noteEl.textContent = note || "Klik Update Sekarang untuk memakai versi terbaru Astronomy.";
+    nowBtn.hidden = false;
+    laterBtn.textContent = "Nanti";
+    banner.hidden = false;
+  };
+
+  try {
+    const prevSeen = localStorage.getItem(SEEN_KEY) || "";
+    if (prevSeen && currentVersion && prevSeen !== currentVersion) {
+      localStorage.setItem(SEEN_KEY, currentVersion);
+      titleEl.textContent = "Astronomy berhasil diperbarui!";
+      noteEl.textContent = "Kamu sekarang memakai versi terbaru (v" + currentVersion + ").";
+      nowBtn.hidden = true;
+      laterBtn.textContent = "Tutup";
+      banner.hidden = false;
+      setTimeout(() => {
+        if (!pendingVersion) banner.hidden = true;
+      }, 5000);
+    } else if (currentVersion) {
+      localStorage.setItem(SEEN_KEY, currentVersion);
+    }
+  } catch {}
+
+  const checkForUpdate = async () => {
+    if (checking || !navigator.onLine) return;
+    checking = true;
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) reg.update().catch(() => {});
+      }
+      const res = await fetch("/api/version?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const serverVersion = typeof data.version === "string" ? data.version.trim() : "";
+      if (serverVersion && currentVersion && serverVersion !== currentVersion) {
+        showUpdateBanner(serverVersion, typeof data.note === "string" ? data.note : "");
+      }
+    } catch {}
+    finally { checking = false; }
+  };
+
+  nowBtn.addEventListener("click", async () => {
+    nowBtn.disabled = true;
+    nowBtn.textContent = "Memperbarui…";
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((reg) => reg.update().catch(() => {})));
+      }
+    } catch {}
+    window.location.reload();
+  });
+
+  laterBtn.addEventListener("click", () => {
+    if (pendingVersion) dismissedVersion = pendingVersion;
+    banner.hidden = true;
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistration().then((reg) => {
+      if (!reg) return;
+      reg.addEventListener("updatefound", () => {
+        const worker = reg.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "installed" && navigator.serviceWorker.controller) {
+            checkForUpdate();
+          }
+        });
+      });
+    }).catch(() => {});
+  }
+
+  setTimeout(checkForUpdate, 3500);
+  setInterval(checkForUpdate, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkForUpdate();
+  });
+  window.addEventListener("focus", checkForUpdate);
 })();
 </script>`;
 

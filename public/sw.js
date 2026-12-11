@@ -1,4 +1,4 @@
-const CACHE_NAME = "astronomy-app-v3";
+const CACHE_NAME = "astronomy-app-v4";
 const PRECACHE_URLS = [
   "/",
   "/manifest.json",
