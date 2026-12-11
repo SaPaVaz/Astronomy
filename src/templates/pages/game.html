@@ -581,7 +581,7 @@
     let progressIdentityReady = false;
     let progressRestoreGeneration = 0;
     const MAX_LEVELS = WORLD_LEVEL_COUNTS.reduce((total, count) => total + count, 0);
-    const emptyState = () => ({progressVersion:2,xp:0,coins:0,stars:0,lives:5,livesDate:new Date().toISOString().slice(0,10),completed:[],questionRewards:[],discoveries:[],achievements:[],dailyDate:"",dailyDone:false,dailyStreak:0,lastDailyDate:"",streakClaimDate:"",redeemedCodes:[],discountVouchers:[],activeVoucherCode:""});
+    const emptyState = () => ({progressVersion:2,xp:0,coins:0,stars:0,lives:5,livesDate:new Date().toISOString().slice(0,10),completed:[],questionRewards:[],discoveries:[],achievements:[],dailyDate:"",dailyDone:false,dailyStreak:0,lastDailyDate:"",streakClaimDate:"",redeemedCodes:[],discountVouchers:[],activeVoucherCode:"",updatedAt:0});
     let state = emptyState();
     let view = "home", activeLevel = null, quizQuestionIndex = 0, quizCorrect = false, quizFeedback = "";
     let quizWrongAnswers = [], dailyWrongAnswers = [];
@@ -615,7 +615,8 @@
         streakClaimDate: typeof saved.streakClaimDate === "string" ? saved.streakClaimDate : "",
         redeemedCodes: Array.isArray(saved.redeemedCodes) ? [...new Set(saved.redeemedCodes.filter(c => typeof c === "string" && c.length <= 40))] : [],
         discountVouchers: Array.isArray(saved.discountVouchers) ? saved.discountVouchers.filter(v => v && typeof v === "object" && typeof v.code === "string" && Number.isInteger(v.percent) && v.percent >= 1 && v.percent <= 100 && Number.isFinite(Number(v.expiresAt))).map(v => ({code:v.code, percent:v.percent, expiresAt:Math.floor(Number(v.expiresAt))})) : [],
-        activeVoucherCode: typeof saved.activeVoucherCode === "string" ? saved.activeVoucherCode : ""
+        activeVoucherCode: typeof saved.activeVoucherCode === "string" ? saved.activeVoucherCode : "",
+        updatedAt: Number.isFinite(Number(saved.updatedAt)) && Number(saved.updatedAt) > 0 ? Math.floor(Number(saved.updatedAt)) : 0
       };
     }
     function loadState(key = storageKey) {
@@ -627,26 +628,40 @@
         return emptyState();
       }
     }
+    function shouldPreferServer(localState, serverState) {
+      if (!serverState) return false;
+      const localHasAny = localState.xp > 0 || localState.coins > 0 || localState.completed.length > 0 || localState.questionRewards.length > 0 || localState.redeemedCodes.length > 0 || localState.updatedAt > 0;
+      if (!localHasAny) return true;
+      if (localState.updatedAt > 0 && serverState.updatedAt > 0) {
+        return serverState.updatedAt > localState.updatedAt;
+      }
+      if (localState.updatedAt > 0 && serverState.updatedAt === 0) {
+        return false;
+      }
+      return serverState.xp > localState.xp || serverState.completed.length > localState.completed.length;
+    }
     function save() {
-      if (!progressIdentityReady) return;
+      state.updatedAt = Date.now();
       const serialized = JSON.stringify(state);
       try { localStorage.setItem(storageKey, serialized); }
       catch (error) { notify("Progress belum tersimpan di browser: " + error.message); }
+      if (!progressIdentityReady) return;
       fetch("/api/progress", {
         method: "POST",
+        credentials: "same-origin",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({...state, accountId: activeAccountId}),
         keepalive: true
       }).then(async response => {
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
-      }).catch(error => notify("Progress belum tersimpan ke file lokal: " + error.message));
+      }).catch(() => {});
     }
     async function restoreServerProgress() {
       const generation = ++progressRestoreGeneration;
       progressIdentityReady = false;
       try {
-        const accountResponse = await fetch("/api/account", {cache:"no-store"});
+        const accountResponse = await fetch("/api/account", {cache:"no-store", credentials:"same-origin"});
         const accountResult = await accountResponse.json();
         if (!accountResponse.ok) throw new Error(accountResult.error || `HTTP ${accountResponse.status}`);
         const accountId = accountResult.authenticated && accountResult.user ? accountResult.user.id : null;
@@ -656,26 +671,29 @@
         if (generation !== progressRestoreGeneration) return;
         activeAccountId = accountId;
         storageKey = accountId ? `${SAVE_KEY}:account:${accountId}` : SAVE_KEY;
-        state = loadState(storageKey);
+        const localState = loadState(storageKey);
+        state = localState;
 
-        const response = await fetch("/api/progress", {cache:"no-store"});
+        const response = await fetch("/api/progress", {cache:"no-store", credentials:"same-origin"});
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
         if (generation !== progressRestoreGeneration) return;
         progressIdentityReady = true;
         if (result !== null) {
-          const needsMigration = result.progressVersion !== 2 || !Number.isInteger(result.lives) || typeof result.livesDate !== "string";
-          state = normalizeState(result);
-          localStorage.setItem(storageKey, JSON.stringify(state));
-          if (needsMigration) save();
+          const normalizedServer = normalizeState(result);
+          if (shouldPreferServer(localState, normalizedServer)) {
+            state = normalizedServer;
+            try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+          } else if (localState.updatedAt > normalizedServer.updatedAt) {
+            save();
+          }
         }
-      } catch (error) {
-        notify("Progress server tidak dapat dibaca; perubahan belum akan disimpan: " + error.message);
+      } catch {
+        state = loadState(storageKey);
       }
       if (generation !== progressRestoreGeneration) return;
       const today = new Date().toISOString().slice(0,10);
       if (state.dailyDate !== today) { state.dailyDate = today; state.dailyDone = false; save(); }
-      else if (state.xp || state.completed.length || state.discoveries.length) save();
       refreshLives();
       render();
     }
@@ -883,7 +901,12 @@
       const level = LEVELS[id - 1];
       if (!level || !unlocked(level)) { notify("Selesaikan level sebelumnya untuk membuka misi ini."); return; }
       activeLevel = level;
-      quizQuestionIndex = 0;
+      let startIndex = 0;
+      if (!state.completed.includes(level.id)) {
+        const firstUnclaimed = level.questions.findIndex((_, idx) => !state.questionRewards.includes(`${level.id}:${idx}`));
+        if (firstUnclaimed >= 0) startIndex = firstUnclaimed;
+      }
+      quizQuestionIndex = startIndex;
       quizCorrect = false;
       quizWrongAnswers = [];
       quizFeedback = "Pilih jawaban terbaik. Kamu boleh mencoba lagi jika belum tepat.";
@@ -906,9 +929,10 @@
         state.completed.push(level.id);
         state.completed.sort((a,b) => a-b);
         state.stars += level.stars;
+        state.coins += 30;
         found = discover(level.objectId, false);
         checkAchievements(); save();
-        notify(`Misi selesai! +${level.stars} bintang.${found ? " Penemuan baru masuk koleksi!" : ""}`);
+        notify(`Misi selesai! +${level.stars} bintang & +30 koin.${found ? " Penemuan baru masuk koleksi!" : ""}`);
       }
       activeLevel = null;
       navigate("missions");
@@ -941,7 +965,9 @@
             save();
             quizFeedback = `Tepat! Hadiah +45 XP dan +15 koin. ${question.fact}`;
           } else {
-            quizFeedback = "Tepat! Hadiah untuk soal ini sudah pernah diambil. " + question.fact;
+            state.coins += 5;
+            save();
+            quizFeedback = `Tepat! Bonus latihan ulang +5 koin. ${question.fact}`;
           }
         }
         else {

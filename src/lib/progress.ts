@@ -30,6 +30,7 @@ export interface SavedProgress {
   redeemedCodes?: string[];
   discountVouchers?: DiscountVoucher[];
   activeVoucherCode?: string;
+  updatedAt?: number;
 }
 
 export const withProgressLock = createMutex();
@@ -75,6 +76,7 @@ export function validateProgressPayload(
   const redeemedCodes = progress.redeemedCodes ?? [];
   const discountVouchers = progress.discountVouchers ?? [];
   const activeVoucherCode = progress.activeVoucherCode ?? "";
+  const updatedAt = progress.updatedAt ?? 0;
 
   if (
     !Array.isArray(completed) ||
@@ -126,7 +128,10 @@ export function validateProgressPayload(
         !Number.isFinite((v as DiscountVoucher).expiresAt)
     ) ||
     typeof activeVoucherCode !== "string" ||
-    activeVoucherCode.length > 40
+    activeVoucherCode.length > 40 ||
+    typeof updatedAt !== "number" ||
+    !Number.isFinite(updatedAt) ||
+    updatedAt < 0
   ) {
     return { error: "Daftar progress atau tantangan harian tidak valid." };
   }
@@ -155,6 +160,7 @@ export function validateProgressPayload(
         expiresAt: Math.floor(v.expiresAt),
       })),
       activeVoucherCode,
+      updatedAt: Math.floor(updatedAt),
     },
   };
 }

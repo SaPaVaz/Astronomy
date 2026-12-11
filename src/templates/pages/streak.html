@@ -335,6 +335,7 @@
         redeemedCodes: [],
         discountVouchers: [],
         activeVoucherCode: "",
+        updatedAt: 0,
       });
 
       const loadLocal = (key) => {
@@ -355,6 +356,7 @@
 
       const saveProgress = async () => {
         if (!state) return;
+        state.updatedAt = Date.now();
         try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
         if (!progressReady) return;
         try {
@@ -422,14 +424,20 @@
           const accData = await accRes.json();
           activeAccountId = accData.authenticated && accData.user ? accData.user.id : null;
           storageKey = activeAccountId ? `${SAVE_KEY}:account:${activeAccountId}` : SAVE_KEY;
-          state = loadLocal(storageKey);
+          const localState = loadLocal(storageKey);
+          state = localState;
 
           const progRes = await fetch("/api/progress", { cache: "no-store", credentials: "same-origin" });
           if (progRes.ok) {
             const serverState = await progRes.json();
             if (serverState && typeof serverState === "object") {
-              state = { ...emptyState(), ...serverState };
-              try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+              const mergedServer = { ...emptyState(), ...serverState };
+              const localHasAny = localState.xp > 0 || localState.coins > 0 || (localState.updatedAt || 0) > 0;
+              const serverIsNewer = !localHasAny || ((mergedServer.updatedAt || 0) > (localState.updatedAt || 0));
+              if (serverIsNewer) {
+                state = mergedServer;
+                try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+              }
             }
             progressReady = true;
           }
