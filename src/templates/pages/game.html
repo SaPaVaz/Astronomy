@@ -736,7 +736,7 @@
         ...emptyState(), ...saved, progressVersion:2,
         xp: Math.max(0, Number(saved.xp) || 0), coins: Math.max(0, Number(saved.coins) || 0),
         stars: Math.max(0, Number(saved.stars) || 0),
-        lives: Number.isInteger(saved.lives) ? Math.max(0, Math.min(5, saved.lives)) : 5,
+        lives: Number.isInteger(saved.lives) ? Math.max(0, Math.min(99, saved.lives)) : 5,
         livesDate: typeof saved.livesDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(saved.livesDate) ? saved.livesDate : new Date().toISOString().slice(0,10),
         completed: saved.progressVersion === 2 && Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= MAX_LEVELS))] : [],
         questionRewards: Array.isArray(saved.questionRewards) ? [...new Set(saved.questionRewards.filter(key => {
@@ -858,13 +858,17 @@
     function refreshLives() {
       const today = dateKey();
       if (state.livesDate === today) return false;
-      state.lives = 5;
+      if (state.lives < 5) state.lives = 5;
       state.livesDate = today;
       save();
       return true;
     }
     function lifeMeter() {
-      return `<div class="life-meter" aria-label="${state.lives} dari 5 nyawa tersisa"><span>Nyawa</span><span class="life-icons" aria-hidden="true">${"❤️".repeat(state.lives)}${"🖤".repeat(5-state.lives)}</span><span>${state.lives}/5</span></div>`;
+      const filled = Math.min(5, Math.max(0, state.lives));
+      const empty = Math.max(0, 5 - filled);
+      const extra = state.lives > 5 ? ` <strong class="gold">+${state.lives - 5}</strong>` : "";
+      const label = state.lives > 5 ? `${state.lives} nyawa` : `${state.lives}/5`;
+      return `<div class="life-meter" aria-label="${state.lives} nyawa tersisa"><span>Nyawa</span><span class="life-icons" aria-hidden="true">${"❤️".repeat(filled)}${"🖤".repeat(empty)}${extra}</span><span>${label}</span></div>`;
     }
     function lifeRecovery() {
       if (state.lives > 0) return "";
@@ -959,19 +963,20 @@
     function buyLives(count) {
       refreshLives();
       if (!Number.isInteger(count) || count < 1) { notify("Jumlah nyawa tidak valid."); return; }
-      if (count > 5) { notify("Maksimal nyawa adalah 5."); return; }
-      if (state.lives >= 5) { notify("Nyawa kamu sudah penuh."); return; }
+      if (count > 5) { notify("Maksimal pembelian 5 nyawa per transaksi."); return; }
+      if (state.lives >= 99) { notify("Nyawa kamu sudah mencapai batas maksimal (99)."); return; }
       const baseCost = count === 5 ? 250 : count * 50;
       const voucher = getActiveVoucher();
       const cost = discountedPrice(baseCost);
-      if (state.coins < cost) { notify(`Koin belum cukup. Dibutuhkan ${cost} koin.`); return; }
-      const purchased = count === 5 ? 5 - state.lives : Math.min(count, 5 - state.lives);
-      state.coins -= cost;
-      state.lives = Math.min(5, state.lives + purchased);
+      if (cost > 0 && state.coins < cost) { notify(`Koin belum cukup. Dibutuhkan ${cost} koin.`); return; }
+      const purchased = Math.min(count, 99 - state.lives);
+      state.coins = Math.max(0, state.coins - cost);
+      state.lives = Math.min(99, state.lives + purchased);
       state.livesDate = dateKey();
       save();
       const discText = voucher ? ` (pakai diskon ${voucher.percent}% · ${voucher.code})` : "";
-      notify(`Berhasil membeli ${purchased} nyawa seharga ${cost} koin${discText}. Nyawa: ${state.lives}/5.`);
+      const priceText = cost === 0 ? "GRATIS (0 koin)" : `${cost} koin`;
+      notify(`Berhasil mendapatkan +${purchased} nyawa seharga ${priceText}${discText}. Total nyawa: ${state.lives}.`);
       render();
     }
     function currentStreak() {
@@ -1028,7 +1033,7 @@
     }
     function nextLevel() { return LEVELS.find(level => !state.completed.includes(level.id)); }
     function updateProfile() {
-      profile.innerHTML = `<span><strong>${rankName()}</strong> · Level ${playerLevel()}</span><span>${state.xp} XP</span><span>${state.coins} koin</span><span>${state.stars} bintang</span><span class="life-count" aria-label="${state.lives} dari 5 nyawa">❤️ ${state.lives}/5 nyawa</span><span>Streak ${currentStreak()} hari</span>`;
+      profile.innerHTML = `<span><strong>${rankName()}</strong> · Level ${playerLevel()}</span><span>${state.xp} XP</span><span>${state.coins} koin</span><span>${state.stars} bintang</span><span class="life-count" aria-label="${state.lives} nyawa">❤️ ${state.lives > 5 ? `${state.lives} nyawa` : `${state.lives}/5 nyawa`}</span><span>Streak ${currentStreak()} hari</span>`;
     }
     function navigate(next) {
       view = next;
@@ -1329,8 +1334,8 @@
       const vouchers = getActiveVouchers();
       const oneCost = discountedPrice(50);
       const fiveCost = discountedPrice(250);
-      const oneDisabled = state.lives >= 5 || state.coins < oneCost;
-      const fiveDisabled = state.lives >= 5 || state.coins < fiveCost;
+      const oneDisabled = state.lives >= 99 || (oneCost > 0 && state.coins < oneCost);
+      const fiveDisabled = state.lives >= 99 || (fiveCost > 0 && state.coins < fiveCost);
       const priceLabel = (base, finalCost) => {
         if (!voucher) return `<p class="gold">${base} koin</p>`;
         return `<p><span class="price-old">${base} koin</span><span class="price-new">${finalCost === 0 ? "GRATIS (0 koin)" : `${finalCost} koin`}</span></p>`;
@@ -1342,8 +1347,8 @@
       screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Toko astronot</div><h1>Toko nyawa</h1></div><div class="shop-head-right">${lifeMeter()}<button type="button" class="bag-btn" data-action="open-bag" aria-label="Buka Tas Voucher Diskon" title="Tas Voucher Diskon">${bagIconSvg}<span>Tas</span><span class="bag-count">${vouchers.length}</span></button></div></div>
         ${activeBar}
         <div class="life-shop">
-          <section class="shop-item"><h3>+1 Nyawa</h3><p>Tambah 1 nyawa, maksimal 5.</p>${priceLabel(50, oneCost)}<button class="primary" data-action="buy-one-life" ${oneDisabled?"disabled":""}>Beli 1 nyawa${oneCost === 0 ? " (Gratis)" : ""}</button></section>
-          <section class="shop-item"><h3>+5 Nyawa</h3><p>Isi nyawa hingga penuh (maksimal 5).</p>${priceLabel(250, fiveCost)}<button class="primary" data-action="buy-five-lives" ${fiveDisabled?"disabled":""}>Beli 5 nyawa${fiveCost === 0 ? " (Gratis)" : ""}</button></section>
+          <section class="shop-item"><h3>+1 Nyawa</h3><p>Tambah +1 nyawa cadangan (maksimal 99).</p>${priceLabel(50, oneCost)}<button class="${oneCost === 0 ? "success" : "primary"}" data-action="buy-one-life" ${oneDisabled?"disabled":""}>${oneCost === 0 ? "Ambil 1 nyawa (Gratis)" : "Beli 1 nyawa"}</button></section>
+          <section class="shop-item"><h3>+5 Nyawa</h3><p>Tambah +5 nyawa sekaligus (maksimal 99).</p>${priceLabel(250, fiveCost)}<button class="${fiveCost === 0 ? "success" : "primary"}" data-action="buy-five-lives" ${fiveDisabled?"disabled":""}>${fiveCost === 0 ? "Ambil 5 nyawa (Gratis)" : "Beli 5 nyawa"}</button></section>
         </div>
         <section class="redeem-panel">
           <h3>Redeem Kode Diskon</h3>
@@ -1353,7 +1358,7 @@
             <button class="success" type="submit">Redeem Kode</button>
           </form>
         </section>
-        <p class="muted">Koin tersedia: ${state.coins}. Nyawa saat ini: ${state.lives}/5.</p>`;
+        <p class="muted">Koin tersedia: ${state.coins}. Nyawa saat ini: ${state.lives} (isi ulang harian gratis hingga 5 nyawa, pembelian bisa sampai 99).</p>`;
       const redeemForm = document.getElementById("redeem-form");
       if (redeemForm) {
         redeemForm.addEventListener("submit", event => {

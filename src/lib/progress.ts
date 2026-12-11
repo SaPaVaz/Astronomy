@@ -104,7 +104,7 @@ export function validateProgressPayload(
     typeof lives !== "number" ||
     !Number.isInteger(lives) ||
     lives < 0 ||
-    lives > 5 ||
+    lives > 99 ||
     typeof livesDate !== "string" ||
     livesDate.length > 10 ||
     typeof streakClaimDate !== "string" ||
