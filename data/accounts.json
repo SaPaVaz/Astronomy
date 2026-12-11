@@ -7,7 +7,8 @@
     },
     "5ecf06c945c5fc363ad8f0cf490684a4": {
       "username": "someonehavenewaccoun12344321@gmail.com",
-      "name": "someone ??",
+      "name": "Someone ??",
+      "role": "admin",
       "password_salt": "a9392a9bf8a8dd9e8750ba602fbfc86a",
       "password_hash": "416ad67e90241df7671a6a0fb3dabf43e676360fc1b8b74c45b851c44d606bc4",
       "photo": "jpg"
@@ -15,6 +16,7 @@
     "04c24012b41d4cf45fd73ea898a200fb": {
       "username": "eza94861@gmail.com",
       "name": "Eza Ganteng",
+      "role": "member",
       "password_salt": "46fbc49149db8e5a8ea9ea2b88670e18",
       "password_hash": "c76a9bfe2d281e1b0950acd192a4b22912de58109db855e538f6f5dc1e3e1eb7",
       "photo": "jpg"

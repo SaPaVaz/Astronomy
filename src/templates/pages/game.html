@@ -89,6 +89,8 @@
     html[data-theme="light"] .life-recovery { border-color: #b47a84; background: #f9e5e9; }
     html[data-theme="light"] .life-recovery p { color: #71323f; }
     html[data-theme="light"] .world-divider { background: rgba(244, 248, 253, 0.95); border-color: #b7c8dd; box-shadow: 0 8px 22px rgba(45, 70, 105, 0.12); }
+    html[data-theme="light"] .clue-box { background: #fff7e0; border-color: #d39d2a; color: #543a04; }
+    html[data-theme="light"] .admin-member-row { background: linear-gradient(145deg, #ffffff, #e8eff7); border-color: #b7c8dd; }
     html[data-theme="light"] .progress { background: #ced8e5; }
     html[data-theme="light"] canvas { background: #dfe8f3; }
     button, input { font: inherit; }
@@ -193,6 +195,26 @@
     .quiz-box { max-width: 900px; margin: 18px auto; }
     .quiz-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
     .briefing { padding: 12px; border-left: 3px solid var(--purple); border-radius: 0 8px 8px 0; background: #191b35; }
+    .clue-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+    .clue-btn { border-color: #f3cf83; background: rgba(243, 207, 131, 0.14); color: #ffe7ad; font-weight: 700; }
+    .clue-box { margin: 12px 0; padding: 12px 14px; border: 1px solid rgba(243, 207, 131, 0.55); border-left: 4px solid #f3cf83; border-radius: 10px; background: rgba(243, 207, 131, 0.1); color: #fff1cc; font-size: 13px; line-height: 1.55; }
+    .clue-box strong { color: #ffe29a; }
+    #nav-members-btn { border-color: rgba(243, 207, 131, 0.65); color: #ffe5a3; }
+    #nav-members-btn[hidden] { display: none !important; }
+    .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 18px; }
+    .admin-toolbar input { flex: 1 1 220px; min-height: 40px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: rgba(12, 22, 42, 0.85); color: inherit; font: 13px "Segoe UI", sans-serif; }
+    .admin-members-grid { display: grid; gap: 12px; }
+    .admin-member-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, #131f34, #0d1627); }
+    .admin-member-row.is-admin { border-color: rgba(243, 207, 131, 0.5); }
+    .admin-member-avatar { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #223859; font-size: 22px; }
+    .admin-member-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .admin-member-info { flex: 1 1 auto; min-width: 0; }
+    .admin-member-info strong { display: block; font-size: 15px; overflow-wrap: anywhere; }
+    .admin-member-info small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; overflow-wrap: anywhere; }
+    .admin-role-pill { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid #456085; color: #c7dcfa; background: rgba(69, 96, 133, 0.25); }
+    .admin-role-pill.admin { border-color: #f3cf83; color: #ffe3a3; background: rgba(243, 207, 131, 0.16); }
+    .admin-member-actions { display: flex; flex: 0 0 auto; gap: 8px; flex-wrap: wrap; }
+    @media (max-width: 600px) { .admin-member-row { flex-wrap: wrap; } .admin-member-actions { width: 100%; } .admin-member-actions button { flex: 1 1 auto; } }
     .briefing p { margin: 5px 0; font-size: 13px; }
     .question { margin: 19px 0 13px; font-size: 18px; font-weight: 650; }
     .life-meter { display: flex; align-items: center; gap: 9px; margin: 14px 0; color: #ff8291; font-size: 14px; font-weight: 700; }
@@ -306,6 +328,7 @@
         <button data-view="shop">Toko</button>
         <button data-view="achievements">Pencapaian</button>
         <button data-view="ranking">Ranking</button>
+        <button data-view="members" id="nav-members-btn" hidden>👑 Member</button>
         <a class="course-link" href="/galaxy-strike">Galaxy Strike</a>
         <a class="course-link" href="/lessons">Pelajaran</a>
         <button type="button" id="theme-toggle" aria-label="Ganti tema">☀️ Light</button>
@@ -717,8 +740,12 @@
     const SAVE_KEY = "cosmicQuestSpaceExplorerV1";
     let storageKey = SAVE_KEY;
     let activeAccountId = null;
+    let activeUserRole = "member";
+    const isAdmin = () => activeUserRole === "admin";
     let progressIdentityReady = false;
     let progressRestoreGeneration = 0;
+    let quizClueShown = false, dailyClueShown = false;
+    let adminMembersList = [], adminMembersLoaded = false, adminMembersError = "", adminMembersFilter = "";
     const MAX_LEVELS = WORLD_LEVEL_COUNTS.reduce((total, count) => total + count, 0);
     const emptyState = () => ({progressVersion:2,xp:0,coins:0,stars:0,lives:5,livesDate:new Date().toISOString().slice(0,10),completed:[],questionRewards:[],discoveries:[],achievements:[],dailyDate:"",dailyDone:false,dailyStreak:0,lastDailyDate:"",streakClaimDate:"",redeemedCodes:[],discountVouchers:[],activeVoucherCode:"",activeVoucher:null,updatedAt:0});
     let state = emptyState();
@@ -805,11 +832,16 @@
         const accountResult = await accountResponse.json();
         if (!accountResponse.ok) throw new Error(accountResult.error || `HTTP ${accountResponse.status}`);
         const accountId = accountResult.authenticated && accountResult.user ? accountResult.user.id : null;
+        const accountRole = accountResult.authenticated && accountResult.user && accountResult.user.role === "admin" ? "admin" : "member";
         if (accountResult.authenticated && (typeof accountId !== "string" || !/^[a-f0-9]{32}$/.test(accountId))) {
           throw new Error("Identitas akun tidak valid.");
         }
         if (generation !== progressRestoreGeneration) return;
         activeAccountId = accountId;
+        activeUserRole = accountRole;
+        const navMembersBtn = document.getElementById("nav-members-btn");
+        if (navMembersBtn) navMembersBtn.hidden = !isAdmin();
+        if (!isAdmin() && view === "members") view = "home";
         storageKey = accountId ? `${SAVE_KEY}:account:${accountId}` : SAVE_KEY;
         const localState = loadState(storageKey);
         state = localState;
@@ -840,6 +872,11 @@
     window.addEventListener("cosmic-account-changed", () => {
       progressIdentityReady = false;
       activeAccountId = null;
+      activeUserRole = "member";
+      adminMembersLoaded = false;
+      const navMembersBtn = document.getElementById("nav-members-btn");
+      if (navMembersBtn) navMembersBtn.hidden = true;
+      if (view === "members") view = "home";
       state = emptyState();
       render();
       restoreServerProgress();
@@ -865,6 +902,9 @@
       return true;
     }
     function lifeMeter() {
+      if (isAdmin()) {
+        return `<div class="life-meter" aria-label="Nyawa unlimited khusus Admin"><span>Nyawa</span><span class="life-icons" aria-hidden="true">❤️ ∞</span><span class="gold">Unlimited · Admin</span></div>`;
+      }
       const filled = Math.min(5, Math.max(0, state.lives));
       const empty = Math.max(0, 5 - filled);
       const extra = state.lives > 5 ? ` <strong class="gold">+${state.lives - 5}</strong>` : "";
@@ -872,7 +912,7 @@
       return `<div class="life-meter" aria-label="${state.lives} nyawa tersisa"><span>Nyawa</span><span class="life-icons" aria-hidden="true">${"❤️".repeat(filled)}${"🖤".repeat(empty)}${extra}</span><span>${label}</span></div>`;
     }
     function lifeRecovery() {
-      if (state.lives > 0) return "";
+      if (isAdmin() || state.lives > 0) return "";
       return `<div class="life-recovery"><p>Nyawa habis. Beli 1 nyawa seharga 50 koin atau beli 5 nyawa seharga 250 koin.</p><button data-view="shop">Buka toko nyawa</button></div>`;
     }
     const REDEEM_CODES = {
@@ -1054,7 +1094,9 @@
     }
     function nextLevel() { return LEVELS.find(level => !state.completed.includes(level.id)); }
     function updateProfile() {
-      profile.innerHTML = `<span><strong>${rankName()}</strong> · Level ${playerLevel()}</span><span>${state.xp} XP</span><span>${state.coins} koin</span><span>${state.stars} bintang</span><span class="life-count" aria-label="${state.lives} nyawa">❤️ ${state.lives > 5 ? `${state.lives} nyawa` : `${state.lives}/5 nyawa`}</span><span>Streak ${currentStreak()} hari</span>`;
+      const roleTag = isAdmin() ? `<span class="gold"><strong>👑 ADMIN</strong></span>` : "";
+      const lifeText = isAdmin() ? `❤️ ∞ (Unlimited)` : (state.lives > 5 ? `❤️ ${state.lives} nyawa` : `❤️ ${state.lives}/5 nyawa`);
+      profile.innerHTML = `${roleTag}<span><strong>${rankName()}</strong> · Level ${playerLevel()}</span><span>${state.xp} XP</span><span>${state.coins} koin</span><span>${state.stars} bintang</span><span class="life-count" aria-label="${isAdmin() ? "Nyawa unlimited" : state.lives + " nyawa"}">${lifeText}</span><span>Streak ${currentStreak()} hari</span>`;
     }
     function navigate(next) {
       view = next;
@@ -1073,6 +1115,7 @@
       }
       quizQuestionIndex = startIndex;
       quizCorrect = false;
+      quizClueShown = false;
       quizWrongAnswers = [];
       quizFeedback = "Pilih jawaban terbaik. Kamu boleh mencoba lagi jika belum tepat.";
       navigate("quiz");
@@ -1111,11 +1154,11 @@
       const today = new Date().toISOString().slice(0,10);
       if (state.dailyDate !== today) { state.dailyDate = today; state.dailyDone = false; save(); }
       if (state.dailyDone) { notify("Tantangan harian sudah selesai. Kembali lagi besok!"); return; }
-      dailyCorrect = false; dailyWrongAnswers = []; dailyFeedback = "Pilih jawaban terbaik."; navigate("daily");
+      dailyCorrect = false; dailyClueShown = false; dailyWrongAnswers = []; dailyFeedback = "Pilih jawaban terbaik."; navigate("daily");
     }
     function answerQuestion(index) {
       refreshLives();
-      if (state.lives <= 0) { render(); return; }
+      if (!isAdmin() && state.lives <= 0) { render(); return; }
       if (view === "quiz" && activeLevel) {
         if (quizCorrect) return;
         const question=activeLevel.questions[quizQuestionIndex];
@@ -1138,10 +1181,14 @@
         else {
           if (!quizWrongAnswers.includes(index)) {
             quizWrongAnswers.push(index);
-            state.lives--;
-            save();
+            if (!isAdmin()) {
+              state.lives--;
+              save();
+            }
           }
-          quizFeedback = state.lives > 0 ? `Belum tepat. Jawaban ini ditandai merah. Nyawa tersisa ${state.lives}/5.` : "Belum tepat. Nyawa habis.";
+          quizFeedback = isAdmin()
+            ? "Belum tepat. Jawaban ini ditandai merah (Nyawa Admin unlimited ∞)."
+            : state.lives > 0 ? `Belum tepat. Jawaban ini ditandai merah. Nyawa tersisa ${state.lives}.` : "Belum tepat. Nyawa habis.";
         }
         render();
       } else if (view === "daily") {
@@ -1164,10 +1211,14 @@
         } else {
           if (!dailyWrongAnswers.includes(index)) {
             dailyWrongAnswers.push(index);
-            state.lives--;
-            save();
+            if (!isAdmin()) {
+              state.lives--;
+              save();
+            }
           }
-          dailyFeedback = state.lives > 0 ? `Belum tepat. Jawaban ini ditandai merah. Nyawa tersisa ${state.lives}/5.` : "Belum tepat. Nyawa habis.";
+          dailyFeedback = isAdmin()
+            ? "Belum tepat. Jawaban ini ditandai merah (Nyawa Admin unlimited ∞)."
+            : state.lives > 0 ? `Belum tepat. Jawaban ini ditandai merah. Nyawa tersisa ${state.lives}.` : "Belum tepat. Nyawa habis.";
         }
         render();
       }
@@ -1243,7 +1294,13 @@
       const question=level.questions[quizQuestionIndex];
       const nextAction=quizQuestionIndex===level.questions.length-1?"complete":"next-question";
       const nextLabel=quizQuestionIndex===level.questions.length-1?"Selesaikan level":"Soal berikutnya";
-      screen.innerHTML=`<section class="panel quiz-box"><div class="quiz-meta"><span>WORLD ${level.worldIndex+1} · ${level.mode}</span><span>LEVEL ${String(level.id).padStart(2,"0")} · ${level.difficulty}</span><span>SOAL ${quizQuestionIndex+1}/${level.questions.length}</span></div><div class="progress" style="margin-top:12px"><i style="width:${(quizQuestionIndex+Number(quizCorrect))/level.questions.length*100}%"></i></div><div class="eyebrow" style="margin-top:18px">Briefing</div><h1>${level.name}</h1><div class="briefing"><p>${level.description}</p><p><strong>Tantangan:</strong> ${level.challenge}</p></div><p class="gold">Jawaban benar: +45 XP · +15 koin. Selesaikan misi: ${"★".repeat(level.stars)} bintang.</p>${lifeMeter()}${lifeRecovery()}<div class="question">${question.question}</div><div class="answers">${question.choices.map((choice,index)=>`<button class="answer ${quizWrongAnswers.includes(index)?"wrong":quizCorrect&&index===question.answer?"correct":""}" data-answer="${index}" ${quizCorrect||state.lives===0||quizWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${quizCorrect?"var(--green)":quizWrongAnswers.length?"#ff8291":"var(--muted)"}">${quizFeedback}</p><button class="${quizCorrect?"success":"primary"}" data-action="${quizCorrect?nextAction:"back"}">${quizCorrect?nextLabel:"Kembali ke jalur"}</button></section>`;
+      const clueLetter = String.fromCharCode(65 + question.answer);
+      const adminClueHtml = isAdmin() && !quizCorrect
+        ? (quizClueShown
+          ? `<div class="clue-box"><strong>💡 Klue Admin:</strong> ${question.fact}<br><strong>Petunjuk jawaban:</strong> Pilihan <strong>${clueLetter}</strong> (${question.choices[question.answer]})</div>`
+          : `<div class="clue-row"><button type="button" class="clue-btn" data-action="show-quiz-clue">💡 Lihat Klue (Admin)</button></div>`)
+        : "";
+      screen.innerHTML=`<section class="panel quiz-box"><div class="quiz-meta"><span>WORLD ${level.worldIndex+1} · ${level.mode}</span><span>LEVEL ${String(level.id).padStart(2,"0")} · ${level.difficulty}</span><span>SOAL ${quizQuestionIndex+1}/${level.questions.length}</span></div><div class="progress" style="margin-top:12px"><i style="width:${(quizQuestionIndex+Number(quizCorrect))/level.questions.length*100}%"></i></div><div class="eyebrow" style="margin-top:18px">Briefing</div><h1>${level.name}</h1><div class="briefing"><p>${level.description}</p><p><strong>Tantangan:</strong> ${level.challenge}</p></div><p class="gold">Jawaban benar: +45 XP · +15 koin. Selesaikan misi: ${"★".repeat(level.stars)} bintang.</p>${lifeMeter()}${lifeRecovery()}<div class="question">${question.question}</div>${adminClueHtml}<div class="answers">${question.choices.map((choice,index)=>`<button class="answer ${quizWrongAnswers.includes(index)?"wrong":quizCorrect&&index===question.answer?"correct":""}" data-answer="${index}" ${quizCorrect||(!isAdmin()&&state.lives===0)||quizWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${quizCorrect?"var(--green)":quizWrongAnswers.length?"#ff8291":"var(--muted)"}">${quizFeedback}</p><button class="${quizCorrect?"success":"primary"}" data-action="${quizCorrect?nextAction:"back"}">${quizCorrect?nextLabel:"Kembali ke jalur"}</button></section>`;
     }
     function renderDaily() {
       const question=dailyQuestionForDay();
@@ -1252,7 +1309,13 @@
       const rewardLabel = previewBonus.active
         ? `hadiah 45 XP, 15 koin + bonus streak ${previewBonus.bonus} koin`
         : "hadiah 45 XP dan 15 koin";
-      screen.innerHTML=`<section class="panel quiz-box"><div class="eyebrow">Daily Mission · streak ${currentStreak()} hari · ${rewardLabel}</div><h1>Tantangan harian</h1><p class="gold" style="font-size:12px;margin:0 0 10px">${streakBonusSummaryText()}</p>${lifeMeter()}${lifeRecovery()}<div class="question">${question[0]}</div><div class="answers">${question[1].map((choice,index)=>`<button class="answer ${dailyWrongAnswers.includes(index)?"wrong":dailyCorrect&&index===question[2]?"correct":""}" data-answer="${index}" ${dailyCorrect||state.lives===0||dailyWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${dailyCorrect?"var(--green)":dailyWrongAnswers.length?"#ff8291":"var(--muted)"}">${dailyFeedback}</p><button data-view="home">Kembali ke dashboard</button></section>`;
+      const clueLetter = String.fromCharCode(65 + question[2]);
+      const adminClueHtml = isAdmin() && !dailyCorrect
+        ? (dailyClueShown
+          ? `<div class="clue-box"><strong>💡 Klue Admin:</strong> ${question[3]}<br><strong>Petunjuk jawaban:</strong> Pilihan <strong>${clueLetter}</strong> (${question[1][question[2]]})</div>`
+          : `<div class="clue-row"><button type="button" class="clue-btn" data-action="show-daily-clue">💡 Lihat Klue (Admin)</button></div>`)
+        : "";
+      screen.innerHTML=`<section class="panel quiz-box"><div class="eyebrow">Daily Mission · streak ${currentStreak()} hari · ${rewardLabel}</div><h1>Tantangan harian</h1><p class="gold" style="font-size:12px;margin:0 0 10px">${streakBonusSummaryText()}</p>${lifeMeter()}${lifeRecovery()}<div class="question">${question[0]}</div>${adminClueHtml}<div class="answers">${question[1].map((choice,index)=>`<button class="answer ${dailyWrongAnswers.includes(index)?"wrong":dailyCorrect&&index===question[2]?"correct":""}" data-answer="${index}" ${dailyCorrect||(!isAdmin()&&state.lives===0)||dailyWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${dailyCorrect?"var(--green)":dailyWrongAnswers.length?"#ff8291":"var(--muted)"}">${dailyFeedback}</p><button data-view="home">Kembali ke dashboard</button></section>`;
     }
     let mapCanvas=null, mapCtx=null, orbitCanvas=null, orbitCtx=null, orbitLast=0;
     function setupCanvas(canvas) {
@@ -1389,6 +1452,86 @@
         });
       }
     }
+    async function loadAdminMembers(force = false) {
+      if (!isAdmin()) return;
+      if (adminMembersLoaded && !force) return;
+      adminMembersError = "";
+      try {
+        const res = await fetch("/api/admin/members", { cache: "no-store", credentials: "same-origin" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal memuat daftar member.");
+        adminMembersList = Array.isArray(data.members) ? data.members : [];
+        adminMembersLoaded = true;
+      } catch (err) {
+        adminMembersError = err.message || "Gagal memuat daftar member.";
+      }
+      if (view === "members") renderMembers();
+    }
+    function escapeHtml(text) {
+      return String(text || "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+    }
+    function renderMembers() {
+      if (!isAdmin()) {
+        notify("Fitur Member khusus untuk Admin.");
+        view = "home";
+        return renderHome();
+      }
+      if (!adminMembersLoaded && !adminMembersError) {
+        screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Khusus Admin</div><h1>👑 Daftar Member</h1></div><p>Memuat akun…</p></div><section class="panel"><p class="muted">Mengambil daftar akun yang terdaftar…</p></section>`;
+        loadAdminMembers(true);
+        return;
+      }
+      const q = adminMembersFilter.trim().toLowerCase();
+      const filtered = q
+        ? adminMembersList.filter(m => (m.name || "").toLowerCase().includes(q) || (m.username || "").toLowerCase().includes(q))
+        : adminMembersList;
+      const totalAdmin = adminMembersList.filter(m => m.role === "admin").length;
+      const totalMember = adminMembersList.length - totalAdmin;
+      const rowsHtml = adminMembersError
+        ? `<p style="color:#ff8291">${escapeHtml(adminMembersError)}</p>`
+        : filtered.length === 0
+          ? `<p class="muted">Tidak ada akun yang cocok.</p>`
+          : filtered.map(m => {
+              const avatarHtml = m.photoUrl
+                ? `<img src="${escapeHtml(m.photoUrl)}?v=${Date.now()}" alt="${escapeHtml(m.name)}" onerror="this.parentElement.textContent='👤'">`
+                : "👤";
+              const roleText = m.isOwner ? "👑 OWNER · ADMIN" : m.role === "admin" ? "👑 ADMIN" : "👤 MEMBER";
+              const userLabel = m.username.includes("@") ? m.username : `@${m.username}`;
+              const actionHtml = m.isOwner
+                ? `<button type="button" disabled>Owner Utama</button>`
+                : m.role === "admin"
+                  ? `<button type="button" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="member">⬇ Jadikan Member</button>`
+                  : `<button type="button" class="clue-btn" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="admin">⬆ Angkat jadi Admin</button>`;
+              return `<article class="admin-member-row ${m.role === "admin" ? "is-admin" : ""}">
+                <div class="admin-member-avatar">${avatarHtml}</div>
+                <div class="admin-member-info">
+                  <strong>${escapeHtml(m.name)}</strong>
+                  <small>${escapeHtml(userLabel)}</small>
+                  <span class="admin-role-pill ${m.role === "admin" ? "admin" : ""}">${roleText}</span>
+                </div>
+                <div class="admin-member-actions">${actionHtml}</div>
+              </article>`;
+            }).join("");
+      screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Panel Khusus Admin</div><h1>👑 Daftar Member &amp; Admin</h1></div><p>${adminMembersList.length} akun · ${totalAdmin} Admin · ${totalMember} Member</p></div>
+        <section class="panel">
+          <p class="muted" style="margin-top:0">Hanya Admin yang dapat melihat halaman ini. Kamu bisa melihat profil, username/email setiap akun, lalu mengangkatnya menjadi <strong>Admin</strong> atau tetap sebagai <strong>Member</strong>.</p>
+          <div class="admin-toolbar">
+            <input id="admin-member-search" type="search" placeholder="Cari nama atau username/gmail…" value="${escapeHtml(adminMembersFilter)}">
+            <button type="button" data-action="refresh-members">↻ Muat Ulang</button>
+          </div>
+          <div class="admin-members-grid">${rowsHtml}</div>
+        </section>`;
+      const searchInput = document.getElementById("admin-member-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", event => {
+          adminMembersFilter = event.target.value;
+          const pos = event.target.selectionStart || adminMembersFilter.length;
+          renderMembers();
+          const reInput = document.getElementById("admin-member-search");
+          if (reInput) { reInput.focus(); reInput.setSelectionRange(pos, pos); }
+        });
+      }
+    }
     function render() {
       refreshLives();
       updateProfile();
@@ -1404,6 +1547,7 @@
       else if(view==="achievements")renderAchievements();
       else if(view==="ranking")renderRanking();
       else if(view==="shop")renderShop();
+      else if(view==="members")renderMembers();
     }
     document.addEventListener("click",event=>{
       const nav=event.target.closest("[data-view]");
@@ -1417,7 +1561,30 @@
         case "continue": {const next=nextLevel();if(next)openMission(next.id);else navigate("ranking");break;}
         case "mission": openMission(Number(id));break;
         case "complete": completeMission();break;
-        case "next-question": if(activeLevel&&quizCorrect&&quizQuestionIndex<activeLevel.questions.length-1){quizQuestionIndex++;quizCorrect=false;quizWrongAnswers=[];quizFeedback="Pilih jawaban terbaik.";render();}break;
+        case "next-question": if(activeLevel&&quizCorrect&&quizQuestionIndex<activeLevel.questions.length-1){quizQuestionIndex++;quizCorrect=false;quizClueShown=false;quizWrongAnswers=[];quizFeedback="Pilih jawaban terbaik.";render();}break;
+        case "show-quiz-clue": if(isAdmin()){quizClueShown=true;render();}break;
+        case "show-daily-clue": if(isAdmin()){dailyClueShown=true;render();}break;
+        case "refresh-members": if(isAdmin()){adminMembersLoaded=false;loadAdminMembers(true);}break;
+        case "set-member-role": {
+          if (!isAdmin()) break;
+          const nextRole = button.dataset.role;
+          button.disabled = true;
+          fetch("/api/admin/members/role", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userId: id, role: nextRole })
+          }).then(async res => {
+            const out = await res.json();
+            if (!res.ok) throw new Error(out.error || "Gagal mengubah tingkatan.");
+            notify(`${out.member.name} sekarang menjadi ${out.member.role === "admin" ? "Admin 👑" : "Member 👤"}.`);
+            await loadAdminMembers(true);
+          }).catch(err => {
+            notify(err.message || "Gagal mengubah tingkatan.");
+            button.disabled = false;
+          });
+          break;
+        }
         case "buy-lives": buyLives(5);break;
         case "buy-one-life": buyLives(1);break;
         case "buy-five-lives": buyLives(5);break;

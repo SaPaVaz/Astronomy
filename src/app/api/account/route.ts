@@ -35,6 +35,7 @@ export async function GET(request: Request) {
           username: user.username,
           name: user.name,
           photo: user.photo ?? null,
+          role: user.role,
         });
       });
       extraHeaders = { "Set-Cookie": upgradedCookie };
@@ -51,6 +52,8 @@ export async function GET(request: Request) {
         id: userId,
         name: user.name,
         username: user.username,
+        role: user.role,
+        isOwner: user.isOwner,
         photo: Boolean(user.photo),
       },
     },

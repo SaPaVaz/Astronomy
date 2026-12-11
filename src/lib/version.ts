@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "20 kode redeem diskon baru di Toko Nyawa + peningkatan Cosmic Quest.";
+export const APP_RELEASE_NOTE = "Sistem tingkatan Admin & Member, nyawa unlimited Admin, klue soal, dan panel Member.";

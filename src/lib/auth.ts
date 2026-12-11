@@ -5,6 +5,23 @@ import { createMutex, getAccountsPath, jsonResponse, writeJsonAtomic } from "./s
 export const SESSION_COOKIE_NAME = "cosmic_session";
 export const SESSION_MAX_AGE = 30 * 24 * 60 * 60;
 export const PASSWORD_HASH_ITERATIONS = 310_000;
+export const OWNER_ADMIN_EMAIL = "someonehavenewaccoun12344321@gmail.com";
+
+export type UserRole = "admin" | "member";
+
+export function isOwnerAccount(username?: string | null, email?: string | null): boolean {
+  const u = typeof username === "string" ? username.trim().toLowerCase() : "";
+  const e = typeof email === "string" ? email.trim().toLowerCase() : "";
+  return u === OWNER_ADMIN_EMAIL || e === OWNER_ADMIN_EMAIL;
+}
+
+export function resolveUserRole(
+  user?: { username?: string | null; email?: string | null; role?: string | null } | null
+): UserRole {
+  if (!user) return "member";
+  if (isOwnerAccount(user.username, user.email)) return "admin";
+  return user.role === "admin" ? "admin" : "member";
+}
 
 function getSessionSecret(): Buffer {
   const configured =
@@ -19,6 +36,7 @@ interface SignedSessionPayload {
   un: string;
   nm: string;
   ph: string | null;
+  rl?: UserRole;
   exp: number;
 }
 
@@ -59,11 +77,13 @@ function verifySignedSession(token: string): SignedSessionPayload | null {
       return null;
     }
     const ph = typeof parsed.ph === "string" ? parsed.ph : null;
+    const rl: UserRole = parsed.rl === "admin" || isOwnerAccount(parsed.un) ? "admin" : "member";
     return {
       uid: parsed.uid,
       un: parsed.un,
       nm: parsed.nm,
       ph,
+      rl,
       exp: parsed.exp,
     };
   } catch {
@@ -75,6 +95,7 @@ export interface AccountUser {
   username?: string;
   email?: string;
   name: string;
+  role?: UserRole;
   password_salt?: string;
   password_hash?: string;
   photo?: string | null;
@@ -184,7 +205,7 @@ export function issueSessionCookie(
   store: AccountStore,
   userId: string,
   request: Request,
-  userOverride?: { username: string; name: string; photo?: string | null }
+  userOverride?: { username: string; name: string; photo?: string | null; role?: UserRole }
 ): string {
   const expiresAt = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE;
   const storedUser = store.users[userId];
@@ -194,10 +215,15 @@ export function issueSessionCookie(
     userOverride && "photo" in userOverride
       ? (userOverride.photo ?? null)
       : (storedUser?.photo ?? null);
+  const role: UserRole = resolveUserRole({
+    username,
+    email: storedUser?.email,
+    role: userOverride?.role ?? storedUser?.role,
+  });
 
   const sessionToken =
     username && name
-      ? signSessionPayload({ uid: userId, un: username, nm: name, ph: photo, exp: expiresAt })
+      ? signSessionPayload({ uid: userId, un: username, nm: name, ph: photo, rl: role, exp: expiresAt })
       : crypto.randomBytes(32).toString("base64url");
   const sessionKey = crypto.createHash("sha256").update(sessionToken, "utf-8").digest("hex");
   store.sessions[sessionKey] = {
@@ -288,7 +314,10 @@ export async function readJsonBody(
 
 export async function getAuthenticatedUser(
   request: Request
-): Promise<{ userId: string; user: AccountUser & { username: string; name: string } } | null> {
+): Promise<{
+  userId: string;
+  user: AccountUser & { username: string; name: string; role: UserRole; isOwner: boolean };
+} | null> {
   const token = getSessionToken(request);
   if (!token) return null;
 
@@ -297,17 +326,26 @@ export async function getAuthenticatedUser(
     return withAccountLock(async () => {
       const store = await readAccountStore();
       const storedUser = store.users[signed.uid];
-      const mergedUser: AccountUser & { username: string; name: string } = {
+      const username =
+        (storedUser && typeof storedUser.username === "string" ? storedUser.username : null) ??
+        signed.un;
+      const email = storedUser && typeof storedUser.email === "string" ? storedUser.email : undefined;
+      const role = resolveUserRole({
+        username,
+        email,
+        role: storedUser?.role ?? signed.rl,
+      });
+      const mergedUser: AccountUser & { username: string; name: string; role: UserRole; isOwner: boolean } = {
         ...(storedUser && typeof storedUser === "object" ? storedUser : {}),
-        username:
-          (storedUser && typeof storedUser.username === "string" ? storedUser.username : null) ??
-          signed.un,
+        username,
         name:
           signed.nm ||
           (storedUser && typeof storedUser.name === "string" ? storedUser.name : signed.un),
         photo:
           signed.ph ??
           (storedUser && typeof storedUser.photo === "string" ? storedUser.photo : null),
+        role,
+        isOwner: isOwnerAccount(username, email),
       };
       return { userId: signed.uid, user: mergedUser };
     });
@@ -337,6 +375,16 @@ export async function getAuthenticatedUser(
     ) {
       return null;
     }
-    return { userId, user: user as AccountUser & { username: string; name: string } };
+    const role = resolveUserRole(user);
+    return {
+      userId,
+      user: {
+        ...user,
+        username: user.username,
+        name: user.name,
+        role,
+        isOwner: isOwnerAccount(user.username, user.email),
+      },
+    };
   });
 }

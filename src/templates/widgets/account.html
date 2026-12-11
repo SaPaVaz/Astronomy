@@ -36,6 +36,60 @@
   #account-info { min-width: 0; }
   #account-name { display: block; overflow-wrap: anywhere; font-size: 16px; font-weight: 700; }
   #account-username { display: block; overflow-wrap: anywhere; color: #aabbd2; font-size: 12px; margin-top: 5px; }
+  #account-role-badge {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    border: 1px solid #48648c; background: rgba(72, 100, 140, 0.22); color: #cde1ff;
+  }
+  #account-role-badge.is-admin {
+    border-color: #f3cf83; background: rgba(243, 207, 131, 0.16); color: #ffe3a3;
+  }
+  #account-members-open {
+    display: block; width: 100%; margin-top: 12px;
+    border-color: #f3cf83 !important; background: linear-gradient(135deg, rgba(243, 207, 131, 0.22), rgba(23, 36, 58, 0.95)) !important;
+    color: #ffe9b5 !important;
+  }
+  #admin-members-dialog {
+    width: min(560px, calc(100% - 28px)); max-width: none; padding: 24px;
+    border: 1px solid #526b8e; border-radius: 20px; background: #0c1527;
+    color: #eef4ff; font: 14px "Segoe UI",sans-serif; box-shadow: 0 20px 70px #000b;
+  }
+  #admin-members-dialog::backdrop { background: #020611bd; backdrop-filter: blur(5px); }
+  #admin-members-dialog h2 { margin: 0 0 6px; font-size: 21px; }
+  #admin-members-dialog .account-close {
+    float: right; width: 38px; min-height: 38px; padding: 0; font-size: 20px;
+    border: 1px solid #526b8e; border-radius: 11px; background: #17243a; color: #eef4ff; cursor: pointer;
+  }
+  #admin-members-status { margin: 8px 0 14px; color: #aabbd2; font-size: 12.5px; }
+  #admin-members-list { display: grid; gap: 10px; max-height: 55vh; overflow-y: auto; padding-right: 2px; }
+  .member-card {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    border: 1px solid #2e4363; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+  }
+  .member-card.is-admin { border-color: rgba(243, 207, 131, 0.45); background: rgba(243, 207, 131, 0.05); }
+  .member-avatar {
+    width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; object-fit: cover;
+    display: grid; place-items: center; background: #223859; font-size: 20px; overflow: hidden;
+  }
+  .member-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .member-meta { flex: 1 1 auto; min-width: 0; }
+  .member-meta strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
+  .member-meta small { display: block; color: #9cb2cf; font-size: 11.5px; overflow-wrap: anywhere; margin-top: 2px; }
+  .member-role-pill {
+    display: inline-block; margin-top: 5px; padding: 2px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; border: 1px solid #456085; color: #c7dcfa; background: rgba(69, 96, 133, 0.25);
+  }
+  .member-role-pill.admin { border-color: #f3cf83; color: #ffe3a3; background: rgba(243, 207, 131, 0.16); }
+  .member-action-btn {
+    flex: 0 0 auto; min-height: 36px; padding: 7px 12px; border: 1px solid #4c6c99;
+    border-radius: 10px; background: #182b4a; color: #eef4ff; font: 600 12px "Segoe UI",sans-serif; cursor: pointer;
+  }
+  .member-action-btn.promote { border-color: #f3cf83; background: rgba(243, 207, 131, 0.18); color: #ffe9b5; }
+  .member-action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  @media (max-width: 520px) {
+    .member-card { flex-wrap: wrap; }
+    .member-action-btn { width: 100%; }
+  }
   #account-display-name { width: 100%; margin: 6px 0 12px; padding: 10px; border: 1px solid #526b8e; border-radius: 9px; background: #101c31; color: #eef4ff; font: 14px "Segoe UI",sans-serif; }
   .account-name-label { display: block; color: #c4d2e6; font-size: 12px; }
   #account-status { min-height: 24px; margin: 12px 0; color: #aabbd2; font-size: 12px; overflow-wrap: anywhere; }
@@ -73,7 +127,7 @@
     <div class="account-row">
       <span id="account-photo-placeholder" aria-hidden="true">👤</span>
       <img id="account-photo" alt="Foto profil" hidden>
-      <div id="account-info"><span id="account-name"></span><span id="account-username"></span></div>
+      <div id="account-info"><span id="account-name"></span><span id="account-username"></span><span id="account-role-badge" hidden></span></div>
     </div>
     <label class="account-name-label" for="account-display-name">Nama tampilan</label>
     <input id="account-display-name" type="text" maxlength="32" autocomplete="nickname" placeholder="Tulis nama akunmu">
@@ -81,7 +135,14 @@
     <label class="account-upload" for="account-photo-file">Pilih foto profil</label>
     <input id="account-photo-file" type="file" accept="image/png,image/jpeg,image/webp">
     <button id="account-signout" type="button">Keluar</button>
+    <button id="account-members-open" type="button" hidden>👑 Kelola Member &amp; Admin</button>
   </section>
+</dialog>
+<dialog id="admin-members-dialog" aria-labelledby="admin-members-title">
+  <button class="account-close" id="admin-members-close" type="button" aria-label="Tutup">×</button>
+  <h2 id="admin-members-title">👑 Daftar Member &amp; Admin</h2>
+  <p id="admin-members-status" role="status">Memuat daftar akun…</p>
+  <div id="admin-members-list"></div>
 </dialog>
 <script>
 (() => {
@@ -146,13 +207,28 @@
   };
   const setUser = user => {
     currentUserId = user ? user.id : null;
+    window.__astronomyCurrentUser = user || null;
     signedOut.hidden = Boolean(user);
     signedIn.hidden = !user;
-    document.getElementById("account-open-name").textContent = user ? user.name : "Create Account";
+    const isAdmin = Boolean(user && user.role === "admin");
+    const isOwner = Boolean(user && user.isOwner);
+    document.getElementById("account-open-name").textContent = user
+      ? (isAdmin ? `👑 ${user.name}` : user.name)
+      : "Create Account";
     document.getElementById("account-name").textContent = user ? user.name : "";
     document.getElementById("account-username").textContent = user
       ? user.username.includes("@") ? user.username : `@${user.username}`
       : "";
+    const roleBadge = document.getElementById("account-role-badge");
+    const membersOpenBtn = document.getElementById("account-members-open");
+    if (roleBadge) {
+      roleBadge.hidden = !user;
+      roleBadge.classList.toggle("is-admin", isAdmin);
+      roleBadge.textContent = isOwner ? "👑 OWNER · ADMIN" : isAdmin ? "👑 ADMIN" : "👤 MEMBER";
+    }
+    if (membersOpenBtn) {
+      membersOpenBtn.hidden = !isAdmin;
+    }
     document.getElementById("account-display-name").value = user ? user.name : "";
     let cachedPhoto = null;
     if (user && user.id) {
@@ -165,8 +241,107 @@
     } else {
       showPhotoSource(null);
     }
-    if (user) setStatus("Akun lokal tersambung. Nama tampilan dan foto profil bisa diatur di sini.");
+    if (user) {
+      setStatus(
+        isAdmin
+          ? "Status: Admin aktif (nyawa unlimited, klue di setiap soal, dan akses kelola Member)."
+          : "Status: Member. Nama tampilan dan foto profil bisa diatur di sini."
+      );
+    }
   };
+  const membersDialog = document.getElementById("admin-members-dialog");
+  const membersStatus = document.getElementById("admin-members-status");
+  const membersList = document.getElementById("admin-members-list");
+  const renderMembersDialog = async () => {
+    if (!membersList || !membersStatus) return;
+    membersStatus.textContent = "Memuat daftar member…";
+    membersList.replaceChildren();
+    try {
+      const response = await fetch("/api/admin/members", { cache: "no-store", credentials: "same-origin" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Gagal memuat daftar member.");
+      const members = Array.isArray(data.members) ? data.members : [];
+      const adminCount = members.filter(m => m.role === "admin").length;
+      const memberCount = members.length - adminCount;
+      membersStatus.textContent = `Total ${members.length} akun · ${adminCount} Admin · ${memberCount} Member.`;
+      if (!members.length) {
+        membersList.textContent = "Belum ada akun yang terdaftar.";
+        return;
+      }
+      for (const m of members) {
+        const card = document.createElement("div");
+        card.className = "member-card" + (m.role === "admin" ? " is-admin" : "");
+        const avatar = document.createElement("div");
+        avatar.className = "member-avatar";
+        if (m.photoUrl) {
+          const img = document.createElement("img");
+          img.src = `${m.photoUrl}?v=${Date.now()}`;
+          img.alt = m.name;
+          img.onerror = () => { avatar.textContent = "👤"; };
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = "👤";
+        }
+        const meta = document.createElement("div");
+        meta.className = "member-meta";
+        const nameEl = document.createElement("strong");
+        nameEl.textContent = m.name;
+        const userEl = document.createElement("small");
+        userEl.textContent = m.username.includes("@") ? m.username : `@${m.username}`;
+        const pill = document.createElement("span");
+        pill.className = "member-role-pill" + (m.role === "admin" ? " admin" : "");
+        pill.textContent = m.isOwner ? "👑 OWNER · ADMIN" : m.role === "admin" ? "👑 ADMIN" : "👤 MEMBER";
+        meta.append(nameEl, userEl, pill);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "member-action-btn" + (m.role === "member" ? " promote" : "");
+        if (m.isOwner) {
+          btn.textContent = "Owner Utama";
+          btn.disabled = true;
+        } else {
+          const nextRole = m.role === "admin" ? "member" : "admin";
+          btn.textContent = nextRole === "admin" ? "⬆ Angkat Admin" : "⬇ Jadikan Member";
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            try {
+              const res = await fetch("/api/admin/members/role", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ userId: m.id, role: nextRole }),
+              });
+              const out = await res.json();
+              if (!res.ok) throw new Error(out.error || "Gagal mengubah tingkatan.");
+              await renderMembersDialog();
+              window.dispatchEvent(new Event("cosmic-account-changed"));
+            } catch (err) {
+              membersStatus.textContent = err.message;
+              btn.disabled = false;
+            }
+          });
+        }
+        card.append(avatar, meta, btn);
+        membersList.appendChild(card);
+      }
+    } catch (err) {
+      membersStatus.textContent = err.message || "Gagal memuat member.";
+    }
+  };
+  window.__astronomyOpenMembersDialog = () => {
+    if (!membersDialog) return;
+    if (dialog.open) dialog.close();
+    if (!membersDialog.open) membersDialog.showModal();
+    renderMembersDialog();
+  };
+  const membersOpenBtnEl = document.getElementById("account-members-open");
+  if (membersOpenBtnEl) {
+    membersOpenBtnEl.addEventListener("click", () => window.__astronomyOpenMembersDialog());
+  }
+  const membersCloseEl = document.getElementById("admin-members-close");
+  if (membersCloseEl && membersDialog) {
+    membersCloseEl.addEventListener("click", () => membersDialog.close());
+    membersDialog.addEventListener("click", e => { if (e.target === membersDialog) membersDialog.close(); });
+  }
   const loadAccount = async () => {
     const seq = ++loadAccountSeq;
     if (window.__astronomyFreshResetPromise) {

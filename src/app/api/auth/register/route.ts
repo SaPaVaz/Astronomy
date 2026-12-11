@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import {
   hashPassword,
+  isOwnerAccount,
   isSameOrigin,
   issueSessionCookie,
   normalizeUsername,
@@ -44,6 +45,7 @@ export async function POST(request: Request) {
   const user = {
     username,
     name,
+    role: isOwnerAccount(username) ? ("admin" as const) : ("member" as const),
     password_salt: salt.toString("hex"),
     password_hash: hashPassword(password, salt).toString("hex"),
     photo: null,
