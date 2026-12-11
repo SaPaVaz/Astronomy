@@ -7,6 +7,7 @@ export type PageName =
   | "welcome"
   | "solar"
   | "learn"
+  | "formulas"
   | "lessons"
   | "game"
   | "galaxy-strike"

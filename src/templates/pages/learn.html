@@ -190,6 +190,36 @@
       overflow-wrap: break-word;
     }
 
+    .detail-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: auto;
+      padding: 8px 13px;
+      border: 1px solid #3c5c8c;
+      border-radius: 9px;
+      background: #142645;
+      color: #cfe4ff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .detail-link:hover {
+      background: #1d3661;
+      border-color: #77b5ff;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .detail-actions .detail-link { margin-top: 0; }
+
     details.detail-box {
       margin-top: 12px;
       border: 1px solid #2a3f62;
@@ -381,112 +411,34 @@
       <div class="grid">
         <article class="fact">
           <h3>Hukum I · Orbit elips</h3>
-          <p>Orbit planet berbentuk elips dengan Matahari di salah satu fokus (lingkaran = kasus khusus <code>e = 0</code>).</p>
+          <p>Orbit planet berbentuk elips dengan Matahari berada di salah satu fokus (lingkaran = kasus khusus <code>e = 0</code>).</p>
           <code class="formula">b² = a²(1 − e²)  ·  c = ae</code>
-          <ul class="formula-notes">
-            <li><code>a</code><span>Setengah sumbu panjang (jarak rata-rata ke Matahari).</span></li>
-            <li><code>b</code><span>Setengah sumbu pendek (separuh lebar tersempit elips).</span></li>
-            <li><code>e</code><span>Eksentrisitas (<code>0 ≤ e &lt; 1</code>): <code>0</code> = lingkaran, mendekati <code>1</code> = makin lonjong.</span></li>
-            <li><code>c = ae</code><span>Jarak dari pusat elips ke titik fokus (posisi Matahari).</span></li>
-          </ul>
+          <a class="detail-link" href="/learn/formulas?from=kepler#kepler-1">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="fact">
           <h3>Hukum II · Luas yang sama</h3>
-          <p>Garis planet–Matahari menyapu luas yang sama dalam waktu sama → cepat di <em>perihelion</em>, lambat di <em>aphelion</em>.</p>
+          <p>Garis planet–Matahari menyapu luas yang sama dalam waktu sama, sehingga planet lebih cepat saat dekat Matahari dan melambat saat jauh.</p>
           <code class="formula">dA/dt = L / (2m)</code>
-          <ul class="formula-notes">
-            <li><code>dA/dt</code><span>Laju penyapuan luas tiap waktu (<code>d</code> = perubahan sangat kecil / turunan).</span></li>
-            <li><code>A, t</code><span>Luas juring yang disapu (m²) dan waktu tempuh (s).</span></li>
-            <li><code>L, m</code><span>Momentum sudut orbit (tetap karena gaya gravitasi sentral) &amp; massa planet.</span></li>
-          </ul>
+          <a class="detail-link" href="/learn/formulas?from=kepler#kepler-2">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="fact">
           <h3>Hukum III · Periode orbit</h3>
-          <p>Kuadrat periode orbit berbanding lurus dengan pangkat tiga jarak rata-ratanya.</p>
-          <code class="formula">T² ∝ a³   →   T² = 4π²a³ / [G(M + m)]</code>
-          <ul class="formula-notes">
-            <li><code>∝</code><span><strong>Sebanding dengan</strong> (proporsional): artinya <code>T² = k · a³</code> dengan rasio <code>k</code> tetap untuk pusat sama.</span></li>
-            <li><code>T, a</code><span>Periode 1 orbit (tahun/detik) &amp; sumbu semi-mayor (AU/meter).</span></li>
-            <li><code>k</code><span>Konstanta Newton <code>4π²/[G(M+m)]</code> yang mengubah <code>∝</code> menjadi <code>=</code> (<code>M</code> pusat, <code>m</code> pengorbit).</span></li>
-            <li><code>T² ≈ a³</code><span>Pendekatan Tata Surya saat <code>T</code> dalam tahun &amp; <code>a</code> dalam AU (<code>≈</code> = kira-kira).</span></li>
-          </ul>
+          <p>Kuadrat periode orbit sebanding (<code>∝</code>) dengan pangkat tiga jarak rata-rata orbitnya.</p>
+          <code class="formula">T² ∝ a³  →  T² = 4π²a³ / [G(M + m)]</code>
+          <a class="detail-link" href="/learn/formulas?from=kepler#kepler-3">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="fact">
           <h3>Hukum Gravitasi Newton</h3>
-          <p>Setiap dua benda bermassa saling tarik-menarik. Gaya makin besar jika massa besar, dan turun drastis jika jarak makin jauh.</p>
+          <p>Setiap dua benda bermassa saling tarik-menarik; gaya bertambah dengan massa dan turun cepat dengan kuadrat jarak.</p>
           <code class="formula">F = G m₁m₂ / r²</code>
-          <ul class="formula-notes">
-            <li><code>F</code><span>Gaya tarik gravitasi antara kedua benda (Newton, N).</span></li>
-            <li><code>G</code><span>Konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</span></li>
-            <li><code>m₁, m₂</code><span>Massa benda pertama &amp; kedua (kg), saling dikalikan.</span></li>
-            <li><code>r²</code><span>Kuadrat jarak antar pusat massa (m). Jarak 2× jauh → gaya tinggal <code>1/4</code>; 3× jauh → tinggal <code>1/9</code>.</span></li>
-          </ul>
+          <a class="detail-link" href="/learn/formulas?from=kepler#newton">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
       </div>
 
-      <details class="detail-box">
-        <summary>Detail lengkap: Cara kerja rumus Gravitasi Newton &amp; turunannya</summary>
-        <div class="detail-body">
-          <p>Satu rumus gravitasi Newton menyatukan jatuhnya benda di Bumi dan gerak orbit planet di angkasa:</p>
-          <div class="mini-grid">
-            <div class="mini-card">
-              <strong>Pengaruh massa (<code>m₁m₂</code>)</strong>
-              <p>Jika salah satu massa 2× lebih besar, gaya <code>F</code> menjadi 2× lebih kuat. Gaya tarik Bumi ke Matahari sama besar dengan Matahari ke Bumi, namun percepatan Bumi jauh lebih besar karena massanya kecil.</p>
-            </div>
-            <div class="mini-card">
-              <strong>Hukum kuadrat terbalik (<code>1/r²</code>)</strong>
-              <p>Pengaruh gravitasi menyebar ke luas bola (<code>4πr²</code>), sehingga kekuatannya melemah sebanding dengan <code>1/r²</code> saat jarak bertambah.</p>
-            </div>
-            <div class="mini-card">
-              <strong>Gravitasi permukaan (<code>g = GM / r²</code>)</strong>
-              <p>Percepatan jatuh bebas tidak bergantung massa benda jatuh <code>m</code>. Untuk Bumi, nilainya menghasilkan <code>g ≈ 9,8 m/s²</code>.</p>
-            </div>
-            <div class="mini-card">
-              <strong>Bentuk vektor (<code>a⃗ = −G(M+m)r⃗/|r⃗|³</code>)</strong>
-              <p>Panah (<code>⃗</code>) menandakan vektor; tanda <code>−</code> artinya selalu menarik ke pusat; <code>r⃗/|r⃗|</code> adalah arah satuan dikali <code>1/|r⃗|²</code> sehingga penyebutnya <code>|r⃗|³</code>.</p>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="detail-box" open>
-        <summary>Mengapa orbit planet berbentuk elips (bukan lingkaran sempurna)?</summary>
-        <div class="detail-body">
-          <p>Lingkaran sempurna (<code>e = 0</code>) justru sangat langka di alam, sedangkan <strong>elips</strong> adalah bentuk alami orbit yang terikat gravitasi:</p>
-          <div class="mini-grid">
-            <div class="mini-card">
-              <strong>1. Sifat hukum gravitasi <code>1/r²</code></strong>
-              <p>Gaya kuadrat terbalik selalu membentuk <em>irisan kerucut</em>: elips (<code>0 ≤ e &lt; 1</code>, energi terikat <code>E &lt; 0</code>), parabola (<code>e = 1</code>), atau hiperbola (<code>e &gt; 1</code>, lepas).</p>
-            </div>
-            <div class="mini-card">
-              <strong>2. Syarat lingkaran terlalu sempit</strong>
-              <p>Lingkaran butuh kelajuan pas <code>v = √(GM/r)</code> di sudut 90°. Sedikit lebih lambat/cepat (di bawah <code>v_lepas = √(2GM/r)</code>) membuat planet berayun dekat–jauh membentuk elips.</p>
-            </div>
-            <div class="mini-card">
-              <strong>3. Sisa proses pembentukan</strong>
-              <p>Planet lahir dari miliaran tabrakan planetesimal yang tidak seragam sempurna, sehingga sejak awal sudah memiliki kelonjongan (<code>e &gt; 0</code>).</p>
-            </div>
-            <div class="mini-card">
-              <strong>4. Perturbasi antarplanet</strong>
-              <p>Tarikan planet lain (terutama Jupiter) terus menggoyang orbit. Contoh <code>e</code>: Venus <code>0,007</code>, Bumi <code>0,017</code>, Mars <code>0,093</code>, Merkurius <code>0,206</code>, Halley <code>0,967</code>.</p>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <details class="detail-box">
-        <summary>Kamus cepat simbol matematika (∝, ≈, ≤, d/dt, →, |...|)</summary>
-        <div class="detail-body">
-          <ul class="formula-notes">
-            <li><code>∝</code><span>Sebanding / berbanding lurus (rasio sisi kiri &amp; kanan tetap: <code>y = k · x</code>).</span></li>
-            <li><code>= / ≈</code><span>Sama dengan persis (<code>=</code>) dan kira-kira / pendekatan (<code>≈</code>).</span></li>
-            <li><code>≤ / &lt;</code><span>Lebih kecil atau sama dengan (<code>≤</code>) dan lebih kecil dari (<code>&lt;</code>).</span></li>
-            <li><code>², ³, √</code><span>Kuadrat (pangkat 2), kubik (pangkat 3), dan akar kuadrat.</span></li>
-            <li><code>dA/dt</code><span>Laju perubahan sangat kecil besaran <code>A</code> tiap waktu <code>t</code> (turunan).</span></li>
-            <li><code>r⃗, |r⃗|</code><span>Vektor (punya besar &amp; arah) dan panjang/nilai mutlak vektornya.</span></li>
-          </ul>
-        </div>
-      </details>
+      <div class="detail-actions">
+        <a class="detail-link" href="/learn/formulas?from=kepler#elips">Kenapa orbit planet elips? Pencet aku untuk penjelasan lebih detail →</a>
+        <a class="detail-link" href="/learn/formulas?from=kepler#simbol">Kamus simbol (∝, ≈, d/dt, r⃗) →</a>
+      </div>
 
       <div class="callout"><strong>Contoh Hukum III:</strong> Sumbu semi-mayor Mars <code>a ≈ 1,52 AU</code> → <code>T ≈ √(1,52³) ≈ 1,87 tahun</code> (dekat dengan nilai aslinya 1,88 tahun).</div>
     </section>
@@ -513,17 +465,10 @@
       </div>
       <h3>Jari-jari Schwarzschild (ukuran horizon)</h3>
       <code class="formula">Rₛ = 2GM / c²</code>
-      <ul class="formula-notes">
-        <li><code>Rₛ</code><span>Radius horizon peristiwa (meter); Matahari → ~3 km, Bumi → ~9 mm.</span></li>
-        <li><code>G, M</code><span>Konstanta gravitasi &amp; massa black hole (<code>Rₛ ∝ M</code>).</span></li>
-        <li><code>c²</code><span>Kuadrat kecepatan cahaya (<code>c ≈ 2,998 × 10⁸ m/s</code>); diturunkan dari syarat <code>v_lepas = c</code>.</span></li>
-      </ul>
-      <details class="detail-box">
-        <summary>Fakta penting: Dilatasi waktu, spaghetifikasi, &amp; mitos penyedot</summary>
-        <div class="detail-body">
-          <p>Di dekat horizon, waktu melambat bagi pengamat jauh (<em>dilatasi waktu gravitasi</em>) dan beda tarikan gravitasi antar ujung benda sangat ekstrem (<em>spaghetifikasi</em>). Namun dari jauh, black hole bukan “penyedot kosmis”: jika Matahari diganti black hole bermassa sama, orbit Bumi tidak berubah—hanya menjadi gelap dan membeku.</p>
-        </div>
-      </details>
+      <div class="detail-actions">
+        <a class="detail-link" href="/learn/formulas?from=blackhole#blackhole">Pencet aku untuk penjelasan lebih detail →</a>
+      </div>
+      <div class="callout"><strong>Fakta penting:</strong> Black hole bukan “penyedot kosmis” dari jauh. Jika Matahari diganti black hole bermassa sama, orbit Bumi tidak berubah—hanya menjadi gelap dan membeku.</div>
       <p><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca penjelasan black hole dari NASA ↗</a></p>
     </section>
 
@@ -588,10 +533,9 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         </article>
       </div>
       <code class="formula">d = 1 / p</code>
-      <ul class="formula-notes">
-        <li><code>d (parsec)</code><span>Jarak bintang (<code>1 parsec ≈ 3,26 tahun cahaya</code>).</span></li>
-        <li><code>p (arcsec)</code><span>Sudut paralaks bintang dalam detik busur. Contoh: <code>p = 0,010″</code> → <code>d = 100 parsec ≈ 326 ly</code>.</span></li>
-      </ul>
+      <div class="detail-actions">
+        <a class="detail-link" href="/learn/formulas?from=arsip#paralaks">Pencet aku untuk penjelasan lebih detail →</a>
+      </div>
     </section>
 
     <section class="topic" id="zodiak">
