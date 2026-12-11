@@ -716,7 +716,6 @@
       profile.innerHTML = `<span><strong>${rankName()}</strong> · Level ${playerLevel()}</span><span>${state.xp} XP</span><span>${state.coins} koin</span><span>${state.stars} bintang</span><span class="life-count" aria-label="${state.lives} dari 5 nyawa">❤️ ${state.lives}/5 nyawa</span><span>Streak ${currentStreak()} hari</span>`;
     }
     function navigate(next) {
-      stopLearnSpeech();
       view = next;
       cancelAnimationFrame(animationFrame);
       render();
