@@ -692,6 +692,37 @@
     function currentStreak() {
       return state.lastDailyDate === dateKey() || state.lastDailyDate === dateKey(-1) ? state.dailyStreak : 0;
     }
+    const STREAK_BONUS_WINDOWS = [
+      { start: 3, end: 10, bonus: 45 },
+      { start: 30, end: 40, bonus: 45 },
+      { start: 100, end: 200, bonus: 45 },
+    ];
+    function getStreakBonusInfo(streak) {
+      const active = STREAK_BONUS_WINDOWS.find(w => streak >= w.start && streak <= w.end);
+      if (active) {
+        return { active: true, bonus: active.bonus, window: active, remainingDays: active.end - streak };
+      }
+      const nextWindow = STREAK_BONUS_WINDOWS.find(w => streak < w.start);
+      if (nextWindow) {
+        return { active: false, bonus: 0, nextWindow, daysUntil: nextWindow.start - streak };
+      }
+      return { active: false, bonus: 0, finished: true };
+    }
+    function nextDailyStreakPreview() {
+      if (state.dailyDone) return currentStreak();
+      return state.lastDailyDate === dateKey(-1) ? state.dailyStreak + 1 : 1;
+    }
+    function streakBonusSummaryText() {
+      const streak = currentStreak();
+      const info = getStreakBonusInfo(streak);
+      if (info.active) {
+        return `🔥 Bonus streak aktif (hari ${info.window.start}–${info.window.end}): +${info.bonus} koin/hari${info.remainingDays > 0 ? ` · sisa ${info.remainingDays} hari di periode ini.` : " · hari terakhir periode ini!"}`;
+      }
+      if (info.nextWindow) {
+        return `Target bonus berikutnya: streak ${info.nextWindow.start}–${info.nextWindow.end} hari (+${info.nextWindow.bonus} koin/hari · butuh ${info.daysUntil} hari lagi).`;
+      }
+      return "Semua periode bonus koin streak (3–10, 30–40, 100–200 hari) sudah tuntas.";
+    }
     function rankName() {
       let rank = RANKS[0][1];
       for (const [required, title] of RANKS) if (playerLevel() >= required) rank = title;
@@ -799,13 +830,19 @@
         if (dailyCorrect) return;
         const question = DAILY[dailyIndex()];
         if (index === question[2]) {
+          let streakBonus = 0;
           if (!state.dailyDone) {
             state.dailyStreak = state.lastDailyDate === dateKey(-1) ? state.dailyStreak + 1 : 1;
             state.lastDailyDate = dateKey();
             state.dailyDone = true; state.dailyDate = new Date().toISOString().slice(0,10);
-            state.xp += 45; state.coins += 15; checkAchievements(); save();
+            const bonusInfo = getStreakBonusInfo(state.dailyStreak);
+            streakBonus = bonusInfo.active ? bonusInfo.bonus : 0;
+            state.xp += 45;
+            state.coins += 15 + streakBonus;
+            checkAchievements(); save();
           }
-          dailyCorrect = true; dailyFeedback = "Benar! " + question[3] + ` Streak ${currentStreak()} hari. Hadiah +45 XP dan +15 koin.`;
+          const bonusText = streakBonus > 0 ? ` + bonus streak +${streakBonus} koin` : "";
+          dailyCorrect = true; dailyFeedback = "Benar! " + question[3] + ` Streak ${currentStreak()} hari. Hadiah +45 XP dan +15 koin${bonusText}.`;
         } else {
           if (!dailyWrongAnswers.includes(index)) {
             dailyWrongAnswers.push(index);
@@ -826,7 +863,7 @@
         ${lifeMeter()}${lifeRecovery()}
         <div class="grid stats"><article class="card stat"><span>LEVEL PEMAIN</span><strong>${playerLevel()}</strong><span>${rankName()}</span></article><article class="card stat"><span>MISI SELESAI</span><strong>${completed}/${MAX_LEVELS}</strong><span>Level berikutnya terbuka berurutan</span></article><article class="card stat"><span>BENDA DITEMUKAN</span><strong>${state.discoveries.length}/${OBJECTS.length}</strong><span>Koleksi observatorium</span></article><article class="card stat"><span>STREAK HARIAN</span><strong>${currentStreak()} hari</strong><span>${state.achievements.length}/${ACHIEVEMENTS.length} pencapaian</span></article></div>
         <div class="grid two-col"><section class="panel"><div class="eyebrow">Peringkat astronot</div><h2 style="margin-top:7px">${rankName()}</h2><p>${progress} / 300 XP menuju level pemain berikutnya</p><div class="progress"><i style="width:${progress/3}%"></i></div><div class="world-bars">${WORLDS.map((world,index)=>{const levels=LEVELS.filter(level=>level.worldIndex===index);const done=levels.filter(level=>state.completed.includes(level.id)).length;return `<div><div class="world-bar-head"><span>${world.name}</span><span>${done}/${levels.length}</span></div><div class="progress"><i style="width:${done/levels.length*100}%;background:${world.color}"></i></div></div>`}).join("")}</div></section>
-        <section class="panel"><div class="eyebrow">Tantangan harian</div><h2 style="margin-top:7px">${DAILY[dailyIndex()][0]}</h2><p>Jawab satu soal astronomi setiap hari. Hadiah: 45 XP dan 15 koin. Streak saat ini: ${currentStreak()} hari.</p><button class="success" data-action="daily">${state.dailyDone ? "Sudah diselesaikan hari ini" : "Mulai tantangan"}</button><p class="muted" style="font-size:11px">Jaga streak dengan menyelesaikan tantangan setiap hari.</p></section></div>`;
+        <section class="panel"><div class="eyebrow">Tantangan harian</div><h2 style="margin-top:7px">${DAILY[dailyIndex()][0]}</h2><p>Jawab satu soal astronomi setiap hari. Hadiah dasar: 45 XP dan 15 koin. Streak saat ini: <strong>${currentStreak()} hari</strong>.</p><p class="gold" style="font-size:12px;margin-top:6px">${streakBonusSummaryText()}</p><button class="success" data-action="daily">${state.dailyDone ? "Sudah diselesaikan hari ini" : "Mulai tantangan"}</button><p class="muted" style="font-size:11px;margin-top:8px">Jadwal bonus koin streak (+45 koin/hari): hari ke-3–10, hari ke-30–40, dan hari ke-100–200.</p></section></div>`;
     }
     function renderMissions() {
       const pathXs = [50,70,50,30,50];
@@ -855,7 +892,12 @@
     }
     function renderDaily() {
       const question=DAILY[dailyIndex()];
-      screen.innerHTML=`<section class="panel quiz-box"><div class="eyebrow">Daily Mission · streak ${currentStreak()} hari · hadiah 45 XP dan 15 koin</div><h1>Tantangan harian</h1>${lifeMeter()}${lifeRecovery()}<div class="question">${question[0]}</div><div class="answers">${question[1].map((choice,index)=>`<button class="answer ${dailyWrongAnswers.includes(index)?"wrong":dailyCorrect&&index===question[2]?"correct":""}" data-answer="${index}" ${dailyCorrect||state.lives===0||dailyWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${dailyCorrect?"var(--green)":dailyWrongAnswers.length?"#ff8291":"var(--muted)"}">${dailyFeedback}</p><button data-view="home">Kembali ke dashboard</button></section>`;
+      const previewStreak = nextDailyStreakPreview();
+      const previewBonus = getStreakBonusInfo(previewStreak);
+      const rewardLabel = previewBonus.active
+        ? `hadiah 45 XP, 15 koin + bonus streak ${previewBonus.bonus} koin`
+        : "hadiah 45 XP dan 15 koin";
+      screen.innerHTML=`<section class="panel quiz-box"><div class="eyebrow">Daily Mission · streak ${currentStreak()} hari · ${rewardLabel}</div><h1>Tantangan harian</h1><p class="gold" style="font-size:12px;margin:0 0 10px">${streakBonusSummaryText()}</p>${lifeMeter()}${lifeRecovery()}<div class="question">${question[0]}</div><div class="answers">${question[1].map((choice,index)=>`<button class="answer ${dailyWrongAnswers.includes(index)?"wrong":dailyCorrect&&index===question[2]?"correct":""}" data-answer="${index}" ${dailyCorrect||state.lives===0||dailyWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${dailyCorrect?"var(--green)":dailyWrongAnswers.length?"#ff8291":"var(--muted)"}">${dailyFeedback}</p><button data-view="home">Kembali ke dashboard</button></section>`;
     }
     let mapCanvas=null, mapCtx=null, orbitCanvas=null, orbitCtx=null, orbitLast=0;
     function setupCanvas(canvas) {

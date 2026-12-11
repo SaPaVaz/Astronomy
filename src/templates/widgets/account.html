@@ -167,7 +167,7 @@
     if (user) setStatus("Akun lokal tersambung. Nama tampilan dan foto profil bisa diatur di sini.");
   };
   const loadAccount = async () => {
-    const response = await fetch("/api/account", {cache:"no-store"});
+    const response = await fetch("/api/account", {cache:"no-store", credentials:"same-origin"});
     if (!response.ok) throw new Error("Status akun tidak dapat dimuat.");
     const result = await response.json();
     setUser(result.authenticated ? result.user : null);

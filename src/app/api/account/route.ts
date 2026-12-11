@@ -1,4 +1,10 @@
-import { getAuthenticatedUser } from "@/lib/auth";
+import {
+  getAuthenticatedUser,
+  getSessionToken,
+  issueSessionCookie,
+  readAccountStore,
+  withAccountLock,
+} from "@/lib/auth";
 import { jsonResponse } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -19,13 +25,35 @@ export async function GET(request: Request) {
   }
 
   const { userId, user } = authenticated;
-  return jsonResponse(200, {
-    authenticated: true,
-    user: {
-      id: userId,
-      name: user.name,
-      username: user.username,
-      photo: Boolean(user.photo),
+  const rawToken = getSessionToken(request);
+  let extraHeaders: Record<string, string> | undefined;
+  if (rawToken && !rawToken.startsWith("v1.")) {
+    try {
+      const upgradedCookie = await withAccountLock(async () => {
+        const store = await readAccountStore();
+        return issueSessionCookie(store, userId, request, {
+          username: user.username,
+          name: user.name,
+          photo: user.photo ?? null,
+        });
+      });
+      extraHeaders = { "Set-Cookie": upgradedCookie };
+    } catch {
+      // Ignore upgrade error and still return authenticated user
+    }
+  }
+
+  return jsonResponse(
+    200,
+    {
+      authenticated: true,
+      user: {
+        id: userId,
+        name: user.name,
+        username: user.username,
+        photo: Boolean(user.photo),
+      },
     },
-  });
+    extraHeaders
+  );
 }
