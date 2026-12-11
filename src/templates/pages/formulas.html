@@ -3,13 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Detail Rumus Astronomi · Panduan Astronomi</title>
+  <title>Detail Rumus · Panduan Astronomi</title>
   <style>
     :root {
       color-scheme: dark;
-      font-family: "Segoe UI", sans-serif;
-      background: #070b16;
-      color: #e8eefb;
+      --bg: #080c17;
+      --surface: rgba(255, 255, 255, 0.032);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(138, 190, 255, 0.28);
+      --text: #eef3fc;
+      --muted: #b4c2d8;
+      --subtle: #7f92b0;
+      --accent: #7ec0ff;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       scroll-behavior: smooth;
     }
 
@@ -18,484 +26,564 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(ellipse at 50% 0, #162645 0, #091022 44%, #070b16 80%);
+      background:
+        radial-gradient(ellipse 75% 40% at 50% 0, rgba(46, 86, 158, 0.22), transparent 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: #9fcaff; }
-    a:hover { color: #eef4ff; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #c8e5ff; }
 
     .app {
-      width: min(1000px, 100%);
+      width: min(760px, 100%);
       margin: 0 auto;
-      padding: 20px 24px 88px;
+      padding: 24px 24px 96px;
     }
 
+    /* Clean top bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 22px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #1f2e48;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .back-pill {
+    .back-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1px solid #486ea4;
-      border-radius: 999px;
-      background: #152745;
-      color: #eef4ff;
-      font-size: 13.5px;
+      gap: 6px;
+      color: var(--text);
+      font-size: 14.5px;
       font-weight: 600;
-      text-decoration: none;
-      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+      transition: color .15s ease, transform .15s ease;
     }
-    .back-pill:hover {
-      background: #1e375f;
-      border-color: #7ab5ff;
-      transform: translateX(-2px);
+    .back-link:hover { color: var(--accent); transform: translateX(-2px); }
+
+    .mode-toggle {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: 500 13px "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .mode-toggle:hover { border-color: var(--line-strong); color: var(--text); }
+
+    /* Calm horizontal tab strip */
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand {
-      color: #cfe2ff;
-      font-weight: 800;
-      letter-spacing: .1em;
-      font-size: 14px;
-      text-decoration: none;
+    .topic-tabs a {
+      color: var(--subtle);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .topic-tabs a:hover { color: var(--text); }
+    .topic-tabs a.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
     }
 
-    .hero {
-      padding: clamp(20px, 4vw, 34px);
-      border: 1px solid #2b3f61;
-      border-radius: 16px;
-      background: linear-gradient(125deg, #162746ee, #0f192cee);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+    /* Topic block (airy, borderless, separated by hairline) */
+    section.detail-topic {
+      padding: 36px 0 32px;
+      border-bottom: 1px solid var(--line);
     }
+    section.detail-topic[hidden] { display: none !important; }
+    section.detail-topic:last-of-type { border-bottom: 0; }
 
     .eyebrow {
-      color: #89baff;
+      color: var(--accent);
       font-size: 12px;
       font-weight: 600;
       letter-spacing: .12em;
       text-transform: uppercase;
     }
 
-    h1 { margin: 8px 0 8px; font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; }
-    h2 { margin: 4px 0 10px; font-size: clamp(19px, 2.6vw, 24px); line-height: 1.25; }
-    h3 { margin: 14px 0 8px; font-size: 15.5px; color: #eef4ff; }
-    p { margin: 0 0 10px; line-height: 1.65; color: #c3cfe3; font-size: 14.5px; }
-    .hero p { max-width: 720px; margin-bottom: 0; }
-
-    p code, .callout code, .sym-list span code, .mini-card code {
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #132440;
-      color: #d0e5ff;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: .9em;
+    h1, h2 {
+      margin: 8px 0 14px;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
     }
 
-    .toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 22px;
+    h3 {
+      margin: 28px 0 12px;
+      font-size: 16.5px;
+      font-weight: 650;
+      color: var(--text);
     }
 
-    .toc a {
-      padding: 7px 12px;
-      border: 1px solid #2c3f60;
-      border-radius: 999px;
-      background: #101c31;
-      text-decoration: none;
-      font-size: 13px;
-      transition: background .15s ease, border-color .15s ease;
-    }
-    .toc a:hover { background: #182b4a; border-color: #6ea8ea; }
-
-    section.card {
-      margin: 16px 0;
-      padding: clamp(18px, 3vw, 26px);
-      border: 1px solid #253654;
-      border-radius: 14px;
-      background: #0d1729ee;
-      scroll-margin-top: 18px;
-      transition: border-color .25s ease, box-shadow .25s ease;
-    }
-
-    section.card:target {
-      border-color: #6eb0ff;
-      box-shadow: 0 0 0 2px rgba(110, 176, 255, .24), 0 14px 36px rgba(0, 0, 0, .4);
-    }
-
-    .card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .back-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border: 1px solid #354e75;
-      border-radius: 999px;
-      background: #12213b;
-      color: #bcd9ff;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .back-inline:hover {
-      background: #1b3157;
-      border-color: #77b4ff;
-      color: #eef4ff;
+    p {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--muted);
     }
 
     .formula {
       display: block;
+      margin: 22px 0 24px;
+      padding: 16px 20px;
+      border: 1px solid rgba(126, 192, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(126, 192, 255, 0.055);
+      color: #dcecff;
+      font: 600 17px/1.45 Consolas, "Courier New", monospace;
+      text-align: center;
       overflow-x: auto;
-      margin: 10px 0 12px;
-      padding: 12px 16px;
-      border: 1px solid #354e74;
-      border-radius: 10px;
-      background: #08111f;
-      color: #cde3ff;
-      font: 600 15.5px/1.45 Consolas, "Courier New", monospace;
-      text-align: center;
     }
 
-    .sym-list {
-      list-style: none;
-      margin: 10px 0 0;
+    /* Clean borderless definition rows (NO boxes inside boxes!) */
+    .def-list {
+      margin: 18px 0 0;
       padding: 0;
-      display: grid;
-      gap: 7px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #c3cfe3;
     }
 
-    .sym-list li {
+    .def-row {
       display: grid;
-      grid-template-columns: minmax(76px, auto) 1fr;
-      gap: 10px;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
       align-items: baseline;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: #0b1425;
-      border: 1px solid #223350;
     }
 
-    .sym-list li > code {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: #152949;
+    .def-row:last-child { border-bottom: 1px solid var(--line); }
+
+    .def-row dt {
       color: #d6e9ff;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
+      font: 600 14.5px/1.4 Consolas, "Courier New", monospace;
     }
 
-    .sym-list li > span { min-width: 0; overflow-wrap: break-word; }
+    .def-row dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
 
-    .mini-grid {
+    .def-row dd strong { color: var(--text); font-weight: 600; }
+
+    /* Calm numbered points */
+    .points {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+      gap: 18px;
+      margin: 20px 0;
     }
 
-    .mini-card {
-      padding: 12px 14px;
-      border: 1px solid #233654;
-      border-radius: 10px;
-      background: #0b1425;
+    .point {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
     }
-    .mini-card strong {
+
+    .point strong {
       display: block;
-      margin-bottom: 5px;
-      color: #e4f0ff;
-      font-size: 14px;
-    }
-    .mini-card p { margin: 0; font-size: 13.5px; line-height: 1.55; }
-
-    .callout {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-left: 3px solid #76b8ff;
-      border-radius: 0 8px 8px 0;
-      background: #12223b;
-      color: #cad8ec;
-      font-size: 13.5px;
-      line-height: 1.6;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 15.5px;
     }
 
-    footer {
+    .point p { margin: 0; font-size: 15px; line-height: 1.68; }
+
+    /* Subtle left-accent note */
+    .note {
+      margin-top: 22px;
+      padding: 4px 0 4px 16px;
+      border-left: 2px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+    .note strong { color: var(--text); font-weight: 600; }
+
+    /* Prev/Next & Back bar */
+    .pager {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      margin: 24px 0 8px;
-      color: #8e9bb4;
-      font-size: 12.5px;
+      padding-top: 24px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
     }
 
-    @media (max-width: 650px) {
-      .app { padding: 14px 14px 82px; }
-      .mini-grid { grid-template-columns: 1fr; }
-      .sym-list li { grid-template-columns: 1fr; gap: 4px; }
-      .sym-list li > code { justify-self: start; }
-      footer { flex-direction: column; align-items: flex-start; }
+    .pager-nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .app { padding: 18px 18px 88px; }
+      section.detail-topic { padding: 26px 0; }
+      .def-row { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+      .formula { font-size: 15px; padding: 14px; }
     }
 
     @media (max-height: 500px) and (orientation: landscape) {
-      .app { padding: 12px 16px 70px; }
-      .hero { padding: 16px 20px; }
-      section.card { padding: 15px 18px; }
+      .app { padding: 14px 20px 72px; }
+      section.detail-topic { padding: 20px 0; }
     }
   </style>
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <a class="back-pill" id="top-back-link" href="/learn">← Kembali ke Panduan Astronomi</a>
-      <a class="brand" href="/solar">SOLAR SYSTEM</a>
+      <a class="back-link" id="top-back-link" href="/learn">← Kembali ke pembahasan</a>
+      <button class="mode-toggle" id="toggle-all-btn" type="button">Lihat semua rumus</button>
     </header>
 
-    <div class="hero">
-      <div class="eyebrow">Penjelasan detail rumus &amp; konsep</div>
-      <h1>Detail Rumus Astronomi</h1>
-      <p>Bedah lengkap setiap simbol, arti fisika, contoh hitungan, dan alasan di balik rumus-rumus di Panduan Astronomi. Klik tombol kembali di kartu mana pun untuk langsung pulang ke pembahasannya.</p>
-    </div>
-
-    <nav class="toc" aria-label="Pilih rumus">
-      <a href="#kepler-1">Hukum Kepler I</a>
-      <a href="#kepler-2">Hukum Kepler II</a>
-      <a href="#kepler-3">Hukum Kepler III &amp; ∝</a>
-      <a href="#newton">Gravitasi Newton</a>
-      <a href="#elips">Kenapa orbit elips?</a>
-      <a href="#blackhole">Black Hole (Rₛ)</a>
-      <a href="#paralaks">Paralaks (d = 1/p)</a>
-      <a href="#simbol">Kamus simbol</a>
+    <nav class="topic-tabs" id="topic-tabs" aria-label="Pilih penjelasan rumus">
+      <a href="#kepler-1" data-topic="kepler-1">Kepler I</a>
+      <a href="#kepler-2" data-topic="kepler-2">Kepler II</a>
+      <a href="#kepler-3" data-topic="kepler-3">Kepler III &amp; ∝</a>
+      <a href="#newton" data-topic="newton">Gravitasi Newton</a>
+      <a href="#elips" data-topic="elips">Kenapa Elips?</a>
+      <a href="#blackhole" data-topic="blackhole">Black Hole</a>
+      <a href="#paralaks" data-topic="paralaks">Paralaks</a>
+      <a href="#simbol" data-topic="simbol">Kamus Simbol</a>
     </nav>
 
-    <section class="card" id="kepler-1">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Hukum Kepler I · Bentuk orbit</div>
-          <h2>Orbit Elips &amp; Eksentrisitas</h2>
-        </div>
-        <a class="back-inline" href="/learn#kepler">← Kembali ke pembahasan</a>
-      </div>
-      <p>Orbit planet berbentuk elips dengan Matahari berada di salah satu dari dua titik fokus—bukan tepat di tengah elips.</p>
+    <section class="detail-topic" id="kepler-1" data-back="/learn#kepler">
+      <div class="eyebrow">Hukum Kepler I · Bentuk orbit</div>
+      <h1>Orbit Elips &amp; Eksentrisitas</h1>
+      <p>Orbit setiap planet berbentuk elips dengan Matahari berada di salah satu dari dua titik fokus, bukan tepat di pusat elips.</p>
       <code class="formula">b² = a²(1 − e²)   ·   c = ae</code>
-      <ul class="sym-list">
-        <li><code>a</code><span><strong>Sumbu semi-mayor:</strong> setengah panjang sumbu terpanjang elips, sekaligus jarak rata-rata planet ke Matahari (satuan AU atau meter).</span></li>
-        <li><code>b</code><span><strong>Sumbu semi-minor:</strong> setengah lebar tersempit elips.</span></li>
-        <li><code>e</code><span><strong>Eksentrisitas (<code>0 ≤ e &lt; 1</code>):</strong> ukuran kelonjongan. Jika <code>e = 0</code> orbit menjadi lingkaran sempurna (<code>b = a</code>); makin mendekati <code>1</code> orbit makin lonjong.</span></li>
-        <li><code>c = ae</code><span><strong>Jarak fokus:</strong> jarak dari titik pusat elips ke titik fokus tempat Matahari berada.</span></li>
-        <li><code>(1 − e²)</code><span>Faktor penyusutan sumbu pendek akibat kelonjongan elips; tanda <code>²</code> berarti dikuadratkan.</span></li>
-      </ul>
-      <div class="callout"><strong>Titik terdekat &amp; terjauh:</strong> Jarak terdekat (<em>perihelion</em>) = <code>a(1 − e)</code>, sedangkan jarak terjauh (<em>aphelion</em>) = <code>a(1 + e)</code>.</div>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>a</dt>
+          <dd><strong>Sumbu semi-mayor:</strong> setengah panjang sumbu terpanjang elips, sekaligus jarak rata-rata planet ke Matahari (AU atau meter).</dd>
+        </div>
+        <div class="def-row">
+          <dt>b</dt>
+          <dd><strong>Sumbu semi-minor:</strong> setengah lebar tersempit elips.</dd>
+        </div>
+        <div class="def-row">
+          <dt>e</dt>
+          <dd><strong>Eksentrisitas (0 ≤ e &lt; 1):</strong> ukuran kelonjongan. Nilai 0 berarti lingkaran sempurna (b = a); makin mendekati 1, orbit makin lonjong.</dd>
+        </div>
+        <div class="def-row">
+          <dt>c = ae</dt>
+          <dd><strong>Jarak fokus:</strong> jarak dari pusat elips ke titik fokus tempat Matahari berada.</dd>
+        </div>
+        <div class="def-row">
+          <dt>(1 − e²)</dt>
+          <dd>Faktor penyusutan sumbu pendek akibat kelonjongan elips; tanda ² berarti dikuadratkan.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Jarak terdekat &amp; terjauh:</strong> Perihelion = a(1 − e) dan Aphelion = a(1 + e).</div>
     </section>
 
-    <section class="card" id="kepler-2">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Hukum Kepler II · Kecepatan orbit</div>
-          <h2>Laju Penyapuan Luas yang Sama</h2>
+    <section class="detail-topic" id="kepler-2" data-back="/learn#kepler">
+      <div class="eyebrow">Hukum Kepler II · Kecepatan orbit</div>
+      <h1>Laju Penyapuan Luas yang Sama</h1>
+      <p>Garis imajiner yang menghubungkan planet dan Matahari selalu menyapu luas bidang yang sama dalam selang waktu yang sama.</p>
+      <code class="formula">dA / dt = L / (2m)</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>dA / dt</dt>
+          <dd><strong>Laju penyapuan luas:</strong> turunan luas terhadap waktu (m²/s). Huruf d melambangkan perubahan yang sangat kecil (diferensial).</dd>
         </div>
-        <a class="back-inline" href="/learn#kepler">← Kembali ke pembahasan</a>
-      </div>
-      <p>Garis imajiner yang menghubungkan planet dan Matahari menyapu luas bidang yang sama dalam selang waktu yang sama.</p>
-      <code class="formula">dA/dt = L / (2m)</code>
-      <ul class="sym-list">
-        <li><code>dA/dt</code><span><strong>Laju penyapuan luas:</strong> turunan luas terhadap waktu (m²/s). Huruf <code>d</code> melambangkan perubahan yang sangat kecil (diferensial).</span></li>
-        <li><code>A, t</code><span>Luas juring orbit yang disapu (m²) dan waktu tempuh (detik).</span></li>
-        <li><code>L</code><span><strong>Momentum sudut orbit</strong> (<code>L = m · r · v⊥</code>, satuan kg·m²/s). Karena gaya gravitasi mengarah tepat ke pusat Matahari (gaya sentral), <code>L</code> selalu kekal.</span></li>
-        <li><code>m</code><span>Massa planet (kg). Karena <code>L</code> dan <code>m</code> tetap, nilai <code>dA/dt</code> selalu konstan sepanjang orbit.</span></li>
-      </ul>
-      <div class="callout"><strong>Dampak nyatanya:</strong> Saat planet dekat Matahari (<em>perihelion</em>, <code>r</code> kecil), ia wajib bergerak lebih cepat agar luas sapuan tetap sama. Saat jauh (<em>aphelion</em>, <code>r</code> besar), geraknya melambat.</div>
+        <div class="def-row">
+          <dt>A dan t</dt>
+          <dd>Luas bidang orbit yang disapu garis planet–Matahari (m²) dan waktu tempuhnya (detik).</dd>
+        </div>
+        <div class="def-row">
+          <dt>L</dt>
+          <dd><strong>Momentum sudut orbit</strong> (L = m · r · v⊥). Karena gravitasi selalu mengarah ke pusat Matahari, nilai L selalu tetap/kekal.</dd>
+        </div>
+        <div class="def-row">
+          <dt>m</dt>
+          <dd>Massa planet (kg). Karena L dan m konstan, maka laju dA/dt tidak pernah berubah sepanjang orbit.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Makna nyatanya:</strong> Planet melaju paling cepat saat dekat Matahari (perihelion) dan paling lambat saat jauh (aphelion).</div>
     </section>
 
-    <section class="card" id="kepler-3">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Hukum Kepler III · Periode &amp; simbol ∝</div>
-          <h2>Hubungan Periode dengan Jarak Orbit</h2>
-        </div>
-        <a class="back-inline" href="/learn#kepler">← Kembali ke pembahasan</a>
-      </div>
-      <p>Untuk benda-benda yang mengorbit massa pusat yang sama, kuadrat periode orbit selalu sebanding dengan pangkat tiga sumbu semi-mayornya.</p>
+    <section class="detail-topic" id="kepler-3" data-back="/learn#kepler">
+      <div class="eyebrow">Hukum Kepler III · Arti simbol ∝</div>
+      <h1>Periode Orbit &amp; Simbol Sebanding (∝)</h1>
+      <p>Untuk benda-benda yang mengorbit massa pusat yang sama, kuadrat periode orbit selalu berbanding lurus dengan pangkat tiga jarak rata-ratanya.</p>
       <code class="formula">T² ∝ a³   →   T² = 4π²a³ / [G(M + m)]</code>
-      <ul class="sym-list">
-        <li><code>∝</code><span><strong>Simbol proporsionalitas (“sebanding dengan” / “berbanding lurus dengan”):</strong> artinya rasio sisi kiri dan kanan selalu tetap, yaitu <code>T² = k · a³</code> (atau <code>T² / a³ = k</code>) dengan konstanta <code>k</code> yang sama untuk semua planet pengorbit bintang yang sama.</span></li>
-        <li><code>T, T²</code><span><strong>Periode orbit:</strong> waktu untuk 1 kali putaran penuh (tahun atau detik), dan kuadratnya (<code>T × T</code>).</span></li>
-        <li><code>a, a³</code><span><strong>Sumbu semi-mayor:</strong> jarak rata-rata ke pusat orbit (AU atau meter), dan pangkat tiganya (<code>a × a × a</code>).</span></li>
-        <li><code>k</code><span>Newton menemukan nilai pasti konstanta pembandingnya: <code>k = 4π² / [G(M + m)]</code>, sehingga tanda <code>∝</code> berubah menjadi tanda sama dengan <code>=</code>.</span></li>
-        <li><code>4π², G</code><span>Faktor geometri orbit (<code>π ≈ 3,14159</code>) dan konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</span></li>
-        <li><code>M, m</code><span>Massa benda pusat (mis. Matahari) dan massa benda pengorbit (mis. planet) dalam kg. Bila <code>M</code> jauh lebih besar dari <code>m</code>, maka <code>M + m ≈ M</code>.</span></li>
-        <li><code>T² ≈ a³</code><span>Tanda <code>≈</code> berarti “kira-kira sama dengan”. Khusus di Tata Surya, jika <code>T</code> dalam <em>tahun Bumi</em> dan <code>a</code> dalam <em>AU</em>, nilai <code>k ≈ 1</code> sehingga rumusnya sangat ringkas.</span></li>
-      </ul>
-      <div class="callout"><strong>Contoh hitungan Mars:</strong> Diketahui <code>a ≈ 1,52 AU</code> → <code>T ≈ √(1,52³) = √3,51 ≈ 1,87 tahun Bumi</code> (sangat dekat dengan nilai asli 1,88 tahun).</div>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>∝</dt>
+          <dd><strong>Simbol proporsionalitas (“sebanding dengan”):</strong> berarti perbandingan sisi kiri dan kanan selalu tetap, yakni T² = k · a³ dengan konstanta k yang sama bagi semua planet pengorbit bintang yang sama.</dd>
+        </div>
+        <div class="def-row">
+          <dt>T, T²</dt>
+          <dd><strong>Periode orbit:</strong> waktu 1 kali putaran penuh (tahun atau detik) dan kuadratnya (T × T).</dd>
+        </div>
+        <div class="def-row">
+          <dt>a, a³</dt>
+          <dd><strong>Sumbu semi-mayor:</strong> jarak rata-rata ke pusat orbit (AU atau meter) dan pangkat tiganya (a × a × a).</dd>
+        </div>
+        <div class="def-row">
+          <dt>4π² / G(M+m)</dt>
+          <dd>Nilai pasti konstanta k yang ditemukan Newton sehingga tanda ∝ berubah menjadi =. M adalah massa pusat, m massa pengorbit, dan G = 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻².</dd>
+        </div>
+        <div class="def-row">
+          <dt>T² ≈ a³</dt>
+          <dd>Tanda ≈ berarti “kira-kira sama dengan”. Khusus di Tata Surya, saat T memakai tahun Bumi dan a memakai AU, nilai k ≈ 1 sehingga rumusnya amat ringkas.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Contoh Mars:</strong> a ≈ 1,52 AU → T ≈ √(1,52³) ≈ 1,87 tahun Bumi (aslinya 1,88 tahun).</div>
     </section>
 
-    <section class="card" id="newton">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Hukum Gravitasi Universal · Isaac Newton</div>
-          <h2>Detail Rumus Gravitasi Newton</h2>
-        </div>
-        <a class="back-inline" href="/learn#kepler">← Kembali ke pembahasan</a>
-      </div>
-      <p>Setiap dua benda bermassa di alam semesta saling tarik-menarik dengan gaya yang berbanding lurus dengan hasil kali massanya dan berbanding terbalik dengan kuadrat jaraknya.</p>
+    <section class="detail-topic" id="newton" data-back="/learn#kepler">
+      <div class="eyebrow">Hukum Gravitasi Universal · Isaac Newton</div>
+      <h1>Detail Rumus Gravitasi Newton</h1>
+      <p>Setiap dua benda bermassa saling tarik-menarik. Gaya gravitasi bertambah kuat bila massa makin besar, dan melemah drastis seiring bertambahnya kuadrat jarak.</p>
       <code class="formula">F = G m₁m₂ / r²</code>
-      <ul class="sym-list">
-        <li><code>F</code><span><strong>Gaya gravitasi (Newton, N):</strong> besar tarikan antara benda 1 dan benda 2. Kedua benda saling menarik dengan besar gaya yang persis sama (Hukum III Newton).</span></li>
-        <li><code>G</code><span><strong>Konstanta gravitasi universal:</strong> angka tetap alam bernilai <code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>. Nilainya kecil sehingga gravitasi baru terasa kuat pada benda bermassa besar (planet/bintang).</span></li>
-        <li><code>m₁, m₂</code><span><strong>Massa kedua benda (kg):</strong> ditulis berdampingan (<code>m₁m₂</code>) artinya dikalikan. Jika salah satu massa menjadi 2× lebih besar, gaya <code>F</code> menjadi 2× lebih kuat.</span></li>
-        <li><code>r, r²</code><span><strong>Jarak antar pusat massa (meter):</strong> karena dibagi <code>r²</code> (<em>hukum kuadrat terbalik</em>), jika jarak menjadi 2× lebih jauh gaya turun jadi <code>1/4</code>; jika 3× lebih jauh gaya tinggal <code>1/9</code>.</span></li>
-      </ul>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>F</dt>
+          <dd><strong>Gaya tarik gravitasi (Newton):</strong> besar gaya tarikan antara kedua benda. Kedua benda saling menarik dengan besar gaya yang persis sama.</dd>
+        </div>
+        <div class="def-row">
+          <dt>G</dt>
+          <dd><strong>Konstanta gravitasi universal:</strong> angka tetap alam sebesar 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻². Nilainya kecil sehingga gravitasi baru terasa kuat pada massa besar seperti planet dan bintang.</dd>
+        </div>
+        <div class="def-row">
+          <dt>m₁, m₂</dt>
+          <dd><strong>Massa kedua benda (kg):</strong> saling dikalikan. Jika salah satu massa menjadi 2× lebih besar, gaya F juga menjadi 2× lebih kuat.</dd>
+        </div>
+        <div class="def-row">
+          <dt>1 / r²</dt>
+          <dd><strong>Hukum kuadrat terbalik:</strong> r adalah jarak antar pusat massa (meter). Jika jarak 2× lebih jauh, gaya turun menjadi 1/4; jika 3× lebih jauh, gaya tinggal 1/9.</dd>
+        </div>
+      </dl>
 
-      <h3>Rumus turunan penting dari Gravitasi Newton</h3>
-      <div class="mini-grid">
-        <div class="mini-card">
-          <strong>Percepatan gravitasi permukaan: <code>g = GM / r²</code></strong>
-          <p>Didapat dari <code>F = m·g = GMm/r²</code> (massa benda jatuh <code>m</code> saling coret). Artinya semua benda jatuh dengan percepatan sama tanpa bergantung massanya; di permukaan Bumi <code>g ≈ 9,8 m/s²</code>.</p>
+      <h3>Turunan penting dari rumus Newton</h3>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>g = GM / r²</dt>
+          <dd><strong>Percepatan gravitasi permukaan:</strong> massa benda jatuh saling meniadakan, sehingga semua benda jatuh dengan percepatan sama (di permukaan Bumi g ≈ 9,8 m/s²).</dd>
         </div>
-        <div class="mini-card">
-          <strong>Bentuk vektor orbit: <code>a⃗ = −G(M+m) r⃗ / |r⃗|³</code></strong>
-          <p>Panah (<code>⃗</code>) = besaran vektor (punya arah); tanda <code>−</code> = arah gaya selalu menarik menuju pusat; <code>r⃗/|r⃗|</code> = vektor satuan penunjuk arah (panjang 1) dikali <code>1/|r⃗|²</code> sehingga penyebutnya <code>|r⃗|³</code>.</p>
+        <div class="def-row">
+          <dt>a⃗ = −G(M+m) r⃗ / |r⃗|³</dt>
+          <dd><strong>Bentuk vektor orbit:</strong> panah berarti vektor (punya arah); tanda minus (−) artinya selalu menarik menuju pusat; r⃗/|r⃗| adalah penunjuk arah satuan dikali 1/|r⃗|² sehingga penyebutnya |r⃗|³.</dd>
         </div>
-      </div>
-      <div class="callout"><strong>Mengapa Bumi mengelilingi Matahari, bukan sebaliknya?</strong> Gaya tarik Matahari ke Bumi dan Bumi ke Matahari sebenarnya sama besar. Namun karena massa Matahari ~333.000× lebih besar dari Bumi (<code>a = F/m</code>), percepatan Matahari nyaris nol sedangkan Bumi yang berbelok mengitarinya.</div>
+      </dl>
+      <div class="note"><strong>Kenapa Bumi yang mengitari Matahari?</strong> Gaya tariknya sama besar, tetapi karena massa Matahari ~333.000× lebih besar (a = F/m), percepatan Matahari nyaris nol sedangkan Bumi yang berbelok mengitarinya.</div>
     </section>
 
-    <section class="card" id="elips">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Mekanika orbit · Konsep inti</div>
-          <h2>Mengapa Orbit Planet Berbentuk Elips?</h2>
-        </div>
-        <a class="back-inline" href="/learn#kepler">← Kembali ke pembahasan</a>
-      </div>
-      <p>Lingkaran sempurna (<code>e = 0</code>) justru kondisi yang hampir mustahil bertahan di alam semesta nyata. Sebaliknya, <strong>elips</strong> adalah bentuk alami orbit benda yang terikat gravitasi karena empat alasan berikut:</p>
+    <section class="detail-topic" id="elips" data-back="/learn#kepler">
+      <div class="eyebrow">Mekanika orbit</div>
+      <h1>Mengapa Orbit Planet Berbentuk Elips?</h1>
+      <p>Lingkaran sempurna (e = 0) justru sangat langka di alam. Elips adalah bentuk paling alami bagi benda yang terikat gravitasi karena empat alasan berikut:</p>
       <code class="formula">v_lingkaran = √(GM / r)   ·   v_lepas = √(2GM / r)</code>
-      <div class="mini-grid">
-        <div class="mini-card">
-          <strong>1. Sifat hukum gravitasi <code>1/r²</code></strong>
-          <p>Newton membuktikan bahwa gaya tarik yang melemah sebagai <code>1/r²</code> selalu menghasilkan lintasan <em>irisan kerucut</em>: elips (<code>0 ≤ e &lt; 1</code>, energi terikat <code>E &lt; 0</code>), parabola (<code>e = 1</code>), atau hiperbola (<code>e &gt; 1</code>, lepas dari Matahari).</p>
+      <div class="points">
+        <div class="point">
+          <strong>1. Sifat alami hukum gravitasi 1/r²</strong>
+          <p>Newton membuktikan bahwa gaya tarik yang melemah sebagai 1/r² selalu menghasilkan lintasan irisan kerucut. Untuk benda yang terikat (energi total negatif), lintasannya selalu elips (0 ≤ e &lt; 1); lingkaran hanyalah satu batas khusus di e = 0.</p>
         </div>
-        <div class="mini-card">
+        <div class="point">
           <strong>2. Syarat lingkaran terlalu presisi</strong>
-          <p>Lingkaran sempurna menuntut kecepatan persis <code>v = √(GM/r)</code> dengan sudut tepat 90°. Jika sedikit lebih lambat/cepat (selama masih di bawah kecepatan lepas <code>√(2GM/r)</code>), planet berayun mendekat (cepat di <em>perihelion</em>) lalu menjauh (lambat di <em>aphelion</em>) → membentuk elips.</p>
+          <p>Orbit baru berbentuk lingkaran sempurna jika kecepatannya persis √(GM/r) di sudut tepat 90°. Jika sedikit lebih lambat atau cepat (tetapi di bawah kecepatan lepas √(2GM/r)), planet akan berayun mendekat (cepat di perihelion) lalu menjauh (lambat di aphelion) membentuk elips tertutup.</p>
         </div>
-        <div class="mini-card">
-          <strong>3. Sejarah tumbukan pembentukan planet</strong>
-          <p>Planet lahir dari miliaran tabrakan dan penggabungan batuan (planetesimal) di piringan gas purba yang kelajuannya tidak pernah seragam sempurna, sehingga sejak lahir sudah punya kelonjongan (<code>e &gt; 0</code>).</p>
+        <div class="point">
+          <strong>3. Sejarah tumbukan saat pembentukan</strong>
+          <p>Planet lahir dari miliaran tabrakan batuan dan es (planetesimal) di piringan gas purba yang kelajuannya tidak seragam sempurna, sehingga sejak awal sudah memiliki sedikit kelonjongan (e &gt; 0).</p>
         </div>
-        <div class="mini-card">
+        <div class="point">
           <strong>4. Perturbasi gravitasi planet lain</strong>
-          <p>Planet-planet saling tarik-menarik—terutama <strong>Jupiter</strong> yang sangat masif. Tarikan kecil berulang ini terus menggeser kelonjongan orbit planet lain sehingga tidak pernah menetap di <code>e = 0</code>.</p>
+          <p>Tarikan gravitasi dari planet lain—terutama Jupiter yang bermassa raksasa—terus menggoyang orbit secara halus sehingga tidak pernah berhenti tepat di e = 0.</p>
         </div>
       </div>
-      <div class="callout"><strong>Perbandingan nilai eksentrisitas (<code>e</code>):</strong> Venus <code>0,007</code> · Bumi <code>0,017</code> (jarak ke Matahari berubah ~5 juta km antara Januari &amp; Juli) · Mars <code>0,093</code> · Merkurius <code>0,206</code> · Komet Halley <code>0,967</code>.</div>
+      <div class="note"><strong>Perbandingan eksentrisitas (e):</strong> Venus 0,007 · Bumi 0,017 · Mars 0,093 · Merkurius 0,206 · Komet Halley 0,967.</div>
     </section>
 
-    <section class="card" id="blackhole">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Objek ekstrem · Horizon peristiwa</div>
-          <h2>Jari-jari Schwarzschild Black Hole</h2>
-        </div>
-        <a class="back-inline" href="/learn#blackhole">← Kembali ke pembahasan</a>
-      </div>
-      <p>Untuk model dasar black hole yang tidak berotasi dan tidak bermuatan, jari-jari Schwarzschild menyatakan ukuran radius horizon peristiwa—diturunkan dari syarat kecepatan lepas sama dengan kecepatan cahaya (<code>√(2GM/Rₛ) = c</code>).</p>
+    <section class="detail-topic" id="blackhole" data-back="/learn#blackhole">
+      <div class="eyebrow">Objek ekstrem · Horizon peristiwa</div>
+      <h1>Jari-jari Schwarzschild Black Hole</h1>
+      <p>Untuk model dasar lubang hitam tak berotasi, jari-jari Schwarzschild menunjukkan ukuran radius horizon peristiwa—diturunkan dari syarat kecepatan lepas sama dengan kecepatan cahaya.</p>
       <code class="formula">Rₛ = 2GM / c²</code>
-      <ul class="sym-list">
-        <li><code>Rₛ</code><span><strong>Jari-jari Schwarzschild (meter):</strong> jarak dari pusat ke batas horizon peristiwa. Makin besar massa, makin besar <code>Rₛ</code> secara linear (<code>Rₛ ∝ M</code>).</span></li>
-        <li><code>2</code><span>Faktor konstanta dari solusi persamaan relativitas umum Einstein (dan dari rumus kecepatan lepas).</span></li>
-        <li><code>G</code><span>Konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</span></li>
-        <li><code>M</code><span>Massa lubang hitam (kg).</span></li>
-        <li><code>c, c²</code><span>Kecepatan cahaya di ruang hampa (<code>≈ 2,998 × 10⁸ m/s</code>) dan kuadratnya.</span></li>
-      </ul>
-      <div class="callout"><strong>Contoh skala:</strong> Jika Matahari dipadatkan menjadi black hole, nilai <code>Rₛ</code>-nya hanya ~<strong>3 km</strong>. Jika Bumi dipadatkan menjadi black hole, nilai <code>Rₛ</code>-nya hanya ~<strong>9 mm</strong> (seukuran kelereng kecil)!</div>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>Rₛ</dt>
+          <dd><strong>Radius horizon peristiwa (meter):</strong> batas titik tanpa kembali yang besarnya berbanding lurus dengan massa (Rₛ ∝ M).</dd>
+        </div>
+        <div class="def-row">
+          <dt>2 dan G</dt>
+          <dd>Faktor konstanta dari solusi relativitas umum Einstein dan konstanta gravitasi universal (6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²).</dd>
+        </div>
+        <div class="def-row">
+          <dt>M</dt>
+          <dd>Massa lubang hitam dalam satuan kilogram (kg).</dd>
+        </div>
+        <div class="def-row">
+          <dt>c²</dt>
+          <dd>Kuadrat kecepatan cahaya di ruang hampa (c ≈ 2,998 × 10⁸ m/s).</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Bayangan skala:</strong> Jika Matahari dipadatkan jadi black hole, Rₛ-nya hanya ~3 km; jika Bumi dipadatkan, Rₛ-nya hanya ~9 mm.</div>
     </section>
 
-    <section class="card" id="paralaks">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Pengukuran jarak bintang · Arsip Gaia</div>
-          <h2>Rumus Jarak Paralaks Bintang</h2>
-        </div>
-        <a class="back-inline" href="/learn#arsip">← Kembali ke pembahasan</a>
-      </div>
-      <p>Saat Bumi berpindah sisi orbit setiap 6 bulan, bintang dekat tampak bergeser sangat kecil terhadap bintang latar yang jauh. Sudut pergeseran inilah yang dipakai untuk menghitung jarak langsung tanpa tebakan.</p>
+    <section class="detail-topic" id="paralaks" data-back="/learn#arsip">
+      <div class="eyebrow">Pengukuran jarak bintang</div>
+      <h1>Rumus Jarak Paralaks</h1>
+      <p>Saat Bumi berpindah sisi orbit setiap 6 bulan, bintang dekat tampak bergeser sangat kecil terhadap latar bintang jauh. Besar sudut geser inilah yang menjadi pengukur jarak langsung.</p>
       <code class="formula">d = 1 / p</code>
-      <ul class="sym-list">
-        <li><code>d</code><span><strong>Jarak bintang dalam parsec (pc):</strong> <code>1 parsec ≈ 3,26 tahun cahaya ≈ 206.265 AU</code>.</span></li>
-        <li><code>p</code><span><strong>Sudut paralaks dalam detik busur (arcsecond, ″):</strong> semakin jauh bintang, semakin kecil nilai sudut <code>p</code> (<code>d ∝ 1/p</code>).</span></li>
-      </ul>
-      <div class="callout"><strong>Contoh data Gaia:</strong> Bintang dengan paralaks <code>10 milidetik busur</code> (<code>0,010″</code>) berjarak <code>d = 1 ÷ 0,010 = 100 parsec ≈ 326 tahun cahaya</code>.</div>
-    </section>
-
-    <section class="card" id="simbol">
-      <div class="card-head">
-        <div>
-          <div class="eyebrow">Referensi cepat</div>
-          <h2>Kamus Simbol Matematika</h2>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>d</dt>
+          <dd><strong>Jarak bintang dalam parsec (pc):</strong> 1 parsec setara ~3,26 tahun cahaya atau ~206.265 AU.</dd>
         </div>
-        <a class="back-inline" href="/learn#kepler">← Kembali ke pembahasan</a>
-      </div>
-      <ul class="sym-list">
-        <li><code>∝</code><span><strong>Sebanding dengan / proporsional:</strong> rasio sisi kiri dan kanan tetap sama (<code>y = k · x</code>).</span></li>
-        <li><code>=  ·  ≈</code><span><code>=</code> berarti sama dengan persis; <code>≈</code> berarti kira-kira sama dengan (pendekatan).</span></li>
-        <li><code>≤  ·  &lt;</code><span><code>≤</code> lebih kecil atau sama dengan; <code>&lt;</code> lebih kecil dari.</span></li>
-        <li><code>²  ·  ³  ·  √</code><span>Kuadrat (pangkat 2), kubik (pangkat 3), dan akar kuadrat.</span></li>
-        <li><code>dA/dt</code><span>Turunan: laju perubahan yang sangat kecil dari besaran <code>A</code> tiap perubahan waktu <code>t</code>.</span></li>
-        <li><code>r⃗  ·  |r⃗|</code><span>Huruf berpanah adalah <em>vektor</em> (punya nilai dan arah); garis tegak <code>|...|</code> adalah panjang/besar vektornya.</span></li>
-      </ul>
+        <div class="def-row">
+          <dt>p</dt>
+          <dd><strong>Sudut paralaks dalam detik busur (″):</strong> makin jauh bintang, makin kecil sudut paralaksnya (d ∝ 1/p).</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Contoh Gaia:</strong> Paralaks 10 milidetik busur (0,010″) → jarak d = 1 ÷ 0,010 = 100 parsec ≈ 326 tahun cahaya.</div>
     </section>
 
-    <footer>
-      <a class="back-pill" id="bottom-back-link" href="/learn">← Kembali ke Panduan Astronomi</a>
-      <span>Detail rumus &amp; konsep · Panduan Astronomi</span>
-    </footer>
+    <section class="detail-topic" id="simbol" data-back="/learn#kepler">
+      <div class="eyebrow">Referensi cepat</div>
+      <h1>Kamus Simbol Matematika</h1>
+      <p>Panduan singkat arti simbol-simbol yang sering muncul pada rumus astronomi:</p>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>∝</dt>
+          <dd><strong>Sebanding dengan:</strong> rasio sisi kiri dan kanan selalu tetap (y = k · x).</dd>
+        </div>
+        <div class="def-row">
+          <dt>=  dan  ≈</dt>
+          <dd>Tanda = berarti sama dengan persis; tanda ≈ berarti kira-kira sama dengan (pendekatan).</dd>
+        </div>
+        <div class="def-row">
+          <dt>≤  dan  &lt;</dt>
+          <dd>Tanda ≤ berarti lebih kecil atau sama dengan; tanda &lt; berarti lebih kecil dari.</dd>
+        </div>
+        <div class="def-row">
+          <dt>²,  ³,  √</dt>
+          <dd>Pangkat dua (kuadrat), pangkat tiga (kubik), dan akar kuadrat.</dd>
+        </div>
+        <div class="def-row">
+          <dt>dA / dt</dt>
+          <dd>Turunan: laju perubahan yang sangat kecil dari besaran A tiap satuan waktu t.</dd>
+        </div>
+        <div class="def-row">
+          <dt>r⃗  dan  |r⃗|</dt>
+          <dd>Huruf berpanah adalah vektor (punya nilai dan arah); garis tegak |...| adalah panjang/besar vektornya.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <nav class="pager" aria-label="Navigasi bawah">
+      <a class="back-link" id="bottom-back-link" href="/learn">← Kembali ke pembahasan</a>
+      <div class="pager-nav">
+        <a id="prev-topic-link" href="#kepler-1" hidden>← Sebelumnya</a>
+        <a id="next-topic-link" href="#kepler-2" hidden>Berikutnya →</a>
+      </div>
+    </nav>
   </main>
 
   <script>
     (() => {
-      const allowedSections = new Set(["koordinat", "ekliptika", "kepler", "blackhole", "python", "arsip", "zodiak", "ilmuwan"]);
+      const topics = Array.from(document.querySelectorAll("section.detail-topic"));
+      const tabs = Array.from(document.querySelectorAll("#topic-tabs a"));
+      const topBack = document.getElementById("top-back-link");
+      const bottomBack = document.getElementById("bottom-back-link");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      const prevLink = document.getElementById("prev-topic-link");
+      const nextLink = document.getElementById("next-topic-link");
+      const allowedFrom = new Set(["koordinat", "ekliptika", "kepler", "blackhole", "python", "arsip", "zodiak", "ilmuwan"]);
       const params = new URLSearchParams(window.location.search);
-      const from = params.get("from");
-      if (from && allowedSections.has(from)) {
-        const target = `/learn#${from}`;
-        const topBack = document.getElementById("top-back-link");
-        const bottomBack = document.getElementById("bottom-back-link");
-        if (topBack) {
-          topBack.href = target;
-          topBack.textContent = "← Kembali ke pembahasan";
+      const fromParam = params.get("from");
+      let showAll = false;
+
+      const labelFor = (id) => {
+        const tab = tabs.find((item) => item.dataset.topic === id);
+        return tab ? tab.textContent.trim() : id;
+      };
+
+      const render = () => {
+        const rawHash = window.location.hash.replace(/^#/, "");
+        const activeIndex = topics.findIndex((section) => section.id === rawHash);
+        const currentIndex = activeIndex >= 0 ? activeIndex : 0;
+        const currentTopic = topics[currentIndex];
+
+        if (showAll) {
+          topics.forEach((section) => { section.hidden = false; });
+          tabs.forEach((tab) => tab.classList.remove("is-active"));
+          toggleAllBtn.textContent = "Fokus 1 rumus";
+          prevLink.hidden = true;
+          nextLink.hidden = true;
+        } else {
+          topics.forEach((section, index) => {
+            section.hidden = index !== currentIndex;
+          });
+          tabs.forEach((tab) => {
+            tab.classList.toggle("is-active", tab.dataset.topic === currentTopic.id);
+          });
+          toggleAllBtn.textContent = "Lihat semua rumus";
+
+          if (currentIndex > 0) {
+            const prevId = topics[currentIndex - 1].id;
+            prevLink.href = `#${prevId}`;
+            prevLink.textContent = `← ${labelFor(prevId)}`;
+            prevLink.hidden = false;
+          } else {
+            prevLink.hidden = true;
+          }
+
+          if (currentIndex < topics.length - 1) {
+            const nextId = topics[currentIndex + 1].id;
+            nextLink.href = `#${nextId}`;
+            nextLink.textContent = `${labelFor(nextId)} →`;
+            nextLink.hidden = false;
+          } else {
+            nextLink.hidden = true;
+          }
         }
-        if (bottomBack) {
-          bottomBack.href = target;
-          bottomBack.textContent = "← Kembali ke pembahasan";
+
+        const backTarget =
+          (fromParam && allowedFrom.has(fromParam) && `/learn#${fromParam}`) ||
+          currentTopic.dataset.back ||
+          "/learn";
+        topBack.href = backTarget;
+        bottomBack.href = backTarget;
+      };
+
+      toggleAllBtn.addEventListener("click", () => {
+        showAll = !showAll;
+        render();
+        if (!showAll) window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      window.addEventListener("hashchange", () => {
+        if (window.location.hash) {
+          showAll = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
         }
+      });
+
+      if (!window.location.hash) {
+        showAll = false;
       }
+      render();
     })();
   </script>
 </body>

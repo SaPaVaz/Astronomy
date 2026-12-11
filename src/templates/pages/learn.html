@@ -7,9 +7,18 @@
   <style>
     :root {
       color-scheme: dark;
-      font-family: "Segoe UI", sans-serif;
-      background: #070b16;
-      color: #e8eefb;
+      --bg: #080c17;
+      --surface: rgba(255, 255, 255, 0.032);
+      --surface-hover: rgba(255, 255, 255, 0.055);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(138, 190, 255, 0.28);
+      --text: #eef3fc;
+      --muted: #b4c2d8;
+      --subtle: #7f92b0;
+      --accent: #7ec0ff;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       scroll-behavior: smooth;
     }
 
@@ -17,318 +26,292 @@
 
     body {
       margin: 0;
-      background: radial-gradient(ellipse at 50% 0, #14213b 0, #090f20 42%, #070b16 78%);
+      background:
+        radial-gradient(ellipse 75% 40% at 50% 0, rgba(46, 86, 158, 0.22), transparent 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: #9fcaff; }
-    a:hover { color: #e8eefb; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #c4e2ff; }
 
     .app {
-      width: min(1060px, 100%);
+      width: min(840px, 100%);
       margin: 0 auto;
-      padding: 22px 24px 88px;
+      padding: 24px 24px 96px;
     }
 
-    .topbar, .topnav, .hero-meta, .resource-links {
+    /* Header */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .topbar {
-      margin-bottom: 24px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #1e2c45;
       flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
+
     .brand {
-      color: #eef4ff;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-decoration: none;
-      font-size: 15px;
+      color: var(--text);
+      font-weight: 750;
+      font-size: 14px;
+      letter-spacing: .12em;
     }
-    .topnav { justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
     .topnav a {
-      padding: 6px 12px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13.5px;
-      color: #a9c7ef;
-      transition: background .15s ease, border-color .15s ease, color .15s ease;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .15s ease;
     }
-    .topnav a:hover {
-      background: #14223b;
-      border-color: #2f476b;
-      color: #eef4ff;
-    }
-    .topnav .active {
-      background: #1a2d4e;
-      border-color: #4c74ab;
-      color: #eef4ff;
-      font-weight: 600;
-    }
+    .topnav a:hover, .topnav .active { color: var(--text); }
+    .topnav .active { font-weight: 600; }
 
+    /* Hero */
     .hero {
-      padding: clamp(22px, 4vw, 38px);
-      border: 1px solid #2b3d5d;
-      border-radius: 16px;
-      background: linear-gradient(125deg, #162643ee, #0f182aee);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+      padding: 44px 0 28px;
     }
 
-    .eyebrow { color: #89baff; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 8px 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
-    h2 { margin: 4px 0 12px; font-size: clamp(20px, 2.8vw, 25px); line-height: 1.25; }
-    h3 { margin: 16px 0 8px; font-size: 16px; color: #eef4ff; }
-    p { margin: 0 0 10px; line-height: 1.65; color: #c1cce0; font-size: 14.5px; }
-    p code, .callout code, .formula-notes span code {
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: #12213b;
-      color: #cbe2ff;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: .9em;
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-    .hero p { max-width: 720px; margin-bottom: 0; }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 8px 0 14px;
+      font-size: clamp(21px, 3vw, 26px);
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .hero p {
+      max-width: 620px;
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    /* Clean chapter index */
     .toc {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0 22px;
+      gap: 8px 18px;
+      padding: 16px 0 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    .toc a, .back-link {
-      display: inline-block;
-      padding: 7px 13px;
-      border: 1px solid #2c3e5e;
-      border-radius: 999px;
-      background: #101b30;
-      text-decoration: none;
-      font-size: 13px;
-      transition: border-color .15s ease, background .15s ease;
+    .toc a {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
     }
-    .toc a:hover, .back-link:hover {
-      border-color: #6ea8ea;
-      background: #182946;
-    }
+    .toc a:hover { color: var(--accent); }
+
+    /* Open, airy chapters (no outer heavy boxes) */
     section.topic {
-      margin: 16px 0;
-      padding: clamp(18px, 3.2vw, 26px);
-      border: 1px solid #253450;
-      border-radius: 14px;
-      background: #0d1627ee;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
       scroll-margin-top: 18px;
     }
 
-    .topic > p:last-child { margin-bottom: 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .fact, .person {
+    section.topic:last-of-type { border-bottom: 0; }
+
+    /* Calm 2-col cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .card {
       display: flex;
       flex-direction: column;
-      padding: 15px 16px;
-      border: 1px solid #253653;
-      border-radius: 12px;
-      background: #111e33;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
     }
 
-    .fact h3, .person h3 { margin: 0 0 6px; }
+    .card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    .card .meta {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+
+    /* Formula display */
     .formula {
       display: block;
+      margin: 16px 0 14px;
+      padding: 12px 16px;
+      border: 1px solid rgba(126, 192, 255, 0.18);
+      border-radius: 10px;
+      background: rgba(126, 192, 255, 0.05);
+      color: #d6e9ff;
+      font: 600 15.5px/1.4 Consolas, "Courier New", monospace;
+      text-align: center;
       overflow-x: auto;
-      margin: 10px 0;
-      padding: 11px 14px;
-      border: 1px solid #334a6d;
-      border-radius: 9px;
-      background: #08111f;
-      color: #c7e1ff;
-      font: 600 14.5px/1.4 Consolas, "Courier New", monospace;
-      text-align: center;
-      letter-spacing: .01em;
     }
 
-    .formula-notes {
-      list-style: none;
-      margin: 8px 0 0;
-      padding: 0;
-      display: grid;
-      gap: 6px;
-      color: #c1cce0;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .formula-notes li {
-      display: grid;
-      grid-template-columns: minmax(70px, auto) 1fr;
-      gap: 10px;
-      align-items: baseline;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: #0b1526;
-      border: 1px solid #21324e;
-    }
-
-    .formula-notes li > code {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: #152847;
-      color: #d4e8ff;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .formula-notes li > span {
-      min-width: 0;
-      overflow-wrap: break-word;
-    }
-
+    /* Clean airy link to detail page */
     .detail-link {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
       margin-top: auto;
-      padding: 8px 13px;
-      border: 1px solid #3c5c8c;
-      border-radius: 9px;
-      background: #142645;
-      color: #cfe4ff;
-      font-size: 13px;
+      padding-top: 8px;
+      color: var(--accent);
+      font-size: 13.5px;
       font-weight: 600;
-      text-decoration: none;
-      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+      transition: gap .15s ease, color .15s ease;
     }
     .detail-link:hover {
-      background: #1d3661;
-      border-color: #77b5ff;
-      color: #ffffff;
-      transform: translateY(-1px);
+      gap: 9px;
+      color: #c8e5ff;
     }
-    .detail-actions {
+
+    .extra-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 12px 24px;
+      margin: 6px 0 16px;
     }
-    .detail-actions .detail-link { margin-top: 0; }
+    .extra-links .detail-link { padding-top: 0; }
 
-    details.detail-box {
-      margin-top: 12px;
-      border: 1px solid #2a3f62;
-      border-radius: 12px;
-      background: #0c172a;
-      overflow: hidden;
+    /* Calm subtle note (no heavy box) */
+    .note {
+      margin-top: 16px;
+      padding: 4px 0 4px 16px;
+      border-left: 2px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.7;
     }
+    .note strong { color: var(--text); font-weight: 600; }
 
-    details.detail-box summary {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 15px;
-      cursor: pointer;
-      color: #b7d7ff;
-      font-weight: 600;
-      font-size: 14px;
-      list-style: none;
-      user-select: none;
-      background: #101f37;
-    }
-    details.detail-box summary::-webkit-details-marker { display: none; }
-    details.detail-box summary::before {
-      content: "▸";
-      color: #7eb8ff;
-      font-size: 13px;
-      transition: transform .15s ease;
-    }
-    details.detail-box[open] summary::before { transform: rotate(90deg); }
-    details.detail-box summary:hover { background: #152847; color: #eef4ff; }
-    .detail-body { padding: 12px 15px 15px; }
-    .detail-body > p:first-child { margin-top: 0; }
-    .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
-    .mini-card {
-      padding: 11px 13px;
-      border: 1px solid #223452;
-      border-radius: 9px;
-      background: #0a1323;
-    }
-    .mini-card strong { display: block; margin-bottom: 4px; color: #dcebff; font-size: 13.5px; }
-    .mini-card p { margin: 0; font-size: 13px; line-height: 1.55; }
-
+    /* Code block */
     pre {
       overflow-x: auto;
-      margin: 12px 0 8px;
-      padding: 16px;
-      border: 1px solid #304463;
-      border-radius: 10px;
-      background: #070d18;
+      margin: 18px 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #060a14;
       color: #d3e2f7;
-      font: 13px/1.6 Consolas, "Courier New", monospace;
+      font: 13.5px/1.65 Consolas, "Courier New", monospace;
       tab-size: 4;
     }
 
-    .callout {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-left: 3px solid #76b8ff;
-      border-radius: 0 8px 8px 0;
-      background: #122139;
-      color: #c7d4e8;
-      font-size: 13.5px;
+    /* Scientists clean borderless list */
+    .people-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 28px;
+      margin: 22px 0;
+    }
+
+    .person {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .person h3 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .years {
+      color: var(--subtle);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .person p {
+      font-size: 14px;
       line-height: 1.6;
+      margin: 0;
     }
-    .person p, .fact p { margin-bottom: 0; font-size: 13.5px; line-height: 1.58; }
-    .fact > p + .formula, .fact > p + .formula-notes { margin-top: 10px; }
-    .fact > p + p { margin-top: 8px; }
-    .years { display: inline-block; margin-bottom: 6px; color: #8fb0d8; font-size: 12px; font-weight: 600; }
-    .resource-links { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
-    .resource-links a {
-      padding: 8px 12px;
-      border: 1px solid #304463;
-      border-radius: 8px;
-      background: #101c30;
-      font-size: 13px;
-      text-decoration: none;
+
+    /* Links */
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 12px 0 20px;
     }
-    .resource-links a:hover { border-color: #6ea8ea; background: #172844; }
+
+    .link-row a {
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+
     footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 22px 0 8px;
-      color: #8e9bb4;
-      font-size: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 13px;
     }
 
-    @media (max-width: 820px) {
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 650px) {
-      .app { padding: 14px 14px 82px; }
-      .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
-      .topnav { justify-content: flex-start; }
-      .grid, .grid-3, .mini-grid { grid-template-columns: 1fr; }
-      .formula-notes li { grid-template-columns: 1fr; gap: 4px; }
-      .formula-notes li > code { justify-self: start; }
+    @media (max-width: 680px) {
+      .app { padding: 18px 18px 88px; }
+      .hero { padding: 28px 0 22px; }
+      section.topic { padding: 30px 0; }
+      .grid, .people-list { grid-template-columns: 1fr; }
       footer { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-height: 500px) and (orientation: landscape) {
-      .app { padding: 12px 16px 70px; }
-      .topbar { margin-bottom: 14px; padding-bottom: 10px; }
-      .hero { padding: 16px 20px; }
-      h1 { font-size: 26px; }
-      section.topic { padding: 16px 18px; }
+      .app { padding: 14px 20px 72px; }
+      .hero { padding: 20px 0 16px; }
+      section.topic { padding: 24px 0; }
     }
   </style>
 </head>
@@ -337,158 +320,147 @@
     <header class="topbar">
       <a class="brand" href="/solar">SOLAR SYSTEM</a>
       <nav class="topnav" aria-label="Navigasi utama">
-        <a href="/solar">Visualizer orbit</a>
-        <a class="active" href="/learn" aria-current="page">Panduan astronomi</a>
-        <a href="/lessons">Pelajaran astronomi</a>
-        <a href="/game">COSMIC QUEST</a>
-        <a href="/satellite">Game rakit satelit</a>
+        <a href="/solar">Visualizer</a>
+        <a class="active" href="/learn" aria-current="page">Panduan</a>
+        <a href="/lessons">Pelajaran</a>
+        <a href="/game">Cosmic Quest</a>
+        <a href="/satellite">Rakit Satelit</a>
       </nav>
     </header>
 
     <div class="hero">
       <div class="eyebrow">Belajar membaca langit</div>
       <h1>Panduan Astronomi</h1>
-      <p>Kenali sistem koordinat langit, orbit, lubang hitam, arsip data astronomi, dan perbedaan astronomi dengan astrologi.</p>
+      <p>Ringkasan tenang dan terstruktur tentang koordinat langit, orbit planet, hukum fisika di baliknya, lubang hitam, hingga arsip data teleskop.</p>
     </div>
 
     <nav class="toc" aria-label="Daftar isi">
-      <a href="#koordinat">Koordinat langit</a>
-      <a href="#ekliptika">Ekliptika</a>
-      <a href="#kepler">Kepler & gravitasi</a>
-      <a href="#blackhole">Lubang hitam</a>
-      <a href="#python">Python: orbit elips</a>
-      <a href="#arsip">Arsip data</a>
-      <a href="#zodiak">Zodiak</a>
-      <a href="#ilmuwan">Ilmuwan</a>
+      <a href="#koordinat">01. Koordinat</a>
+      <a href="#ekliptika">02. Ekliptika</a>
+      <a href="#kepler">03. Kepler &amp; Newton</a>
+      <a href="#blackhole">04. Lubang hitam</a>
+      <a href="#python">05. Python</a>
+      <a href="#arsip">06. Arsip data</a>
+      <a href="#zodiak">07. Zodiak</a>
+      <a href="#ilmuwan">08. Ilmuwan</a>
     </nav>
 
     <section class="topic" id="koordinat">
       <div class="eyebrow">01 · Posisi benda langit</div>
       <h2>Right Ascension dan Declination</h2>
-      <p>Astronom memakai <strong>koordinat ekuatorial</strong> (seperti bujur &amp; lintang yang diproyeksikan ke bola langit) agar posisi bintang sama bagi pengamat di seluruh dunia.</p>
+      <p>Astronom memakai sistem koordinat ekuatorial—seperti bujur dan lintang Bumi yang diproyeksikan ke bola langit—supaya posisi bintang seragam di seluruh dunia.</p>
       <div class="grid">
-        <article class="fact">
-          <h3>Right Ascension (RA / α)</h3>
-          <p>Bujur langit yang diukur ke timur dari titik ekuinoks vernal (~21 Maret) dalam satuan jam–menit–detik (<code>00h–24h</code>).</p>
-          <ul class="formula-notes">
-            <li><code>1 jam RA</code><span>Setara <code>15°</code> (karena Bumi berotasi 360° dalam 24 jam).</span></li>
-          </ul>
+        <article class="card">
+          <h3>Right Ascension (RA)</h3>
+          <p>Bujur langit yang diukur ke timur dari titik ekuinoks vernal (~21 Maret) dalam satuan jam, menit, dan detik (00h–24h).</p>
+          <p class="meta">1 jam RA = 15° (karena Bumi berotasi 360° dalam 24 jam).</p>
         </article>
-        <article class="fact">
-          <h3>Declination (Dec / δ)</h3>
-          <p>Lintang langit yang diukur dari ekuator langit (<code>0°</code>) ke utara (<code>+90°</code>) dan selatan (<code>−90°</code>).</p>
-          <ul class="formula-notes">
-            <li><code>° ′ ″</code><span><code>1° = 60′</code> (menit busur) dan <code>1′ = 60″</code> (detik busur).</span></li>
-          </ul>
+        <article class="card">
+          <h3>Declination (Dec)</h3>
+          <p>Lintang langit yang diukur dari ekuator langit (0°) ke arah Kutub Langit Utara (+90°) maupun Selatan (−90°).</p>
+          <p class="meta">1° = 60′ (menit busur) dan 1′ = 60″ (detik busur).</p>
         </article>
       </div>
-      <div class="callout"><strong>Contoh:</strong> Nebula Orion di <code>RA 05h 35m</code>, <code>Dec −05° 23′</code>. Tidak seperti Altitude/Azimuth yang berubah tiap menit sesuai lokasi, RA/Dec tetap stabil (memakai standar epoch <code>J2000.0</code> karena presesi sumbu Bumi ~25.772 tahun).</div>
+      <div class="note"><strong>Contoh:</strong> Nebula Orion terletak di RA 05h 35m, Dec −05° 23′. Berbeda dari Altitude/Azimuth yang berubah tiap menit sesuai lokasi pengamat, RA/Dec tetap stabil (mengacu pada epoch J2000.0).</div>
     </section>
 
     <section class="topic" id="ekliptika">
       <div class="eyebrow">02 · Jalur tampak Matahari</div>
-      <h2>Apa itu lintasan ekliptika?</h2>
-      <p><strong>Ekliptika</strong> adalah proyeksi bidang orbit Bumi ke langit—tampak sebagai jalur tahunan Matahari. Karena poros Bumi miring <strong>23,4°</strong>, bidang ekuator langit miring 23,4° terhadap ekliptika.</p>
+      <h2>Lintasan Ekliptika</h2>
+      <p>Ekliptika adalah proyeksi bidang orbit Bumi ke langit, tampak sebagai jalur tahunan Matahari. Karena poros Bumi miring 23,4°, bidang ekuator langit miring 23,4° terhadap ekliptika.</p>
       <div class="grid">
-        <article class="fact">
-          <h3>Dampak kemiringan 23,4°</h3>
-          <ul class="formula-notes">
-            <li><code>Ekuinoks</code><span>Maret &amp; September (<code>Dec 0°</code>): siang dan malam hampir sama.</span></li>
-            <li><code>Solstis</code><span>Juni (<code>+23,4°</code>) &amp; Desember (<code>−23,4°</code>): puncak musim panas/dingin.</span></li>
-          </ul>
+        <article class="card">
+          <h3>Ekuinoks &amp; Solstis</h3>
+          <p>Saat ekuinoks (Maret &amp; September), siang dan malam hampir sama panjang. Saat solstis (Juni &amp; Desember), Matahari mencapai titik paling utara atau selatan sehingga memicu puncak musim.</p>
         </article>
-        <article class="fact">
-          <h3>Kenapa planet hampir sebidang?</h3>
-          <p>Semua planet utama bergerak dekat ekliptika karena lahir dari satu piringan gas datar yang berputar, meski tiap planet punya sedikit kemiringan (inklinasi) sendiri.</p>
+        <article class="card">
+          <h3>Bidang Orbit Planet</h3>
+          <p>Seluruh planet utama berada dekat ekliptika karena lahir dari satu piringan gas datar yang berputar, meski masing-masing memiliki sedikit kemiringan orbit sendiri.</p>
         </article>
       </div>
-      <div class="callout"><strong>Kenapa gerhana tidak tiap bulan?</strong> Orbit Bulan miring ~<code>5,14°</code> terhadap ekliptika, sehingga gerhana hanya terjadi saat Bulan baru/purnama dekat titik potong (<em>node</em>) kedua bidang.</div>
+      <div class="note"><strong>Kenapa gerhana tidak terjadi tiap bulan?</strong> Orbit Bulan miring sekitar 5,14° terhadap ekliptika, sehingga gerhana hanya terjadi ketika Bulan baru atau purnama kebetulan dekat titik potong kedua bidang orbit.</div>
     </section>
 
     <section class="topic" id="kepler">
       <div class="eyebrow">03 · Gerak dan gaya</div>
-      <h2>Hukum Kepler dan gravitasi Newton</h2>
+      <h2>Hukum Kepler dan Gravitasi Newton</h2>
+      <p>Tiga hukum Kepler menggambarkan pola gerak planet, sedangkan hukum gravitasi Newton menjelaskan gaya tarik yang menyebabkannya. Klik tautan di bawah tiap rumus untuk membuka penjelasan lengkapnya di halaman terpisah.</p>
+
       <div class="grid">
-        <article class="fact">
-          <h3>Hukum I · Orbit elips</h3>
-          <p>Orbit planet berbentuk elips dengan Matahari berada di salah satu fokus (lingkaran = kasus khusus <code>e = 0</code>).</p>
-          <code class="formula">b² = a²(1 − e²)  ·  c = ae</code>
+        <article class="card">
+          <h3>Hukum I · Orbit Elips</h3>
+          <p>Orbit planet berbentuk elips dengan Matahari di salah satu fokus, bukan di tengah.</p>
+          <code class="formula">b² = a²(1 − e²)</code>
           <a class="detail-link" href="/learn/formulas?from=kepler#kepler-1">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
-        <article class="fact">
-          <h3>Hukum II · Luas yang sama</h3>
-          <p>Garis planet–Matahari menyapu luas yang sama dalam waktu sama, sehingga planet lebih cepat saat dekat Matahari dan melambat saat jauh.</p>
+
+        <article class="card">
+          <h3>Hukum II · Luas yang Sama</h3>
+          <p>Garis planet–Matahari menyapu luas sama dalam waktu sama—lebih cepat saat dekat Matahari.</p>
           <code class="formula">dA/dt = L / (2m)</code>
           <a class="detail-link" href="/learn/formulas?from=kepler#kepler-2">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
-        <article class="fact">
-          <h3>Hukum III · Periode orbit</h3>
-          <p>Kuadrat periode orbit sebanding (<code>∝</code>) dengan pangkat tiga jarak rata-rata orbitnya.</p>
-          <code class="formula">T² ∝ a³  →  T² = 4π²a³ / [G(M + m)]</code>
+
+        <article class="card">
+          <h3>Hukum III · Periode Orbit</h3>
+          <p>Kuadrat periode orbit sebanding (∝) dengan pangkat tiga jarak rata-ratanya.</p>
+          <code class="formula">T² ∝ a³</code>
           <a class="detail-link" href="/learn/formulas?from=kepler#kepler-3">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
-        <article class="fact">
-          <h3>Hukum Gravitasi Newton</h3>
-          <p>Setiap dua benda bermassa saling tarik-menarik; gaya bertambah dengan massa dan turun cepat dengan kuadrat jarak.</p>
+
+        <article class="card">
+          <h3>Gravitasi Newton</h3>
+          <p>Setiap dua massa saling tarik-menarik; melemah cepat seiring kuadrat jarak.</p>
           <code class="formula">F = G m₁m₂ / r²</code>
           <a class="detail-link" href="/learn/formulas?from=kepler#newton">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
       </div>
 
-      <div class="detail-actions">
-        <a class="detail-link" href="/learn/formulas?from=kepler#elips">Kenapa orbit planet elips? Pencet aku untuk penjelasan lebih detail →</a>
+      <div class="extra-links">
+        <a class="detail-link" href="/learn/formulas?from=kepler#elips">Kenapa orbit planet berbentuk elips? Pencet aku untuk penjelasan lebih detail →</a>
         <a class="detail-link" href="/learn/formulas?from=kepler#simbol">Kamus simbol (∝, ≈, d/dt, r⃗) →</a>
       </div>
 
-      <div class="callout"><strong>Contoh Hukum III:</strong> Sumbu semi-mayor Mars <code>a ≈ 1,52 AU</code> → <code>T ≈ √(1,52³) ≈ 1,87 tahun</code> (dekat dengan nilai aslinya 1,88 tahun).</div>
+      <div class="note"><strong>Contoh cepat:</strong> Jarak rata-rata Mars sekitar 1,52 AU, sehingga periodenya T ≈ √(1,52³) ≈ 1,87 tahun Bumi (aslinya 1,88 tahun).</div>
     </section>
 
     <section class="topic" id="blackhole">
-      <div class="eyebrow">04 · Objek ekstrem di alam semesta</div>
-      <h2>Apa itu black hole (lubang hitam)?</h2>
-      <p><strong>Black hole</strong> adalah wilayah ruang-waktu dengan gravitasi sangat ekstrem sehingga di balik <strong>horizon peristiwa</strong> kecepatan lepasnya melampaui kecepatan cahaya (<code>c</code>). Horizon peristiwa bukan permukaan padat, melainkan batas “titik tanpa kembali”.</p>
+      <div class="eyebrow">04 · Objek ekstrem</div>
+      <h2>Black Hole (Lubang Hitam)</h2>
+      <p>Black hole adalah wilayah ruang-waktu bergravitasi ekstrem: melewati batas horizon peristiwa, cahaya pun tidak lagi cukup cepat untuk kembali keluar. Horizon peristiwa bukan permukaan padat, melainkan batas titik tanpa kembali.</p>
       <div class="grid">
-        <article class="fact">
-          <h3>Terbentuknya &amp; jenis utama</h3>
-          <ul class="formula-notes">
-            <li><code>Bermassa bintang</code><span>3–100 M☉; lahir saat inti bintang masif runtuh setelah supernova.</span></li>
-            <li><code>Supermasif</code><span>Jutaan–miliaran M☉ di pusat galaksi (mis. Sagittarius A* ~4 juta M☉ di Bima Sakti).</span></li>
-          </ul>
+        <article class="card">
+          <h3>Terbentuknya</h3>
+          <p>Black hole bermassa bintang (3–100 M☉) lahir dari runtuhnya inti bintang masif saat supernova. Jenis supermasif (jutaan–miliaran M☉) berada di pusat galaksi, seperti Sagittarius A* di Bima Sakti.</p>
         </article>
-        <article class="fact">
-          <h3>Cara mendeteksi</h3>
-          <ul class="formula-notes">
-            <li><code>Orbit &amp; akresi</code><span>Gerak cepat bintang sekitar &amp; sinar-X dari gas panas cakram akresi (dipotret EHT).</span></li>
-            <li><code>Riak &amp; lensa</code><span>Gelombang gravitasi (LIGO/Virgo) serta pembelokan cahaya latar.</span></li>
-          </ul>
+        <article class="card">
+          <h3>Cara Mendeteksi</h3>
+          <p>Astronom mengamati gerak cepat bintang di sekitarnya, pendaran sinar-X dari gas panas cakram akresi, gelombang gravitasi (LIGO), serta pembelokan cahaya latar.</p>
         </article>
       </div>
-      <h3>Jari-jari Schwarzschild (ukuran horizon)</h3>
       <code class="formula">Rₛ = 2GM / c²</code>
-      <div class="detail-actions">
+      <div class="extra-links">
         <a class="detail-link" href="/learn/formulas?from=blackhole#blackhole">Pencet aku untuk penjelasan lebih detail →</a>
       </div>
-      <div class="callout"><strong>Fakta penting:</strong> Black hole bukan “penyedot kosmis” dari jauh. Jika Matahari diganti black hole bermassa sama, orbit Bumi tidak berubah—hanya menjadi gelap dan membeku.</div>
-      <p><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca penjelasan black hole dari NASA ↗</a></p>
+      <div class="note"><strong>Fakta penting:</strong> Dari jauh, black hole bukan “penyedot kosmis”. Jika Matahari diganti black hole bermassa sama, orbit Bumi tidak akan berubah—hanya gelap dan membeku. <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca di NASA ↗</a></div>
     </section>
 
     <section class="topic" id="python">
       <div class="eyebrow">05 · Eksperimen komputasi</div>
-      <h2>Menggambar orbit elips dengan Python</h2>
-      <p>Kode ini memplot orbit elips Mars (<code>a = 1,524 AU</code>, <code>e = 0,0934</code>) dengan Matahari di fokus <code>(0, 0)</code> serta menghitung periodenya lewat Hukum III Kepler.</p>
+      <h2>Menggambar Orbit Elips dengan Python</h2>
+      <p>Skrip singkat ini memplot orbit Mars (a = 1,524 AU, e = 0,0934) dengan Matahari di fokus (0, 0) serta memperkirakan periodenya lewat Hukum III Kepler.</p>
       <pre><code>import math
 import matplotlib
-matplotlib.use("Agg")  # simpan gambar; tidak membuka jendela Tk
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-a = 1.524       # sumbu semi-mayor Mars, AU
+a = 1.524       # sumbu semi-mayor Mars (AU)
 e = 0.0934      # eksentrisitas orbit Mars
 b = a * math.sqrt(1 - e**2)
 E = np.linspace(0, 2 * math.pi, 720)
 
-# Koordinat elips dengan Matahari pada fokus (0, 0)
-x = a * (np.cos(E) - e)
+x = a * (np.cos(E) - e)   # geser agar Matahari di fokus (0, 0)
 y = b * np.sin(E)
 
 fig, ax = plt.subplots(figsize=(6, 6))
@@ -501,141 +473,108 @@ ax.grid(alpha=0.25)
 ax.legend()
 fig.savefig("orbit_mars.png", dpi=160, bbox_inches="tight")
 
-periode_tahun = math.sqrt(a**3)  # massa pusat Matahari, a dalam AU
+periode_tahun = math.sqrt(a**3)
 print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
-      <details class="detail-box">
-        <summary>Penjelasan rumus di dalam kode Python</summary>
-        <div class="detail-body">
-          <ul class="formula-notes">
-            <li><code>b</code><span><code>a * sqrt(1-e²)</code> — menghitung sumbu semi-minor dari Hukum I Kepler.</span></li>
-            <li><code>E</code><span>720 titik sudut (<code>0..2π</code>, anomali eksentrik) agar kurva elips halus.</span></li>
-            <li><code>x, y</code><span><code>x = a(cos E - e)</code> menggeser fokus Matahari tepat ke <code>(0, 0)</code>; perihelion di <code>a(1−e)</code>, aphelion di <code>a(1+e)</code>.</span></li>
-            <li><code>T</code><span><code>sqrt(a³)</code> — Hukum III Kepler → hasil Mars ~1,88 tahun.</span></li>
-          </ul>
-        </div>
-      </details>
+      <div class="note"><strong>Hasil yang diharapkan:</strong> Periode Mars sekitar 1,88 tahun. Jika diubah ke a = 1 dan e ≈ 0, bentuknya menjadi hampir lingkaran dengan periode 1 tahun.</div>
     </section>
 
     <section class="topic" id="arsip">
       <div class="eyebrow">06 · Data terbuka</div>
-      <h2>Arsip untuk penelitian astronomi</h2>
-      <p>Data asli teleskop antariksa (tabel katalog &amp; citra ilmiah <strong>FITS</strong>) dapat diunduh gratis oleh pelajar maupun peneliti.</p>
+      <h2>Arsip Penelitian Astronomi</h2>
+      <p>Data asli dari teleskop antariksa terbaik dunia (tabel katalog dan citra FITS) tersedia bebas untuk siapa saja.</p>
       <div class="grid">
-        <article class="fact">
+        <article class="card">
           <h3>MAST (STScI)</h3>
-          <p>Menyimpan citra, spektrum, dan kurva cahaya transit (UV, optik, inframerah dekat) dari <strong>Hubble, JWST, TESS, Kepler, dan Roman</strong>.</p>
-          <p><a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">Buka arsip MAST ↗</a></p>
+          <p>Menyimpan citra, spektrum, dan kurva cahaya transit dari Hubble, James Webb (JWST), TESS, Kepler, dan Roman.</p>
+          <a class="detail-link" href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">Buka arsip MAST ↗</a>
         </article>
-        <article class="fact">
+        <article class="card">
           <h3>ESA Gaia Archive</h3>
-          <p>Memetakan hampir <strong>2 miliar bintang</strong> Bima Sakti: posisi presisi, paralaks, gerak diri (<em>proper motion</em>), dan kecepatan radial (Doppler).</p>
-          <p><a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">Buka ESA Gaia Archive ↗</a></p>
+          <p>Memetakan hampir 2 miliar bintang Bima Sakti: posisi presisi, paralaks untuk jarak, gerak diri, dan kecepatan radial.</p>
+          <a class="detail-link" href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">Buka ESA Gaia Archive ↗</a>
         </article>
       </div>
       <code class="formula">d = 1 / p</code>
-      <div class="detail-actions">
+      <div class="extra-links">
         <a class="detail-link" href="/learn/formulas?from=arsip#paralaks">Pencet aku untuk penjelasan lebih detail →</a>
       </div>
     </section>
 
     <section class="topic" id="zodiak">
       <div class="eyebrow">07 · Sains dan budaya</div>
-      <h2>Apa hubungan zodiak dengan astronomi?</h2>
-      <p>Dalam astronomi, <strong>zodiak</strong> hanyalah pita rasi bintang di sepanjang jalur ekliptika yang dulu dipakai sebagai kalender musiman.</p>
-      <div class="grid">
-        <article class="fact">
-          <h3>13 rasi resmi vs 12 tanda</h3>
-          <p>Menurut batas resmi IAU (1930), ekliptika melewati <strong>13 rasi</strong> (termasuk <strong>Ophiuchus</strong>) dengan lebar berbeda-beda, bukan 12 sektor 30° sama besar seperti astrologi.</p>
-        </article>
-        <article class="fact">
-          <h3>Presesi ekuinoks (~25.772 tahun)</h3>
-          <p>Goyangan sumbu rotasi Bumi menggeser posisi Matahari terhadap rasi latar hampir 1 rasi penuh dibanding tabel astrologi 2.000 tahun lalu.</p>
-        </article>
-      </div>
-      <div class="callout">Bintang dalam satu rasi tidak saling terikat secara fisik dan klaim ramalan zodiak tidak memiliki bukti ilmiah.</div>
+      <h2>Zodiak dan Astronomi</h2>
+      <p>Dalam astronomi, zodiak hanyalah pita rasi bintang di sepanjang ekliptika yang tampak dilewati Matahari sepanjang tahun. Menurut batas resmi IAU (1930), ekliptika melintasi <strong>13 rasi</strong> (termasuk Ophiuchus) dengan lebar berbeda-beda—bukan 12 tanda 30° sama besar seperti astrologi.</p>
+      <div class="note"><strong>Presesi ekuinoks:</strong> Sumbu rotasi Bumi bergoyang pelan dengan siklus ~25.772 tahun, sehingga posisi Matahari terhadap rasi latar kini sudah bergeser hampir satu rasi penuh dibanding tabel astrologi kuno. Klaim ramalan zodiak tidak didukung bukti ilmiah.</div>
     </section>
 
     <section class="topic" id="ilmuwan">
-      <div class="eyebrow">08 · Orang-orang di balik pengetahuan</div>
-      <h2>Ilmuwan astronomi</h2>
-      <p>Ilmu astronomi tumbuh dari rantai pengamatan, matematika, dan pengujian bukti lintas peradaban:</p>
-      <div class="grid grid-3">
-        <article class="person">
-          <h3>Hipparchus</h3>
-          <span class="years">~190–120 SM</span>
-          <p>Menyusun katalog ~850 bintang, skala magnitudo kecerlangan, dan menemukan <strong>presesi ekuinoks</strong>.</p>
-        </article>
-        <article class="person">
-          <h3>Al-Battani</h3>
-          <span class="years">~858–929</span>
-          <p>Mengukur panjang tahun &amp; kemiringan ekliptika sangat presisi serta memelopori trigonometri (sinus/tangen) dalam astronomi.</p>
-        </article>
-        <article class="person">
-          <h3>Nicolaus Copernicus</h3>
-          <span class="years">1473–1543</span>
-          <p>Mengusulkan model <strong>heliosentris</strong> dengan Matahari dekat pusat dan Bumi sebagai planet yang mengorbitnya.</p>
-        </article>
-        <article class="person">
-          <h3>Tycho Brahe</h3>
-          <span class="years">1546–1601</span>
-          <p>Mencatat posisi planet pra-teleskop super teliti (~1–2 menit busur) yang menjadi fondasi penemuan Kepler.</p>
-        </article>
-        <article class="person">
-          <h3>Johannes Kepler</h3>
-          <span class="years">1571–1630</span>
-          <p>Menemukan bahwa orbit planet berbentuk <strong>elips</strong> dan merumuskan tiga hukum gerak planet.</p>
-        </article>
-        <article class="person">
-          <h3>Galileo Galilei</h3>
-          <span class="years">1564–1642</span>
-          <p>Menemukan 4 bulan besar Jupiter dan fase lengkap Venus lewat teleskop—bukti langsung tidak semua benda mengorbit Bumi.</p>
-        </article>
-        <article class="person">
-          <h3>Isaac Newton</h3>
-          <span class="years">1642–1727</span>
-          <p>Merumuskan hukum gerak &amp; <strong>gravitasi universal</strong> (<code>F = G m₁m₂/r²</code>) yang membuktikan sebab fisis ketiga hukum Kepler.</p>
-        </article>
-        <article class="person">
-          <h3>Henrietta Swan Leavitt</h3>
-          <span class="years">1868–1921</span>
-          <p>Menemukan hukum periode–luminositas bintang Cepheid—kunci utama untuk mengukur jarak galaksi jauh.</p>
-        </article>
-        <article class="person">
-          <h3>Vera Rubin</h3>
-          <span class="years">1928–2016</span>
-          <p>Kurva rotasi galaksi spiral yang ia ukur menjadi bukti observasi terkuat keberadaan <strong>materi gelap</strong>.</p>
-        </article>
+      <div class="eyebrow">08 · Tokoh penting</div>
+      <h2>Ilmuwan Astronomi</h2>
+      <p>Pengetahuan langit dibangun bertahap dari pengamatan teliti hingga perumusan hukum fisika:</p>
+      <div class="people-list">
+        <div class="person">
+          <h3>Hipparchus <span class="years">~190–120 SM</span></h3>
+          <p>Menyusun katalog ~850 bintang, skala magnitudo kecerlangan, dan menemukan presesi ekuinoks.</p>
+        </div>
+        <div class="person">
+          <h3>Al-Battani <span class="years">~858–929</span></h3>
+          <p>Mengukur panjang tahun &amp; kemiringan ekliptika sangat presisi serta memelopori trigonometri astronomi.</p>
+        </div>
+        <div class="person">
+          <h3>Nicolaus Copernicus <span class="years">1473–1543</span></h3>
+          <p>Mengusulkan model heliosentris dengan Matahari dekat pusat dan Bumi sebagai planet yang mengorbitnya.</p>
+        </div>
+        <div class="person">
+          <h3>Tycho Brahe <span class="years">1546–1601</span></h3>
+          <p>Mencatat posisi planet pra-teleskop super teliti yang menjadi fondasi analisis Kepler.</p>
+        </div>
+        <div class="person">
+          <h3>Johannes Kepler <span class="years">1571–1630</span></h3>
+          <p>Menemukan orbit planet berbentuk elips dan merumuskan tiga hukum gerak planet.</p>
+        </div>
+        <div class="person">
+          <h3>Galileo Galilei <span class="years">1564–1642</span></h3>
+          <p>Menemukan 4 bulan besar Jupiter dan fase lengkap Venus lewat teleskop.</p>
+        </div>
+        <div class="person">
+          <h3>Isaac Newton <span class="years">1642–1727</span></h3>
+          <p>Merumuskan hukum gerak dan gravitasi universal yang menjelaskan sebab fisis ketiga hukum Kepler.</p>
+        </div>
+        <div class="person">
+          <h3>Henrietta Swan Leavitt <span class="years">1868–1921</span></h3>
+          <p>Menemukan hukum periode–luminositas bintang Cepheid sebagai penggaris jarak galaksi jauh.</p>
+        </div>
+        <div class="person">
+          <h3>Vera Rubin <span class="years">1928–2016</span></h3>
+          <p>Kurva rotasi galaksi spiral yang ia ukur menjadi bukti terkuat keberadaan materi gelap.</p>
+        </div>
       </div>
-      <div class="callout"><strong>Rantai sains:</strong> Data teliti Tycho Brahe → 3 Hukum Elips Kepler → bukti teleskop Galileo → penjelasan fisika gravitasi Newton.</div>
     </section>
 
     <section class="topic" id="rujukan">
       <div class="eyebrow">Bacaan lanjutan</div>
-      <h2>Sumber dan arsip</h2>
-      <div class="resource-links">
+      <h2>Sumber &amp; Video Pilihan</h2>
+      <div class="link-row">
         <a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" target="_blank" rel="noopener noreferrer">NASA: Hukum Kepler ↗</a>
-        <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">NASA: Black holes ↗</a>
+        <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">NASA: Black Holes ↗</a>
         <a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">MAST ↗</a>
-        <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia Archive ↗</a>
-        <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">International Astronomical Union ↗</a>
+        <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia ↗</a>
+        <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">IAU ↗</a>
       </div>
-      <h3>Video penjelasan di YouTube</h3>
-      <div class="resource-links">
-        <a href="https://www.youtube.com/results?search_query=astronomy+right+ascension+declination+explained" target="_blank" rel="noopener noreferrer">Koordinat langit ↗</a>
-        <a href="https://www.youtube.com/results?search_query=NASA+ecliptic+plane+explained" target="_blank" rel="noopener noreferrer">Ekliptika ↗</a>
-        <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+of+planetary+motion" target="_blank" rel="noopener noreferrer">Hukum Kepler ↗</a>
-        <a href="https://www.youtube.com/results?search_query=NASA+black+hole+explained" target="_blank" rel="noopener noreferrer">Lubang hitam ↗</a>
-        <a href="https://www.youtube.com/results?search_query=NASA+astronomy+archives+Gaia+parallax" target="_blank" rel="noopener noreferrer">Arsip dan jarak bintang ↗</a>
-        <a href="https://www.youtube.com/results?search_query=astronomy+constellations+zodiac+ecliptic+explained" target="_blank" rel="noopener noreferrer">Rasi dan zodiak ↗</a>
+      <div class="link-row">
+        <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+of+planetary+motion" target="_blank" rel="noopener noreferrer">YouTube: Hukum Kepler ↗</a>
+        <a href="https://www.youtube.com/results?search_query=NASA+black+hole+explained" target="_blank" rel="noopener noreferrer">YouTube: Lubang Hitam ↗</a>
+        <a href="https://www.youtube.com/results?search_query=astronomy+right+ascension+declination+explained" target="_blank" rel="noopener noreferrer">YouTube: Koordinat Langit ↗</a>
+        <a href="https://www.youtube.com/results?search_query=NASA+ecliptic+plane+explained" target="_blank" rel="noopener noreferrer">YouTube: Ekliptika ↗</a>
       </div>
     </section>
 
     <footer>
-      <a class="back-link" href="/solar">Kembali ke visualizer orbit</a>
-      <span>Materi edukasi ringkas; orbit dan angka pada contoh merupakan pendekatan.</span>
-      <span>By AlifFirstzy</span>
+      <a href="/solar">← Kembali ke visualizer orbit</a>
+      <span>Panduan Astronomi · By AlifFirstzy</span>
     </footer>
   </main>
+
   <script>
     const ambientButton = document.createElement("button");
     ambientButton.type = "button";
