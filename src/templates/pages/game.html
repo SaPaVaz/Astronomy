@@ -457,6 +457,97 @@
       ]}
     ];
     const WORLD_LEVEL_COUNTS = [5,5,5,5,5,5];
+    const EXTRA_QUESTIONS = [
+      make("Perihelion Bumi", "Pada bulan apa Bumi biasanya berada di titik terdekat dengan Matahari (perihelion)?", ["Januari", "Juli", "April", "Oktober"], 0, "Bumi mencapai perihelion sekitar awal Januari—membuktikan musim disebabkan kemiringan poros, bukan jarak."),
+      make("Hari Sideris", "Berapa lama satu rotasi penuh Bumi terhadap bintang-bintang jauh (hari sideris)?", ["23 jam 56 menit", "24 jam 30 menit", "12 jam pas", "25 jam 10 menit"], 0, "Hari sideris sekitar 4 menit lebih singkat daripada hari matahari 24 jam karena Bumi juga mengorbit Matahari."),
+      make("Tahun Kabisat", "Mengapa kalender menambahkan 1 hari pada bulan Februari setiap 4 tahun?", ["Satu revolusi Bumi berlangsung ~365,24 hari", "Bulan berhenti berputar", "Matahari melambat tiap 4 tahun", "Rotasi Bumi menjadi 25 jam"], 0, "Kelebihan sekitar 0,2422 hari tiap tahun dikumpulkan agar kalender tetap selaras dengan musim."),
+      make("Ekuinoks Vernal", "Saat ekuinoks Maret dan September, lama siang dan malam di hampir seluruh Bumi adalah...", ["Hampir sama panjang", "Siang 24 jam penuh", "Malam 20 jam penuh", "Tidak berubah dari solstis"], 0, "Saat ekuinoks, Matahari tepat melintasi ekuator langit sehingga siang dan malam hampir seimbang."),
+      make("Solstis Juni", "Pada solstis sekitar 21 Juni, belahan Bumi utara mengalami...", ["Siang terpanjang dan awal musim panas", "Malam terpanjang", "Gerhana Matahari total", "Jarak terdekat dengan Matahari"], 0, "Poros utara Bumi condong paling maksimal ke arah Matahari pada solstis Juni."),
+      make("Gaya Coriolis", "Rotasi Bumi menyebabkan pembelokan arah angin skala besar yang dikenal sebagai...", ["Efek Coriolis", "Efek Doppler", "Efek Rumah Kaca", "Efek Paralaks"], 0, "Efek Coriolis membelokkan angin ke kanan di belahan utara dan ke kiri di belahan selatan."),
+      make("Gerhana Bulan Merah", "Mengapa Bulan tampak merah tembaga saat gerhana Bulan total?", ["Cahaya merah dibiaskan atmosfer Bumi ke Bulan", "Bulan memancarkan lava", "Mars memantulkan cahaya ke Bulan", "Cahaya biru diserap permukaan Bulan"], 0, "Atmosfer Bumi menghamburkan cahaya biru dan membiaskan cahaya merah matahari hingga menyinari Bulan."),
+      make("Gerhana Cincin", "Gerhana Matahari cincin terjadi ketika Bulan berada di dekat titik...", ["Terjauh dari Bumi (apogee)", "Terdekat dari Bumi (perigee)", "Di belakang Bumi", "Di orbit Mars"], 0, "Saat apogee, ukuran tampak Bulan sedikit lebih kecil dari Matahari sehingga menyisakan cincin cahaya."),
+      make("Pasang Purnama", "Pasang laut tertinggi (pasang purnama/spring tide) terjadi saat Matahari, Bumi, dan Bulan berada...", ["Hampir segaris", "Membentuk sudut 90 derajat", "Terpisah 45 derajat", "Saat siang saja"], 0, "Saat Bulan baru dan purnama, tarikan gravitasi Matahari dan Bulan saling memperkuat."),
+      make("Bulan Terkunci", "Mengapa kita selalu melihat sisi Bulan yang hampir sama dari Bumi?", ["Periode rotasi Bulan sama dengan periode revolusinya", "Bulan tidak berotasi sama sekali", "Gravitasi Matahari menahannya", "Atmosfer Bumi menghalangi sisi belakang"], 0, "Penguncian pasang surut membuat Bulan berotasi tepat satu kali untuk setiap satu orbit mengelilingi Bumi."),
+      make("Hari di Merkurius", "Planet dengan perubahan suhu siang dan malam paling ekstrem di Tata Surya adalah...", ["Merkurius", "Venus", "Bumi", "Neptunus"], 0, "Tanpa atmosfer tebal untuk menahan panas, Merkurius sangat terik di siang hari dan amat beku di malam hari."),
+      make("Planet Terpanas", "Planet dengan suhu permukaan rata-rata paling panas di Tata Surya adalah...", ["Venus", "Merkurius", "Mars", "Jupiter"], 0, "Meski lebih jauh dari Merkurius, efek rumah kaca CO₂ ekstrem membuat permukaan Venus mencapai ~465 °C."),
+      make("Awan Asam Venus", "Awan tebal yang menyelimuti Venus sebagian besar mengandung tetesan...", ["Asam sulfat", "Air murni", "Metana cair", "Amonia padat"], 0, "Awan asam sulfat Venus sangat reflektif sehingga membuat Venus tampak amat terang di langit."),
+      make("Lembah Raksasa Mars", "Ngarai raksasa di Mars yang panjangnya lebih dari 4.000 km bernama...", ["Valles Marineris", "Olympus Mons", "Kawah Tycho", "Celah Cassini"], 0, "Valles Marineris adalah salah satu sistem ngarai terbesar di Tata Surya."),
+      make("Warna Langit Mars", "Debu halus di atmosfer Mars membuat warna langit siang Mars cenderung tampak...", ["Kemerahan atau kecokelatan", "Hijau zamrud", "Ungu pekat", "Putih menyilaukan"], 0, "Debu oksida besi yang melayang di atmosfer tipis Mars menghamburkan cahaya kemerahan."),
+      make("Helikopter Mars", "Wahana helikopter pertama yang berhasil terbang di atmosfer planet lain (Mars) bernama...", ["Ingenuity", "Voyager 1", "Cassini", "New Horizons"], 0, "Ingenuity dibawa rover Perseverance dan menyelesaikan 72 penerbangan bersejarah di Mars."),
+      make("Rotasi Tercepat", "Planet dengan periode rotasi (lama 1 hari) paling cepat di Tata Surya adalah...", ["Jupiter", "Merkurius", "Bumi", "Venus"], 0, "Meski terbesar, Jupiter menyelesaikan satu putaran poros hanya dalam waktu kurang dari 10 jam."),
+      make("Celah Cassini", "Pemisah gelap besar di antara cincin A dan cincin B Saturnus disebut...", ["Celah Cassini", "Sabuk Kuiper", "Bintik Merah", "Batas Roche"], 0, "Celah Cassini terbentuk akibat resonansi gravitasi dengan bulan Saturnus bernama Mimas."),
+      make("Massa Jenis Saturnus", "Fakta unik tentang massa jenis rata-rata Saturnus adalah...", ["Lebih kecil daripada air cair", "Lebih padat daripada besi", "Sama persis dengan Bumi", "Paling padat di Tata Surya"], 0, "Massa jenis rata-rata Saturnus sekitar 0,69 g/cm³, lebih rendah dari air (1 g/cm³)."),
+      make("Danau di Titan", "Danau dan sungai cair di permukaan bulan Titan tersusun terutama dari...", ["Metana dan etana cair", "Air asin hangat", "Lava basaltik", "Asam nitrat"], 0, "Pada suhu sekitar −179 °C di Titan, hidrokarbon seperti metana dapat berwujud cair."),
+      make("Warna Biru Uranus", "Warna biru kehijauan Uranus dan Neptunus terutama berasal dari penyerapan cahaya merah oleh gas...", ["Metana", "Oksigen", "Helium", "Argon"], 0, "Metana di atmosfer atas menyerap panjang gelombang merah dan memantulkan warna biru."),
+      make("Penemuan Neptunus", "Neptunus unik dalam sejarah karena pertama kali diprediksi keberadaannya melalui...", ["Perhitungan matematika gangguan orbit Uranus", "Foto satelit Voyager", "Tabrakan komet", "Pengamatan mata telanjang"], 0, "Urbain Le Verrier dan John Couch Adams memprediksi posisi Neptunus sebelum terlihat di teleskop tahun 1846."),
+      make("Angin Neptunus", "Planet dengan kecepatan angin atmosfer terkuat di Tata Surya (hingga ~2.100 km/jam) adalah...", ["Neptunus", "Venus", "Mars", "Merkurius"], 0, "Neptunus memiliki badai supersonik yang ditenagai aliran panas internalnya."),
+      make("Jantung Pluto", "Dataran es nitrogen terang berbentuk hati di permukaan Pluto dikenal sebagai...", ["Tombaugh Regio", "Mare Tranquillitatis", "Caloris Basin", "Hellas Planitia"], 0, "Tombaugh Regio dipotret jelas oleh wahana New Horizons saat terbang lintas pada 2015."),
+      make("Sabuk Kuiper", "Wilayah berbentuk donat berisi ribuan objek es di luar orbit Neptunus disebut...", ["Sabuk Kuiper", "Sabuk Asteroid", "Sabuk Van Allen", "Cakram Akresi"], 0, "Pluto, Eris, Haumea, dan Makemake berada di wilayah Sabuk Kuiper."),
+      make("Awan Oort", "Reservoir jauh komet berperiode sangat panjang yang menyelubungi Tata Surya disebut...", ["Awan Oort", "Nebula Orion", "Gugus Virgo", "Awan Magellan"], 0, "Awan Oort diperkirakan berbentuk bola raksasa ribuan hingga puluhan ribu AU dari Matahari."),
+      make("Arah Ekor Komet", "Ke arah mana ekor ion sebuah komet selalu menunjuk?", ["Menjauhi Matahari", "Selalu ke belakang arah geraknya", "Menuju Bumi", "Ke arah Jupiter"], 0, "Angin surya mendorong gas terionisasi komet selalu menjauhi Matahari, bahkan saat komet bergerak menjauh."),
+      make("Hujan Meteor", "Hujan meteor tahunan seperti Perseids dan Geminids terjadi ketika Bumi melintasi...", ["Jejak debu komet atau asteroid", "Sabuk cincin Saturnus", "Lapisan korona Matahari", "Awan bintang baru"], 0, "Partikel debu kecil terbakar di atmosfer atas menciptakan banyak kilatan meteor."),
+      make("Batas Roche", "Jika sebuah satelit mendekati planet terlalu dekat melewati Batas Roche, satelit itu dapat...", ["Hancur oleh gaya pasang surut membentuk cincin", "Berubah menjadi bintang", "Langsung berhenti berputar", "Memantul keluar galaksi"], 0, "Di dalam Batas Roche, gaya pasang surut planet melampaui gravitasi internal satelit."),
+      make("Hukum I Kepler", "Menurut Hukum I Kepler, Matahari terletak pada titik apa dari orbit elips planet?", ["Salah satu titik fokus elips", "Tepat di pusat elips", "Di luar bidang orbit", "Di tepi lintasan planet"], 0, "Elips memiliki dua titik fokus, dan Matahari menempati salah satunya."),
+      make("Eksentrisitas Nol", "Jika nilai eksentrisitas (e) suatu orbit tepat sama dengan 0, maka bentuk orbitnya adalah...", ["Lingkaran sempurna", "Garis lurus", "Parabola terbuka", "Hiperbola"], 0, "Lingkaran adalah kasus khusus elips dengan e = 0; elips memiliki 0 ≤ e < 1."),
+      make("Arti Simbol Proporsional", "Pada rumus Hukum III Kepler T² ∝ a³, simbol ∝ dibaca...", ["Sebanding dengan (berbanding lurus)", "Lebih besar dari", "Tidak sama dengan", "Akar kuadrat dari"], 0, "Simbol ∝ menandakan rasio kedua sisi tetap sama: T² = k · a³."),
+      make("Hukum Kuadrat Terbalik", "Menurut hukum gravitasi Newton, jika jarak dua benda dibuat 3 kali lebih jauh, gaya gravitasinya menjadi...", ["1/9 kali semula", "1/3 kali semula", "3 kali semula", "1/6 kali semula"], 0, "Karena gaya berbanding terbalik dengan kuadrat jarak (1/r²), jarak 3× menghasilkan gaya 1/3² = 1/9."),
+      make("Kecepatan Lepas", "Kecepatan minimum agar roket bisa lepas dari gravitasi planet tanpa dorongan tambahan disebut...", ["Kecepatan lepas (escape velocity)", "Kecepatan suara", "Kecepatan cahaya", "Kecepatan sudut"], 0, "Kecepatan lepas dihitung dengan v_lepas = √(2GM/r); untuk Bumi nilainya sekitar 11,2 km/detik."),
+      make("Kenapa Orbit Elips", "Mengapa hampir tidak ada planet yang memiliki orbit lingkaran sempurna (e = 0)?", ["Syarat kecepatan lingkaran terlalu presisi dan ada gangguan planet lain", "Gravitasi tidak bekerja di lingkaran", "Matahari berbentuk kotak", "Planet tidak memiliki inersia"], 0, "Tumbukan awal dan perturbasi gravitasi antarplanet (seperti Jupiter) selalu menyisakan sedikit kelonjongan."),
+      make("Periode Mars", "Jika sumbu semi-mayor Mars sekitar 1,52 AU, perkiraan periode orbitnya dari T² ≈ a³ adalah sekitar...", ["1,88 tahun Bumi", "0,5 tahun Bumi", "5,2 tahun Bumi", "12 tahun Bumi"], 0, "Akar dari 1,52³ ≈ 1,87 tahun, sangat dekat dengan periode nyata Mars 1,88 tahun."),
+      make("Orbit Geostasioner", "Satelit geostasioner tampak diam di satu titik langit karena periode orbitnya sama dengan...", ["Periode rotasi Bumi (~24 jam)", "Periode orbit Bulan", "1 tahun Bumi", "90 menit"], 0, "Satelit geostasioner mengorbit di atas khatulistiwa pada ketinggian ~35.786 km."),
+      make("Stasiun ISS", "Stasiun Luar Angkasa Internasional (ISS) mengelilingi Bumi kira-kira setiap...", ["90 menit", "24 jam", "7 hari", "30 hari"], 0, "Di ketinggian ~400 km (LEO), ISS melaju sekitar 27.600 km/jam dan mengorbit Bumi ~16 kali sehari."),
+      make("Titik Lagrange L2", "Teleskop Antariksa James Webb (JWST) ditempatkan mengorbit di sekitar titik...", ["Lagrange L2 Matahari–Bumi", "Permukaan Bulan", "Orbit rendah Bumi 300 km", "Orbit Mars"], 0, "Titik L2 (~1,5 juta km dari Bumi) memungkinkan JWST menjaga cermin inframerahnya tetap dingin di balik pelindung Matahari."),
+      make("Panjang Gelombang JWST", "Teleskop James Webb (JWST) dirancang terutama untuk mengamati cahaya pada spektrum...", ["Inframerah", "Sinar gamma", "Gelombang radio panjang", "Sinar-X keras"], 0, "Cahaya inframerah mampu menembus debu kosmik dan menangkap cahaya galaksi purba yang mengalami redshift tinggi."),
+      make("Teleskop Radio", "Keunggulan utama teleskop radio dibandingkan teleskop optik di Bumi adalah...", ["Dapat menembus awan debu tebal dan bekerja siang maupun malam", "Hanya membutuhkan kaca pembesar kecil", "Melihat lebih dekat tanpa antena", "Tidak terpengaruh jarak"], 0, "Gelombang radio menembus atmosfer berawan dan debu antarbintang dengan mudah."),
+      make("Event Horizon Telescope", "Citra pertama bayangan lubang hitam M87* dan Sgr A* dihasilkan menggunakan teknik...", ["Interferometri jaringan teleskop radio seukuran Bumi (VLBI)", "Satu lensa optik raksasa", "Foto langsung dari pesawat ruang angkasa", "Kamera sinar ultraviolet"], 0, "EHT menggabungkan beberapa observatorium radio di seluruh dunia agar bekerja seperti satu teleskop raksasa."),
+      make("Misi Voyager 1", "Wahana buatan manusia paling jauh yang telah memasuki ruang antarbintang adalah...", ["Voyager 1", "Apollo 11", "Hubble", "Curiosity"], 0, "Diluncurkan tahun 1977, Voyager 1 melewati heliopause pada 2012 dan kini berjarak lebih dari 160 AU."),
+      make("Misi OSIRIS-REx", "Misi NASA OSIRIS-REx berhasil mengambil dan membawa pulang sampel batuan dari asteroid...", ["Bennu", "Vesta", "Ceres", "Apophis"], 0, "Sampel asteroid Bennu mendarat kembali di Bumi pada September 2023 untuk diteliti asal-usul Tata Surya."),
+      make("Lapisan Fotosfer", "Lapisan Matahari yang tampak sebagai 'permukaan' terang saat dilihat dalam cahaya tampak adalah...", ["Fotosfer", "Inti", "Zona radiatif", "Korona"], 0, "Fotosfer bersuhu sekitar 5.778 K dan merupakan tempat munculnya bintik Matahari."),
+      make("Korona Matahari", "Lapisan terluar atmosfer Matahari yang terlihat berkilau putih saat gerhana Matahari total adalah...", ["Korona", "Fotosfer", "Inti", "Zona konvektif"], 0, "Korona bersuhu jutaan kelvin dan menjadi sumber hembusan angin surya."),
+      make("Siklus Matahari", "Rata-rata durasi satu siklus naik-turun jumlah bintik Matahari adalah sekitar...", ["11 tahun", "1 tahun", "100 tahun", "6 bulan"], 0, "Setiap ~11 tahun medan magnet Matahari membalik kutubnya dan aktivitas bintik mencapai puncak lalu minimum."),
+      make("Rumus Energi Fusi", "Perubahan sebagian kecil massa inti menjadi energi pada fusi Matahari dijelaskan oleh rumus...", ["E = Δm · c²", "F = m · a", "d = 1 / p", "b² = a²(1 − e²)"], 0, "Sekitar 4 juta ton massa Matahari berubah menjadi energi cahaya dan panas setiap detik."),
+      make("Warna Aurora", "Cahaya hijau yang paling sering tampak pada aurora di kutub Bumi dipancarkan oleh atom...", ["Oksigen", "Helium", "Besi", "Karbon"], 0, "Partikel angin surya menumbuk atom oksigen pada ketinggian ~100–250 km sehingga memancarkan cahaya hijau."),
+      make("Bintang Terdekat", "Selain Matahari, bintang yang paling dekat dengan Bumi adalah...", ["Proxima Centauri", "Sirius", "Betelgeuse", "Vega"], 0, "Proxima Centauri adalah katai merah berjarak sekitar 4,24 tahun cahaya di sistem Alpha Centauri."),
+      make("Bintang Paling Terang", "Bintang paling terang di langit malam Bumi (selain Matahari) adalah...", ["Sirius", "Polaris", "Proxima Centauri", "Rigel"], 0, "Sirius di rasi Canis Major berjarak ~8,6 tahun cahaya dan tampak sangat terang dengan magnitudo −1,46."),
+      make("Bintang Katai Merah", "Jenis bintang yang paling banyak jumlahnya sekaligus berumur paling panjang di Bima Sakti adalah...", ["Katai merah (kelas M)", "Superraksasa biru", "Bintang neutron", "Raksasa kuning"], 0, "Katai merah membakar hidrogen sangat hemat sehingga dapat bertahan hingga triliunan tahun."),
+      make("Urutan Kelas Spektrum", "Urutan kelas spektrum bintang dari yang paling panas ke paling dingin adalah...", ["O – B – A – F – G – K – M", "A – B – C – D – E – F – G", "M – K – G – F – A – B – O", "G – O – B – M – K – A – F"], 0, "Matahari termasuk kelas G (sedang); bintang kelas O berwarna biru amat panas, kelas M merah lebih dingin."),
+      make("Inti Besi Supernova", "Mengapa pembentukan inti besi pada bintang sangat masif memicu keruntuhan supernova?", ["Fusi besi menyerap energi, tidak lagi menghasilkan tekanan keluar", "Besi langsung menguap ke luar angkasa", "Gravitasi tiba-tiba menghilang", "Besi terlalu ringan"], 0, "Tanpa energi fusi penahan gravitasi, inti besi runtuh dalam sepersekian detik dan memicu ledakan supernova."),
+      make("Asal Unsur Emas", "Unsur sangat berat seperti emas dan platinum di alam semesta sebagian besar tercipta dari...", ["Tabrakan bintang neutron (kilonova)", "Reaksi kimia di Bumi", "Fusi ringan di Matahari", "Pembekuan komet"], 0, "Pengamatan gelombang gravitasi dan cahaya kilonova 2017 membuktikan tabrakan bintang neutron memproduksi unsur berat."),
+      make("Pulsar", "Pulsar tampak berkedip amat teratur di gelombang radio karena merupakan...", ["Bintang neutron berotasi cepat dengan berkas radiasi menyapu ruang", "Planet berkilau", "Bintang yang meledak tiap detik", "Sinyal satelit buatan"], 0, "Seperti mercusuar, berkas radiasi kutub magnet pulsar menyapu arah Bumi setiap kali ia berotasi."),
+      make("Jari-jari Schwarzschild", "Jika Matahari dipadatkan hingga menjadi black hole, jari-jari horizon peristiwanya (Rₛ = 2GM/c²) hanya sekitar...", ["3 kilometer", "300.000 kilometer", "1 AU", "1.000 kilometer"], 0, "Untuk massa sebesar Matahari, Rₛ ≈ 2,95 km; untuk massa Bumi hanya sekitar 9 milimeter."),
+      make("Dilatasi Waktu", "Menurut relativitas umum Einstein, semakin dekat jam ke medan gravitasi amat kuat (seperti black hole), waktu berjalan...", ["Lebih lambat bagi pengamat jauh", "Lebih cepat dua kali lipat", "Berjalan mundur", "Tidak terpengaruh sama sekali"], 0, "Dilatasi waktu gravitasi bahkan harus dikoreksi setiap hari pada jam atom satelit GPS di orbit Bumi."),
+      make("Spaghetifikasi", "Fenomena tertarik memanjangnya objek yang jatuh terlalu dekat ke black hole disebabkan oleh...", ["Perbedaan gaya gravitasi ekstrem (gaya pasang surut)", "Angin panas biasa", "Medan listrik Bumi", "Rotasi galaksi"], 0, "Tarikan gravitasi pada sisi yang lebih dekat ke pusat black hole jauh lebih kuat daripada sisi belakangnya."),
+      make("Detektor LIGO", "Observatorium LIGO mendeteksi gelombang gravitasi dari tabrakan black hole menggunakan...", ["Interferometer laser berbentuk huruf L sepanjang 4 km", "Teleskop optik di puncak gunung", "Antena televisi biasa", "Balon cuaca atmosfer"], 0, "LIGO mengukur perubahan panjang lengan laser yang lebih kecil dari sepersepuluh ribu diameter proton."),
+      make("Metode Kecepatan Radial", "Selain transit, metode kecepatan radial mendeteksi eksoplanet dengan cara mengukur...", ["Goyangan kecil bintang induk akibat tarikan gravitasi planet", "Perubahan warna Bulan", "Suara dari atmosfer planet", "Bayangan asteroid"], 0, "Goyangan bintang menimbulkan pergeseran Doppler kecil pada spektrumnya sehingga massa planet dapat diperkirakan."),
+      make("Hot Jupiter", "Eksoplanet raksasa gas yang mengorbit sangat dekat dengan bintang induknya disebut...", ["Hot Jupiter", "Katai putih", "Planet katai", "Super-Bumi es"], 0, "51 Pegasi b, eksoplanet pertama di sekitar bintang mirip Matahari, adalah contoh Hot Jupiter."),
+      make("Sistem TRAPPIST-1", "Sistem bintang TRAPPIST-1 terkenal karena memiliki tujuh eksoplanet yang ukurannya mirip...", ["Bumi", "Jupiter", "Saturnus", "Matahari"], 0, "Tujuh planet berbatu mengorbit katai ultra-dingin TRAPPIST-1, beberapa berada di zona laik huni."),
+      make("Tahun Galaktik", "Kira-kira berapa lama waktu yang dibutuhkan Tata Surya untuk sekali mengorbit pusat Bima Sakti?", ["Sekitar 230 juta tahun", "1.000 tahun", "1 juta tahun", "13,8 miliar tahun"], 0, "Jarak Matahari ke pusat Bima Sakti sekitar 26.000 tahun cahaya dengan kecepatan orbit ~230 km/s."),
+      make("Arah Andromeda", "Bagaimana gerak Galaksi Andromeda (M31) relatif terhadap Bima Sakti saat ini?", ["Mendekat (~110 km/s) dan diperkirakan bergabung ~4–5 miliar tahun lagi", "Menjauh lebih cepat dari cahaya", "Diam mutlak", "Mengorbit Matahari"], 0, "Tarikan gravitasi lokal antara Bima Sakti dan Andromeda lebih kuat daripada pemuaian kosmik."),
+      make("Bentuk Bima Sakti", "Berapa perkiraan diameter cakram utama Galaksi Bima Sakti?", ["Sekitar 100.000 tahun cahaya", "100 tahun cahaya", "100 AU", "1 miliar tahun cahaya"], 0, "Bima Sakti membentang sekitar 100.000 tahun cahaya dan memuat 100 hingga 400 miliar bintang."),
+      make("Hukum Hubble", "Menurut Hukum Hubble (v = H₀ · d), semakin jauh sebuah galaksi dari kita, maka kecepatan menjauhnya tampak...", ["Semakin besar", "Semakin kecil", "Selalu nol", "Berubah acak setiap jam"], 0, "Hubungan linear jarak dan kecepatan resesi menjadi bukti utama pemuaian alam semesta."),
+      make("Usia CMB", "Cahaya Latar Gelombang Mikro Kosmik (CMB) dilepaskan ketika alam semesta berusia sekitar...", ["380.000 tahun", "3 detik", "4,6 miliar tahun", "10 miliar tahun"], 0, "Saat usia ~380.000 tahun, alam semesta cukup dingin bagi elektron dan proton membentuk atom netral sehingga cahaya bebas melesat."),
+      make("Suhu CMB Kini", "Berapa suhu rata-rata radiasi Latar Gelombang Mikro Kosmik (CMB) saat ini?", ["Sekitar 2,725 Kelvin (−270,4 °C)", "300 Kelvin", "5.800 Kelvin", "0 Kelvin mutlak"], 0, "Pemuaian ruang selama 13,8 miliar tahun meregangkan dan mendinginkan cahaya purba itu hingga 2,725 K."),
+      make("Komposisi Kosmos", "Menurut pengukuran modern, bagian terbesar dari total kandungan energi alam semesta (~68%) adalah...", ["Energi gelap", "Bintang dan planet", "Gas hidrogen biasa", "Lubang hitam"], 0, "Sekitar 68% energi gelap, 27% materi gelap, dan hanya ~5% materi biasa (barionik)."),
+      make("Unsur Awal Big Bang", "Dua unsur kimia paling melimpah yang terbentuk pada menit-menit pertama setelah Big Bang adalah...", ["Hidrogen (~75%) dan Helium (~25%)", "Oksigen dan Besi", "Karbon dan Emas", "Silikon dan Neon"], 0, "Nukleosintesis Big Bang menghasilkan dominasi hidrogen dan helium yang sesuai dengan pengamatan bintang purba."),
+      make("Kontribusi Vera Rubin", "Pengamatan kurva rotasi galaksi spiral oleh Vera Rubin memberi bukti observasi kuat tentang adanya...", ["Materi gelap", "Cincin Saturnus", "Eksoplanet pertama", "Gerhana Bulan"], 0, "Bintang di tepi galaksi bergerak terlalu cepat jika hanya ditarik oleh massa materi yang terlihat."),
+      make("Kontribusi Henrietta Leavitt", "Henrietta Swan Leavitt berjasa besar menemukan hubungan periode–luminositas pada bintang...", ["Variabel Cepheid", "Katai putih", "Bintang neutron", "Nova berulang"], 0, "Penemuannya memungkinkan Edwin Hubble mengukur jarak galaksi Andromeda di luar Bima Sakti."),
+      make("Kontribusi Tycho Brahe", "Peran penting Tycho Brahe dalam sejarah astronomi adalah...", ["Mengumpulkan data posisi planet pra-teleskop yang sangat presisi", "Membuat teleskop Hubble", "Menemukan hukum gravitasi", "Mengirim roket ke Bulan"], 0, "Data teliti Tycho Brahe tentang Mars memungkinkan Kepler membuktikan orbit berbentuk elips."),
+      make("Kontribusi Al-Battani", "Ilmuwan Al-Battani (858–929) dikenal karena ketelitiannya mengukur panjang tahun matahari dan penggunaan...", ["Trigonometri (sinus dan tangen) dalam perhitungan langit", "Teleskop radio modern", "Kamera inframerah", "Roket bertingkat"], 0, "Karya astronomi Al-Battani menjadi rujukan penting bagi para astronom Eropa termasuk Copernicus."),
+      make("Rasi Zodiak Resmi", "Menurut batas resmi 88 rasi bintang IAU (1930), lintasan ekliptika Matahari sebenarnya melewati berapa rasi?", ["13 rasi (termasuk Ophiuchus)", "Tepat 12 rasi sama lebar", "Hanya 7 rasi", "88 rasi sekaligus"], 0, "Matahari melintasi 13 rasi resmi dengan durasi berbeda-beda, berbeda dari 12 sektor astrologi."),
+      make("Presesi Ekuinoks", "Berapa lama satu siklus penuh goyangan sumbu rotasi Bumi (presesi aksial)?", ["Sekitar 25.772 tahun", "365 hari", "11 tahun", "100 tahun"], 0, "Presesi membuat bintang kutub utara berganti perlahan—ribuan tahun lagi Vega akan menjadi bintang kutub."),
+      make("Arsip ESA Gaia", "Misi luar angkasa ESA Gaia bertugas memetakan posisi, paralaks, dan gerak hampir...", ["2 miliar bintang di Bima Sakti", "8 planet saja", "100 asteroid saja", "Hanya permukaan Bulan"], 0, "Katalog terbuka Gaia merevolusi peta 3D Galaksi Bima Sakti."),
+      make("Parsec ke Tahun Cahaya", "Satu parsec (pc) kira-kira setara dengan berapa tahun cahaya?", ["3,26 tahun cahaya", "100 tahun cahaya", "1 AU", "0,5 tahun cahaya"], 0, "1 parsec adalah jarak bintang yang memiliki sudut paralaks 1 detik busur (≈ 3,26 tahun cahaya)."),
+      make("Rumus Paralaks", "Jika sudut paralaks bintang p = 0,02 detik busur, maka jaraknya (d = 1/p) adalah...", ["50 parsec", "2 parsec", "200 parsec", "0,02 parsec"], 0, "Dengan d = 1 / 0,02, jarak bintang tersebut adalah 50 parsec (sekitar 163 tahun cahaya)."),
+      make("Bintang Kutub Utara", "Bintang terang yang saat ini berada sangat dekat dengan arah Kutub Langit Utara adalah...", ["Polaris", "Sirius", "Alpha Centauri", "Canopus"], 0, "Polaris terletak di ujung rasi Ursa Minor dan membantu navigasi arah utara di belahan Bumi utara."),
+      make("Magellan dan Bima Sakti", "Awan Magellan Besar dan Kecil yang tampak jelas di langit selatan sebenarnya adalah...", ["Galaksi satelit pengorbit Bima Sakti", "Awan hujan di atmosfer Bumi", "Bulan milik Uranus", "Komet besar"], 0, "Keduanya merupakan galaksi katai tetangga yang berinteraksi secara gravitasi dengan Bima Sakti."),
+      make("Fase Venus Galileo", "Pengamatan fase lengkap Venus oleh Galileo Galilei membuktikan bahwa...", ["Venus mengorbit Matahari, bukan Bumi", "Venus tidak menerima cahaya", "Venus lebih besar dari Matahari", "Bumi tidak berotasi"], 0, "Dalam model geosentris lama, Venus tidak mungkin menampakkan fase purnama lengkap seperti yang dilihat Galileo."),
+      make("Satelit Galilean", "Empat bulan besar Jupiter yang ditemukan Galileo pada tahun 1610 adalah...", ["Io, Europa, Ganymede, dan Callisto", "Phobos, Deimos, Titan, dan Triton", "Mimas, Enceladus, Rhea, dan Dione", "Miranda, Ariel, Umbriel, dan Titania"], 0, "Keempat satelit besar itu menjadi bukti pertama adanya benda langit yang jelas mengorbit planet selain Bumi."),
+      make("Spektrum Sinar-X", "Mengapa observatorium sinar-X seperti Chandra harus beroperasi di luar angkasa?", ["Atmosfer Bumi menyerap sinar-X dari antariksa", "Sinar-X hanya ada di dekat Bulan", "Teleskop sinar-X tidak bisa bekerja di gravitasi Bumi", "Sinar-X memantul dari awan biasa"], 0, "Atmosfer melindungi kehidupan di Bumi dari radiasi berenergi tinggi, tetapi juga menghalanginya mencapai teleskop darat."),
+      make("Filter Matahari", "Untuk mengamati Matahari dengan aman melalui teleskop atau binokuler, syarat mutlaknya adalah...", ["Memasang filter Matahari bersertifikat di ujung depan optik", "Memakai kacamata hitam biasa", "Mengamati lewat awan tipis saja", "Mengurangi zoom teleskop"], 0, "Cahaya Matahari yang difokuskan lensa dapat merusak retina permanen seketika tanpa filter khusus ISO 12312-2."),
+      make("Bumi Biru dari Jauh", "Foto terkenal 'Pale Blue Dot' yang memperlihatkan Bumi sebagai titik biru mungil dari jarak 6 miliar km dipotret oleh...", ["Voyager 1", "Apollo 8", "James Webb", "Sputnik 1"], 0, "Pada 1990 atas usul Carl Sagan, Voyager 1 menoleh ke belakang untuk memotret Bumi dari tepi Tata Surya."),
+      make("Planet Katai Ceres", "Mengapa Ceres digolongkan sebagai planet katai di Sabuk Asteroid?", ["Cukup masif hingga bulat, tetapi belum membersihkan jalur orbitnya", "Tidak mengorbit Matahari", "Berbentuk seperti kubus", "Terbuat seluruhnya dari gas"], 0, "Sesuai definisi IAU 2006, planet penuh harus telah membersihkan lingkungan orbitnya dari benda seukuran."),
+      make("Bintang Variabel", "Apa yang berubah secara berkala pada bintang variabel Cepheid?", ["Kecerlangan dan ukurannya", "Letak galaksinya", "Jumlah planetnya", "Arah rotasi Bumi"], 0, "Bintang Cepheid berdenyut mengembang dan menyusut secara teratur sehingga kecerlangannya naik-turun.")
+    ];
     const uniqueQuestions = items => {
       const seen = new Set();
       return items.filter(item => {
@@ -466,24 +557,33 @@
         return true;
       });
     };
-    const QUESTION_BANK = uniqueQuestions(WORLDS.flatMap(world => world.missions));
+    const QUESTION_BANK = uniqueQuestions([...WORLDS.flatMap(world => world.missions), ...EXTRA_QUESTIONS]);
+    const LEVEL_USAGE = new Map();
     function questionsForLevel(id, worldIndex, levelIndex) {
       const levelQuestion = WORLDS[worldIndex].missions[levelIndex];
-      const questionPool = QUESTION_BANK.filter(item => item.question !== levelQuestion.question);
-      let randomState = (id * 374761393 + worldIndex * 668265263) >>> 0;
+      const worldKeys = new Set(WORLDS[worldIndex].missions.map(m => m.question));
+      let randomState = (id * 374761393 + worldIndex * 668265263 + 1442695041) >>> 0;
       const nextRandom = () => {
         randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
         return randomState / 4294967296;
       };
-      for (let index = questionPool.length - 1; index > 0; index--) {
-        const swapIndex = Math.floor(nextRandom() * (index + 1));
-        [questionPool[index], questionPool[swapIndex]] = [questionPool[swapIndex], questionPool[index]];
+      const candidates = QUESTION_BANK
+        .filter(item => item.question !== levelQuestion.question)
+        .map(item => ({
+          item,
+          used: LEVEL_USAGE.get(item.question) || 0,
+          sameWorld: worldKeys.has(item.question) ? 0 : 1,
+          tie: nextRandom()
+        }))
+        .sort((a, b) => (a.used - b.used) || (a.sameWorld - b.sameWorld) || (a.tie - b.tie));
+      const selected = [levelQuestion, ...candidates.slice(0, 14).map(entry => entry.item)];
+      for (const item of selected) {
+        LEVEL_USAGE.set(item.question, (LEVEL_USAGE.get(item.question) || 0) + 1);
       }
-      const selected = [levelQuestion, ...questionPool.slice(0, 14)];
       return selected.map((seed, questionIndex) => {
         const choices = [...seed.choices];
         for (let index = choices.length - 1; index > 0; index--) {
-          const swapIndex = (id * 17 + worldIndex * 11 + questionIndex * 7 + index * 3) % (index + 1);
+          const swapIndex = Math.floor(nextRandom() * (index + 1));
           [choices[index], choices[swapIndex]] = [choices[swapIndex], choices[index]];
         }
         return {
@@ -553,7 +653,7 @@
       ["Big Bang dan kosmos", "Model Big Bang menggambarkan alam semesta yang mengembang dari keadaan awal panas dan rapat. CMB merupakan radiasi sisa yang dapat diamati hingga kini."],
       ["Alam semesta teramati", "Batas alam semesta teramati ditentukan oleh usia kosmos dan perjalanan cahaya. Ekspansi ruang membuat jarak kini ke objek terjauh lebih besar daripada waktu tempuh cahayanya."]
     ];
-    const DAILY = [
+    const DAILY_BASE = [
       ["Planet mana memiliki cincin paling menonjol?", ["Saturnus", "Bumi", "Merkurius", "Mars"], 0, "Saturnus memiliki sistem cincin paling luas dan mudah diamati."],
       ["Apa nama galaksi tempat Tata Surya berada?", ["Andromeda", "Bima Sakti", "Triangulum", "Sombrero"], 1, "Tata Surya berada di galaksi Bima Sakti."],
       ["Tahun cahaya adalah satuan...", ["Jarak", "Waktu", "Massa", "Suhu"], 0, "Tahun cahaya adalah jarak yang ditempuh cahaya dalam setahun."],
@@ -562,6 +662,44 @@
       ["Apa yang dimaksud dengan exoplanet?", ["Planet di luar Tata Surya", "Planet tanpa orbit", "Bulan terbesar", "Bintang mati"], 0, "Exoplanet adalah planet yang mengorbit bintang selain Matahari."],
       ["Apa penyebab utama pasang surut di Bumi?", ["Gravitasi Bulan dan Matahari", "Angin Matahari", "Cahaya bintang", "Rotasi Mars"], 0, "Tarikan gravitasi Bulan dan Matahari menghasilkan gaya pasang surut."]
     ];
+    const DAILY = (() => {
+      const seen = new Set();
+      const combined = [];
+      const addItem = (q, choices, answer, fact) => {
+        const key = q.trim().toLocaleLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        combined.push([q, choices, answer, fact]);
+      };
+      for (const item of DAILY_BASE) addItem(item[0], item[1], item[2], item[3]);
+      for (const item of QUESTION_BANK) addItem(item.question, item.choices, item.answer, item.fact);
+      // Deterministic Fisher-Yates shuffle so daily sequence is varied across topics every single day
+      let seed = 20261211 >>> 0;
+      const rand = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = combined.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [combined[i], combined[j]] = [combined[j], combined[i]];
+      }
+      return combined;
+    })();
+    function dailyQuestionForDay(dayNumber = Math.floor(Date.now() / 86400000)) {
+      const cycle = Math.floor(dayNumber / DAILY.length);
+      const offset = ((dayNumber % DAILY.length) + DAILY.length) % DAILY.length;
+      const step = 37; // coprime stride for extra variety between cycles
+      const idx = (offset + cycle * step) % DAILY.length;
+      const raw = DAILY[idx];
+      const choices = [...raw[1]];
+      let s = (dayNumber * 2654435761) >>> 0;
+      for (let i = choices.length - 1; i > 0; i--) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        const j = Math.floor((s / 4294967296) * (i + 1));
+        [choices[i], choices[j]] = [choices[j], choices[i]];
+      }
+      return [raw[0], choices, choices.indexOf(raw[1][raw[2]]), raw[3]];
+    }
     const RANKS = [[1,"Space Rookie"],[5,"Planet Explorer"],[10,"Star Observer"],[15,"Galaxy Navigator"],[20,"Cosmic Scientist"],[25,"Universe Master"]];
     const ACHIEVEMENTS = [
       {id:"first",name:"Lepas Landas",description:"Selesaikan misi pertama.",kind:"missions",target:1},
@@ -981,7 +1119,7 @@
         render();
       } else if (view === "daily") {
         if (dailyCorrect) return;
-        const question = DAILY[dailyIndex()];
+        const question = dailyQuestionForDay();
         if (index === question[2]) {
           let bonusPrompt = "";
           if (!state.dailyDone) {
@@ -1016,7 +1154,7 @@
         ${lifeMeter()}${lifeRecovery()}
         <div class="grid stats"><article class="card stat"><span>LEVEL PEMAIN</span><strong>${playerLevel()}</strong><span>${rankName()}</span></article><article class="card stat"><span>MISI SELESAI</span><strong>${completed}/${MAX_LEVELS}</strong><span>Level berikutnya terbuka berurutan</span></article><article class="card stat"><span>BENDA DITEMUKAN</span><strong>${state.discoveries.length}/${OBJECTS.length}</strong><span>Koleksi observatorium</span></article><a class="card stat stat-link" href="/game/streak"><span>STREAK HARIAN</span><strong>${currentStreak()} hari</strong><span class="stat-cta">Klik untuk klaim &amp; info hadiah →</span></a></div>
         <div class="grid two-col"><section class="panel"><div class="eyebrow">Peringkat astronot</div><h2 style="margin-top:7px">${rankName()}</h2><p>${progress} / 300 XP menuju level pemain berikutnya</p><div class="progress"><i style="width:${progress/3}%"></i></div><div class="world-bars">${WORLDS.map((world,index)=>{const levels=LEVELS.filter(level=>level.worldIndex===index);const done=levels.filter(level=>state.completed.includes(level.id)).length;return `<div><div class="world-bar-head"><span>${world.name}</span><span>${done}/${levels.length}</span></div><div class="progress"><i style="width:${done/levels.length*100}%;background:${world.color}"></i></div></div>`}).join("")}</div></section>
-        <section class="panel"><div class="eyebrow">Tantangan harian</div><h2 style="margin-top:7px">${DAILY[dailyIndex()][0]}</h2><p>Jawab satu soal astronomi setiap hari. Hadiah dasar: 45 XP dan 15 koin. Streak saat ini: <strong>${currentStreak()} hari</strong>.</p><p class="gold" style="font-size:12px;margin-top:6px">${streakBonusSummaryText()}</p><button class="success" data-action="daily">${state.dailyDone ? "Sudah diselesaikan hari ini" : "Mulai tantangan"}</button><p class="muted" style="font-size:11px;margin-top:8px">Jadwal hadiah streak 45 koin/hari: hari ke-10–20 dan hari ke-100–200. <a href="/game/streak">Buka halaman Streak →</a></p></section></div>`;
+        <section class="panel"><div class="eyebrow">Tantangan harian</div><h2 style="margin-top:7px">${dailyQuestionForDay()[0]}</h2><p>Jawab satu soal astronomi setiap hari (200+ soal berbeda tiap hari). Hadiah dasar: 45 XP dan 15 koin. Streak saat ini: <strong>${currentStreak()} hari</strong>.</p><p class="gold" style="font-size:12px;margin-top:6px">${streakBonusSummaryText()}</p><button class="success" data-action="daily">${state.dailyDone ? "Sudah diselesaikan hari ini" : "Mulai tantangan"}</button><p class="muted" style="font-size:11px;margin-top:8px">Jadwal hadiah streak 45 koin/hari: hari ke-10–20 dan hari ke-100–200. <a href="/game/streak">Buka halaman Streak →</a></p></section></div>`;
     }
     function renderMissions() {
       const pathXs = [50,70,50,30,50];
@@ -1044,7 +1182,7 @@
       screen.innerHTML=`<section class="panel quiz-box"><div class="quiz-meta"><span>WORLD ${level.worldIndex+1} · ${level.mode}</span><span>LEVEL ${String(level.id).padStart(2,"0")} · ${level.difficulty}</span><span>SOAL ${quizQuestionIndex+1}/${level.questions.length}</span></div><div class="progress" style="margin-top:12px"><i style="width:${(quizQuestionIndex+Number(quizCorrect))/level.questions.length*100}%"></i></div><div class="eyebrow" style="margin-top:18px">Briefing</div><h1>${level.name}</h1><div class="briefing"><p>${level.description}</p><p><strong>Tantangan:</strong> ${level.challenge}</p></div><p class="gold">Jawaban benar: +45 XP · +15 koin. Selesaikan misi: ${"★".repeat(level.stars)} bintang.</p>${lifeMeter()}${lifeRecovery()}<div class="question">${question.question}</div><div class="answers">${question.choices.map((choice,index)=>`<button class="answer ${quizWrongAnswers.includes(index)?"wrong":quizCorrect&&index===question.answer?"correct":""}" data-answer="${index}" ${quizCorrect||state.lives===0||quizWrongAnswers.includes(index)?"disabled":""}>${String.fromCharCode(65+index)}. ${choice}</button>`).join("")}</div><p class="feedback" style="color:${quizCorrect?"var(--green)":quizWrongAnswers.length?"#ff8291":"var(--muted)"}">${quizFeedback}</p><button class="${quizCorrect?"success":"primary"}" data-action="${quizCorrect?nextAction:"back"}">${quizCorrect?nextLabel:"Kembali ke jalur"}</button></section>`;
     }
     function renderDaily() {
-      const question=DAILY[dailyIndex()];
+      const question=dailyQuestionForDay();
       const previewStreak = nextDailyStreakPreview();
       const previewBonus = getStreakBonusInfo(previewStreak);
       const rewardLabel = previewBonus.active
