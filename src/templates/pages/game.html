@@ -88,6 +88,7 @@
     html[data-theme="light"] .briefing { background: #e8e2f3; color: #49366a; }
     html[data-theme="light"] .life-recovery { border-color: #b47a84; background: #f9e5e9; }
     html[data-theme="light"] .life-recovery p { color: #71323f; }
+    html[data-theme="light"] .world-divider { background: rgba(244, 248, 253, 0.95); border-color: #b7c8dd; box-shadow: 0 8px 22px rgba(45, 70, 105, 0.12); }
     html[data-theme="light"] .progress { background: #ced8e5; }
     html[data-theme="light"] canvas { background: #dfe8f3; }
     button, input { font: inherit; }
@@ -166,16 +167,15 @@
     .world-bar-head { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 11px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 20px 2px 12px; }
     .section-head p { margin: 0; font-size: 12px; }
-    .world-group { margin: 20px 0 26px; padding: 18px; }
-    .world-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 11px; }
-    .world-title h2 { margin: 0; }
-    .world-title span { color: var(--muted); font-size: 11px; }
-    .world-group > small { color: var(--muted); font-size: 10px; }
-    .level-path { position: relative; width: min(100%, 620px); height: 560px; margin: 18px auto 0; }
-    .level-path svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .path-line { fill: none; stroke: #34445f; stroke-width: 13; stroke-linecap: round; }
+    .mission-journey { margin: 18px 0 22px; padding: 24px 18px 34px; }
+    .world-divider { position: absolute; left: 50%; z-index: 2; width: min(100%, 540px); transform: translateX(-50%); padding: 10px 16px; border: 1px solid rgba(94, 134, 196, 0.35); border-radius: 14px; background: rgba(13, 22, 41, 0.94); backdrop-filter: blur(8px); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
+    .world-divider h2 { margin: 0 0 3px; font-size: 16px; }
+    .world-divider span { display: block; color: var(--muted); font-size: 11px; }
+    .level-path { position: relative; width: min(100%, 660px); margin: 0 auto; }
+    .level-path svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .path-line { fill: none; stroke: #34445f; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
     .path-line.done { stroke: #438e70; }
-    .path-node { position: absolute; z-index: 1; display: flex; width: 150px; align-items: center; flex-direction: column; transform: translateX(-50%); }
+    .path-node { position: absolute; z-index: 3; display: flex; width: 150px; align-items: center; flex-direction: column; transform: translateX(-50%); }
     .level-node { display: grid; width: 82px; height: 82px; padding: 0; place-items: center; border: 4px solid #40516e; border-radius: 50%; background: linear-gradient(145deg, #253755, #121d32); box-shadow: 0 7px 0 #070d18, 0 10px 24px #0006; color: #d7e4f7; transition: transform .15s, box-shadow .15s; }
     .level-node:hover:not(:disabled) { transform: translateY(-3px) scale(1.05); }
     .level-node.current { border-color: #74d6ef; background: linear-gradient(145deg, #1d7b9b, #174364); box-shadow: 0 7px 0 #0c2940, 0 0 27px #53c7eb70; color: white; }
@@ -283,9 +283,10 @@
       footer { flex-direction: column; }
     }
     @media (max-width: 420px) {
-      .level-path { height: 560px; }
       .path-node { width: 120px; }
       .level-node { width: 72px; height: 72px; }
+      .world-divider { padding: 8px 12px; }
+      .world-divider h2 { font-size: 14px; }
       .topnav button { padding: 7px 8px; font-size: 10px; }
       .hero { padding: 18px; }
     }
@@ -1157,21 +1158,58 @@
         <section class="panel"><div class="eyebrow">Tantangan harian</div><h2 style="margin-top:7px">${dailyQuestionForDay()[0]}</h2><p>Jawab satu soal astronomi setiap hari (200+ soal berbeda tiap hari). Hadiah dasar: 45 XP dan 15 koin. Streak saat ini: <strong>${currentStreak()} hari</strong>.</p><p class="gold" style="font-size:12px;margin-top:6px">${streakBonusSummaryText()}</p><button class="success" data-action="daily">${state.dailyDone ? "Sudah diselesaikan hari ini" : "Mulai tantangan"}</button><p class="muted" style="font-size:11px;margin-top:8px">Jadwal hadiah streak 45 koin/hari: hari ke-10–20 dan hari ke-100–200. <a href="/game/streak">Buka halaman Streak →</a></p></section></div>`;
     }
     function renderMissions() {
-      const pathXs = [50,70,50,30,50];
-      screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Jalur ekspedisi</div><h1>Pilih level</h1></div><p>${state.completed.length} / ${MAX_LEVELS} selesai</p></div>` + WORLDS.map((world,index)=>{
-        const levels=LEVELS.filter(level=>level.worldIndex===index);
-        const connectors=levels.slice(0,-1).map((level,levelIndex)=>{
-          const x1=pathXs[levelIndex]*10, x2=pathXs[levelIndex+1]*10, y1=41+levelIndex*112, y2=y1+112, middle=(y1+y2)/2;
-          return `<path class="path-line ${state.completed.includes(level.id)?"done":""}" d="M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}"/>`;
-        }).join("");
-        const nodes=levels.map((level,levelIndex)=>{
-          const done=state.completed.includes(level.id), canOpen=unlocked(level), current=!done&&nextLevel()?.id===level.id;
-          const symbol=done?"✓":canOpen?"★":"🔒";
-          const status=done?"Selesai":canOpen?`${level.difficulty} · 15 soal`:"Terkunci";
-          return `<div class="path-node" style="left:${pathXs[levelIndex]}%;top:${levelIndex*112}px"><button class="level-node ${done?"done":""} ${current?"current":""} ${canOpen?"":"locked"}" data-action="mission" data-id="${level.id}" aria-label="Level ${level.id}: ${level.name}, 15 soal, ${status}" ${canOpen?"":"disabled"}><span class="node-symbol" aria-hidden="true">${symbol}</span><span class="node-number">${String(level.id).padStart(2,"0")}</span></button><span class="level-label">${level.name}</span><span class="level-status">${status}</span></div>`;
-        }).join("");
-        return `<section class="world-group panel"><div class="world-title"><h2 style="color:${world.color}">World ${index+1} — ${world.name}</h2><span>Level ${levels[0].id}–${levels[levels.length-1].id} · ${world.subtitle}</span></div><small class="muted">5 level · 15 soal per level</small><div class="level-path"><svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">${connectors}</svg>${nodes}</div></section>`;
-      }).join("") + `<div class="level-legend"><span><i class="legend-current"></i> Level berikutnya</span><span><i class="legend-done"></i> Selesai</span><span><i></i> Terkunci</span></div>`;
+      const pathXs = [50, 72, 50, 28, 50];
+      const STEP_Y = 128;
+      const DIVIDER_GAP = 94;
+      const AFTER_WORLD_GAP = 32;
+      const dividers = [];
+      const positioned = [];
+      let currentY = 0;
+
+      WORLDS.forEach((world, index) => {
+        const levels = LEVELS.filter(level => level.worldIndex === index);
+        dividers.push({
+          y: currentY,
+          index,
+          world,
+          firstId: levels[0].id,
+          lastId: levels[levels.length - 1].id,
+        });
+        currentY += DIVIDER_GAP;
+        levels.forEach((level, levelIndex) => {
+          positioned.push({
+            level,
+            x: pathXs[levelIndex],
+            y: currentY,
+          });
+          currentY += STEP_Y;
+        });
+        if (index < WORLDS.length - 1) {
+          currentY += AFTER_WORLD_GAP;
+        }
+      });
+
+      const totalHeight = currentY + 18;
+      const connectors = positioned.slice(0, -1).map((item, idx) => {
+        const nextItem = positioned[idx + 1];
+        const x1 = item.x * 10;
+        const x2 = nextItem.x * 10;
+        const y1 = item.y + 41;
+        const y2 = nextItem.y + 41;
+        const middle = (y1 + y2) / 2;
+        return `<path class="path-line ${state.completed.includes(item.level.id) ? "done" : ""}" d="M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}"/>`;
+      }).join("");
+
+      const dividerHtml = dividers.map(div => `<div class="world-divider" style="top:${div.y}px"><h2 style="color:${div.world.color}">World ${div.index + 1} — ${div.world.name}</h2><span>Level ${div.firstId}–${div.lastId} · ${div.world.subtitle} · 15 soal/level</span></div>`).join("");
+
+      const nodesHtml = positioned.map(({ level, x, y }) => {
+        const done = state.completed.includes(level.id), canOpen = unlocked(level), current = !done && nextLevel()?.id === level.id;
+        const symbol = done ? "✓" : canOpen ? "★" : "🔒";
+        const status = done ? "Selesai" : canOpen ? `${level.difficulty} · 15 soal` : "Terkunci";
+        return `<div class="path-node" style="left:${x}%;top:${y}px"><button class="level-node ${done ? "done" : ""} ${current ? "current" : ""} ${canOpen ? "" : "locked"}" data-action="mission" data-id="${level.id}" aria-label="Level ${level.id}: ${level.name}, 15 soal, ${status}" ${canOpen ? "" : "disabled"}><span class="node-symbol" aria-hidden="true">${symbol}</span><span class="node-number">${String(level.id).padStart(2, "0")}</span></button><span class="level-label">${level.name}</span><span class="level-status">${status}</span></div>`;
+      }).join("");
+
+      screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Jalur ekspedisi</div><h1>Pilih level</h1></div><p>${state.completed.length} / ${MAX_LEVELS} selesai</p></div><section class="panel mission-journey"><div class="level-path" style="height:${totalHeight}px"><svg viewBox="0 0 1000 ${totalHeight}" preserveAspectRatio="none" aria-hidden="true">${connectors}</svg>${dividerHtml}${nodesHtml}</div></section><div class="level-legend"><span><i class="legend-current"></i> Level berikutnya</span><span><i class="legend-done"></i> Selesai</span><span><i></i> Terkunci</span></div>`;
     }
     function renderQuiz() {
       if (!activeLevel) { view="missions"; return renderMissions(); }
