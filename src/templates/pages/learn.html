@@ -103,22 +103,55 @@
     }
 
     .formula-notes {
+      list-style: none;
       margin: 10px 0 0;
-      padding-left: 18px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
       color: #c1cce0;
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: 13.5px;
+      line-height: 1.55;
     }
 
-    .formula-notes li { margin: 4px 0; }
+    .formula-notes li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: #0b1526;
+      border: 1px solid #22324d;
+    }
+
     .formula-notes code {
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 5px;
-      background: #0a1426;
+      background: #132440;
       color: #cbe2ff;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 13px;
+      font-size: 12.5px;
+      white-space: nowrap;
     }
+
+    details.detail-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 1px solid #2a3d5d;
+      border-radius: 10px;
+      background: #0d182b;
+    }
+
+    details.detail-box summary {
+      cursor: pointer;
+      color: #9fcaff;
+      font-weight: 600;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    details.detail-box[open] summary { margin-bottom: 10px; }
+    details.detail-box p { margin: 6px 0; font-size: 14px; line-height: 1.6; }
 
     pre {
       overflow-x: auto;
@@ -188,28 +221,44 @@
     <section class="topic" id="koordinat">
       <div class="eyebrow">01 · Posisi benda langit</div>
       <h2>Right Ascension dan Declination</h2>
-      <p>Astronom memakai sistem koordinat ekuatorial untuk menyatakan posisi di bola langit. Bayangkan garis lintang dan bujur pada Bumi, tetapi diproyeksikan ke langit.</p>
+      <p>Astronom memakai <strong>koordinat ekuatorial</strong> (seperti bujur &amp; lintang yang diproyeksikan ke bola langit) agar posisi bintang sama bagi pengamat di seluruh dunia.</p>
       <div class="grid">
         <article class="fact">
-          <h3>Right Ascension (RA)</h3>
-          <p>Asensio rekta adalah koordinat seperti bujur langit. Titik nolnya berada di titik ekuinoks vernal; nilainya bertambah ke arah timur dan biasanya ditulis dalam jam, menit, detik. Satu putaran 360° sama dengan 24 jam RA.</p>
+          <h3>Right Ascension (RA / α)</h3>
+          <p>Bujur langit yang diukur ke timur dari titik ekuinoks vernal (~21 Maret) dalam satuan jam–menit–detik (<code>00h–24h</code>).</p>
+          <ul class="formula-notes">
+            <li><code>1 jam RA</code><span>Setara <code>15°</code> (karena Bumi berotasi 360° dalam 24 jam).</span></li>
+          </ul>
         </article>
         <article class="fact">
-          <h3>Declination (Dec)</h3>
-          <p>Deklinasi adalah koordinat seperti lintang langit, diukur dari ekuator langit. Rentangnya −90° sampai +90°: nilai positif di utara ekuator langit dan negatif di selatan.</p>
+          <h3>Declination (Dec / δ)</h3>
+          <p>Lintang langit yang diukur dari ekuator langit (<code>0°</code>) ke utara (<code>+90°</code>) dan selatan (<code>−90°</code>).</p>
+          <ul class="formula-notes">
+            <li><code>° ′ ″</code><span><code>1° = 60′</code> (menit busur) dan <code>1′ = 60″</code> (detik busur).</span></li>
+          </ul>
         </article>
       </div>
-      <div class="callout">RA/Dec bukan koordinat horizontal Altitude/Azimuth yang berubah mengikuti lokasi dan waktu pengamat. Katalog juga dapat menyebut epoch, misalnya J2000, karena kerangka langit berubah perlahan akibat presesi.</div>
-      <div class="callout"><strong>Contoh:</strong> Nebula Orion berada kira-kira pada RA 5 jam 35 menit dan Dec −5° 23′. Angka ini membantu teleskop menunjuk ke arah objek; RA bukan jam setempat dan Dec bukan ketinggian objek di atas horizon.</div>
+      <div class="callout"><strong>Contoh:</strong> Nebula Orion di <code>RA 05h 35m</code>, <code>Dec −05° 23′</code>. Tidak seperti Altitude/Azimuth yang berubah tiap menit sesuai lokasi, RA/Dec tetap stabil (memakai standar epoch <code>J2000.0</code> karena presesi sumbu Bumi ~25.772 tahun).</div>
     </section>
 
     <section class="topic" id="ekliptika">
       <div class="eyebrow">02 · Jalur tampak Matahari</div>
       <h2>Apa itu lintasan ekliptika?</h2>
-      <p>Ekliptika adalah garis pada bola langit yang dilalui Matahari sepanjang tahun jika dilihat dari Bumi. Secara geometri, garis itu merupakan proyeksi bidang orbit Bumi ke langit. Bidang ekuator langit miring sekitar 23,4° terhadap ekliptika.</p>
-      <p>Planet-planet utama bergerak dekat bidang ekliptika, tetapi tidak tepat di atasnya: setiap orbit punya inklinasi sendiri. Bulan juga mengorbit dekat, tetapi bidang orbitnya miring beberapa derajat.</p>
-      <div class="callout">Ekliptika adalah acuan astronomi untuk posisi di langit. Ia tidak menyatakan bahwa bintang-bintang di belakang Matahari berada pada jarak yang sama; rasi bintang hanya pola arah pandang dari Bumi.</div>
-      <div class="callout"><strong>Contoh:</strong> Gerhana Matahari tidak terjadi setiap bulan baru. Orbit Bulan miring sekitar 5° terhadap ekliptika, sehingga Bulan biasanya melintas sedikit di atas atau di bawah Matahari; gerhana terjadi saat bulan baru dekat titik perpotongan kedua bidang orbit.</div>
+      <p><strong>Ekliptika</strong> adalah proyeksi bidang orbit Bumi ke langit—tampak sebagai jalur tahunan Matahari. Karena poros Bumi miring <strong>23,4°</strong>, bidang ekuator langit miring 23,4° terhadap ekliptika.</p>
+      <div class="grid">
+        <article class="fact">
+          <h3>Dampak kemiringan 23,4°</h3>
+          <ul class="formula-notes">
+            <li><code>Ekuinoks</code><span>Maret &amp; September (<code>Dec 0°</code>): siang dan malam hampir sama.</span></li>
+            <li><code>Solstis</code><span>Juni (<code>+23,4°</code>) &amp; Desember (<code>−23,4°</code>): puncak musim panas/dingin.</span></li>
+          </ul>
+        </article>
+        <article class="fact">
+          <h3>Kenapa planet hampir sebidang?</h3>
+          <p>Semua planet utama bergerak dekat ekliptika karena lahir dari satu piringan gas datar yang berputar, meski tiap planet punya sedikit kemiringan (inklinasi) sendiri.</p>
+        </article>
+      </div>
+      <div class="callout"><strong>Kenapa gerhana tidak tiap bulan?</strong> Orbit Bulan miring ~<code>5,14°</code> terhadap ekliptika, sehingga gerhana hanya terjadi saat Bulan baru/purnama dekat titik potong (<em>node</em>) kedua bidang.</div>
     </section>
 
     <section class="topic" id="kepler">
@@ -218,104 +267,124 @@
       <div class="grid">
         <article class="fact">
           <h3>Hukum I · Orbit elips</h3>
-          <p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus, bukan di pusat elips. Lingkaran adalah kasus khusus elips dengan eksentrisitas nol.</p>
-          <code class="formula">b² = a²(1 − e²)   dan   c = ae</code>
+          <p>Orbit planet berbentuk elips dengan Matahari di salah satu fokus (lingkaran = kasus khusus <code>e = 0</code>).</p>
+          <code class="formula">b² = a²(1 − e²)  ·  c = ae</code>
           <ul class="formula-notes">
-            <li><strong><code>a</code> (sumbu semi-mayor):</strong> setengah panjang sumbu terpanjang elips, sekaligus jarak rata-rata planet ke Matahari (satuan AU atau meter).</li>
-            <li><strong><code>b</code> (sumbu semi-minor):</strong> setengah lebar tersempit elips.</li>
-            <li><strong><code>e</code> (eksentrisitas):</strong> ukuran seberapa lonjong orbit, dengan syarat <code>0 ≤ e &lt; 1</code> untuk elips. Jika <code>e = 0</code> orbit berupa lingkaran sempurna (<code>b = a</code>); makin mendekati <code>1</code> orbit makin lonjong.</li>
-            <li><strong><code>c = ae</code>:</strong> jarak dari titik pusat elips ke salah satu titik fokus tempat Matahari berada.</li>
-            <li><strong><code>(1 − e²)</code> &amp; <code>²</code>:</strong> tanda <code>²</code> berarti kuadrat (dikalikan dengan dirinya sendiri); faktor <code>(1 − e²)</code> menunjukkan seberapa besar sumbu pendek menyusut akibat kelonjongan orbit.</li>
+            <li><code>a</code><span>Setengah sumbu panjang (jarak rata-rata ke Matahari).</span></li>
+            <li><code>b</code><span>Setengah sumbu pendek (separuh lebar tersempit elips).</span></li>
+            <li><code>e</code><span>Eksentrisitas (<code>0 ≤ e &lt; 1</code>): <code>0</code> = lingkaran, mendekati <code>1</code> = makin lonjong.</span></li>
+            <li><code>c = ae</code><span>Jarak dari pusat elips ke titik fokus (posisi Matahari).</span></li>
           </ul>
         </article>
         <article class="fact">
           <h3>Hukum II · Luas yang sama</h3>
-          <p>Garis yang menghubungkan planet dan Matahari menyapu luas yang sama dalam selang waktu yang sama. Planet bergerak lebih cepat saat dekat Matahari (perihelion) dan lebih lambat saat jauh (aphelion).</p>
-          <code class="formula">dA/dt = L/(2m)</code>
+          <p>Garis planet–Matahari menyapu luas yang sama dalam waktu sama → cepat di <em>perihelion</em>, lambat di <em>aphelion</em>.</p>
+          <code class="formula">dA/dt = L / (2m)</code>
           <ul class="formula-notes">
-            <li><strong><code>dA/dt</code> (laju penyapuan luas):</strong> turunan luas terhadap waktu (satuan m²/s). Huruf <code>d</code> melambangkan perubahan yang sangat kecil (diferensial), sehingga <code>dA/dt</code> berarti luas bidang yang disapu tiap satuan waktu.</li>
-            <li><strong><code>A</code>:</strong> luas juring orbit yang disapu oleh garis hubung planet–Matahari (m²).</li>
-            <li><strong><code>t</code>:</strong> waktu tempuh (detik).</li>
-            <li><strong><code>L</code> (momentum sudut orbit):</strong> ukuran gerak putar orbit planet (<code>L = m · r · v⊥</code>, satuan kg·m²/s).</li>
-            <li><strong><code>m</code>:</strong> massa planet (kg). Karena gaya gravitasi selalu mengarah ke pusat (Matahari), <code>L</code> kekal/tetap sehingga nilai <code>dA/dt</code> selalu konstan sepanjang orbit.</li>
+            <li><code>dA/dt</code><span>Laju penyapuan luas tiap waktu (<code>d</code> = perubahan sangat kecil / turunan).</span></li>
+            <li><code>A, t</code><span>Luas juring yang disapu (m²) dan waktu tempuh (s).</span></li>
+            <li><code>L, m</code><span>Momentum sudut orbit (tetap karena gaya gravitasi sentral) &amp; massa planet.</span></li>
           </ul>
         </article>
         <article class="fact">
           <h3>Hukum III · Periode orbit</h3>
-          <p>Untuk benda-benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor orbit.</p>
-          <code class="formula">T² ∝ a³</code>
+          <p>Kuadrat periode orbit berbanding lurus dengan pangkat tiga jarak rata-ratanya.</p>
+          <code class="formula">T² ∝ a³   →   T² = 4π²a³ / [G(M + m)]</code>
           <ul class="formula-notes">
-            <li><strong><code>∝</code> (simbol proporsionalitas, dibaca “sebanding dengan” / “berbanding lurus dengan”):</strong> menyatakan bahwa dua besaran berubah dengan rasio yang selalu tetap. Artinya <code>T² = k · a³</code> atau <code>T² / a³ = k</code>, dengan <code>k</code> adalah konstanta yang sama untuk semua benda yang mengorbit massa pusat yang sama.</li>
-            <li><strong><code>T</code> (periode orbit):</strong> waktu yang diperlukan planet untuk satu kali mengelilingi Matahari penuh (tahun atau detik), sehingga <code>T²</code> adalah kuadratnya (<code>T × T</code>).</li>
-            <li><strong><code>a</code> (sumbu semi-mayor):</strong> jarak rata-rata planet ke Matahari (AU atau meter), sehingga <code>a³</code> adalah pangkat tiganya (<code>a × a × a</code>).</li>
-            <li><strong><code>≈</code> (kira-kira sama dengan):</strong> khusus untuk planet mengelilingi Matahari, bila <code>T</code> memakai satuan <em>tahun Bumi</em> dan <code>a</code> memakai <em>AU</em> (1 AU = jarak rata-rata Bumi–Matahari), nilai konstantanya <code>k ≈ 1</code> sehingga rumusnya dapat ditulis ringkas menjadi <code>T² ≈ a³</code>.</li>
+            <li><code>∝</code><span><strong>Sebanding dengan</strong> (proporsional): artinya <code>T² = k · a³</code> dengan rasio <code>k</code> tetap untuk benda yang mengorbit pusat yang sama.</span></li>
+            <li><code>T, a</code><span>Periode 1 orbit (tahun/detik) &amp; sumbu semi-mayor (AU/meter).</span></li>
+            <li><code>4π²/[G(M+m)]</code><span>Konstanta <code>k</code> temuan Newton yang mengubah <code>∝</code> menjadi <code>=</code> (<code>M</code> massa pusat, <code>m</code> massa pengorbit).</span></li>
+            <li><code>T² ≈ a³</code><span>Pendekatan Tata Surya saat <code>T</code> dalam tahun &amp; <code>a</code> dalam AU (<code>≈</code> = kira-kira).</span></li>
           </ul>
         </article>
         <article class="fact">
-          <h3>Gravitasi Newton</h3>
-          <p>Setiap dua benda bermassa saling tarik-menarik. Gaya bertambah besar bila massa makin besar, dan mengecil cepat bila jarak makin jauh.</p>
+          <h3>Hukum Gravitasi Newton</h3>
+          <p>Setiap dua benda bermassa saling tarik-menarik. Gaya makin besar jika massa besar, dan turun drastis jika jarak makin jauh.</p>
           <code class="formula">F = G m₁m₂ / r²</code>
           <ul class="formula-notes">
-            <li><strong><code>F</code>:</strong> besar gaya tarik gravitasi antara kedua benda (satuan Newton, N).</li>
-            <li><strong><code>G</code> (konstanta gravitasi universal):</strong> tetapan alam bernilai <code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code> yang menentukan kuatnya interaksi gravitasi.</li>
-            <li><strong><code>m₁</code> dan <code>m₂</code>:</strong> massa benda pertama dan benda kedua (satuan kilogram, kg); penulisannya berdampingan (<code>m₁m₂</code>) berarti dikalikan.</li>
-            <li><strong><code>r</code>:</strong> jarak antara pusat massa kedua benda (satuan meter, m).</li>
-            <li><strong><code>/ r²</code> (hukum kuadrat terbalik):</strong> gaya berbanding terbalik dengan kuadrat jarak — jika jarak menjadi 2× lebih jauh, gayanya turun menjadi <code>1/4</code> (<code>1/2²</code>).</li>
+            <li><code>F</code><span>Gaya tarik gravitasi antara kedua benda (Newton, N).</span></li>
+            <li><code>G</code><span>Konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</span></li>
+            <li><code>m₁, m₂</code><span>Massa benda pertama &amp; kedua (kg), saling dikalikan.</span></li>
+            <li><code>r²</code><span>Kuadrat jarak antar pusat massa (m). Jarak 2× jauh → gaya tinggal <code>1/4</code>; jarak 3× jauh → tinggal <code>1/9</code>.</span></li>
           </ul>
         </article>
       </div>
-      <h3>Bentuk umum Hukum III (mengubah ∝ menjadi =)</h3>
-      <code class="formula">T² = 4π² a³ / [G (M + m)]</code>
-      <p>Dengan hukum gravitasi Newton, tanda sebanding <strong><code>∝</code></strong> pada <code>T² ∝ a³</code> bisa diubah menjadi tanda sama dengan <strong><code>=</code></strong> karena konstanta pembandingnya diketahui secara pasti, yaitu <code>k = 4π² / [G(M + m)]</code>:</p>
-      <ul class="formula-notes">
-        <li><strong><code>4π²</code>:</strong> konstanta geometri gerak orbit (<code>π ≈ 3,14159</code>, sehingga <code>4π² ≈ 39,478</code>).</li>
-        <li><strong><code>G</code>:</strong> konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</li>
-        <li><strong><code>M</code> dan <code>m</code>:</strong> <code>M</code> adalah massa benda pusat (misalnya Matahari) dan <code>m</code> massa benda pengorbit (misalnya planet), keduanya dalam kg. Bila <code>M</code> jauh lebih besar dari <code>m</code>, maka <code>M + m ≈ M</code>.</li>
-        <li><strong>Satuan SI:</strong> pada bentuk umum ini, gunakan <code>T</code> dalam detik (s) dan <code>a</code> dalam meter (m) agar cocok dengan satuan <code>G</code>.</li>
-      </ul>
-      <h3>Bentuk vektor percepatan gravitasi dua benda</h3>
-      <code class="formula">a⃗ = −G(M + m) r⃗ / |r⃗|³</code>
-      <ul class="formula-notes">
-        <li><strong>Tanda panah di atas huruf (<code>a⃗</code>, <code>r⃗</code>):</strong> menunjukkan <em>vektor</em> (besaran yang memiliki nilai sekaligus arah). <code>a⃗</code> adalah vektor percepatan gravitasi relatif dan <code>r⃗</code> adalah vektor posisi dari benda pusat ke benda pengorbit.</li>
-        <li><strong>Tanda minus (<code>−</code>):</strong> menunjukkan arah gaya/percepatan berlawanan dengan <code>r⃗</code>, artinya selalu menarik benda kembali <em>menuju</em> pusat gravitasi.</li>
-        <li><strong><code>|r⃗|</code> (garis tegak):</strong> panjang atau besar vektor posisi (jarak antar pusat massa). Penyebut berpangkat tiga (<code>|r⃗|³</code>) muncul karena <code>r⃗ / |r⃗|</code> adalah vektor satuan penunjuk arah (panjang = 1) yang dikalikan dengan hukum kuadrat terbalik <code>1 / |r⃗|²</code>.</li>
-      </ul>
-      <div class="callout"><strong>Contoh:</strong> Jika sumbu semi-mayor Mars sekitar 1,52 AU, maka T ≈ √(1,52³) ≈ 1,87 tahun. Mars membutuhkan kira-kira 1,88 tahun Bumi untuk sekali mengelilingi Matahari.</div>
+
+      <details class="detail-box" open>
+        <summary>Detail lengkap: Cara kerja rumus Gravitasi Newton &amp; turunannya</summary>
+        <p>Hukum gravitasi Newton menyatukan fisika di Bumi (apel jatuh) dan di langit (orbit planet) dalam satu rumus yang sama:</p>
+        <ul class="formula-notes">
+          <li><code>Massa (m₁m₂)</code><span>Jika salah satu massa dijadikan 2× lebih besar, gaya tarik <code>F</code> langsung menjadi 2× lebih kuat. Gaya tarik Bumi pada Matahari sama besar dengan gaya tarik Matahari pada Bumi, hanya saja percepatan Bumi jauh lebih besar karena massanya jauh lebih kecil.</span></li>
+          <li><code>Kuadrat jarak (1/r²)</code><span>Inilah <em>hukum kuadrat terbalik</em>: pengaruh gravitasi menyebar ke luas bola (<code>4πr²</code>), sehingga kekuatannya melemah sebanding dengan <code>1/r²</code>.</span></li>
+          <li><code>g = GM / r²</code><span>Percepatan gravitasi di permukaan planet/bintang (tidak bergantung massa benda jatuh <code>m</code>). Di permukaan Bumi hasilnya <code>g ≈ 9,8 m/s²</code>.</span></li>
+          <li><code>a⃗ = −G(M+m)r⃗/|r⃗|³</code><span>Bentuk vektor orbit dua benda: panah (<code>⃗</code>) = punya arah; tanda <code>−</code> = selalu menarik menuju pusat; <code>r⃗/|r⃗|</code> = arah satuan (panjang 1) dikali <code>1/|r⃗|²</code> sehingga penyebutnya <code>|r⃗|³</code>.</span></li>
+        </ul>
+      </details>
+
+      <details class="detail-box" open>
+        <summary>Mengapa orbit planet berbentuk elips (bukan lingkaran sempurna)?</summary>
+        <p>Lingkaran sempurna (<code>e = 0</code>) justru kondisi yang sangat langka di alam, sedangkan <strong>elips</strong> adalah bentuk alami orbit terikat gravitasi:</p>
+        <ul class="formula-notes">
+          <li><code>1. Hukum 1/r²</code><span>Gaya gravitasi kuadrat terbalik selalu menghasilkan lintasan <em>irisan kerucut</em>: elips (<code>0 ≤ e &lt; 1</code>, energi negatif/terikat), parabola (<code>e = 1</code>), atau hiperbola (<code>e &gt; 1</code>, lepas dari Matahari).</span></li>
+          <li><code>2. Syarat kecepatan</code><span>Lingkaran sempurna menuntut kecepatan tepat <code>v = √(GM/r)</code> dengan sudut persis 90°. Jika sedikit lebih lambat/cepat (di bawah kecepatan lepas <code>√(2GM/r)</code>), planet berayun mendekat (cepat di perihelion) lalu menjauh (lambat di aphelion) → membentuk elips.</span></li>
+          <li><code>3. Asal pembentukan</code><span>Planet lahir dari tabrakan planetesimal yang tidak seragam sempurna, sehingga sejak awal sudah punya sedikit kelonjongan (<code>e &gt; 0</code>).</span></li>
+          <li><code>4. Perturbasi</code><span>Tarikan gravitasi planet lain (terutama Jupiter) terus menggoyang orbit sehingga tidak pernah diam di <code>e = 0</code>. Contoh <code>e</code>: Venus <code>0,007</code>, Bumi <code>0,017</code>, Mars <code>0,093</code>, Merkurius <code>0,206</code>, Komet Halley <code>0,967</code>.</span></li>
+        </ul>
+      </details>
+
+      <details class="detail-box">
+        <summary>Kamus cepat simbol matematika (∝, ≈, ≤, d/dt, →, |...|)</summary>
+        <ul class="formula-notes">
+          <li><code>∝</code><span>Sebanding / berbanding lurus (rasio sisi kiri &amp; kanan selalu tetap: <code>y = k · x</code>).</span></li>
+          <li><code>= / ≈</code><span>Sama dengan persis (<code>=</code>) dan kira-kira / pendekatan (<code>≈</code>).</span></li>
+          <li><code>≤ / &lt;</code><span>Lebih kecil atau sama dengan (<code>≤</code>) dan lebih kecil dari (<code>&lt;</code>).</span></li>
+          <li><code>², ³, √</code><span>Kuadrat (pangkat 2), kubik (pangkat 3), dan akar kuadrat.</span></li>
+          <li><code>dA/dt</code><span>Laju perubahan sangat kecil besaran <code>A</code> tiap waktu <code>t</code> (turunan).</span></li>
+          <li><code>r⃗, |r⃗|</code><span>Vektor (punya besar &amp; arah) dan panjang/nilai mutlak vektornya.</span></li>
+        </ul>
+      </details>
+
+      <div class="callout"><strong>Contoh Hukum III:</strong> Sumbu semi-mayor Mars <code>a ≈ 1,52 AU</code> → <code>T ≈ √(1,52³) ≈ 1,87 tahun</code> (dekat dengan nilai aslinya 1,88 tahun).</div>
     </section>
 
     <section class="topic" id="blackhole">
       <div class="eyebrow">04 · Objek ekstrem di alam semesta</div>
       <h2>Apa itu black hole (lubang hitam)?</h2>
-      <p>Black hole adalah wilayah ruang-waktu tempat materi terkonsentrasi begitu rapat sehingga, setelah melewati batas yang disebut horizon peristiwa, tidak ada materi atau cahaya yang dapat kembali keluar. Horizon peristiwa bukan permukaan padat; ia adalah batas di sekitar black hole.</p>
+      <p><strong>Black hole</strong> adalah wilayah ruang-waktu dengan gravitasi sangat ekstrem sehingga di balik <strong>horizon peristiwa</strong> kecepatan lepasnya melampaui kecepatan cahaya (<code>c</code>). Horizon peristiwa bukan permukaan padat, melainkan batas “titik tanpa kembali”.</p>
       <div class="grid">
         <article class="fact">
-          <h3>Bagaimana terbentuk?</h3>
-          <p>Black hole bermassa bintang dapat terbentuk ketika inti bintang masif runtuh pada akhir evolusinya. Black hole supermasif yang massanya jutaan hingga miliaran kali massa Matahari ditemukan di pusat banyak galaksi. Asal-usul semua black hole supermasif masih diteliti.</p>
+          <h3>Terbentuknya &amp; jenis utama</h3>
+          <ul class="formula-notes">
+            <li><code>Bermassa bintang</code><span>3–100 M☉; lahir saat inti bintang masif runtuh setelah supernova.</span></li>
+            <li><code>Supermasif</code><span>Jutaan–miliaran M☉ di pusat galaksi (mis. Sagittarius A* ~4 juta M☉ di Bima Sakti).</span></li>
+          </ul>
         </article>
         <article class="fact">
-          <h3>Bagaimana dideteksi?</h3>
-          <p>Black hole tidak memancarkan cahaya dari dalam horizon, tetapi pengaruhnya dapat diamati: bintang mengorbit objek tak terlihat, gas panas di sekitarnya memancarkan radiasi, gelombang gravitasi muncul saat objek padat bergabung, atau gravitasi membelokkan cahaya latar.</p>
+          <h3>Cara mendeteksi</h3>
+          <ul class="formula-notes">
+            <li><code>Orbit &amp; akresi</code><span>Gerak cepat bintang sekitar &amp; sinar-X dari gas panas cakram akresi (dipotret EHT).</span></li>
+            <li><code>Riak &amp; lensa</code><span>Gelombang gravitasi (LIGO/Virgo) serta pembelokan cahaya latar.</span></li>
+          </ul>
         </article>
       </div>
-      <h3>Horizon dan ukuran</h3>
-      <p>Untuk model sederhana black hole yang tidak berotasi dan tidak bermuatan, jari-jari Schwarzschild memberi ukuran horizon peristiwa:</p>
+      <h3>Jari-jari Schwarzschild (ukuran horizon)</h3>
       <code class="formula">Rₛ = 2GM / c²</code>
       <ul class="formula-notes">
-        <li><strong><code>Rₛ</code>:</strong> jari-jari Schwarzschild, yaitu jarak dari pusat ke horizon peristiwa (meter).</li>
-        <li><strong><code>2</code>:</strong> faktor konstanta dari solusi persamaan relativitas umum Einstein.</li>
-        <li><strong><code>G</code>:</strong> konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</li>
-        <li><strong><code>M</code>:</strong> massa black hole (kg).</li>
-        <li><strong><code>c</code> dan <code>c²</code>:</strong> kecepatan cahaya di ruang hampa (<code>≈ 2,998 × 10⁸ m/s</code>) dan kuadratnya. Black hole nyata dapat berotasi, sehingga rumus ini adalah model pendekatan dasar.</li>
+        <li><code>Rₛ</code><span>Radius horizon peristiwa (meter); Matahari → ~3 km, Bumi → ~9 mm.</span></li>
+        <li><code>G, M</code><span>Konstanta gravitasi &amp; massa black hole (<code>Rₛ ∝ M</code>).</span></li>
+        <li><code>c²</code><span>Kuadrat kecepatan cahaya (<code>c ≈ 2,998 × 10⁸ m/s</code>); diturunkan dari syarat <code>v_lepas = c</code>.</span></li>
       </ul>
-      <div class="callout">Black hole bukan “penyedot kosmis” yang menarik semua benda dari jarak tak terbatas. Dari jauh, gravitasinya bergantung pada massa dan jarak seperti benda lain. Cakram akresi yang berpijar adalah gas panas di luar horizon, bukan cahaya yang keluar dari dalam black hole.</div>
-      <div class="callout"><strong>Contoh:</strong> Jika Matahari diganti black hole dengan massa yang sama, orbit Bumi dari jarak jauh hampir tidak berubah karena massanya tetap sama. Bumi akan kehilangan cahaya dan panas Matahari, bukan langsung tersedot.</div>
+      <details class="detail-box">
+        <summary>Fakta penting: Dilatasi waktu, spaghetifikasi, &amp; mitos penyedot</summary>
+        <p>Di dekat horizon, waktu melambat bagi pengamat jauh (<em>dilatasi waktu gravitasi</em>) dan beda tarikan gravitasi antar ujung benda sangat ekstrem (<em>spaghetifikasi</em>). Namun dari jauh, black hole bukan “penyedot kosmis”: jika Matahari diganti black hole bermassa sama, orbit Bumi tidak berubah—hanya menjadi gelap dan membeku.</p>
+      </details>
       <p><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">Baca penjelasan black hole dari NASA ↗</a></p>
     </section>
 
     <section class="topic" id="python">
       <div class="eyebrow">05 · Eksperimen komputasi</div>
       <h2>Menggambar orbit elips dengan Python</h2>
-      <p>Contoh berikut menggambar orbit Mars dengan sumbu semi-mayor a dan eksentrisitas e. Matahari diletakkan di fokus (0, 0), bukan di pusat elips. Kode juga menghitung periode perkiraan dari Hukum III Kepler.</p>
+      <p>Kode ini memplot orbit elips Mars (<code>a = 1,524 AU</code>, <code>e = 0,0934</code>) dengan Matahari di fokus <code>(0, 0)</code> serta menghitung periodenya lewat Hukum III Kepler.</p>
       <pre><code>import math
 import matplotlib
 matplotlib.use("Agg")  # simpan gambar; tidak membuka jendela Tk
@@ -343,90 +412,109 @@ fig.savefig("orbit_mars.png", dpi=160, bbox_inches="tight")
 
 periode_tahun = math.sqrt(a**3)  # massa pusat Matahari, a dalam AU
 print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
-      <div class="callout">Contoh ini menggambar bentuk orbit dan menghitung periodenya; belum mengintegrasikan gaya gravitasi langkah demi langkah. <code>matplotlib.use("Agg")</code> dipasang sebelum <code>pyplot</code>, supaya hasil disimpan sebagai PNG tanpa membuka jendela Tk.</div>
-      <div class="callout"><strong>Hasil yang diharapkan:</strong> Nilai periode Mars sekitar 1,88 tahun. Jika nilai <code>a</code> diganti menjadi 1 AU dan <code>e</code> mendekati nol, gambar menjadi hampir lingkaran dan periodenya sekitar 1 tahun.</div>
+      <details class="detail-box">
+        <summary>Penjelasan rumus di dalam kode Python</summary>
+        <ul class="formula-notes">
+          <li><code>b = a*sqrt(1-e²)</code><span>Menghitung sumbu semi-minor dari Hukum I Kepler.</span></li>
+          <li><code>E = 0..2π</code><span>720 titik sudut (anomali eksentrik) agar kurva elips halus.</span></li>
+          <li><code>x = a(cos E - e)</code><span>Menggeser elips sejauh <code>−ae</code> agar fokus Matahari tepat di <code>(0, 0)</code>; perihelion di <code>a(1−e)</code>, aphelion di <code>a(1+e)</code>.</span></li>
+          <li><code>sqrt(a³)</code><span>Hukum III Kepler <code>T ≈ √(a³)</code> → hasil Mars ~1,88 tahun.</span></li>
+        </ul>
+      </details>
     </section>
 
     <section class="topic" id="arsip">
       <div class="eyebrow">06 · Data terbuka</div>
       <h2>Arsip untuk penelitian astronomi</h2>
+      <p>Data asli teleskop antariksa (tabel katalog &amp; citra ilmiah <strong>FITS</strong>) dapat diunduh gratis oleh pelajar maupun peneliti.</p>
       <div class="grid">
         <article class="fact">
-          <h3>Mikulski Archive for Space Telescopes (MAST)</h3>
-          <p>Arsip yang dikelola Space Telescope Science Institute, dengan data astronomi terutama pada panjang gelombang ultraviolet, optik, dan inframerah dekat. Koleksinya mencakup misi seperti Hubble, JWST, TESS, dan Roman. Pengguna dapat mencari data observasi, citra, spektrum, dan katalog.</p>
+          <h3>MAST (STScI)</h3>
+          <p>Menyimpan citra, spektrum, dan kurva cahaya transit (UV, optik, inframerah dekat) dari <strong>Hubble, JWST, TESS, Kepler, dan Roman</strong>.</p>
           <p><a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">Buka arsip MAST ↗</a></p>
         </article>
         <article class="fact">
           <h3>ESA Gaia Archive</h3>
-          <p>Arsip katalog dari misi Gaia milik ESA. Data rilisnya mencakup pengukuran posisi dan kecerlangan bintang; katalog tertentu juga menyediakan paralaks, gerak diri, dan kecepatan radial. Data ini membantu astronom mengukur jarak dan gerak bintang serta memetakan Bima Sakti.</p>
+          <p>Memetakan hampir <strong>2 miliar bintang</strong> Bima Sakti: posisi presisi, paralaks, gerak diri (<em>proper motion</em>), dan kecepatan radial (Doppler).</p>
           <p><a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">Buka ESA Gaia Archive ↗</a></p>
         </article>
       </div>
-      <div class="callout">Katalog arsip adalah hasil pengamatan dengan metadata dan ketidakpastian. Periksa dokumentasi serta kolom data sebelum menarik kesimpulan ilmiah.</div>
-      <div class="callout"><strong>Contoh penggunaan:</strong> Katalog Gaia mencatat paralaks bintang. Jika paralaksnya 10 milidetik busur (0,010 detik busur), jarak perkiraannya 1 ÷ 0,010 = 100 parsec, sebelum memperhitungkan ketidakpastian pengukuran.</div>
+      <code class="formula">d = 1 / p</code>
+      <ul class="formula-notes">
+        <li><code>d (parsec)</code><span>Jarak bintang (<code>1 parsec ≈ 3,26 tahun cahaya</code>).</span></li>
+        <li><code>p (arcsec)</code><span>Sudut paralaks bintang dalam detik busur. Contoh: <code>p = 0,010″</code> → <code>d = 100 parsec ≈ 326 ly</code>.</span></li>
+      </ul>
     </section>
 
     <section class="topic" id="zodiak">
       <div class="eyebrow">07 · Sains dan budaya</div>
       <h2>Apa hubungan zodiak dengan astronomi?</h2>
-      <p>Hubungan astronominya adalah geometri langit: ekliptika melewati wilayah rasi-rasi yang dikenal sebagai zodiak. Dalam batas rasi modern, lintasan Matahari melewati 13 rasi, termasuk Ophiuchus. Rasi-rasi itu memiliki ukuran dan batas yang tidak sama.</p>
-      <p>Astrologi membagi zodiak menjadi 12 tanda yang sama besar dan mengaitkannya dengan kepribadian atau ramalan. Pembagian itu bukan peta rasi modern; presesi sumbu Bumi juga mengubah posisi ekuinoks terhadap latar bintang selama ribuan tahun.</p>
-      <div class="callout">Astronomi mengukur posisi dan gerak benda langit dengan observasi serta model yang dapat diuji. Klaim bahwa tanda zodiak menentukan karakter atau meramalkan kejadian tidak didukung bukti ilmiah yang konsisten.</div>
-      <div class="callout"><strong>Contoh:</strong> Ekliptika melewati 13 rasi menurut batas resmi rasi modern, termasuk Ophiuchus. Ini berbeda dari astrologi populer yang membagi jalur Matahari menjadi 12 tanda dengan ukuran sama.</div>
+      <p>Dalam astronomi, <strong>zodiak</strong> hanyalah pita rasi bintang di sepanjang jalur ekliptika yang dulu dipakai sebagai kalender musiman.</p>
+      <div class="grid">
+        <article class="fact">
+          <h3>13 rasi resmi vs 12 tanda</h3>
+          <p>Menurut batas resmi IAU (1930), ekliptika melewati <strong>13 rasi</strong> (termasuk <strong>Ophiuchus</strong>) dengan lebar berbeda-beda, bukan 12 sektor 30° sama besar seperti astrologi.</p>
+        </article>
+        <article class="fact">
+          <h3>Presesi ekuinoks (~25.772 tahun)</h3>
+          <p>Goyangan sumbu rotasi Bumi menggeser posisi Matahari terhadap rasi latar hampir 1 rasi penuh dibanding tabel astrologi 2.000 tahun lalu.</p>
+        </article>
+      </div>
+      <div class="callout">Bintang dalam satu rasi tidak saling terikat secara fisik dan klaim ramalan zodiak tidak memiliki bukti ilmiah.</div>
     </section>
 
     <section class="topic" id="ilmuwan">
       <div class="eyebrow">08 · Orang-orang di balik pengetahuan</div>
       <h2>Ilmuwan astronomi</h2>
-      <p>Pengetahuan astronomi berkembang lintas zaman dan budaya. Berikut beberapa tokoh yang kontribusinya membantu membangun astronomi modern.</p>
+      <p>Ilmu astronomi tumbuh dari rantai pengamatan, matematika, dan pengujian bukti lintas peradaban:</p>
       <div class="grid">
         <article class="person">
           <h3>Hipparchus</h3>
-          <span class="years">sekitar 190–120 SM</span>
-          <p>Tokoh astronomi Yunani kuno yang dikaitkan dengan katalog bintang dan pengenalan presesi ekuinoks melalui perbandingan pengamatan langit.</p>
+          <span class="years">~190–120 SM</span>
+          <p>Menyusun katalog ~850 bintang, skala magnitudo kecerlangan, dan menemukan <strong>presesi ekuinoks</strong>.</p>
         </article>
         <article class="person">
           <h3>Al-Battani</h3>
-          <span class="years">sekitar 858–929</span>
-          <p>Astronom dan matematikawan yang membuat pengamatan serta tabel astronomi teliti dan mengembangkan penggunaan trigonometri dalam perhitungan langit.</p>
+          <span class="years">~858–929</span>
+          <p>Mengukur panjang tahun &amp; kemiringan ekliptika sangat presisi serta memelopori trigonometri (sinus/tangen) dalam astronomi.</p>
         </article>
         <article class="person">
           <h3>Nicolaus Copernicus</h3>
           <span class="years">1473–1543</span>
-          <p>Mengusulkan model tata surya dengan Matahari dekat pusat, yang mengubah cara para ilmuwan menyusun gerak planet.</p>
+          <p>Mengusulkan model <strong>heliosentris</strong> dengan Matahari dekat pusat dan Bumi sebagai planet yang mengorbitnya.</p>
         </article>
         <article class="person">
           <h3>Tycho Brahe</h3>
           <span class="years">1546–1601</span>
-          <p>Mengumpulkan pengukuran posisi planet yang sangat teliti sebelum teleskop digunakan; datanya menjadi landasan penting bagi analisis Kepler.</p>
+          <p>Mencatat posisi planet pra-teleskop super teliti (~1–2 menit busur) yang menjadi fondasi penemuan Kepler.</p>
         </article>
         <article class="person">
           <h3>Johannes Kepler</h3>
           <span class="years">1571–1630</span>
-          <p>Merumuskan tiga hukum gerak planet, termasuk orbit elips dan hubungan antara periode dengan ukuran orbit.</p>
+          <p>Menemukan bahwa orbit planet berbentuk <strong>elips</strong> dan merumuskan tiga hukum gerak planet.</p>
         </article>
         <article class="person">
           <h3>Galileo Galilei</h3>
           <span class="years">1564–1642</span>
-          <p>Pengamatan teleskopiknya menemukan satelit besar Jupiter dan menunjukkan fase Venus, bukti penting untuk memahami tata surya.</p>
+          <p>Menemukan 4 bulan besar Jupiter dan fase lengkap Venus lewat teleskop—bukti langsung tidak semua benda mengorbit Bumi.</p>
         </article>
         <article class="person">
           <h3>Isaac Newton</h3>
           <span class="years">1642–1727</span>
-          <p>Hukum gerak dan gravitasi universalnya memberi penjelasan fisika yang menyatukan gerak di Bumi dan orbit benda langit.</p>
+          <p>Merumuskan hukum gerak &amp; <strong>gravitasi universal</strong> (<code>F = G m₁m₂/r²</code>) yang membuktikan sebab fisis ketiga hukum Kepler.</p>
         </article>
         <article class="person">
           <h3>Henrietta Swan Leavitt</h3>
           <span class="years">1868–1921</span>
-          <p>Menemukan hubungan periode–luminositas bintang Cepheid, yang memungkinkan astronom memperkirakan jarak ke galaksi jauh.</p>
+          <p>Menemukan hukum periode–luminositas bintang Cepheid—kunci utama untuk mengukur jarak galaksi jauh.</p>
         </article>
         <article class="person">
           <h3>Vera Rubin</h3>
           <span class="years">1928–2016</span>
-          <p>Pengukuran kurva rotasi galaksinya memberikan bukti kuat bahwa materi yang terlihat saja tidak cukup menjelaskan gerak bintang di galaksi.</p>
+          <p>Kurva rotasi galaksi spiral yang ia ukur menjadi bukti observasi terkuat keberadaan <strong>materi gelap</strong>.</p>
         </article>
       </div>
-      <div class="callout"><strong>Contoh cara sains berkembang:</strong> Pengamatan Tycho Brahe yang teliti memberi data bagi Kepler untuk merumuskan orbit elips. Galileo kemudian melihat empat satelit besar Jupiter—bukti bahwa tidak semua benda langit mengorbit Bumi.</div>
+      <div class="callout"><strong>Rantai sains:</strong> Data teliti Tycho Brahe → 3 Hukum Elips Kepler → bukti teleskop Galileo → penjelasan fisika gravitasi Newton.</div>
     </section>
 
     <section class="topic" id="rujukan">

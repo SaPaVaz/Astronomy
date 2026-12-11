@@ -96,21 +96,50 @@
       text-align: center;
     }
     .formula-notes {
+      list-style: none;
       margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      line-height: 1.6;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.5;
       color: #c1cce0;
     }
-    .formula-notes li { margin: 3px 0; }
+    .formula-notes li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: baseline;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: #0b1526;
+      border: 1px solid #22324d;
+    }
     .formula-notes code {
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 5px;
-      background: #0a1426;
+      background: #132440;
       color: #cbe2ff;
       font-family: Consolas, "Courier New", monospace;
-      font-size: 12.5px;
+      font-size: 12px;
+      white-space: nowrap;
     }
+    details.detail-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 1px solid #2a3d5d;
+      border-radius: 10px;
+      background: #0d182b;
+    }
+    details.detail-box summary {
+      cursor: pointer;
+      color: #9fcaff;
+      font-weight: 600;
+      font-size: 14px;
+      user-select: none;
+    }
+    details.detail-box[open] summary { margin-bottom: 8px; }
+    details.detail-box p { margin: 6px 0; font-size: 13.5px; line-height: 1.55; }
     .callout {
       margin-top: 13px;
       padding: 12px 15px;
@@ -172,211 +201,250 @@
     <section class="lesson" id="dasar">
       <div class="eyebrow">Tema 1 · Pengantar</div>
       <h2>Dasar astronomi dan skala alam semesta</h2>
-      <p>Astronomi mempelajari benda dan peristiwa di luar Bumi dengan pengamatan, pengukuran, dan model fisika. Ukuran di langit begitu besar sehingga astronom memakai satuan khusus.</p>
-      <div class="callout"><strong>Contoh:</strong> Bintang berparalaks 0,1 detik busur berjarak sekitar 10 parsec, atau 32,6 tahun cahaya. Artinya, cahaya yang kita lihat hari ini meninggalkan bintang itu sekitar 32 tahun lalu. <a href="https://www.youtube.com/results?search_query=astronomy+parallax+distance+explained" target="_blank" rel="noopener noreferrer">Video paralaks ↗</a></div>
+      <p>Astronomi mempelajari benda dan hukum fisika alam semesta melalui cahaya dan pengukuran jarak skala kosmik.</p>
+      <div class="callout"><strong>Contoh paralaks (<code>d = 1/p</code>):</strong> Bintang berparalaks <code>0,1″</code> berjarak <code>10 parsec ≈ 32,6 tahun cahaya</code>. <a href="https://www.youtube.com/results?search_query=astronomy+parallax+distance+explained" target="_blank" rel="noopener noreferrer">Video paralaks ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>AU, tahun cahaya, dan parsec</h3><p>Satu AU adalah jarak rata-rata Bumi–Matahari, sekitar 149,6 juta km. Tahun cahaya adalah jarak yang ditempuh cahaya dalam setahun, bukan satuan waktu. Satu parsec sekitar 3,26 tahun cahaya.</p></article>
-        <article class="lesson-card"><h3>Melihat ke masa lalu</h3><p>Cahaya perlu waktu untuk sampai kepada kita. Matahari terlihat seperti sekitar 8 menit yang lalu; galaksi jauh terlihat sebagaimana keadaannya pada masa lampau.</p></article>
-        <article class="lesson-card"><h3>Jarak bintang</h3><p>Paralaks mengukur perubahan kecil posisi tampak bintang saat Bumi mengitari Matahari. Untuk objek yang lebih jauh, astronom menggunakan metode lain seperti bintang variabel dan supernova sebagai penanda jarak.</p></article>
-        <article class="lesson-card"><h3>Spektrum dan pergeseran merah</h3><p>Cahaya dapat diuraikan menjadi spektrum. Garis spektrumnya membantu mengukur unsur, suhu, dan gerak; pergeseran merah pada galaksi jauh menjadi salah satu petunjuk pemuaian alam semesta.</p></article>
+        <article class="lesson-card">
+          <h3>AU, tahun cahaya, &amp; parsec</h3>
+          <ul class="formula-notes">
+            <li><code>1 AU</code><span>Jarak rata-rata Bumi–Matahari (~149,6 juta km).</span></li>
+            <li><code>1 ly</code><span>Jarak tempuh cahaya 1 tahun (~9,46 triliun km).</span></li>
+            <li><code>1 pc</code><span>Jarak paralaks 1″ (≈ 3,26 tahun cahaya).</span></li>
+          </ul>
+        </article>
+        <article class="lesson-card"><h3>Melihat ke masa lalu</h3><p>Kecepatan cahaya terbatas (<code>3 × 10⁸ m/s</code>): kita melihat Bulan ~1,3 detik lalu, Matahari ~8 menit lalu, dan galaksi jauh miliaran tahun lalu.</p></article>
+        <article class="lesson-card"><h3>Tangga jarak kosmik</h3><p>Bintang dekat diukur lewat <strong>paralaks</strong> (<code>d = 1/p</code>); galaksi jauh memakai <em>lilin standar</em> seperti bintang Cepheid dan supernova Tipe Ia.</p></article>
+        <article class="lesson-card"><h3>Spektrum &amp; redshift</h3><p>Garis spektrum mengungkap unsur kimia &amp; suhu, sementara pergeseran Doppler menunjukkan arah gerak (menjauh → <em>redshift</em>, mendekat → <em>blueshift</em>).</p></article>
       </div>
     </section>
 
     <section class="lesson" id="pengamatan">
       <div class="eyebrow">Tema 2 · Mengamati</div>
       <h2>Membaca langit dan alat pengamatan</h2>
-      <p>Langit tampak bergerak karena Bumi berotasi dan mengorbit. Pengamat dapat menjelaskan posisi benda memakai koordinat, lalu mengumpulkan lebih banyak cahaya dengan teleskop.</p>
-      <div class="callout"><strong>Contoh pengamatan:</strong> Catat posisi Mars terhadap bintang latar pada dua tanggal berbeda. Mars tampak bergeser karena ia mengorbit Matahari; pergeseran itu bukan karena bintang-bintangnya berpindah bersama Mars. <a href="https://www.youtube.com/results?search_query=NASA+how+telescopes+work+astronomy" target="_blank" rel="noopener noreferrer">Video teleskop dan pengamatan ↗</a></div>
+      <p>Langit tampak berputar tiap malam karena rotasi Bumi (~23 jam 56 menit), sedangkan perubahan rasi tiap bulan akibat revolusi Bumi.</p>
+      <div class="callout"><strong>Contoh:</strong> Posisi Mars bergeser terhadap bintang latar—bahkan tampak “mundur” (<em>retrograde</em>) saat disalip Bumi di orbit dalam. <a href="https://www.youtube.com/results?search_query=NASA+how+telescopes+work+astronomy" target="_blank" rel="noopener noreferrer">Video teleskop ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Rasi dan bintang</h3><p>Rasi bintang adalah pola arah pandang yang membantu membagi peta langit. Bintang dalam satu rasi belum tentu berdekatan di ruang angkasa; jaraknya dari Bumi bisa sangat berbeda.</p></article>
-        <article class="lesson-card"><h3>Koordinat langit</h3><p>Asensio rekta dan deklinasi membentuk sistem ekuatorial seperti bujur dan lintang. Altitude dan azimuth menyatakan arah benda relatif terhadap horizon pengamat.</p></article>
-        <article class="lesson-card"><h3>Teleskop</h3><p>Teleskop mengumpulkan dan memfokuskan cahaya. Ada teleskop optik, radio, inframerah, ultraviolet, sinar-X, dan gamma; atmosfer Bumi hanya meneruskan sebagian rentang gelombang tersebut.</p></article>
-        <article class="lesson-card"><h3>Kondisi pengamatan</h3><p>Langit gelap, cuaca stabil, dan horizon terbuka membantu pengamatan. Polusi cahaya mengurangi kontras benda redup, sementara teleskop antariksa dapat mengamati panjang gelombang yang terserap atmosfer.</p></article>
+        <article class="lesson-card"><h3>Rasi bintang (88 wilayah IAU)</h3><p>Pola arah pandang untuk peta langit; bintang dalam satu rasi bisa terpaut ratusan tahun cahaya di ruang 3D.</p></article>
+        <article class="lesson-card"><h3>Koordinat langit</h3><p><strong>RA/Dec</strong> berlaku seragam di seluruh Bumi; <strong>Altitude/Azimuth</strong> bergantung lokasi &amp; waktu pengamat.</p></article>
+        <article class="lesson-card"><h3>Fungsi utama teleskop</h3><p>Mengumpulkan cahaya sebanyak mungkin (makin besar diameter cermin/lensa, makin tajam &amp; redup objek yang terlihat) di berbagai panjang gelombang.</p></article>
+        <article class="lesson-card"><h3>Atmosfer &amp; teleskop antariksa</h3><p>Atmosfer menyerap sinar UV, sinar-X, gamma, dan sebagian inframerah—itulah sebabnya teleskop seperti Hubble &amp; JWST ditempatkan di antariksa.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="bumi-bulan">
       <div class="eyebrow">Tema 3 · Lingkungan kita</div>
       <h2>Bumi, Bulan, dan Matahari</h2>
-      <p>Gerak Bumi dan Bulan membentuk pola siang-malam, musim, fase Bulan, gerhana, serta pasang surut.</p>
-      <div class="callout"><strong>Contoh:</strong> Saat Bulan tampak sabit, bentuknya tidak berubah dan bukan selalu tertutup bayangan Bumi. Kita melihat bagian siang Bulan dari sudut yang berbeda; bayangan Bumi menyebabkan gerhana Bulan hanya pada susunan posisi tertentu. <a href="https://www.youtube.com/results?search_query=NASA+Earth+seasons+Moon+phases" target="_blank" rel="noopener noreferrer">Video Bumi dan Bulan ↗</a></div>
+      <p>Rotasi, revolusi, kemiringan poros, dan gravitasi mengatur siang-malam, musim, fase Bulan, gerhana, dan pasang surut.</p>
+      <div class="callout"><strong>Fakta fase Bulan:</strong> Bulan sabit bukan bayangan Bumi, melainkan perubahan sudut pandang terhadap sisi terang Bulan (siklus 29,5 hari). <a href="https://www.youtube.com/results?search_query=NASA+Earth+seasons+Moon+phases" target="_blank" rel="noopener noreferrer">Video Bumi &amp; Bulan ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Rotasi dan revolusi Bumi</h3><p>Rotasi Bumi menimbulkan pergantian siang dan malam. Satu revolusi mengelilingi Matahari berlangsung sekitar 365,24 hari.</p></article>
-        <article class="lesson-card"><h3>Mengapa ada musim?</h3><p>Sumbu Bumi miring sekitar 23,4° terhadap bidang orbit. Kemiringan ini mengubah sudut datang sinar dan lama siang sepanjang tahun; musim bukan terutama akibat Bumi lebih dekat atau jauh dari Matahari.</p></article>
-        <article class="lesson-card"><h3>Fase Bulan dan gerhana</h3><p>Fase Bulan terjadi karena bagian Bulan yang tersinari dan terlihat dari Bumi berubah. Gerhana Bulan terjadi ketika Bulan masuk bayangan Bumi; gerhana Matahari terjadi saat Bulan menutupi Matahari dari pandangan sebagian wilayah Bumi.</p></article>
-        <article class="lesson-card"><h3>Pasang surut</h3><p>Tarikan gravitasi Bulan dan Matahari, bersama gerak sistem Bumi, menyebabkan pasang surut. Bulan memberi pengaruh terbesar pada pasang laut Bumi karena jaraknya lebih dekat.</p></article>
+        <article class="lesson-card"><h3>Rotasi &amp; revolusi</h3><p>Rotasi (~24 jam) menimbulkan siang–malam; 1 revolusi berlangsung <code>365,2422 hari</code> (sisa ~0,24 hari menjadi tahun kabisat tiap 4 tahun).</p></article>
+        <article class="lesson-card"><h3>Mengapa ada musim?</h3><p>Poros Bumi miring <strong>23,4°</strong> sehingga sudut sinar &amp; durasi siang berubah sepanjang tahun—bukan karena jarak ke Matahari.</p></article>
+        <article class="lesson-card"><h3>Gerhana Bulan &amp; Matahari</h3><p>Terjadi hanya saat Bulan baru/purnama berada dekat titik potong (<em>node</em>) orbit Bulan yang miring <code>5,14°</code> terhadap ekliptika.</p></article>
+        <article class="lesson-card"><h3>Pasang surut</h3><p>Perbedaan tarikan gravitasi Bulan dan Matahari membentuk dua tonjolan laut (<em>pasang purnama</em> saat segaris, <em>perbani</em> saat 90°).</p></article>
       </div>
     </section>
 
     <section class="lesson" id="tata-surya">
       <div class="eyebrow">Tema 4 · Keluarga Matahari</div>
       <h2>Tata Surya dan benda-benda kecil</h2>
-      <p>Tata Surya terbentuk sekitar 4,6 miliar tahun lalu dari awan gas dan debu. Matahari berada di pusat gravitasi sistem; delapan planet mengorbitnya.</p>
-      <div class="callout"><strong>Contoh skala:</strong> Bumi berjarak rata-rata 1 AU dari Matahari, sedangkan Neptunus sekitar 30 AU. Jadi, skala jarak antarplanet sangat besar dibanding ukuran planet itu sendiri. <a href="https://www.youtube.com/results?search_query=NASA+solar+system+planets+explained" target="_blank" rel="noopener noreferrer">Video Tata Surya ↗</a></div>
+      <p>Lahir ~4,6 miliar tahun lalu dari piringan gas &amp; debu yang berputar; <strong>99,86% massa</strong> berada di Matahari.</p>
+      <div class="callout"><strong>Skala jarak:</strong> Bumi <code>1 AU</code>, Jupiter <code>5,2 AU</code>, Saturnus <code>9,5 AU</code>, Neptunus <code>30 AU</code>. <a href="https://www.youtube.com/results?search_query=NASA+solar+system+planets+explained" target="_blank" rel="noopener noreferrer">Video Tata Surya ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Planet dalam</h3><p>Merkurius, Venus, Bumi, dan Mars adalah planet berbatu. Jupiter dan Saturnus adalah raksasa gas; Uranus dan Neptunus adalah raksasa es.</p></article>
-        <article class="lesson-card"><h3>Bulan dan planet katai</h3><p>Planet memiliki satelit alami dengan ragam ukuran dan lingkungan. Pluto, Ceres, Eris, Haumea, dan Makemake termasuk planet katai; Pluto belum membersihkan lingkungan orbitnya.</p></article>
-        <article class="lesson-card"><h3>Asteroid dan komet</h3><p>Asteroid kebanyakan kaya batuan atau logam; komet mengandung es dan debu yang dapat membentuk koma serta ekor saat mendekati Matahari. Banyak asteroid berada di sabuk antara Mars dan Jupiter.</p></article>
-        <article class="lesson-card"><h3>Meteoroid, meteor, meteorit</h3><p>Meteoroid adalah pecahan kecil di ruang angkasa. Kilatan saat masuk atmosfer disebut meteor; sisa yang mencapai permukaan disebut meteorit.</p></article>
+        <article class="lesson-card"><h3>Planet kebumian vs raksasa</h3><p>Dekat Matahari (panas): 4 planet berbatu (Merkurius–Mars). Luar garis es (dingin): raksasa gas (Jupiter, Saturnus) &amp; raksasa es (Uranus, Neptunus).</p></article>
+        <article class="lesson-card"><h3>Satelit alami &amp; planet katai</h3><p>Bulan seperti Europa &amp; Enceladus punya lautan bawah es. Planet katai (Pluto, Ceres, Eris) belum membersihkan jalur orbitnya.</p></article>
+        <article class="lesson-card"><h3>Asteroid &amp; komet</h3><p>Asteroid kaya batuan/logam (banyak di antara Mars–Jupiter); komet kaya es yang membentuk koma &amp; ekor saat mendekati Matahari.</p></article>
+        <article class="lesson-card"><h3>Meteoroid, meteor, meteorit</h3><p><strong>Meteoroid</strong> di luar angkasa → <strong>meteor</strong> berpijar di atmosfer → <strong>meteorit</strong> jika jatuh sampai tanah.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="orbit">
       <div class="eyebrow">Tema 5 · Gerak langit</div>
       <h2>Orbit, gravitasi, dan hukum Kepler</h2>
-      <p>Orbit adalah gerak benda yang terus jatuh mengitari benda lain. Gravitasi mengubah arah geraknya; kecepatan menyamping membuat benda tidak langsung jatuh ke pusat.</p>
-      <div class="callout"><strong>Contoh hitungan:</strong> Mars memiliki sumbu semi-mayor sekitar 1,52 AU. Dengan T² ≈ a³, periodenya sekitar √(1,52³) = 1,87 tahun Bumi, dekat dengan nilai sebenarnya 1,88 tahun. <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+orbits+explained" target="_blank" rel="noopener noreferrer">Video hukum Kepler ↗</a></div>
+      <p>Orbit adalah keseimbangan antara tarikan gravitasi ke pusat dan kecepatan menyamping benda sehingga ia terus “jatuh mengitari” pusatnya.</p>
+      <div class="callout"><strong>Contoh hitungan:</strong> Mars (<code>a ≈ 1,52 AU</code>) → <code>T ≈ √(1,52³) = 1,87 tahun</code> (aslinya 1,88 tahun). <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+orbits+explained" target="_blank" rel="noopener noreferrer">Video hukum Kepler ↗</a></div>
       <div class="lesson-grid">
         <article class="lesson-card">
           <h3>Hukum Kepler I</h3>
-          <p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus. Lingkaran adalah bentuk khusus elips.</p>
+          <p>Orbit planet berbentuk elips dengan Matahari di salah satu fokus (lingkaran = kasus <code>e = 0</code>).</p>
           <code class="formula">b² = a²(1 − e²)  ·  c = ae</code>
           <ul class="formula-notes">
-            <li><strong><code>a</code>:</strong> setengah sumbu panjang (sumbu semi-mayor / jarak rata-rata ke Matahari).</li>
-            <li><strong><code>b</code>:</strong> setengah sumbu pendek (lebar tersempit elips).</li>
-            <li><strong><code>e</code>:</strong> eksentrisitas orbit (<code>0 ≤ e &lt; 1</code>; <code>0</code> = lingkaran, mendekati <code>1</code> = makin lonjong).</li>
-            <li><strong><code>c = ae</code>:</strong> jarak pusat elips ke titik fokus tempat Matahari berada.</li>
+            <li><code>a, b</code><span>Setengah sumbu panjang (jarak rata-rata) &amp; pendek elips.</span></li>
+            <li><code>e</code><span>Eksentrisitas (<code>0 ≤ e &lt; 1</code>): <code>0</code> = lingkaran, makin dekat <code>1</code> = makin lonjong.</span></li>
+            <li><code>c = ae</code><span>Jarak pusat elips ke titik fokus (Matahari).</span></li>
           </ul>
         </article>
         <article class="lesson-card">
           <h3>Hukum Kepler II</h3>
-          <p>Garis planet–Matahari menyapu luas yang sama dalam waktu yang sama. Planet bergerak lebih cepat ketika dekat Matahari dan lebih lambat ketika jauh.</p>
-          <code class="formula">dA/dt = L/(2m)</code>
+          <p>Luas yang disapu garis planet–Matahari selalu sama tiap selang waktu sama (cepat di perihelion, lambat di aphelion).</p>
+          <code class="formula">dA/dt = L / (2m)</code>
           <ul class="formula-notes">
-            <li><strong><code>dA/dt</code>:</strong> laju penyapuan luas terhadap waktu (<code>d</code> = perubahan sangat kecil / diferensial).</li>
-            <li><strong><code>A</code> &amp; <code>t</code>:</strong> luas juring orbit yang disapu (m²) dan waktu tempuh (s).</li>
-            <li><strong><code>L</code> &amp; <code>m</code>:</strong> momentum sudut orbit planet (kekal karena gaya gravitasi sentral) dan massa planet. Karena <code>L</code> tetap, <code>dA/dt</code> selalu konstan.</li>
+            <li><code>dA/dt</code><span>Laju penyapuan luas tiap waktu (<code>d</code> = perubahan sangat kecil).</span></li>
+            <li><code>L, m</code><span>Momentum sudut orbit (tetap/kekal) &amp; massa planet → nilai <code>dA/dt</code> konstan.</span></li>
           </ul>
         </article>
         <article class="lesson-card">
           <h3>Hukum Kepler III</h3>
-          <p>Untuk benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor: <strong>T² ∝ a³</strong>.</p>
-          <code class="formula">T² ∝ a³   →   T² = 4π²a³ / [G(M + m)]</code>
+          <p>Kuadrat periode orbit berbanding lurus dengan pangkat tiga jarak rata-ratanya.</p>
+          <code class="formula">T² ∝ a³  →  T² = 4π²a³/[G(M+m)]</code>
           <ul class="formula-notes">
-            <li><strong><code>∝</code> (“sebanding dengan” / “berbanding lurus dengan”):</strong> artinya rasio kedua sisi selalu tetap, yakni <code>T² = k · a³</code> dengan konstanta <code>k</code> yang sama untuk semua benda yang mengorbit massa pusat yang sama.</li>
-            <li><strong><code>T</code> &amp; <code>a</code>:</strong> <code>T</code> = periode 1 kali orbit (s atau tahun), <code>a</code> = sumbu semi-mayor (m atau AU).</li>
-            <li><strong><code>4π²</code> &amp; <code>G</code>:</strong> konstanta pembanding dari Newton yang mengubah <code>∝</code> menjadi <code>=</code>, dengan <code>π ≈ 3,14159</code> dan <code>G = 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>.</li>
-            <li><strong><code>M</code> &amp; <code>m</code>:</strong> massa benda pusat dan massa benda pengorbit (kg). Jika <code>T</code> dalam tahun dan <code>a</code> dalam AU untuk Tata Surya, pendekatannya <code>T² ≈ a³</code> (<code>≈</code> artinya kira-kira sama dengan).</li>
+            <li><code>∝</code><span><strong>Sebanding dengan</strong>: artinya <code>T² = k · a³</code> dengan konstanta <code>k</code> tetap untuk massa pusat sama.</span></li>
+            <li><code>T, a</code><span>Periode orbit (s/tahun) &amp; sumbu semi-mayor (m/AU).</span></li>
+            <li><code>4π²/[G(M+m)]</code><span>Nilai pasti <code>k</code> dari Newton yang mengubah <code>∝</code> jadi <code>=</code> (Tata Surya: <code>T² ≈ a³</code>).</span></li>
           </ul>
         </article>
         <article class="lesson-card">
-          <h3>Gravitasi Newton &amp; rotasi planet</h3>
-          <p>Gravitasi Newton menjelaskan gaya tarik yang mengatur orbit. Rotasi poros planet bukan akibat hukum Kepler, melainkan sisa momentum sudut piringan pembentuk planet yang diubah tumbukan serta gaya pasang surut.</p>
+          <h3>Hukum Gravitasi Newton</h3>
+          <p>Dua benda bermassa saling tarik-menarik; gaya bertambah dengan massa dan turun cepat dengan kuadrat jarak.</p>
           <code class="formula">F = G m₁m₂ / r²</code>
           <ul class="formula-notes">
-            <li><strong><code>F</code>:</strong> besar gaya tarik gravitasi antara dua benda (Newton).</li>
-            <li><strong><code>G</code>:</strong> konstanta gravitasi universal (<code>6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>).</li>
-            <li><strong><code>m₁</code>, <code>m₂</code>:</strong> massa benda pertama dan kedua (kg).</li>
-            <li><strong><code>r²</code>:</strong> kuadrat jarak antar pusat massa (m); bila jarak 2× lebih jauh, gaya turun menjadi <code>1/4</code>-nya.</li>
+            <li><code>F, G</code><span>Gaya gravitasi (N) &amp; konstanta <code>G = 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>.</span></li>
+            <li><code>m₁, m₂</code><span>Massa kedua benda (kg); dikalikan satu sama lain.</span></li>
+            <li><code>1 / r²</code><span>Kuadrat terbalik jarak: jarak 2× jauh → gaya tinggal <code>1/4</code>; 3× jauh → tinggal <code>1/9</code>.</span></li>
           </ul>
         </article>
       </div>
+      <details class="detail-box" open>
+        <summary>Detail rumus Gravitasi Newton &amp; turunannya (g = GM/r²)</summary>
+        <ul class="formula-notes">
+          <li><code>Aksi–reaksi</code><span>Bumi menarik Matahari dengan gaya <code>F</code> sama besarnya, tetapi percepatan Bumi jauh lebih besar karena massanya jauh lebih kecil.</span></li>
+          <li><code>g = GM / r²</code><span>Percepatan gravitasi permukaan (di Bumi <code>g ≈ 9,8 m/s²</code>); tidak bergantung massa benda yang jatuh.</span></li>
+          <li><code>Rotasi planet</code><span>Bukan akibat hukum Kepler, melainkan sisa momentum sudut piringan protoplanet yang diubah tumbukan &amp; pasang surut.</span></li>
+        </ul>
+      </details>
+      <details class="detail-box" open>
+        <summary>Mengapa orbit planet berbentuk elips (bukan lingkaran sempurna)?</summary>
+        <ul class="formula-notes">
+          <li><code>Hukum 1/r²</code><span>Gaya gravitasi kuadrat terbalik selalu menghasilkan <em>irisan kerucut</em>; untuk benda terikat (<code>E &lt; 0</code>) lintasannya pasti elips.</span></li>
+          <li><code>Syarat kecepatan</code><span>Lingkaran sempurna butuh kelajuan pas <code>v = √(GM/r)</code> di sudut 90°. Sedikit lebih lambat/cepat (di bawah <code>v_lepas = √(2GM/r)</code>) membuat planet berayun dekat–jauh membentuk elips.</span></li>
+          <li><code>Perturbasi</code><span>Tumbukan saat pembentukan dan tarikan planet lain (terutama Jupiter) menjaga <code>e &gt; 0</code>. Contoh: Venus <code>0,007</code>, Bumi <code>0,017</code>, Mars <code>0,093</code>, Merkurius <code>0,206</code>.</span></li>
+        </ul>
+      </details>
     </section>
 
     <section class="lesson" id="matahari">
       <div class="eyebrow">Tema 6 · Bintang terdekat</div>
       <h2>Matahari dan cuaca antariksa</h2>
-      <p>Matahari adalah bintang deret utama yang menghasilkan energi melalui fusi nuklir di intinya. Aktivitasnya memengaruhi ruang antariksa dan teknologi di sekitar Bumi.</p>
-      <div class="callout"><strong>Contoh dampak:</strong> Lontaran massa korona yang mengarah ke Bumi dapat mengganggu satelit dan jaringan listrik. Partikel dari interaksi dengan magnetosfer juga dapat membuat aurora terlihat lebih dekat ke khatulistiwa daripada biasanya. <a href="https://www.youtube.com/results?search_query=NASA+Sun+solar+activity+space+weather" target="_blank" rel="noopener noreferrer">Video cuaca antariksa ↗</a></div>
+      <p>Bintang deret utama kelas <strong>G2V</strong> (~4,6 miliar tahun; inti ~15 juta K, permukaan ~5.778 K) yang stabil berkat keseimbangan tekanan fusi dan gravitasi.</p>
+      <div class="callout"><strong>Dampak cuaca antariksa:</strong> Lontaran massa korona (CME) dapat memicu badai geomagnetik, gangguan GPS/satelit, dan aurora di lintang lebih rendah. <a href="https://www.youtube.com/results?search_query=NASA+Sun+solar+activity+space+weather" target="_blank" rel="noopener noreferrer">Video cuaca antariksa ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Lapisan Matahari</h3><p>Bagian utamanya meliputi inti, zona radiatif, zona konvektif, fotosfer, kromosfer, dan korona. Fotosfer adalah lapisan yang tampak sebagai permukaan Matahari.</p></article>
-        <article class="lesson-card"><h3>Fusi dan energi</h3><p>Di inti yang sangat panas dan rapat, inti hidrogen bergabung melalui rangkaian reaksi menjadi helium. Sebagian massa berubah menjadi energi sesuai hubungan E = mc².</p></article>
-        <article class="lesson-card"><h3>Bintik dan letupan</h3><p>Medan magnet Matahari membentuk bintik, suar Matahari, dan lontaran massa korona. Aktivitas ini berubah dalam siklus yang rata-rata sekitar sebelas tahun.</p></article>
-        <article class="lesson-card"><h3>Angin surya dan aurora</h3><p>Angin surya membawa partikel bermuatan ke ruang antariksa. Saat berinteraksi dengan magnetosfer Bumi, partikel dapat memicu aurora dan mengganggu komunikasi atau satelit.</p></article>
+        <article class="lesson-card"><h3>Lapisan Matahari</h3><p>Inti → zona radiatif → zona konvektif → <strong>fotosfer</strong> (permukaan tampak) → kromosfer → <strong>korona</strong> (atmosfer luar jutaan kelvin).</p></article>
+        <article class="lesson-card">
+          <h3>Fusi nuklir &amp; E = Δm·c²</h3>
+          <p>4 proton bergabung menjadi 1 helium; 0,7% selisih massa (~4 juta ton/detik) berubah jadi energi.</p>
+          <code class="formula">E = Δm · c²</code>
+          <ul class="formula-notes">
+            <li><code>E, Δm</code><span>Energi (Joule) &amp; massa yang diubah (kg).</span></li>
+            <li><code>c²</code><span>Kuadrat kecepatan cahaya (<code>≈ 9 × 10¹⁶ m²/s²</code>).</span></li>
+          </ul>
+        </article>
+        <article class="lesson-card"><h3>Bintik &amp; siklus 11 tahun</h3><p>Pelintiran medan magnet memunculkan bintik dingin (~3.800 K), suar Matahari (<em>flare</em>), dan CME dalam siklus ~11 tahun.</p></article>
+        <article class="lesson-card"><h3>Angin surya &amp; aurora</h3><p>Partikel bermuatan (300–800 km/s) dibelokkan medan magnet Bumi ke kutub, memicu pendaran oksigen (hijau/merah) &amp; nitrogen (biru/ungu).</p></article>
       </div>
     </section>
 
     <section class="lesson" id="bintang">
       <div class="eyebrow">Tema 7 · Siklus hidup bintang</div>
       <h2>Bintang, dari kelahiran hingga sisa akhirnya</h2>
-      <p>Bintang lahir ketika gumpalan gas di awan molekul runtuh oleh gravitasi. Massa awal bintang sangat memengaruhi suhu, umur, dan akhir kehidupannya.</p>
-      <div class="callout"><strong>Contoh:</strong> Matahari tidak cukup masif untuk meledak sebagai supernova. Setelah menjadi raksasa merah, Matahari diperkirakan melepas lapisan luarnya dan menyisakan katai putih. <a href="https://www.youtube.com/results?search_query=NASA+star+life+cycle+explained" target="_blank" rel="noopener noreferrer">Video siklus hidup bintang ↗</a></div>
+      <p><strong>Massa awal</strong> menentukan seluruh nasib bintang: bintang masif bersinar jauh lebih terang namun jauh lebih cepat kehabisan bahan bakar.</p>
+      <div class="callout"><strong>Perbandingan umur:</strong> Matahari ~10 miliar tahun; bintang 20 M☉ hanya ~10 juta tahun; katai merah bisa triliunan tahun. <a href="https://www.youtube.com/results?search_query=NASA+star+life+cycle+explained" target="_blank" rel="noopener noreferrer">Video siklus bintang ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Awan dan protobintang</h3><p>Gas dan debu yang runtuh membentuk protobintang. Ketika inti cukup panas untuk memulai fusi hidrogen, bintang memasuki tahap deret utama.</p></article>
-        <article class="lesson-card"><h3>Warna dan suhu</h3><p>Warna bintang berkaitan dengan suhu permukaan: bintang biru umumnya lebih panas daripada yang merah. Spektrum memberi informasi suhu, komposisi, dan gerak.</p></article>
-        <article class="lesson-card"><h3>Bintang bermassa rendah-menengah</h3><p>Setelah bahan bakar inti menipis, bintang seperti Matahari mengembang menjadi raksasa merah, melepaskan lapisan luar sebagai nebula planeter, dan menyisakan katai putih.</p></article>
-        <article class="lesson-card"><h3>Bintang masif</h3><p>Bintang masif dapat berakhir sebagai supernova. Inti yang tersisa dapat menjadi bintang neutron atau, bila cukup masif, lubang hitam.</p></article>
+        <article class="lesson-card"><h3>Protobintang → Deret utama</h3><p>Awan gas runtuh memanas; saat inti mencapai ~10 juta K, fusi hidrogen menyala dan bintang masuk tahap deret utama.</p></article>
+        <article class="lesson-card"><h3>Warna &amp; suhu (OBAFGKM)</h3><p>Biru-putih = paling panas (&gt;30.000 K), putih-kuning = sedang (~5.800 K, Matahari), merah = paling dingin (~3.000 K).</p></article>
+        <article class="lesson-card"><h3>Bintang bermassa rendah–menengah</h3><p>Mengembang jadi <strong>raksasa merah</strong> → melepas <strong>nebula planeter</strong> → menyisakan inti padat <strong>katai putih</strong>.</p></article>
+        <article class="lesson-card"><h3>Bintang masif (&gt;8 M☉)</h3><p>Membentuk inti besi → runtuh memicu ledakan <strong>supernova</strong> (penyebar unsur berat) → menyisakan <strong>bintang neutron</strong> atau <strong>lubang hitam</strong>.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="objek-ekstrem">
       <div class="eyebrow">Tema 8 · Lingkungan ekstrem</div>
       <h2>Nebula, bintang neutron, dan lubang hitam</h2>
-      <p>Alam semesta memiliki objek dengan gravitasi dan kerapatan ekstrem. Astronom mempelajarinya dari cahaya, gerak materi, dan gelombang yang mereka hasilkan.</p>
-      <div class="callout"><strong>Contoh:</strong> Gas yang jatuh menuju lubang hitam dapat memanas dan bersinar di luar horizon peristiwa. Cahaya itu berasal dari gas di luar horizon, bukan dari bagian dalam lubang hitam. <a href="https://www.youtube.com/results?search_query=NASA+black+hole+event+horizon+explained" target="_blank" rel="noopener noreferrer">Video lubang hitam ↗</a></div>
+      <p>Sisa bintang masif menciptakan kerapatan dan gravitasi paling ekstrem di alam semesta.</p>
+      <div class="callout"><strong>Catatan:</strong> Cahaya terang di sekitar lubang hitam berasal dari gas panas di <em>cakram akresi</em> di luar horizon peristiwa, bukan dari dalamnya. <a href="https://www.youtube.com/results?search_query=NASA+black+hole+event+horizon+explained" target="_blank" rel="noopener noreferrer">Video lubang hitam ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Nebula</h3><p>Nebula adalah awan gas dan debu antarbintang. Sebagiannya menjadi tempat lahir bintang; lainnya merupakan gas yang dilepaskan bintang atau sisa ledakan.</p></article>
-        <article class="lesson-card"><h3>Bintang neutron dan pulsar</h3><p>Bintang neutron adalah sisa inti bintang yang amat padat. Pulsar merupakan bintang neutron berputar yang pancaran radiasinya menyapu Bumi seperti berkas mercusuar.</p></article>
-        <article class="lesson-card"><h3>Lubang hitam</h3><p>Di dalam horizon peristiwa lubang hitam, cahaya tidak dapat melarikan diri. Lubang hitam tidak menyedot semua benda dari jauh; pengaruh gravitasi luarnya ditentukan massa dan jarak.</p></article>
-        <article class="lesson-card"><h3>Akresi dan gelombang gravitasi</h3><p>Gas yang jatuh ke objek kompak dapat membentuk cakram akresi panas. Tabrakan lubang hitam atau bintang neutron dapat menghasilkan gelombang gravitasi, riak ruang-waktu yang terdeteksi di Bumi.</p></article>
+        <article class="lesson-card"><h3>Nebula</h3><p>Awan gas/debu: tempat lahir bintang (emisi/refleksi/gelap) atau sisa ledakan bintang (seperti Nebula Kepiting).</p></article>
+        <article class="lesson-card"><h3>Bintang neutron &amp; pulsar</h3><p>Inti ~1,4–2,2 M☉ berdiameter hanya ~20 km. <strong>Pulsar</strong> berotasi super cepat dan menyapu berkas radio seperti mercusuar.</p></article>
+        <article class="lesson-card">
+          <h3>Lubang hitam &amp; horizon</h3>
+          <p>Saat massa inti &gt;2–3 M☉, gravitasi tak tertahankan lagi. Radius horizonnya:</p>
+          <code class="formula">Rₛ = 2GM / c²</code>
+          <ul class="formula-notes">
+            <li><code>Rₛ, M</code><span>Jari-jari horizon peristiwa (m) &amp; massa lubang hitam (kg).</span></li>
+            <li><code>G, c</code><span>Konstanta gravitasi &amp; kecepatan cahaya (<code>3 × 10⁸ m/s</code>).</span></li>
+          </ul>
+        </article>
+        <article class="lesson-card"><h3>Gelombang gravitasi</h3><p>Tabrakan lubang hitam/bintang neutron mengirim riak ruang-waktu berkecepatan cahaya yang dideteksi LIGO sejak 2015.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="eksoplanet">
       <div class="eyebrow">Tema 9 · Dunia di bintang lain</div>
       <h2>Eksoplanet dan pencarian kehidupan</h2>
-      <p>Eksoplanet adalah planet yang mengorbit bintang selain Matahari. Ribuan telah ditemukan dengan berbagai metode, dan tiap metode memberi jenis informasi yang berbeda.</p>
-      <div class="callout"><strong>Contoh metode transit:</strong> Jika planet melintas di depan bintangnya, kecerlangan bintang turun sedikit dan berulang. Kedalaman penurunan memberi petunjuk ukuran planet relatif terhadap bintang, tetapi tidak langsung membuktikan ada kehidupan. <a href="https://www.youtube.com/results?search_query=NASA+exoplanet+transit+method+explained" target="_blank" rel="noopener noreferrer">Video metode transit ↗</a></div>
+      <p>Lebih dari <strong>5.500 eksoplanet</strong> telah ditemukan mengorbit bintang selain Matahari.</p>
+      <div class="callout"><strong>Metode transit:</strong> Penurunan cahaya bintang saat planet melintas (<code>ΔF/F ≈ (R_planet/R_bintang)²</code>) langsung memberi tahu ukuran planetnya. <a href="https://www.youtube.com/results?search_query=NASA+exoplanet+transit+method+explained" target="_blank" rel="noopener noreferrer">Video metode transit ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Transit dan kecepatan radial</h3><p>Transit mengukur peredupan bintang ketika planet melintas di depannya. Kecepatan radial mendeteksi goyangan bintang akibat tarikan gravitasi planet.</p></article>
-        <article class="lesson-card"><h3>Metode lainnya</h3><p>Pencitraan langsung memisahkan cahaya planet dari bintangnya pada kondisi tertentu. Pelensaan mikro gravitasi juga dapat mengungkap planet yang jauh.</p></article>
-        <article class="lesson-card"><h3>Zona laik huni</h3><p>Zona laik huni adalah rentang jarak yang, dengan kondisi atmosfer yang sesuai, memungkinkan air cair di permukaan. Berada di zona ini tidak membuktikan planet memiliki kehidupan.</p></article>
-        <article class="lesson-card"><h3>Biosignatur dengan hati-hati</h3><p>Gas tertentu di atmosfer dapat menjadi petunjuk yang perlu diteliti, tetapi proses nonbiologis juga bisa menghasilkan gas serupa. Sampai kini belum ada kehidupan di luar Bumi yang terkonfirmasi.</p></article>
+        <article class="lesson-card"><h3>Transit &amp; kecepatan radial</h3><p><strong>Transit</strong> mengukur radius &amp; periode; <strong>kecepatan radial</strong> (Doppler) mengukur massa → gabungannya menghasilkan massa jenis planet.</p></article>
+        <article class="lesson-card"><h3>Pencitraan langsung &amp; mikrolensa</h3><p>Koronagraf memblokir silau bintang untuk memotret planet muda; pelensaan mikro mendeteksi pembelokan cahaya oleh gravitasi planet jauh.</p></article>
+        <article class="lesson-card"><h3>Zona laik huni</h3><p>Rentang jarak yang memungkinkan air cair di permukaan—tetapi atmosfer, efek rumah kaca, dan medan magnet juga menentukan.</p></article>
+        <article class="lesson-card"><h3>Biosignatur</h3><p>Teleskop seperti JWST menganalisis spektrum atmosfer (uap air, CO₂, metana, O₂), namun harus dibedakan hati-hati dari proses nonbiologis.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="galaksi">
       <div class="eyebrow">Tema 10 · Kota-kota bintang</div>
       <h2>Bima Sakti, galaksi, dan struktur kosmik</h2>
-      <p>Galaksi adalah sistem besar berisi bintang, gas, debu, dan materi gelap yang terikat oleh gravitasi. Alam semesta berisi galaksi dalam jumlah sangat besar.</p>
-      <div class="callout"><strong>Contoh:</strong> Galaksi Andromeda berjarak sekitar 2,5 juta tahun cahaya. Cahayanya yang kita amati sekarang memulai perjalanan saat nenek moyang manusia belum muncul. <a href="https://www.youtube.com/results?search_query=NASA+Milky+Way+Andromeda+galaxies+explained" target="_blank" rel="noopener noreferrer">Video galaksi ↗</a></div>
+      <p>Galaksi berisi miliaran bintang, gas, debu, lubang hitam supermasif, dan materi gelap yang terikat gravitasi.</p>
+      <div class="callout"><strong>Tetangga terdekat:</strong> Andromeda (M31) berjarak ~2,5 juta tahun cahaya dan mendekati Bima Sakti (~110 km/s). <a href="https://www.youtube.com/results?search_query=NASA+Milky+Way+Andromeda+galaxies+explained" target="_blank" rel="noopener noreferrer">Video galaksi ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Rumah kita: Bima Sakti</h3><p>Bima Sakti adalah galaksi spiral berbatang. Tata Surya berada di salah satu lengan spiral, jauh dari pusat galaksi yang memiliki objek kompak supermasif.</p></article>
-        <article class="lesson-card"><h3>Bentuk galaksi</h3><p>Galaksi dapat berbentuk spiral, elips, atau tak beraturan. Tabrakan dan penggabungan galaksi dapat mengubah bentuk serta memicu pembentukan bintang.</p></article>
-        <article class="lesson-card"><h3>Gugus dan jaringan kosmik</h3><p>Galaksi berkumpul dalam kelompok dan gugus. Pada skala terbesar, materi tersusun dalam jaringan kosmik dengan filamen dan rongga luas.</p></article>
-        <article class="lesson-card"><h3>Materi gelap</h3><p>Gerak galaksi dan pelensaan gravitasi menunjukkan adanya massa yang tidak terlihat langsung. Materi gelap adalah nama untuk komponen yang disimpulkan dari gravitasi; hakikat partikelnya belum diketahui.</p></article>
+        <article class="lesson-card"><h3>Bima Sakti</h3><p>Galaksi spiral berbatang berdiameter ~100.000 ly; Tata Surya di ~26.000 ly dari pusat dengan 1 orbit galaktik ≈ 230 juta tahun.</p></article>
+        <article class="lesson-card"><h3>Bentuk galaksi</h3><p><strong>Spiral</strong> (kaya gas &amp; bintang muda), <strong>elips</strong> (bintang tua, minim gas), dan <strong>tak beraturan</strong> (sering akibat interaksi gravitasi).</p></article>
+        <article class="lesson-card"><h3>Jaringan kosmik</h3><p>Galaksi berkumpul dalam grup, gugus, dan supergugus membentuk jaring filamen 3D yang mengelilingi ruang kosong (<em>void</em>).</p></article>
+        <article class="lesson-card"><h3>Materi gelap</h3><p>Sekitar <strong>85% materi</strong> tidak memancarkan cahaya, terdeteksi dari kurva rotasi galaksi &amp; pelensaan gravitasi; partikelnya masih diteliti.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="kosmologi">
       <div class="eyebrow">Tema 11 · Sejarah dan masa depan kosmos</div>
       <h2>Kosmologi dan alam semesta</h2>
-      <p>Kosmologi mempelajari asal-usul, struktur, evolusi, dan masa depan alam semesta sebagai keseluruhan.</p>
-      <div class="callout"><strong>Contoh bukti:</strong> Cahaya galaksi jauh umumnya bergeser ke panjang gelombang lebih merah karena pemuaian ruang. Latar gelombang mikro kosmik adalah cahaya purba yang dilepaskan ketika alam semesta berusia sekitar 380.000 tahun. <a href="https://www.youtube.com/results?search_query=NASA+Big+Bang+cosmic+microwave+background+explained" target="_blank" rel="noopener noreferrer">Video kosmologi ↗</a></div>
+      <p>Kosmologi mempelajari asal-usul, pemuaian, dan komposisi alam semesta berusia <strong>~13,8 miliar tahun</strong>.</p>
+      <div class="callout"><strong>Hukum Hubble (<code>v = H₀ · d</code>):</strong> Semakin jauh jarak galaksi (<code>d</code>), semakin cepat ia tampak menjauh (<code>v</code>) karena ruang mengembang. <a href="https://www.youtube.com/results?search_query=NASA+Big+Bang+cosmic+microwave+background+explained" target="_blank" rel="noopener noreferrer">Video kosmologi ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Big Bang</h3><p>Model Big Bang menyatakan alam semesta awal sangat panas dan rapat, lalu ruang mengembang dan mendingin. Usia alam semesta diperkirakan sekitar 13,8 miliar tahun.</p></article>
-        <article class="lesson-card"><h3>Pemuaian alam semesta</h3><p>Pada skala besar, jarak antargalaksi rata-rata bertambah seiring waktu. Ini bukan ledakan dari satu titik di ruang kosong; ruang itu sendiri mengembang.</p></article>
-        <article class="lesson-card"><h3>Latar gelombang mikro kosmik</h3><p>CMB adalah cahaya purba yang dilepaskan ketika alam semesta menjadi cukup dingin agar cahaya dapat bergerak bebas, sekitar 380 ribu tahun setelah awal pemuaian.</p></article>
-        <article class="lesson-card"><h3>Energi gelap dan pertanyaan terbuka</h3><p>Pengamatan menunjukkan pemuaian kosmik saat ini dipercepat. Istilah energi gelap merangkum penyebab yang belum dipahami; banyak rincian kosmologi masih menjadi penelitian aktif.</p></article>
+        <article class="lesson-card"><h3>Model Big Bang</h3><p>Bukan ledakan di ruang kosong, melainkan pemuaian ruang-waktu dari keadaan awal amat panas &amp; rapat yang membentuk ~75% H dan ~25% He.</p></article>
+        <article class="lesson-card"><h3>Redshift kosmologis</h3><p>Pemuaian ruang meregangkan gelombang cahaya galaksi jauh ke arah merah (galaksi lokal tetap terikat oleh gravitasi lokal).</p></article>
+        <article class="lesson-card"><h3>CMB (Latar Gelombang Mikro)</h3><p>Cahaya purba yang bebas merambat saat alam semesta berusia ~380.000 tahun, kini mendingin menjadi radiasi gelombang mikro bersuhu <code>2,725 K</code>.</p></article>
+        <article class="lesson-card"><h3>Komposisi alam semesta</h3><p>Pemuaian kosmik kini dipercepat oleh <strong>~68% energi gelap</strong>, bersama <strong>~27% materi gelap</strong> dan hanya <strong>~5% materi biasa</strong>.</p></article>
       </div>
     </section>
 
     <section class="lesson" id="eksplorasi">
       <div class="eyebrow">Tema 12 · Cara ilmu berkembang</div>
       <h2>Teleskop, misi antariksa, dan penelitian</h2>
-      <p>Astronomi modern menggabungkan pengamatan dari darat dan antariksa, analisis data, fisika, serta kerja sama ilmuwan dari banyak bidang.</p>
-      <div class="callout"><strong>Contoh kerja ilmiah:</strong> Peneliti mengukur cahaya objek, mencatat ketidakpastian, lalu membandingkan hasil dengan prediksi. Gambar teleskop dapat diberi warna untuk menampilkan panjang gelombang yang tidak terlihat mata; warna itu membantu analisis, bukan selalu warna asli objek. <a href="https://www.youtube.com/results?search_query=NASA+space+exploration+missions+telescopes" target="_blank" rel="noopener noreferrer">Video eksplorasi antariksa ↗</a></div>
+      <p>Astronomi modern memadukan observatorium darat, teleskop antariksa, wahana robotik, dan arsip data terbuka.</p>
+      <div class="callout"><strong>Warna foto teleskop:</strong> Pada citra inframerah (JWST) atau sinar-X, warna representatif dipakai untuk memvisualisasikan gelombang tak kasatmata. <a href="https://www.youtube.com/results?search_query=NASA+space+exploration+missions+telescopes" target="_blank" rel="noopener noreferrer">Video eksplorasi ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Mengamati banyak panjang gelombang</h3><p>Radio, inframerah, cahaya tampak, ultraviolet, sinar-X, dan gamma mengungkap proses yang berbeda. Pengamatan multi-panjang-gelombang membantu menyusun gambaran lebih utuh.</p></article>
-        <article class="lesson-card"><h3>Misi robotik dan manusia</h3><p>Satelit dan teleskop mengamati dari orbit; wahana terbang lintas, pengorbit, pendarat, dan rover meneliti dunia lain. Misi berawak juga menguji cara manusia bekerja di lingkungan antariksa.</p></article>
-        <article class="lesson-card"><h3>Data dan metode ilmiah</h3><p>Peneliti mengkalibrasi data, memperhitungkan ketidakpastian, membandingkan hipotesis, lalu membagikan hasil agar dapat diuji. Citra teleskop sering diproses untuk menampilkan informasi yang terukur.</p></article>
-        <article class="lesson-card"><h3>Mulai mengamati sendiri</h3><p>Mulailah dari fase Bulan, planet terang, dan rasi yang mudah dikenali. Catat waktu, lokasi, cuaca, serta alat; gunakan peta langit dan lindungi mata saat mengamati Matahari.</p></article>
+        <article class="lesson-card"><h3>Multi-panjang-gelombang</h3><p>Radio, inframerah, optik, UV, sinar-X, gamma, plus gelombang gravitasi &amp; neutrino melengkapi gambaran satu objek yang sama.</p></article>
+        <article class="lesson-card"><h3>Jenis misi antariksa</h3><p><strong>Flyby</strong> (Voyager), <strong>Orbiter</strong> (Cassini, Juno), <strong>Rover</strong> (Perseverance), dan <strong>Sample Return</strong> (OSIRIS-REx, Hayabusa2).</p></article>
+        <article class="lesson-card"><h3>Kalibrasi &amp; peer review</h3><p>Data mentah dikalibrasi, ketidakpastian dihitung, lalu diuji terbuka oleh komunitas ilmiah global.</p></article>
+        <article class="lesson-card"><h3>Mulai mengamati sendiri</h3><p>Mulailah dari fase Bulan, planet terang, dan rasi utama dengan mata telanjang atau binokuler di langit gelap.</p></article>
       </div>
-      <div class="callout"><strong>Keselamatan:</strong> jangan pernah melihat Matahari langsung melalui teleskop atau teropong tanpa filter Matahari khusus yang terpasang dengan benar di bagian depan alat.</div>
+      <div class="callout"><strong>Keselamatan mutlak:</strong> jangan pernah melihat Matahari langsung lewat mata, binokuler, atau teleskop tanpa <strong>filter Matahari bersertifikat ISO 12312-2</strong>.</div>
     </section>
 
     <section class="glossary" id="glosarium">
       <div class="eyebrow">Referensi cepat</div>
       <h2>Glosarium astronomi</h2>
       <dl>
-        <div><dt>AU</dt><dd>Satuan jarak yang mendekati jarak rata-rata Bumi–Matahari.</dd></div>
-        <div><dt>Tahun cahaya</dt><dd>Jarak yang ditempuh cahaya selama satu tahun.</dd></div>
+        <div><dt>AU (Astronomical Unit)</dt><dd>Jarak rata-rata Bumi–Matahari (~149,6 juta km).</dd></div>
+        <div><dt>Tahun cahaya &amp; Parsec</dt><dd>1 tahun cahaya ≈ 9,46 triliun km; 1 parsec ≈ 3,26 tahun cahaya.</dd></div>
+        <div><dt>Sumbu semi-mayor (a)</dt><dd>Setengah sumbu terpanjang orbit elips sekaligus jarak rata-rata ke Matahari.</dd></div>
+        <div><dt>Eksentrisitas (e)</dt><dd>Kelonjongan orbit: <code>0</code> = lingkaran, <code>0&lt;e&lt;1</code> = elips, <code>1</code> = parabola, <code>&gt;1</code> = hiperbola.</dd></div>
+        <div><dt>Simbol ∝ (Sebanding)</dt><dd>Perbandingan tetap antar dua besaran (<code>T² ∝ a³</code> → <code>T² = k · a³</code>).</dd></div>
+        <div><dt>Kecepatan lepas</dt><dd>Kelajuan minimal untuk lepas dari gravitasi: <code>v_lepas = √(2GM/r)</code>.</dd></div>
+        <div><dt>Perihelion &amp; Aphelion</dt><dd>Titik terdekat (tercepat) dan terjauh (terlambat) orbit dari Matahari.</dd></div>
+        <div><dt>Perturbasi gravitasi</dt><dd>Gangguan tarikan planet lain (mis. Jupiter) yang perlahan mengubah orbit.</dd></div>
+        <div><dt>Spektrum &amp; Redshift</dt><dd>Uraian panjang gelombang cahaya &amp; pergeserannya ke arah merah.</dd></div>
+        <div><dt>Horizon peristiwa</dt><dd>Batas lubang hitam tempat cahaya dari dalam tidak dapat melarikan diri.</dd></div>
         <div><dt>Eksoplanet</dt><dd>Planet yang mengorbit bintang selain Matahari.</dd></div>
-        <div><dt>Perihelion dan aphelion</dt><dd>Titik orbit terdekat dan terjauh dari Matahari.</dd></div>
-        <div><dt>Spektrum</dt><dd>Pola intensitas cahaya menurut panjang gelombangnya.</dd></div>
-        <div><dt>Redshift</dt><dd>Pergeseran cahaya ke panjang gelombang lebih panjang.</dd></div>
-        <div><dt>Horizon peristiwa</dt><dd>Batas pada lubang hitam tempat cahaya dari dalam tidak dapat lolos.</dd></div>
-        <div><dt>CMB</dt><dd>Latar gelombang mikro kosmik, cahaya purba dari alam semesta awal.</dd></div>
+        <div><dt>CMB</dt><dd>Cahaya purba dari alam semesta usia ~380.000 tahun (suhu kini 2,725 K).</dd></div>
       </dl>
     </section>
 
