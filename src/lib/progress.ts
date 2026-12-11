@@ -5,6 +5,12 @@ import { createMutex, getAccountProgressDir, getGuestProgressPath, writeJsonAtom
 export const MAX_GAME_LEVELS = 30;
 export const QUESTIONS_PER_LEVEL = 15;
 
+export interface DiscountVoucher {
+  code: string;
+  percent: number;
+  expiresAt: number;
+}
+
 export interface SavedProgress {
   progressVersion: number;
   xp: number;
@@ -20,6 +26,10 @@ export interface SavedProgress {
   dailyDone: boolean;
   dailyStreak: number;
   lastDailyDate: string;
+  streakClaimDate?: string;
+  redeemedCodes?: string[];
+  discountVouchers?: DiscountVoucher[];
+  activeVoucherCode?: string;
 }
 
 export const withProgressLock = createMutex();
@@ -61,6 +71,10 @@ export function validateProgressPayload(
   const achievements = progress.achievements;
   const dailyDate = progress.dailyDate ?? "";
   const dailyDone = progress.dailyDone ?? false;
+  const streakClaimDate = progress.streakClaimDate ?? "";
+  const redeemedCodes = progress.redeemedCodes ?? [];
+  const discountVouchers = progress.discountVouchers ?? [];
+  const activeVoucherCode = progress.activeVoucherCode ?? "";
 
   if (
     !Array.isArray(completed) ||
@@ -90,7 +104,29 @@ export function validateProgressPayload(
     lives < 0 ||
     lives > 5 ||
     typeof livesDate !== "string" ||
-    livesDate.length > 10
+    livesDate.length > 10 ||
+    typeof streakClaimDate !== "string" ||
+    streakClaimDate.length > 10 ||
+    !Array.isArray(redeemedCodes) ||
+    redeemedCodes.length > 50 ||
+    redeemedCodes.some((code) => typeof code !== "string" || code.length > 40) ||
+    !Array.isArray(discountVouchers) ||
+    discountVouchers.length > 50 ||
+    discountVouchers.some(
+      (v) =>
+        !v ||
+        typeof v !== "object" ||
+        typeof (v as DiscountVoucher).code !== "string" ||
+        (v as DiscountVoucher).code.length > 40 ||
+        typeof (v as DiscountVoucher).percent !== "number" ||
+        !Number.isInteger((v as DiscountVoucher).percent) ||
+        (v as DiscountVoucher).percent < 1 ||
+        (v as DiscountVoucher).percent > 100 ||
+        typeof (v as DiscountVoucher).expiresAt !== "number" ||
+        !Number.isFinite((v as DiscountVoucher).expiresAt)
+    ) ||
+    typeof activeVoucherCode !== "string" ||
+    activeVoucherCode.length > 40
   ) {
     return { error: "Daftar progress atau tantangan harian tidak valid." };
   }
@@ -111,6 +147,14 @@ export function validateProgressPayload(
       dailyDone,
       dailyStreak,
       lastDailyDate,
+      streakClaimDate,
+      redeemedCodes: Array.from(new Set(redeemedCodes as string[])),
+      discountVouchers: (discountVouchers as DiscountVoucher[]).map((v) => ({
+        code: v.code,
+        percent: v.percent,
+        expiresAt: Math.floor(v.expiresAt),
+      })),
+      activeVoucherCode,
     },
   };
 }

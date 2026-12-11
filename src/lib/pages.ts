@@ -10,6 +10,7 @@ export type PageName =
   | "formulas"
   | "lessons"
   | "game"
+  | "streak"
   | "galaxy-strike"
   | "satellite";
 

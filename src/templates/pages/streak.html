@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hadiah Streak Harian · COSMIC QUEST</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080c17;
+      --surface: rgba(255, 255, 255, 0.035);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef3fc;
+      --muted: #b4c2d8;
+      --subtle: #7f92b0;
+      --cyan: #79d6ef;
+      --gold: #f3cf83;
+      --green: #83dfb0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 75% 40% at 50% 0, rgba(46, 86, 158, 0.22), transparent 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { color: #c8f1ff; }
+
+    .app {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 24px 22px 96px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(121, 214, 239, 0.35);
+      border-radius: 999px;
+      background: rgba(121, 214, 239, 0.08);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .back-link:hover { background: rgba(121, 214, 239, 0.16); transform: translateX(-2px); }
+
+    .brand {
+      color: var(--subtle);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .hero {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .stat-card {
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+      color: var(--text);
+    }
+
+    .stat-card strong.gold { color: var(--gold); }
+
+    .claim-box {
+      margin: 24px 0;
+      padding: 24px;
+      border: 1px solid rgba(243, 207, 131, 0.32);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(243, 207, 131, 0.08), rgba(121, 214, 239, 0.05));
+    }
+
+    .claim-box h2 {
+      margin: 6px 0 8px;
+      font-size: 21px;
+      color: var(--text);
+    }
+
+    .claim-btn {
+      margin-top: 10px;
+      padding: 12px 20px;
+      border: 1px solid #d9b05f;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #3c3018, #27374d);
+      color: #fff6dc;
+      font: 700 14.5px "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .claim-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.12); }
+    .claim-btn:disabled {
+      opacity: .52;
+      cursor: not-allowed;
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+    }
+
+    .claim-feedback {
+      min-height: 22px;
+      margin: 12px 0 0;
+      font-size: 13.5px;
+      color: var(--green);
+    }
+
+    .rules-section {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .rules-section h2 {
+      margin: 6px 0 14px;
+      font-size: 20px;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .rule-card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .rule-card.is-active {
+      border-color: rgba(131, 223, 176, 0.48);
+      background: rgba(131, 223, 176, 0.06);
+    }
+
+    .rule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rule-head strong { font-size: 16px; color: var(--text); }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .badge.active {
+      border-color: rgba(131, 223, 176, 0.5);
+      background: rgba(131, 223, 176, 0.14);
+      color: #a8f0c8;
+    }
+    .badge.done {
+      border-color: rgba(121, 214, 239, 0.4);
+      background: rgba(121, 214, 239, 0.1);
+      color: var(--cyan);
+    }
+
+    .rule-card p { margin: 0; font-size: 14.5px; }
+
+    @media (max-width: 580px) {
+      .app { padding: 16px 16px 88px; }
+      .summary-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back-link" href="/game">← Kembali ke Game</a>
+      <span class="brand">COSMIC QUEST · STREAK</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Bonus Loyalitas Harian</div>
+      <h1>Hadiah Streak Harian</h1>
+      <p>Jaga streak Tantangan Harian Anda setiap hari di Cosmic Quest untuk membuka periode hadiah bonus <strong>45 koin per hari</strong>.</p>
+    </section>
+
+    <div class="summary-row">
+      <article class="stat-card">
+        <span>Streak Saat Ini</span>
+        <strong id="streak-count">0 hari</strong>
+      </article>
+      <article class="stat-card">
+        <span>Koin Anda</span>
+        <strong class="gold" id="coin-count">0 koin</strong>
+      </article>
+    </div>
+
+    <section class="claim-box">
+      <div class="eyebrow">Klaim Harian</div>
+      <h2>Klaim hadiah 45 koin Anda di sini</h2>
+      <p id="claim-status-text">Memuat status streak Anda…</p>
+      <button class="claim-btn" id="claim-streak-btn" type="button" disabled>Klaim 45 Koin Sekarang</button>
+      <p class="claim-feedback" id="claim-feedback" role="status"></p>
+    </section>
+
+    <section class="rules-section">
+      <div class="eyebrow">Aturan Periode Bonus</div>
+      <h2>Pemberitahuan Jadwal Hadiah Streak</h2>
+      <div class="rule-list">
+        <article class="rule-card" id="rule-10-20">
+          <div class="rule-head">
+            <strong>🔥 Periode 1 · Streak 10 sampai 20 hari</strong>
+            <span class="badge" id="badge-10-20">Memeriksa…</span>
+          </div>
+          <p>Kalau streak Anda menyala mencapai <strong>10 hari</strong>, Anda mendapat hadiah sebanyak <strong>45 koin setiap hari</strong> sampai streak ke-<strong>20</strong>. Setelah melewati streak 20, hadiah periode ini berhenti.</p>
+        </article>
+
+        <article class="rule-card" id="rule-100-200">
+          <div class="rule-head">
+            <strong>🌟 Periode 2 · Streak 100 sampai 200 hari</strong>
+            <span class="badge" id="badge-100-200">Memeriksa…</span>
+          </div>
+          <p>Kalau streak Anda mencapai <strong>100 hari</strong>, Anda kembali mendapat hadiah koin sebanyak <strong>45 koin setiap hari</strong> sampai streak ke-<strong>200</strong>. Setelah streak 200, hadiah berhenti.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const SAVE_KEY = "cosmicQuestSpaceExplorerV1";
+      const STREAK_WINDOWS = [
+        { id: "10-20", start: 10, end: 20, bonus: 45 },
+        { id: "100-200", start: 100, end: 200, bonus: 45 },
+      ];
+
+      let activeAccountId = null;
+      let storageKey = SAVE_KEY;
+      let progressReady = false;
+      let state = null;
+
+      const streakEl = document.getElementById("streak-count");
+      const coinEl = document.getElementById("coin-count");
+      const statusTextEl = document.getElementById("claim-status-text");
+      const claimBtn = document.getElementById("claim-streak-btn");
+      const feedbackEl = document.getElementById("claim-feedback");
+
+      const dateKey = (offset = 0) => {
+        const d = new Date();
+        d.setUTCDate(d.getUTCDate() + offset);
+        return d.toISOString().slice(0, 10);
+      };
+
+      const emptyState = () => ({
+        progressVersion: 2,
+        xp: 0,
+        coins: 0,
+        stars: 0,
+        lives: 5,
+        livesDate: dateKey(),
+        completed: [],
+        questionRewards: [],
+        discoveries: [],
+        achievements: [],
+        dailyDate: "",
+        dailyDone: false,
+        dailyStreak: 0,
+        lastDailyDate: "",
+        streakClaimDate: "",
+        redeemedCodes: [],
+        discountVouchers: [],
+        activeVoucherCode: "",
+      });
+
+      const loadLocal = (key) => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+          return { ...emptyState(), ...(parsed && typeof parsed === "object" ? parsed : {}) };
+        } catch {
+          return emptyState();
+        }
+      };
+
+      const currentStreak = () => {
+        if (!state) return 0;
+        return state.lastDailyDate === dateKey() || state.lastDailyDate === dateKey(-1)
+          ? Number(state.dailyStreak) || 0
+          : 0;
+      };
+
+      const saveProgress = async () => {
+        if (!state) return;
+        try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+        if (!progressReady) return;
+        try {
+          await fetch("/api/progress", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...state, accountId: activeAccountId }),
+          });
+        } catch {}
+      };
+
+      const render = () => {
+        const streak = currentStreak();
+        const today = dateKey();
+        const claimedToday = Boolean(state && state.streakClaimDate === today);
+        const activeWindow = STREAK_WINDOWS.find((w) => streak >= w.start && streak <= w.end);
+        const nextWindow = STREAK_WINDOWS.find((w) => streak < w.start);
+
+        streakEl.textContent = `${streak} hari`;
+        coinEl.textContent = `${state ? state.coins : 0} koin`;
+
+        for (const w of STREAK_WINDOWS) {
+          const card = document.getElementById(`rule-${w.id}`);
+          const badge = document.getElementById(`badge-${w.id}`);
+          card.classList.remove("is-active");
+          badge.className = "badge";
+          if (streak >= w.start && streak <= w.end) {
+            card.classList.add("is-active");
+            badge.classList.add("active");
+            badge.textContent = `Aktif · sisa ${w.end - streak} hari lagi`;
+          } else if (streak > w.end) {
+            badge.classList.add("done");
+            badge.textContent = "Periode selesai";
+          } else {
+            badge.textContent = `Terkunci · butuh ${w.start - streak} hari lagi`;
+          }
+        }
+
+        if (activeWindow) {
+          if (claimedToday) {
+            statusTextEl.textContent = `Streak Anda aktif di periode ${activeWindow.start}–${activeWindow.end} hari. Hadiah 45 koin hari ini sudah Anda klaim — kembali lagi besok!`;
+            claimBtn.disabled = true;
+            claimBtn.textContent = "Hadiah 45 koin hari ini sudah diklaim ✓";
+          } else {
+            statusTextEl.textContent = `Selamat! Streak Anda sudah ${streak} hari (periode ${activeWindow.start}–${activeWindow.end}). Klaim hadiah 45 koin Anda di sini sekarang!`;
+            claimBtn.disabled = false;
+            claimBtn.textContent = "Klaim 45 Koin Sekarang";
+          }
+        } else if (nextWindow) {
+          statusTextEl.textContent = `Streak Anda saat ini ${streak} hari. Capai streak ${nextWindow.start} hari (butuh ${nextWindow.start - streak} hari lagi) untuk mulai mengklaim hadiah 45 koin setiap hari di sini.`;
+          claimBtn.disabled = true;
+          claimBtn.textContent = `Terkunci (butuh streak ${nextWindow.start} hari)`;
+        } else {
+          statusTextEl.textContent = `Luar biasa! Streak Anda sudah melewati 200 hari dan seluruh periode hadiah bonus koin (10–20 & 100–200) sudah tuntas.`;
+          claimBtn.disabled = true;
+          claimBtn.textContent = "Semua periode hadiah selesai";
+        }
+      };
+
+      const loadAll = async () => {
+        progressReady = false;
+        try {
+          const accRes = await fetch("/api/account", { cache: "no-store", credentials: "same-origin" });
+          const accData = await accRes.json();
+          activeAccountId = accData.authenticated && accData.user ? accData.user.id : null;
+          storageKey = activeAccountId ? `${SAVE_KEY}:account:${activeAccountId}` : SAVE_KEY;
+          state = loadLocal(storageKey);
+
+          const progRes = await fetch("/api/progress", { cache: "no-store", credentials: "same-origin" });
+          if (progRes.ok) {
+            const serverState = await progRes.json();
+            if (serverState && typeof serverState === "object") {
+              state = { ...emptyState(), ...serverState };
+              try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+            }
+            progressReady = true;
+          }
+        } catch {
+          state = loadLocal(storageKey);
+        }
+        render();
+      };
+
+      claimBtn.addEventListener("click", async () => {
+        const streak = currentStreak();
+        const today = dateKey();
+        const activeWindow = STREAK_WINDOWS.find((w) => streak >= w.start && streak <= w.end);
+        if (!activeWindow || !state || state.streakClaimDate === today) return;
+        state.coins = (Number(state.coins) || 0) + activeWindow.bonus;
+        state.streakClaimDate = today;
+        feedbackEl.textContent = `Berhasil! +${activeWindow.bonus} koin ditambahkan ke akun Anda.`;
+        render();
+        await saveProgress();
+      });
+
+      window.addEventListener("cosmic-account-changed", loadAll);
+      loadAll();
+    })();
+  </script>
+</body>
+</html>
