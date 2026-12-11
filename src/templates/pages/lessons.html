@@ -83,6 +83,18 @@
       background: #111d31;
     }
     .lesson-card p { margin: 0; font-size: 14px; }
+    .formula {
+      display: block;
+      margin: 10px 0 8px;
+      padding: 8px 10px;
+      border: 1px solid #314763;
+      border-radius: 8px;
+      background: #0b1424;
+      color: #d9efff;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 15px;
+      text-align: center;
+    }
     .callout {
       margin-top: 13px;
       padding: 12px 15px;
@@ -199,9 +211,9 @@
       <p>Orbit adalah gerak benda yang terus jatuh mengitari benda lain. Gravitasi mengubah arah geraknya; kecepatan menyamping membuat benda tidak langsung jatuh ke pusat.</p>
       <div class="callout"><strong>Contoh hitungan:</strong> Mars memiliki sumbu semi-mayor sekitar 1,52 AU. Dengan T² ≈ a³, periodenya sekitar √(1,52³) = 1,87 tahun Bumi, dekat dengan nilai sebenarnya 1,88 tahun. <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+orbits+explained" target="_blank" rel="noopener noreferrer">Video hukum Kepler ↗</a></div>
       <div class="lesson-grid">
-        <article class="lesson-card"><h3>Hukum Kepler I</h3><p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus. Lingkaran adalah bentuk khusus elips.</p></article>
-        <article class="lesson-card"><h3>Hukum Kepler II</h3><p>Garis planet–Matahari menyapu luas yang sama dalam waktu yang sama. Planet bergerak lebih cepat ketika dekat Matahari dan lebih lambat ketika jauh.</p></article>
-        <article class="lesson-card"><h3>Hukum Kepler III</h3><p>Untuk benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor: <strong>T² ∝ a³</strong>.</p></article>
+        <article class="lesson-card"><h3>Hukum Kepler I</h3><p>Orbit planet berbentuk elips, dengan Matahari berada di salah satu fokus. Lingkaran adalah bentuk khusus elips.</p><code class="formula">b² = a²(1 − e²)</code><p><strong>a</strong>, <strong>b</strong>, dan <strong>e</strong> berturut-turut adalah setengah sumbu panjang, setengah sumbu pendek, dan eksentrisitas orbit.</p></article>
+        <article class="lesson-card"><h3>Hukum Kepler II</h3><p>Garis planet–Matahari menyapu luas yang sama dalam waktu yang sama. Planet bergerak lebih cepat ketika dekat Matahari dan lebih lambat ketika jauh.</p><code class="formula">dA/dt = L/(2m)</code><p><strong>A</strong> adalah luas, <strong>t</strong> waktu, <strong>L</strong> momentum sudut, dan <strong>m</strong> massa planet. Nilai dA/dt tetap karena momentum sudut orbit kekal.</p></article>
+        <article class="lesson-card"><h3>Hukum Kepler III</h3><p>Untuk benda yang mengorbit massa pusat yang sama, kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor: <strong>T² ∝ a³</strong>.</p><code class="formula">T² = 4π²a³/[G(M + m)]</code><p><strong>T</strong> periode, <strong>a</strong> sumbu semi-mayor, <strong>M</strong> massa benda pusat, dan <strong>m</strong> massa pengorbit.</p></article>
         <article class="lesson-card"><h3>Newton dan rotasi planet</h3><p>Gravitasi Newton menjelaskan gaya yang mengatur orbit. Rotasi poros planet bukan akibat hukum Kepler; putaran awal dari piringan pembentuk planet dipertahankan oleh momentum sudut dan kemudian diubah tumbukan serta gaya pasang surut.</p></article>
       </div>
     </section>
