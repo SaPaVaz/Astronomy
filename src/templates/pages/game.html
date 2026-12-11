@@ -720,7 +720,7 @@
     let progressIdentityReady = false;
     let progressRestoreGeneration = 0;
     const MAX_LEVELS = WORLD_LEVEL_COUNTS.reduce((total, count) => total + count, 0);
-    const emptyState = () => ({progressVersion:2,xp:0,coins:0,stars:0,lives:5,livesDate:new Date().toISOString().slice(0,10),completed:[],questionRewards:[],discoveries:[],achievements:[],dailyDate:"",dailyDone:false,dailyStreak:0,lastDailyDate:"",streakClaimDate:"",redeemedCodes:[],discountVouchers:[],activeVoucherCode:"",updatedAt:0});
+    const emptyState = () => ({progressVersion:2,xp:0,coins:0,stars:0,lives:5,livesDate:new Date().toISOString().slice(0,10),completed:[],questionRewards:[],discoveries:[],achievements:[],dailyDate:"",dailyDone:false,dailyStreak:0,lastDailyDate:"",streakClaimDate:"",redeemedCodes:[],discountVouchers:[],activeVoucherCode:"",activeVoucher:null,updatedAt:0});
     let state = emptyState();
     let view = "home", activeLevel = null, quizQuestionIndex = 0, quizCorrect = false, quizFeedback = "";
     let quizWrongAnswers = [], dailyWrongAnswers = [];
@@ -755,6 +755,7 @@
         redeemedCodes: Array.isArray(saved.redeemedCodes) ? [...new Set(saved.redeemedCodes.filter(c => typeof c === "string" && c.length <= 40))] : [],
         discountVouchers: Array.isArray(saved.discountVouchers) ? saved.discountVouchers.filter(v => v && typeof v === "object" && typeof v.code === "string" && Number.isInteger(v.percent) && v.percent >= 1 && v.percent <= 100 && Number.isFinite(Number(v.expiresAt))).map(v => ({code:v.code, percent:v.percent, expiresAt:Math.floor(Number(v.expiresAt))})) : [],
         activeVoucherCode: typeof saved.activeVoucherCode === "string" ? saved.activeVoucherCode : "",
+        activeVoucher: saved.activeVoucher && typeof saved.activeVoucher === "object" && typeof saved.activeVoucher.code === "string" && Number.isInteger(saved.activeVoucher.percent) && saved.activeVoucher.percent >= 1 && saved.activeVoucher.percent <= 100 && Number.isFinite(Number(saved.activeVoucher.expiresAt)) ? {code:saved.activeVoucher.code, percent:saved.activeVoucher.percent, expiresAt:Math.floor(Number(saved.activeVoucher.expiresAt))} : null,
         updatedAt: Number.isFinite(Number(saved.updatedAt)) && Number(saved.updatedAt) > 0 ? Math.floor(Number(saved.updatedAt)) : 0
       };
     }
@@ -886,9 +887,11 @@
       return (state.discountVouchers || []).filter(v => v.expiresAt > now);
     }
     function getActiveVoucher() {
-      const list = getActiveVouchers();
-      if (!state.activeVoucherCode) return null;
-      return list.find(v => v.code === state.activeVoucherCode) || null;
+      const now = Date.now();
+      if (state.activeVoucher && state.activeVoucher.expiresAt > now) {
+        return state.activeVoucher;
+      }
+      return null;
     }
     function discountedPrice(baseCost) {
       const voucher = getActiveVoucher();
@@ -930,12 +933,11 @@
         return;
       }
       container.innerHTML = list.map(v => {
-        const selected = active && active.code === v.code;
-        return `<article class="voucher-card ${selected ? "selected" : ""}">
+        return `<article class="voucher-card">
           ${voucherArtworkSvg(v.percent)}
           <div class="voucher-meta">
             <span><strong>${v.code}</strong> · ${formatRemaining(v.expiresAt)}</span>
-            <button type="button" class="${selected ? "success" : "primary"}" data-action="${selected ? "clear-voucher" : "select-voucher"}" data-id="${v.code}">${selected ? "Sedang Dipakai ✓ (Lepas)" : "Gunakan Diskon"}</button>
+            <button type="button" class="primary" data-action="select-voucher" data-id="${v.code}">Gunakan Diskon</button>
           </div>
         </article>`;
       }).join("");
@@ -954,9 +956,8 @@
       const expiresAt = Date.now() + promo.days * 86400000;
       state.redeemedCodes.push(code);
       state.discountVouchers = getActiveVouchers().concat([{ code, percent: promo.percent, expiresAt }]);
-      state.activeVoucherCode = code;
       save();
-      notify(`Kode ${code} berhasil! Voucher diskon ${promo.percent}% (berlaku ${promo.days} hari) disimpan di Tas Diskon.`);
+      notify(`Kode ${code} berhasil! Voucher diskon ${promo.percent}% (berlaku ${promo.days} hari) disimpan di Tas. Buka Tas untuk menggunakannya.`);
       render();
       renderBagModal();
     }
@@ -1341,7 +1342,7 @@
         return `<p><span class="price-old">${base} koin</span><span class="price-new">${finalCost === 0 ? "GRATIS (0 koin)" : `${finalCost} koin`}</span></p>`;
       };
       const activeBar = voucher
-        ? `<div class="active-voucher-bar"><span>🎟️ Diskon <strong>${voucher.percent}%</strong> aktif (<strong>${voucher.code}</strong> · ${formatRemaining(voucher.expiresAt)})</span><button type="button" data-action="clear-voucher">Lepas diskon</button></div>`
+        ? `<div class="active-voucher-bar"><span>🎟️ Diskon <strong>${voucher.percent}%</strong> sedang aktif (<strong>${voucher.code}</strong> · ${formatRemaining(voucher.expiresAt)})</span></div>`
         : "";
       const bagIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.2 12H4.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
       screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Toko astronot</div><h1>Toko nyawa</h1></div><div class="shop-head-right">${lifeMeter()}<button type="button" class="bag-btn" data-action="open-bag" aria-label="Buka Tas Voucher Diskon" title="Tas Voucher Diskon">${bagIconSvg}<span>Tas</span><span class="bag-count">${vouchers.length}</span></button></div></div>
@@ -1401,8 +1402,21 @@
         case "buy-one-life": buyLives(1);break;
         case "buy-five-lives": buyLives(5);break;
         case "open-bag": { const bagDialog = document.getElementById("bag-dialog"); renderBagModal(); if (bagDialog && !bagDialog.open) bagDialog.showModal(); break; }
-        case "select-voucher": { state.activeVoucherCode = id; save(); render(); renderBagModal(); notify(`Diskon ${id} diaktifkan!`); break; }
-        case "clear-voucher": { state.activeVoucherCode = ""; save(); render(); renderBagModal(); notify("Diskon dilepas."); break; }
+        case "select-voucher": {
+          const available = getActiveVouchers();
+          const chosen = available.find(v => v.code === id);
+          if (!chosen) { notify("Voucher tidak ditemukan atau sudah kedaluwarsa."); renderBagModal(); break; }
+          state.discountVouchers = available.filter(v => v.code !== chosen.code);
+          state.activeVoucher = { code: chosen.code, percent: chosen.percent, expiresAt: chosen.expiresAt };
+          state.activeVoucherCode = chosen.code;
+          save();
+          render();
+          renderBagModal();
+          const bagDialog = document.getElementById("bag-dialog");
+          if (bagDialog && bagDialog.open) bagDialog.close();
+          notify(`Diskon ${chosen.percent}% (${chosen.code}) diaktifkan!`);
+          break;
+        }
         case "back": activeLevel=null;navigate("missions");break;
         case "daily": beginDaily();break;
         case "discover": if(discover(id)){const object=OBJECTS.find(item=>item.id===id);notify(`${object.name} masuk koleksi! +15 XP dan +8 koin.`);render();}else notify("Objek ini sudah ada di koleksi.");break;

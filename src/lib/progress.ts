@@ -30,6 +30,7 @@ export interface SavedProgress {
   redeemedCodes?: string[];
   discountVouchers?: DiscountVoucher[];
   activeVoucherCode?: string;
+  activeVoucher?: DiscountVoucher | null;
   updatedAt?: number;
 }
 
@@ -76,7 +77,22 @@ export function validateProgressPayload(
   const redeemedCodes = progress.redeemedCodes ?? [];
   const discountVouchers = progress.discountVouchers ?? [];
   const activeVoucherCode = progress.activeVoucherCode ?? "";
+  const activeVoucher = progress.activeVoucher ?? null;
   const updatedAt = progress.updatedAt ?? 0;
+
+  const isValidVoucher = (v: unknown): v is DiscountVoucher =>
+    Boolean(
+      v &&
+        typeof v === "object" &&
+        typeof (v as DiscountVoucher).code === "string" &&
+        (v as DiscountVoucher).code.length <= 40 &&
+        typeof (v as DiscountVoucher).percent === "number" &&
+        Number.isInteger((v as DiscountVoucher).percent) &&
+        (v as DiscountVoucher).percent >= 1 &&
+        (v as DiscountVoucher).percent <= 100 &&
+        typeof (v as DiscountVoucher).expiresAt === "number" &&
+        Number.isFinite((v as DiscountVoucher).expiresAt)
+    );
 
   if (
     !Array.isArray(completed) ||
@@ -114,21 +130,10 @@ export function validateProgressPayload(
     redeemedCodes.some((code) => typeof code !== "string" || code.length > 40) ||
     !Array.isArray(discountVouchers) ||
     discountVouchers.length > 50 ||
-    discountVouchers.some(
-      (v) =>
-        !v ||
-        typeof v !== "object" ||
-        typeof (v as DiscountVoucher).code !== "string" ||
-        (v as DiscountVoucher).code.length > 40 ||
-        typeof (v as DiscountVoucher).percent !== "number" ||
-        !Number.isInteger((v as DiscountVoucher).percent) ||
-        (v as DiscountVoucher).percent < 1 ||
-        (v as DiscountVoucher).percent > 100 ||
-        typeof (v as DiscountVoucher).expiresAt !== "number" ||
-        !Number.isFinite((v as DiscountVoucher).expiresAt)
-    ) ||
+    discountVouchers.some((v) => !isValidVoucher(v)) ||
     typeof activeVoucherCode !== "string" ||
     activeVoucherCode.length > 40 ||
+    (activeVoucher !== null && !isValidVoucher(activeVoucher)) ||
     typeof updatedAt !== "number" ||
     !Number.isFinite(updatedAt) ||
     updatedAt < 0
@@ -160,6 +165,13 @@ export function validateProgressPayload(
         expiresAt: Math.floor(v.expiresAt),
       })),
       activeVoucherCode,
+      activeVoucher: activeVoucher
+        ? {
+            code: activeVoucher.code,
+            percent: activeVoucher.percent,
+            expiresAt: Math.floor(activeVoucher.expiresAt),
+          }
+        : null,
       updatedAt: Math.floor(updatedAt),
     },
   };
