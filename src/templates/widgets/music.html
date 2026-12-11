@@ -5,42 +5,47 @@
   #music-dialog h2 { margin: 0 0 8px; font-size: 20px; }
   #music-dialog p { color: #aabbd2; line-height: 1.5; }
   #music-dialog button, #music-player-dock button { min-height: 40px; padding: 9px 13px; border: 1px solid #526b8e; border-radius: 10px; background: #17243a; color: #eef4ff; cursor: pointer; font: 600 13px "Segoe UI",sans-serif; }
+  #music-dialog button:hover, #music-player-dock button:hover { filter: brightness(1.12); }
   #music-close { float: right; width: 36px; min-height: 36px; padding: 0; font-size: 20px; }
   #music-options { display: grid; gap: 9px; margin-top: 18px; }
   #music-options button { text-align: left; }
-  #music-upload-file { display: block; width: 100%; margin: 12px 0; color: #c4d2e6; }
-  #music-status { min-height: 22px; font-size: 12px; }
-  #music-library { display: grid; gap: 8px; margin-top: 14px; }
-  .music-track-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px; border: 1px solid #344964; border-radius: 10px; }
+  #music-upload-panel { margin-top: 14px; padding-top: 12px; border-top: 1px solid #2b3f5e; }
+  #music-upload-file { display: none; }
+  #music-upload { width: 100%; background: linear-gradient(135deg, #1b78f2, #0c47cc) !important; border-color: #3ca6ff !important; color: #ffffff !important; }
+  #music-status { min-height: 22px; font-size: 12px; margin-top: 10px; }
+  #music-library { display: grid; gap: 8px; margin-top: 14px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
+  .music-track-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px; border: 1px solid #344964; border-radius: 10px; background: rgba(255,255,255,0.025); }
+  .music-track-row.active { border-color: #58b4ff; background: rgba(29, 124, 242, 0.14); }
   .music-track-name { min-width: 0; overflow-wrap: anywhere; color: #eef4ff; font-size: 12px; }
   .music-track-actions { display: flex; flex: 0 0 auto; gap: 6px; }
   #music-dialog .music-track-actions button { min-height: 32px; padding: 5px 8px; font-size: 11px; }
-  #music-player-dock { position: fixed; right: 18px; bottom: 76px; z-index: 9997; width: min(390px,calc(100% - 28px)); padding: 13px; border: 1px solid #526b8e; border-radius: 16px; background: linear-gradient(145deg,#101d33,#0a1221); color: #eef4ff; box-shadow: 0 12px 36px #000b; font: 600 12px "Segoe UI",sans-serif; }
+  #music-player-dock { position: fixed; right: 18px; bottom: 76px; z-index: 9997; width: min(410px,calc(100% - 28px)); padding: 13px; border: 1px solid #526b8e; border-radius: 16px; background: linear-gradient(145deg,#101d33,#0a1221); color: #eef4ff; box-shadow: 0 12px 36px #000b; font: 600 12px "Segoe UI",sans-serif; }
   #music-player-dock[hidden] { display: none; }
   #music-player-dock header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
   #music-player-actions { display: flex; flex: 0 0 auto; gap: 6px; }
   #music-player-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #dceaff; }
   #music-player-dock button { min-height: 32px; padding: 4px 10px; }
-  #music-player-controls { display: grid; grid-template-columns: 36px 38px minmax(40px,1fr) 38px 28px; align-items: center; gap: 8px; }
+  #music-player-controls { display: grid; grid-template-columns: 36px 38px minmax(40px,1fr) 38px 28px 28px; align-items: center; gap: 6px; }
   #music-player-toggle { width: 36px; height: 36px; padding: 0 !important; border-radius: 50% !important; background: #315a91 !important; font-size: 15px !important; }
   #music-player-time, #music-player-duration { color: #b7c8df; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
   #music-player-seek { width: 100%; height: 5px; margin: 0; accent-color: #81b9ff; cursor: pointer; }
-  #music-player-volume { width: 28px; padding: 0; border: 0 !important; background: transparent !important; font-size: 15px !important; }
+  #music-player-loop, #music-player-volume { width: 28px; padding: 0; border: 0 !important; background: transparent !important; font-size: 15px !important; }
+  #music-player-loop[data-loop="false"] { opacity: 0.42; }
   #music-audio { display: none; }
   @media (max-width: 420px) { #music-player-dock { right: 10px; bottom: 68px; } }
 </style>
 <dialog id="music-dialog" aria-labelledby="music-title">
   <button id="music-close" type="button" aria-label="Tutup">×</button>
   <h2 id="music-title">Pilih backsound</h2>
-  <p>Gunakan backsound bawaan atau tambahkan musik yang sudah ada di komputermu.</p>
+  <p>Gunakan backsound bawaan atau pilih musik dari perangkatmu (unlimited, bebas tambah dan putar berkali-kali).</p>
   <div id="music-options">
     <button type="button" data-music-source="builtin">1. Bawaan · Space ambient</button>
     <button type="button" data-music-source="local">2. Pilih musik dari File Explorer</button>
   </div>
   <section id="music-upload-panel" hidden>
-    <p>Tambahkan MP3, WAV, OGG, WebM, M4A, MP4, AAC, OPUS, atau FLAC (maksimal 20 MB per file).</p>
-    <input id="music-upload-file" type="file" accept=".mp3,.wav,.ogg,.webm,.m4a,.mp4,.aac,.opus,.flac,audio/*">
-    <button id="music-upload" type="button">Masukkan musik ke aplikasi</button>
+    <p>Bebas tambah sebanyak mungkin file MP3, WAV, OGG, WebM, M4A, MP4, AAC, OPUS, atau FLAC. Tersimpan permanen di perangkatmu.</p>
+    <input id="music-upload-file" type="file" multiple accept=".mp3,.wav,.ogg,.webm,.m4a,.mp4,.aac,.opus,.flac,audio/*">
+    <button id="music-upload" type="button">+ Pilih / Tambah Musik dari File Explorer</button>
     <div id="music-library" aria-live="polite"></div>
   </section>
   <p id="music-status" role="status"></p>
@@ -49,6 +54,7 @@
   <header>
     <span id="music-player-title">Backsound</span>
     <span id="music-player-actions">
+      <button id="music-player-list" type="button">Musik</button>
       <button id="music-player-stop" type="button">Berhenti</button>
       <button id="music-player-close" type="button">Sembunyikan</button>
     </span>
@@ -58,9 +64,10 @@
     <span id="music-player-time">0:00</span>
     <input id="music-player-seek" type="range" min="0" max="1000" value="0" aria-label="Posisi pemutaran">
     <span id="music-player-duration">0:00</span>
+    <button id="music-player-loop" type="button" data-loop="true" aria-label="Ulangi lagu aktif" title="Ulangi otomatis (Loop)">🔁</button>
     <button id="music-player-volume" type="button" aria-label="Bisukan musik" title="Bisukan musik">🔊</button>
   </div>
-  <audio id="music-audio" preload="none"></audio>
+  <audio id="music-audio" preload="none" loop></audio>
 </aside>
 <script>
 (() => {
@@ -70,6 +77,7 @@
   const status = document.getElementById("music-status");
   const uploadPanel = document.getElementById("music-upload-panel");
   const uploadInput = document.getElementById("music-upload-file");
+  const uploadBtn = document.getElementById("music-upload");
   const library = document.getElementById("music-library");
   const playerDock = document.getElementById("music-player-dock");
   const audio = document.getElementById("music-audio");
@@ -77,11 +85,96 @@
   const seek = document.getElementById("music-player-seek");
   const playerTime = document.getElementById("music-player-time");
   const playerDuration = document.getElementById("music-player-duration");
+  const loopButton = document.getElementById("music-player-loop");
   const volumeButton = document.getElementById("music-player-volume");
+
+  const DB_NAME = "AstronomyMusicLibraryV1";
+  const STORE_NAME = "tracks";
+  const ALLOWED_EXTENSIONS = new Set(["mp3", "wav", "ogg", "webm", "m4a", "mp4", "aac", "opus", "flac"]);
+
+  let dbPromise = null;
+  let memoryTracks = [];
   let localMusicPlaying = false;
   let activeTrackId = null;
+  let activeObjectUrl = null;
   let builtinPlaying = speaker.textContent.trim() === "🔊";
   let pendingClick = null;
+
+  const openMusicDb = () => {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("IndexedDB tidak didukung"));
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("Gagal membuka penyimpanan musik."));
+    });
+    return dbPromise;
+  };
+
+  const getAllLocalTracks = async () => {
+    try {
+      const db = await openMusicDb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const list = Array.isArray(req.result) ? req.result : [];
+          list.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+          resolve(list);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    } catch {
+      return [...memoryTracks].sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    }
+  };
+
+  const saveLocalTrack = async (file) => {
+    const id = `local-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const record = {
+      id,
+      name: file.name,
+      type: file.type || "audio/mpeg",
+      size: file.size,
+      blob: file,
+      addedAt: Date.now(),
+    };
+    try {
+      const db = await openMusicDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {
+      memoryTracks.push(record);
+    }
+    return record;
+  };
+
+  const deleteLocalTrack = async (id) => {
+    memoryTracks = memoryTracks.filter((item) => item.id !== id);
+    try {
+      const db = await openMusicDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+  };
+
   const toggleBuiltin = () => {
     builtinPlaying = !builtinPlaying;
     speaker.click();
@@ -104,58 +197,68 @@
       ? String(Math.round(audio.currentTime / duration * 1000))
       : "0";
   };
+  const clearActiveUrl = () => {
+    if (activeObjectUrl) {
+      try { URL.revokeObjectURL(activeObjectUrl); } catch {}
+      activeObjectUrl = null;
+    }
+  };
   const stopLocalMusic = () => {
     localMusicPlaying = false;
     activeTrackId = null;
     audio.pause();
     audio.removeAttribute("src");
+    clearActiveUrl();
     audio.load();
     playerDock.hidden = true;
     setSpeakerState(builtinPlaying);
+    loadLibrary().catch(() => {});
   };
-  const openChooser = () => {
-    uploadPanel.hidden = true;
+  const openChooser = (showLocalPanel = false) => {
+    uploadPanel.hidden = !showLocalPanel;
     status.textContent = "";
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
+    loadLibrary().catch(error => { status.textContent = error.message; });
   };
+
   const playTrack = async track => {
     if (builtinPlaying) toggleBuiltin();
-    audio.src = `/api/music/${encodeURIComponent(track.id)}`;
+    clearActiveUrl();
+    if (track.blob) {
+      activeObjectUrl = URL.createObjectURL(track.blob);
+      audio.src = activeObjectUrl;
+    } else {
+      audio.src = `/api/music/${encodeURIComponent(track.id)}`;
+    }
     audio.load();
     document.getElementById("music-player-title").textContent = `Backsound · ${track.name}`;
-    playerDock.hidden = true;
+    playerDock.hidden = false;
     activeTrackId = track.id;
     try {
       await audio.play();
       localMusicPlaying = true;
       setSpeakerState(true);
       status.textContent = `Memutar ${track.name}.`;
+      await loadLibrary();
     } catch (error) {
       localMusicPlaying = false;
       setSpeakerState(builtinPlaying);
       status.textContent = `Musik tidak dapat diputar: ${error.message}`;
     }
   };
+
   const loadLibrary = async () => {
-    const response = await fetch("/api/music", {cache:"no-store"});
-    const result = await response.json();
-    if (response.status === 401) {
-      library.replaceChildren();
-      status.textContent = "Masuk atau buat akun terlebih dahulu untuk menambahkan musik.";
-      document.getElementById("account-open").click();
-      return;
-    }
-    if (!response.ok) throw new Error(result.error || "Daftar musik tidak dapat dimuat.");
+    const tracks = await getAllLocalTracks();
     library.replaceChildren();
-    if (!result.tracks.length) {
+    if (!tracks.length) {
       const empty = document.createElement("p");
-      empty.textContent = "Belum ada musik. Pilih file yang sudah diunduh untuk menambahkannya.";
+      empty.textContent = "Belum ada musik. Klik tombol di atas untuk memilih musik dari File Explorer (bebas tanpa batas).";
       library.appendChild(empty);
       return;
     }
-    for (const track of result.tracks) {
+    for (const track of tracks) {
       const row = document.createElement("div");
-      row.className = "music-track-row";
+      row.className = "music-track-row" + (activeTrackId === track.id ? " active" : "");
       const name = document.createElement("span");
       name.className = "music-track-name";
       name.textContent = track.name;
@@ -163,7 +266,7 @@
       actions.className = "music-track-actions";
       const play = document.createElement("button");
       play.type = "button";
-      play.textContent = "Putar";
+      play.textContent = activeTrackId === track.id && localMusicPlaying ? "Putar Ulang" : "Putar";
       play.addEventListener("click", () => playTrack(track));
       const remove = document.createElement("button");
       remove.type = "button";
@@ -171,11 +274,10 @@
       remove.setAttribute("aria-label", `Hapus ${track.name}`);
       remove.addEventListener("click", async () => {
         try {
-          const result = await fetch(`/api/music/${encodeURIComponent(track.id)}`, {method:"DELETE"});
-          const data = await result.json();
-          if (!result.ok) throw new Error(data.error || "Musik gagal dihapus.");
+          await deleteLocalTrack(track.id);
           if (activeTrackId === track.id) stopLocalMusic();
-          await loadLibrary();
+          else await loadLibrary();
+          status.textContent = `${track.name} dihapus.`;
         } catch (error) { status.textContent = error.message; }
       });
       actions.append(play, remove);
@@ -183,13 +285,48 @@
       library.appendChild(row);
     }
   };
+
+  const handleSelectedFiles = async (fileList) => {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let added = 0;
+    let skipped = 0;
+    let firstAdded = null;
+    status.textContent = "Menambahkan musik…";
+    for (const file of files) {
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const isAudioMime = (file.type || "").startsWith("audio/");
+      if (!ALLOWED_EXTENSIONS.has(ext) && !isAudioMime) {
+        skipped += 1;
+        continue;
+      }
+      const saved = await saveLocalTrack(file);
+      if (!firstAdded) firstAdded = saved;
+      added += 1;
+    }
+    uploadInput.value = "";
+    await loadLibrary();
+    if (added > 0) {
+      status.textContent = skipped > 0
+        ? `${added} musik ditambahkan (${skipped} file bukan audio dilewati). Bebas tambah lagi kapan saja!`
+        : added === 1
+          ? `${firstAdded.name} berhasil ditambahkan dan siap diputar kapan saja.`
+          : `${added} musik berhasil ditambahkan. Bebas tambah lagi kapan saja!`;
+      if (firstAdded && !localMusicPlaying) {
+        await playTrack(firstAdded);
+      }
+    } else {
+      status.textContent = "Format harus MP3, WAV, OGG, WebM, M4A, MP4, AAC, OPUS, atau FLAC.";
+    }
+  };
+
   speaker.addEventListener("click", event => {
     if (event.detail > 1) {
       if (pendingClick !== null) window.clearTimeout(pendingClick);
       pendingClick = null;
       event.preventDefault();
       event.stopImmediatePropagation();
-      openChooser();
+      openChooser(false);
       return;
     }
     if (event.detail === 1 && localMusicPlaying) {
@@ -209,12 +346,15 @@
     }
     if (event.detail === 1) builtinPlaying = !builtinPlaying;
   }, true);
+
   document.getElementById("music-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
+  document.getElementById("music-player-list").addEventListener("click", () => openChooser(true));
   document.getElementById("music-player-close").addEventListener("click", () => { playerDock.hidden = true; });
   document.getElementById("music-player-stop").addEventListener("click", stopLocalMusic);
+
   audio.addEventListener("play", () => {
     localMusicPlaying = true;
     playerToggle.textContent = "Ⅱ";
@@ -230,6 +370,7 @@
     }
   });
   audio.addEventListener("ended", () => {
+    if (audio.loop) return;
     localMusicPlaying = false;
     playerToggle.textContent = "▶";
     playerToggle.setAttribute("aria-label", "Putar musik");
@@ -238,6 +379,7 @@
   audio.addEventListener("timeupdate", updatePlayerProgress);
   audio.addEventListener("loadedmetadata", updatePlayerProgress);
   audio.addEventListener("durationchange", updatePlayerProgress);
+
   playerToggle.addEventListener("click", async () => {
     if (audio.paused) {
       try {
@@ -255,14 +397,21 @@
       updatePlayerProgress();
     }
   });
+  loopButton.addEventListener("click", () => {
+    audio.loop = !audio.loop;
+    loopButton.dataset.loop = String(audio.loop);
+    loopButton.setAttribute("aria-label", audio.loop ? "Ulangi lagu aktif" : "Ulangi lagu nonaktif");
+    loopButton.title = audio.loop ? "Ulangi otomatis (Loop aktif)" : "Ulangi otomatis (Loop mati)";
+  });
   volumeButton.addEventListener("click", () => {
     audio.muted = !audio.muted;
     volumeButton.textContent = audio.muted ? "🔇" : "🔊";
     volumeButton.setAttribute("aria-label", audio.muted ? "Nyalakan suara musik" : "Bisukan musik");
     volumeButton.title = audio.muted ? "Nyalakan suara musik" : "Bisukan musik";
   });
+
   document.querySelectorAll("[data-music-source]").forEach(button => {
-    button.addEventListener("click", async () => {
+    button.addEventListener("click", () => {
       if (button.dataset.musicSource === "builtin") {
         stopLocalMusic();
         if (!builtinPlaying) toggleBuiltin();
@@ -270,83 +419,28 @@
         dialog.close();
         return;
       }
-      try {
-        const response = await fetch("/api/account", {cache:"no-store"});
-        if (!response.ok) throw new Error("Status akun tidak dapat dimuat.");
-        const account = await response.json();
-        if (!account.authenticated) {
-          dialog.close();
-          document.getElementById("account-open").click();
-          return;
-        }
-      } catch (error) {
-        status.textContent = error.message;
-        return;
-      }
+      const alreadyOpen = !uploadPanel.hidden;
       uploadPanel.hidden = false;
-      status.textContent = "Musik yang ditambahkan hanya tersedia di akunmu.";
+      status.textContent = "Bebas pilih dan tambah musik dari File Explorer tanpa batas.";
       loadLibrary().catch(error => { status.textContent = error.message; });
+      if (alreadyOpen || !library.querySelector(".music-track-row")) {
+        uploadInput.value = "";
+        uploadInput.click();
+      }
     });
   });
-  window.addEventListener("cosmic-account-changed", async () => {
-    try {
-      const response = await fetch("/api/account", {cache:"no-store"});
-      if (!response.ok) throw new Error("Status akun tidak dapat dimuat.");
-      const result = await response.json();
-      if (!result.authenticated) {
-        stopLocalMusic();
-        library.replaceChildren();
-        uploadInput.value = "";
-      } else if (!uploadPanel.hidden) {
-        await loadLibrary();
-      }
-    } catch (error) { status.textContent = error.message; }
+
+  uploadBtn.addEventListener("click", () => {
+    uploadInput.value = "";
+    uploadInput.click();
   });
-  document.getElementById("music-upload").addEventListener("click", async () => {
+
+  uploadInput.addEventListener("change", async () => {
     try {
-      const accountResponse = await fetch("/api/account", {cache:"no-store"});
-      if (!accountResponse.ok) throw new Error("Status akun tidak dapat dimuat.");
-      const account = await accountResponse.json();
-      if (!account.authenticated) {
-        status.textContent = "Masuk atau buat akun terlebih dahulu untuk menambahkan musik.";
-        document.getElementById("account-open").click();
-        return;
-      }
+      await handleSelectedFiles(uploadInput.files);
     } catch (error) {
-      status.textContent = error.message;
-      return;
+      status.textContent = error.message || "Gagal menambahkan musik.";
     }
-    const file = uploadInput.files && uploadInput.files[0];
-    if (!file) {
-      status.textContent = "Pilih file musik terlebih dahulu.";
-      return;
-    }
-    if (file.size > 20 * 1024 * 1024) {
-      status.textContent = "Ukuran file maksimal 20 MB.";
-      return;
-    }
-    const extension = file.name.split(".").pop().toLowerCase();
-    const contentTypes = {
-      mp3:"audio/mpeg", wav:"audio/wav", ogg:"audio/ogg", m4a:"audio/mp4",
-      webm:"audio/webm", mp4:"audio/mp4", aac:"audio/aac", opus:"audio/ogg", flac:"audio/flac"
-    };
-    if (!contentTypes[extension]) {
-      status.textContent = "Format harus MP3, WAV, OGG, WebM, M4A, MP4, AAC, OPUS, atau FLAC.";
-      return;
-    }
-    try {
-      status.textContent = "Memasukkan musik ke aplikasi…";
-      const response = await fetch("/api/music", {
-        method:"POST",
-        headers:{"Content-Type":contentTypes[extension],"X-Music-Filename":encodeURIComponent(file.name)},
-        body:await file.arrayBuffer()
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Musik gagal dimasukkan.");
-      uploadInput.value = "";
-      await loadLibrary();
-      status.textContent = `${file.name} berhasil ditambahkan.`;
-    } catch (error) { status.textContent = error.message; }
   });
 })();
 </script>

@@ -2,8 +2,8 @@ import fsp from "node:fs/promises";
 import { isValidHexId } from "./auth";
 import { createMutex, getMusicIndexPath, writeJsonAtomic } from "./storage";
 
-export const MAX_MUSIC_SIZE = 20 * 1024 * 1024;
-export const MAX_MUSIC_TRACKS = 12;
+export const MAX_MUSIC_SIZE = 50 * 1024 * 1024;
+export const MAX_MUSIC_TRACKS = Number.POSITIVE_INFINITY;
 
 export const MUSIC_FORMATS: Record<string, [string, string]> = {
   ".mp3": ["audio/mpeg", "MP3"],

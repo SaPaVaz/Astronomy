@@ -4,7 +4,6 @@ import { getAuthenticatedUser, isSameOrigin } from "@/lib/auth";
 import {
   isValidMusicAudio,
   MAX_MUSIC_SIZE,
-  MAX_MUSIC_TRACKS,
   MUSIC_FORMATS,
   readMusicLibrary,
   withMusicLock,
@@ -113,10 +112,6 @@ export async function POST(request: Request) {
   try {
     const result = await withMusicLock(async () => {
       const tracks = await readMusicLibrary();
-      const accountTracks = tracks.filter((track) => track.account_id === accountId);
-      if (accountTracks.length >= MAX_MUSIC_TRACKS) {
-        return { full: true as const };
-      }
       await writeFileAtomic(audioPath, audioBuffer);
       tracks.push({
         id: musicId,
