@@ -104,7 +104,7 @@
     button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #79d6ef; outline-offset: 2px; }
     button:disabled { cursor: not-allowed; opacity: .48; }
     a { color: #a7d4ff; }
-    .app { width: min(1440px, 100%); min-height: 100vh; margin: auto; padding: 22px; }
+    .app { width: min(1440px, 100%); min-height: 100vh; margin: auto; padding: 22px 22px 84px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
     .brand { color: #e8eefb; font-size: 15px; font-weight: 800; letter-spacing: .12em; text-decoration: none; }
     .brand span { display: block; margin-top: 3px; color: var(--cyan); font-size: 10px; letter-spacing: .2em; }
@@ -230,7 +230,7 @@
     .rank-list { display: grid; gap: 8px; max-width: 800px; }
     .rank-row { display: flex; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #111a2b; }
     .rank-row.current { border-color: #b995ff; background: #241d3c; }
-    .toast { position: fixed; z-index: 5; right: 18px; bottom: 18px; max-width: min(440px, calc(100vw - 36px)); padding: 12px 16px; border: 1px solid #4ea8cc; border-radius: 10px; background: #11233a; box-shadow: 0 10px 30px #0008; }
+    .toast { position: fixed; z-index: 9999; right: 18px; bottom: 78px; max-width: min(440px, calc(100vw - 36px)); padding: 12px 16px; border: 1px solid #4ea8cc; border-radius: 10px; background: #11233a; box-shadow: 0 10px 30px #0008; }
     .toast[hidden] { display: none; }
     .empty { padding: 25px; border: 1px dashed #354968; border-radius: 12px; color: var(--muted); text-align: center; }
     footer { display: flex; justify-content: space-between; gap: 12px; margin: 22px 2px 8px; color: #8292ad; font-size: 11px; }
@@ -240,7 +240,8 @@
       .collection-grid, .achievement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 700px) {
-      .app { padding: 14px; }
+      .app { padding: 14px 14px 78px; }
+      .toast { right: 10px; bottom: 68px; max-width: calc(100vw - 20px); }
       h1 { font-size: 24px; }
       h2 { font-size: 16px; }
       h3 { font-size: 13px; }
