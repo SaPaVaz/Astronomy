@@ -259,8 +259,10 @@
       <a href="#kepler-3" data-topic="kepler-3">Kepler III &amp; ∝</a>
       <a href="#newton" data-topic="newton">Gravitasi Newton</a>
       <a href="#elips" data-topic="elips">Kenapa Elips?</a>
+      <a href="#fusi" data-topic="fusi">Fusi (E=mc²)</a>
       <a href="#blackhole" data-topic="blackhole">Black Hole</a>
       <a href="#paralaks" data-topic="paralaks">Paralaks</a>
+      <a href="#hubble" data-topic="hubble">Hukum Hubble</a>
       <a href="#simbol" data-topic="simbol">Kamus Simbol</a>
     </nav>
 
@@ -414,6 +416,28 @@
       <div class="note"><strong>Perbandingan eksentrisitas (e):</strong> Venus 0,007 · Bumi 0,017 · Mars 0,093 · Merkurius 0,206 · Komet Halley 0,967.</div>
     </section>
 
+    <section class="detail-topic" id="fusi" data-back="/lessons#matahari">
+      <div class="eyebrow">Energi Matahari · Relativitas Khusus</div>
+      <h1>Fusi Nuklir &amp; Rumus E = Δm · c²</h1>
+      <p>Di inti Matahari yang bersuhu ~15 juta kelvin, empat inti hidrogen (proton) bergabung menjadi satu inti helium. Massa helium yang terbentuk ~0,7% lebih kecil daripada massa bahan awalnya—selisih massa kecil itulah yang berubah menjadi energi cahaya dan panas raksasa.</p>
+      <code class="formula">E = Δm · c²</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>E</dt>
+          <dd><strong>Energi yang dilepaskan (Joule):</strong> sumber panas dan cahaya Matahari yang menopang kehidupan di Bumi.</dd>
+        </div>
+        <div class="def-row">
+          <dt>Δm</dt>
+          <dd><strong>Selisih massa yang hilang (kg):</strong> simbol Δ (delta) berarti perubahan atau selisih. Setiap detik, Matahari mengubah sekitar 4 juta ton massa menjadi energi murni.</dd>
+        </div>
+        <div class="def-row">
+          <dt>c²</dt>
+          <dd><strong>Kuadrat kecepatan cahaya:</strong> c ≈ 3 × 10⁸ m/s sehingga c² ≈ 9 × 10¹⁶ m²/s². Karena faktor pengalinya luar biasa besar, sedikit saja massa menghasilkan energi sangat masif.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Mengapa Matahari tidak meledak?</strong> Tekanan radiasi dari fusi inti yang mendorong ke luar seimbang dengan tarikan gravitasi Matahari yang menarik ke dalam (keseimbangan hidrostatis).</div>
+    </section>
+
     <section class="detail-topic" id="blackhole" data-back="/learn#blackhole">
       <div class="eyebrow">Objek ekstrem · Horizon peristiwa</div>
       <h1>Jari-jari Schwarzschild Black Hole</h1>
@@ -456,6 +480,28 @@
         </div>
       </dl>
       <div class="note"><strong>Contoh Gaia:</strong> Paralaks 10 milidetik busur (0,010″) → jarak d = 1 ÷ 0,010 = 100 parsec ≈ 326 tahun cahaya.</div>
+    </section>
+
+    <section class="detail-topic" id="hubble" data-back="/lessons#kosmologi">
+      <div class="eyebrow">Kosmologi · Pemuaian alam semesta</div>
+      <h1>Hukum Hubble–Lemaître</h1>
+      <p>Pengamatan galaksi-galaksi jauh menunjukkan bahwa hampir semua galaksi tampak menjauh dari kita—dan semakin jauh jaraknya, semakin besar kecepatan menjauhnya karena ruang-waktu itu sendiri mengembang.</p>
+      <code class="formula">v = H₀ · d</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>v</dt>
+          <dd><strong>Kecepatan resesi / menjauh (km/s):</strong> diukur dari pergeseran merah (redshift) garis spektrum cahaya galaksi.</dd>
+        </div>
+        <div class="def-row">
+          <dt>H₀</dt>
+          <dd><strong>Konstanta Hubble saat ini:</strong> sekitar 67–73 km/s per megaparsek (Mpc), menyatakan seberapa cepat alam semesta memuai hari ini.</dd>
+        </div>
+        <div class="def-row">
+          <dt>d</dt>
+          <dd><strong>Jarak galaksi (megaparsek, Mpc):</strong> 1 Mpc = 1 juta parsec ≈ 3,26 juta tahun cahaya.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Kenapa Andromeda tidak menjauh?</strong> Pada jarak dekat (Grup Lokal), tarikan gravitasi antara Bima Sakti dan Andromeda jauh lebih kuat daripada laju pemuaian kosmik.</div>
     </section>
 
     <section class="detail-topic" id="simbol" data-back="/learn#kepler">
@@ -508,8 +554,10 @@
       const toggleAllBtn = document.getElementById("toggle-all-btn");
       const prevLink = document.getElementById("prev-topic-link");
       const nextLink = document.getElementById("next-topic-link");
-      const allowedFrom = new Set(["koordinat", "ekliptika", "kepler", "blackhole", "python", "arsip", "zodiak", "ilmuwan"]);
+      const allowedLearnFrom = new Set(["koordinat", "ekliptika", "kepler", "blackhole", "python", "arsip", "zodiak", "ilmuwan"]);
+      const allowedLessonsFrom = new Set(["dasar", "pengamatan", "bumi-bulan", "tata-surya", "orbit", "matahari", "bintang", "objek-ekstrem", "eksoplanet", "galaksi", "kosmologi", "eksplorasi", "glosarium"]);
       const params = new URLSearchParams(window.location.search);
+      const pageParam = params.get("page");
       const fromParam = params.get("from");
       let showAll = false;
 
@@ -558,10 +606,14 @@
           }
         }
 
-        const backTarget =
-          (fromParam && allowedFrom.has(fromParam) && `/learn#${fromParam}`) ||
-          currentTopic.dataset.back ||
-          "/learn";
+        let backTarget = currentTopic.dataset.back || "/learn";
+        if (pageParam === "lessons" && fromParam && allowedLessonsFrom.has(fromParam)) {
+          backTarget = `/lessons#${fromParam}`;
+        } else if (pageParam === "lessons") {
+          backTarget = "/lessons";
+        } else if (fromParam && allowedLearnFrom.has(fromParam)) {
+          backTarget = `/learn#${fromParam}`;
+        }
         topBack.href = backTarget;
         bottomBack.href = backTarget;
       };

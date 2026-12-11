@@ -7,159 +7,278 @@
   <style>
     :root {
       color-scheme: dark;
-      font-family: "Segoe UI", sans-serif;
-      background: #070b16;
-      color: #e8eefb;
-      --panel: #111a2b;
-      --line: #273650;
-      --muted: #aab8cf;
-      --accent: #91cfff;
+      --bg: #080c17;
+      --surface: rgba(255, 255, 255, 0.032);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(138, 190, 255, 0.28);
+      --text: #eef3fc;
+      --muted: #b4c2d8;
+      --subtle: #7f92b0;
+      --accent: #7ec0ff;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(ellipse at 18% 8%, #18335b 0, transparent 34%),
-        radial-gradient(ellipse at 82% 25%, #2c194c 0, transparent 32%),
-        #070b16;
+        radial-gradient(ellipse 75% 40% at 50% 0, rgba(46, 86, 158, 0.22), transparent 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: #a7d4ff; }
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid #79d6ef;
-      outline-offset: 3px;
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #c4e2ff; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .app {
+      width: min(840px, 100%);
+      margin: 0 auto;
+      padding: 24px 24px 96px;
     }
-    .app { width: min(1120px, 100%); margin: 0 auto; padding: 22px; }
-    .topbar, .topnav { display: flex; align-items: center; gap: 12px; }
-    .topbar { justify-content: space-between; margin-bottom: 22px; }
-    .brand { color: #e8eefb; font-weight: 800; letter-spacing: .12em; text-decoration: none; }
-    .topnav { flex-wrap: wrap; justify-content: flex-end; }
-    .topnav a { text-decoration: none; }
-    .hero, .lesson, .glossary {
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 750;
+      font-size: 14px;
+      letter-spacing: .12em;
+    }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .topnav a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .15s ease;
+    }
+    .topnav a:hover, .topnav .active { color: var(--text); }
+    .topnav .active { font-weight: 600; }
+
+    /* Hero */
+    .hero { padding: 44px 0 28px; }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 8px 0 14px;
+      font-size: clamp(21px, 3vw, 26px);
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .hero p { max-width: 640px; font-size: 16px; margin-bottom: 0; }
+
+    /* Clean chapter jump strip */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 16px 0 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toc a {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .toc a:hover { color: var(--accent); }
+
+    /* Open airy chapters */
+    section.lesson {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 18px;
+    }
+    section.lesson:last-of-type { border-bottom: 0; }
+
+    /* Calm 2-column cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: linear-gradient(145deg, #121e33ed, #0d1525ed);
-      box-shadow: 0 10px 35px #02050b40;
+      background: var(--surface);
     }
-    .hero { padding: clamp(22px, 5vw, 42px); }
-    .eyebrow { color: var(--accent); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 8px 0 12px; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; }
-    h2 { margin: 0 0 12px; font-size: clamp(21px, 3vw, 27px); }
-    h3 { margin: 0 0 7px; font-size: 16px; }
-    p, li { color: #c1cce0; line-height: 1.7; }
-    .hero p { max-width: 780px; margin-bottom: 0; }
-    .toc {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 8px;
-      margin: 16px 0;
+
+    .card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 0;
     }
-    .toc a, .lesson-link {
-      padding: 10px 12px;
-      border: 1px solid #304463;
-      border-radius: 9px;
-      background: #101a2d;
-      color: #c8d8ef;
-      text-decoration: none;
+
+    .card .meta {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--subtle);
     }
-    .toc a:hover, .lesson-link:hover { border-color: #79b9e8; background: #172945; }
-    button {
-      border: 1px solid #405776;
-      border-radius: 8px;
-      padding: 8px 11px;
-      background: #1a2840;
-      color: #e8eefb;
-      font: inherit;
-      cursor: pointer;
-    }
-    button:hover { background: #263a5b; }
-    .lesson, .glossary, .sources-section { margin: 14px 0; padding: clamp(18px, 4vw, 28px); scroll-margin-top: 85px; }
-    .lesson > p:first-of-type { margin-top: 0; }
-    .lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-    .lesson-card {
-      padding: 14px;
-      border: 1px solid #293a56;
-      border-radius: 10px;
-      background: #111d31;
-    }
-    .lesson-card p { margin: 0; font-size: 14px; }
+
+    /* Formula display */
     .formula {
       display: block;
-      margin: 10px 0 8px;
-      padding: 8px 10px;
-      border: 1px solid #314763;
-      border-radius: 8px;
-      background: #0b1424;
-      color: #d9efff;
-      font-family: "Segoe UI", sans-serif;
-      font-size: 15px;
-      text-align: center;
-    }
-    .formula-notes {
-      list-style: none;
-      margin: 8px 0 0;
-      padding: 0;
-      display: grid;
-      gap: 6px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #c1cce0;
-    }
-    .formula-notes li {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
-      align-items: baseline;
-      padding: 5px 8px;
-      border-radius: 7px;
-      background: #0b1526;
-      border: 1px solid #22324d;
-    }
-    .formula-notes code {
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: #132440;
-      color: #cbe2ff;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    details.detail-box {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border: 1px solid #2a3d5d;
+      margin: 16px 0 14px;
+      padding: 12px 16px;
+      border: 1px solid rgba(126, 192, 255, 0.18);
       border-radius: 10px;
-      background: #0d182b;
+      background: rgba(126, 192, 255, 0.05);
+      color: #d6e9ff;
+      font: 600 15.5px/1.4 Consolas, "Courier New", monospace;
+      text-align: center;
+      overflow-x: auto;
     }
-    details.detail-box summary {
-      cursor: pointer;
-      color: #9fcaff;
+
+    /* Airy detail links */
+    .detail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      color: var(--accent);
+      font-size: 13.5px;
       font-weight: 600;
-      font-size: 14px;
-      user-select: none;
+      transition: gap .15s ease, color .15s ease;
     }
-    details.detail-box[open] summary { margin-bottom: 8px; }
-    details.detail-box p { margin: 6px 0; font-size: 13.5px; line-height: 1.55; }
-    .callout {
-      margin-top: 13px;
-      padding: 12px 15px;
-      border-left: 3px solid #79b9e8;
-      background: #13223a;
-      color: #d0dced;
+    .detail-link:hover { gap: 9px; color: #c8e5ff; }
+
+    .extra-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 6px 0 16px;
+    }
+    .extra-links .detail-link { padding-top: 0; }
+
+    /* Subtle left-accent note */
+    .note {
+      margin-top: 16px;
+      padding: 4px 0 4px 16px;
+      border-left: 2px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 14.5px;
       line-height: 1.7;
     }
-    .glossary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .glossary dl div { padding: 12px; border: 1px solid #293a56; border-radius: 9px; background: #111d31; }
-    .glossary dt { color: #e8eefb; font-weight: 700; }
-    .glossary dd { margin: 4px 0 0; color: #c1cce0; line-height: 1.6; }
-    .sources { display: flex; flex-wrap: wrap; gap: 10px; }
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 22px 2px 8px; color: #8e9bb4; font-size: 12px; }
-    @media (max-width: 650px) {
-      .app { padding: 14px; }
-      .topbar { align-items: flex-start; flex-direction: column; }
-      .topnav { justify-content: flex-start; }
-      .lesson-grid, .glossary dl { grid-template-columns: 1fr; }
-      footer { flex-direction: column; }
+    .note strong { color: var(--text); font-weight: 600; }
+
+    /* Clean borderless glossary */
+    .glossary-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+      margin: 22px 0 0;
+      padding: 0;
+    }
+
+    .glossary-item {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .glossary-item dt {
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 650;
+      margin-bottom: 5px;
+    }
+
+    .glossary-item dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Source links */
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin: 14px 0;
+    }
+    .link-row a { font-size: 14.5px; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 13px;
+    }
+
+    @media (max-width: 680px) {
+      .app { padding: 18px 18px 88px; }
+      .hero { padding: 28px 0 22px; }
+      section.lesson { padding: 30px 0; }
+      .grid, .glossary-list { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .app { padding: 14px 20px 72px; }
+      .hero { padding: 20px 0 16px; }
+      section.lesson { padding: 24px 0; }
     }
   </style>
 </head>
@@ -169,302 +288,390 @@
       <a class="brand" href="/">ASTRONOMI</a>
       <nav class="topnav" aria-label="Navigasi utama">
         <a href="/">Beranda</a>
-        <a href="/solar">Solar System</a>
-        <a href="/learn">Panduan Astronomi</a>
-        <a href="/game">COSMIC QUEST</a>
+        <a href="/solar">Visualizer</a>
+        <a href="/learn">Panduan</a>
+        <a class="active" href="/lessons" aria-current="page">Pelajaran</a>
+        <a href="/game">Cosmic Quest</a>
       </nav>
     </header>
 
     <section class="hero">
       <div class="eyebrow">Kurikulum pengantar · 12 tema</div>
       <h1>Pelajaran Astronomi</h1>
-      <p>Jelajahi alam semesta dari cara membaca langit sampai galaksi dan kosmologi. Setiap tema berisi konsep inti, contoh, dan istilah penting. Materi ini memberi peta besar astronomi; tiap bidang masih punya banyak topik lanjutan.</p>
+      <p>Peta belajar terstruktur dari skala alam semesta, gerak orbit, bintang, lubang hitam, hingga kosmologi—dirancang tenang dan ringan dibaca.</p>
     </section>
 
     <nav class="toc" aria-label="Daftar tema pelajaran">
-      <a href="#dasar">1. Dasar dan skala</a>
-      <a href="#pengamatan">2. Mengamati langit</a>
-      <a href="#bumi-bulan">3. Bumi, Bulan, Matahari</a>
-      <a href="#tata-surya">4. Tata Surya</a>
-      <a href="#orbit">5. Orbit dan gravitasi</a>
-      <a href="#matahari">6. Matahari</a>
-      <a href="#bintang">7. Bintang</a>
-      <a href="#objek-ekstrem">8. Objek kosmik ekstrem</a>
-      <a href="#eksoplanet">9. Eksoplanet dan kehidupan</a>
+      <a href="#dasar">01. Dasar &amp; skala</a>
+      <a href="#pengamatan">02. Mengamati langit</a>
+      <a href="#bumi-bulan">03. Bumi &amp; Bulan</a>
+      <a href="#tata-surya">04. Tata Surya</a>
+      <a href="#orbit">05. Orbit &amp; Kepler</a>
+      <a href="#matahari">06. Matahari</a>
+      <a href="#bintang">07. Bintang</a>
+      <a href="#objek-ekstrem">08. Objek ekstrem</a>
+      <a href="#eksoplanet">09. Eksoplanet</a>
       <a href="#galaksi">10. Galaksi</a>
       <a href="#kosmologi">11. Kosmologi</a>
-      <a href="#eksplorasi">12. Eksplorasi antariksa</a>
+      <a href="#eksplorasi">12. Eksplorasi</a>
       <a href="#glosarium">Glosarium</a>
-      <a href="#bacaan">Sumber tepercaya</a>
     </nav>
 
     <section class="lesson" id="dasar">
-      <div class="eyebrow">Tema 1 · Pengantar</div>
-      <h2>Dasar astronomi dan skala alam semesta</h2>
-      <p>Astronomi mempelajari benda dan hukum fisika alam semesta melalui cahaya dan pengukuran jarak skala kosmik.</p>
-      <div class="callout"><strong>Contoh paralaks (<code>d = 1/p</code>):</strong> Bintang berparalaks <code>0,1″</code> berjarak <code>10 parsec ≈ 32,6 tahun cahaya</code>. <a href="https://www.youtube.com/results?search_query=astronomy+parallax+distance+explained" target="_blank" rel="noopener noreferrer">Video paralaks ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card">
-          <h3>AU, tahun cahaya, &amp; parsec</h3>
-          <ul class="formula-notes">
-            <li><code>1 AU</code><span>Jarak rata-rata Bumi–Matahari (~149,6 juta km).</span></li>
-            <li><code>1 ly</code><span>Jarak tempuh cahaya 1 tahun (~9,46 triliun km).</span></li>
-            <li><code>1 pc</code><span>Jarak paralaks 1″ (≈ 3,26 tahun cahaya).</span></li>
-          </ul>
+      <div class="eyebrow">Tema 01 · Pengantar</div>
+      <h2>Dasar Astronomi dan Skala Alam Semesta</h2>
+      <p>Astronomi mempelajari benda dan hukum fisika di luar Bumi lewat cahaya dan pengukuran jarak skala kosmik.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>AU, Tahun Cahaya, &amp; Parsec</h3>
+          <p>1 AU ≈ 149,6 juta km (jarak Bumi–Matahari). 1 tahun cahaya ≈ 9,46 triliun km (jarak tempuh cahaya setahun). 1 parsec ≈ 3,26 tahun cahaya.</p>
         </article>
-        <article class="lesson-card"><h3>Melihat ke masa lalu</h3><p>Kecepatan cahaya terbatas (<code>3 × 10⁸ m/s</code>): kita melihat Bulan ~1,3 detik lalu, Matahari ~8 menit lalu, dan galaksi jauh miliaran tahun lalu.</p></article>
-        <article class="lesson-card"><h3>Tangga jarak kosmik</h3><p>Bintang dekat diukur lewat <strong>paralaks</strong> (<code>d = 1/p</code>); galaksi jauh memakai <em>lilin standar</em> seperti bintang Cepheid dan supernova Tipe Ia.</p></article>
-        <article class="lesson-card"><h3>Spektrum &amp; redshift</h3><p>Garis spektrum mengungkap unsur kimia &amp; suhu, sementara pergeseran Doppler menunjukkan arah gerak (menjauh → <em>redshift</em>, mendekat → <em>blueshift</em>).</p></article>
+        <article class="card">
+          <h3>Melihat ke Masa Lalu</h3>
+          <p>Karena kecepatan cahaya terbatas (~300.000 km/s), kita melihat Bulan ~1,3 detik lalu, Matahari ~8 menit lalu, dan galaksi jauh miliaran tahun lalu.</p>
+        </article>
+        <article class="card">
+          <h3>Jarak Paralaks Bintang</h3>
+          <p>Bintang dekat diukur dari pergeseran sudut tampaknya setiap 6 bulan saat Bumi mengorbit Matahari.</p>
+          <code class="formula">d = 1 / p</code>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=dasar#paralaks">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Spektrum &amp; Redshift</h3>
+          <p>Garis spektrum mengungkap unsur kimia dan suhu bintang, sedangkan pergeseran Doppler menunjukkan arah geraknya (menjauh → redshift, mendekat → blueshift).</p>
+        </article>
       </div>
+      <div class="note"><strong>Contoh:</strong> Bintang berparalaks 0,1″ berjarak 10 parsec ≈ 32,6 tahun cahaya. <a href="https://www.youtube.com/results?search_query=astronomy+parallax+distance+explained" target="_blank" rel="noopener noreferrer">Video paralaks ↗</a></div>
     </section>
 
     <section class="lesson" id="pengamatan">
-      <div class="eyebrow">Tema 2 · Mengamati</div>
-      <h2>Membaca langit dan alat pengamatan</h2>
-      <p>Langit tampak berputar tiap malam karena rotasi Bumi (~23 jam 56 menit), sedangkan perubahan rasi tiap bulan akibat revolusi Bumi.</p>
-      <div class="callout"><strong>Contoh:</strong> Posisi Mars bergeser terhadap bintang latar—bahkan tampak “mundur” (<em>retrograde</em>) saat disalip Bumi di orbit dalam. <a href="https://www.youtube.com/results?search_query=NASA+how+telescopes+work+astronomy" target="_blank" rel="noopener noreferrer">Video teleskop ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Rasi bintang (88 wilayah IAU)</h3><p>Pola arah pandang untuk peta langit; bintang dalam satu rasi bisa terpaut ratusan tahun cahaya di ruang 3D.</p></article>
-        <article class="lesson-card"><h3>Koordinat langit</h3><p><strong>RA/Dec</strong> berlaku seragam di seluruh Bumi; <strong>Altitude/Azimuth</strong> bergantung lokasi &amp; waktu pengamat.</p></article>
-        <article class="lesson-card"><h3>Fungsi utama teleskop</h3><p>Mengumpulkan cahaya sebanyak mungkin (makin besar diameter cermin/lensa, makin tajam &amp; redup objek yang terlihat) di berbagai panjang gelombang.</p></article>
-        <article class="lesson-card"><h3>Atmosfer &amp; teleskop antariksa</h3><p>Atmosfer menyerap sinar UV, sinar-X, gamma, dan sebagian inframerah—itulah sebabnya teleskop seperti Hubble &amp; JWST ditempatkan di antariksa.</p></article>
+      <div class="eyebrow">Tema 02 · Mengamati</div>
+      <h2>Membaca Langit dan Alat Pengamatan</h2>
+      <p>Langit tampak berputar tiap malam karena rotasi Bumi (~23 jam 56 menit), sedangkan perubahan rasi dari bulan ke bulan disebabkan oleh revolusi Bumi.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>88 Rasi Bintang Resmi</h3>
+          <p>Pola arah pandang pembagi peta langit resmi IAU; bintang dalam satu rasi belum tentu berdekatan di ruang 3D.</p>
+        </article>
+        <article class="card">
+          <h3>Koordinat Langit</h3>
+          <p>RA/Dec berlaku seragam di seluruh Bumi; Altitude/Azimuth bergantung pada lokasi dan waktu pengamat.</p>
+        </article>
+        <article class="card">
+          <h3>Fungsi Utama Teleskop</h3>
+          <p>Mengumpulkan cahaya sebanyak mungkin—semakin lebar cermin/lensanya, semakin redup objek yang terlihat dan semakin tajam detailnya.</p>
+        </article>
+        <article class="card">
+          <h3>Atmosfer &amp; Teleskop Antariksa</h3>
+          <p>Atmosfer menyerap sinar UV, sinar-X, gamma, dan sebagian inframerah, sehingga teleskop seperti Hubble dan JWST ditempatkan di ruang angkasa.</p>
+        </article>
       </div>
+      <div class="note"><strong>Contoh pengamatan:</strong> Mars tampak bergeser terhadap bintang latar—bahkan sesekali tampak “mundur” (retrograde) saat disalip Bumi di orbit dalam. <a href="https://www.youtube.com/results?search_query=NASA+how+telescopes+work+astronomy" target="_blank" rel="noopener noreferrer">Video teleskop ↗</a></div>
     </section>
 
     <section class="lesson" id="bumi-bulan">
-      <div class="eyebrow">Tema 3 · Lingkungan kita</div>
+      <div class="eyebrow">Tema 03 · Lingkungan kita</div>
       <h2>Bumi, Bulan, dan Matahari</h2>
-      <p>Rotasi, revolusi, kemiringan poros, dan gravitasi mengatur siang-malam, musim, fase Bulan, gerhana, dan pasang surut.</p>
-      <div class="callout"><strong>Fakta fase Bulan:</strong> Bulan sabit bukan bayangan Bumi, melainkan perubahan sudut pandang terhadap sisi terang Bulan (siklus 29,5 hari). <a href="https://www.youtube.com/results?search_query=NASA+Earth+seasons+Moon+phases" target="_blank" rel="noopener noreferrer">Video Bumi &amp; Bulan ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Rotasi &amp; revolusi</h3><p>Rotasi (~24 jam) menimbulkan siang–malam; 1 revolusi berlangsung <code>365,2422 hari</code> (sisa ~0,24 hari menjadi tahun kabisat tiap 4 tahun).</p></article>
-        <article class="lesson-card"><h3>Mengapa ada musim?</h3><p>Poros Bumi miring <strong>23,4°</strong> sehingga sudut sinar &amp; durasi siang berubah sepanjang tahun—bukan karena jarak ke Matahari.</p></article>
-        <article class="lesson-card"><h3>Gerhana Bulan &amp; Matahari</h3><p>Terjadi hanya saat Bulan baru/purnama berada dekat titik potong (<em>node</em>) orbit Bulan yang miring <code>5,14°</code> terhadap ekliptika.</p></article>
-        <article class="lesson-card"><h3>Pasang surut</h3><p>Perbedaan tarikan gravitasi Bulan dan Matahari membentuk dua tonjolan laut (<em>pasang purnama</em> saat segaris, <em>perbani</em> saat 90°).</p></article>
+      <p>Rotasi, revolusi, kemiringan poros, dan tarikan gravitasi ketiganya mengatur siang-malam, musim, fase Bulan, gerhana, serta pasang surut.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Rotasi &amp; Revolusi Bumi</h3>
+          <p>Rotasi (~24 jam) menghasilkan siang dan malam. Satu revolusi berlangsung 365,2422 hari—sisa ~0,24 hari inilah yang melahirkan tahun kabisat.</p>
+        </article>
+        <article class="card">
+          <h3>Mengapa Ada Musim?</h3>
+          <p>Poros Bumi miring 23,4° terhadap bidang orbit sehingga sudut datang sinar dan durasi siang berubah sepanjang tahun—bukan karena jarak ke Matahari.</p>
+        </article>
+        <article class="card">
+          <h3>Fase Bulan &amp; Gerhana</h3>
+          <p>Bulan sabit bukan bayangan Bumi, melainkan sudut pandang terhadap sisi terang Bulan (siklus 29,5 hari). Gerhana hanya terjadi saat Bulan dekat titik potong orbit (node).</p>
+        </article>
+        <article class="card">
+          <h3>Pasang Surut Laut</h3>
+          <p>Perbedaan tarikan gravitasi Bulan dan Matahari menciptakan dua tonjolan laut: pasang purnama saat segaris dan pasang perbani saat membentuk sudut 90°.</p>
+        </article>
       </div>
+      <div class="note"><a href="https://www.youtube.com/results?search_query=NASA+Earth+seasons+Moon+phases" target="_blank" rel="noopener noreferrer">Tonton video penjelasan Bumi, musim, dan fase Bulan ↗</a></div>
     </section>
 
     <section class="lesson" id="tata-surya">
-      <div class="eyebrow">Tema 4 · Keluarga Matahari</div>
-      <h2>Tata Surya dan benda-benda kecil</h2>
-      <p>Lahir ~4,6 miliar tahun lalu dari piringan gas &amp; debu yang berputar; <strong>99,86% massa</strong> berada di Matahari.</p>
-      <div class="callout"><strong>Skala jarak:</strong> Bumi <code>1 AU</code>, Jupiter <code>5,2 AU</code>, Saturnus <code>9,5 AU</code>, Neptunus <code>30 AU</code>. <a href="https://www.youtube.com/results?search_query=NASA+solar+system+planets+explained" target="_blank" rel="noopener noreferrer">Video Tata Surya ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Planet kebumian vs raksasa</h3><p>Dekat Matahari (panas): 4 planet berbatu (Merkurius–Mars). Luar garis es (dingin): raksasa gas (Jupiter, Saturnus) &amp; raksasa es (Uranus, Neptunus).</p></article>
-        <article class="lesson-card"><h3>Satelit alami &amp; planet katai</h3><p>Bulan seperti Europa &amp; Enceladus punya lautan bawah es. Planet katai (Pluto, Ceres, Eris) belum membersihkan jalur orbitnya.</p></article>
-        <article class="lesson-card"><h3>Asteroid &amp; komet</h3><p>Asteroid kaya batuan/logam (banyak di antara Mars–Jupiter); komet kaya es yang membentuk koma &amp; ekor saat mendekati Matahari.</p></article>
-        <article class="lesson-card"><h3>Meteoroid, meteor, meteorit</h3><p><strong>Meteoroid</strong> di luar angkasa → <strong>meteor</strong> berpijar di atmosfer → <strong>meteorit</strong> jika jatuh sampai tanah.</p></article>
+      <div class="eyebrow">Tema 04 · Keluarga Matahari</div>
+      <h2>Tata Surya dan Benda-benda Kecil</h2>
+      <p>Terbentuk ~4,6 miliar tahun lalu dari piringan gas dan debu yang berputar; 99,86% massa sistem terkumpul di Matahari.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Planet Kebumian vs Raksasa</h3>
+          <p>Di zona dalam yang panas lahir 4 planet berbatu (Merkurius–Mars). Di luar garis es lahir raksasa gas (Jupiter, Saturnus) dan raksasa es (Uranus, Neptunus).</p>
+        </article>
+        <article class="card">
+          <h3>Satelit Alami &amp; Planet Katai</h3>
+          <p>Bulan seperti Europa dan Enceladus menyimpan lautan di bawah kerak es. Planet katai (Pluto, Ceres, Eris) bulat namun belum membersihkan jalur orbitnya.</p>
+        </article>
+        <article class="card">
+          <h3>Asteroid &amp; Komet</h3>
+          <p>Asteroid kaya batuan dan logam (banyak antara Mars–Jupiter); komet kaya es yang membentuk koma dan ekor saat mendekati Matahari.</p>
+        </article>
+        <article class="card">
+          <h3>Meteoroid, Meteor, Meteorit</h3>
+          <p>Meteoroid saat di ruang angkasa → meteor saat berpijar menembus atmosfer → meteorit bila masih tersisa sampai menyentuh tanah.</p>
+        </article>
       </div>
+      <div class="note"><strong>Skala jarak:</strong> Bumi 1 AU, Jupiter 5,2 AU, Saturnus 9,5 AU, Neptunus 30 AU. <a href="https://www.youtube.com/results?search_query=NASA+solar+system+planets+explained" target="_blank" rel="noopener noreferrer">Video Tata Surya ↗</a></div>
     </section>
 
     <section class="lesson" id="orbit">
-      <div class="eyebrow">Tema 5 · Gerak langit</div>
-      <h2>Orbit, gravitasi, dan hukum Kepler</h2>
-      <p>Orbit adalah keseimbangan antara tarikan gravitasi ke pusat dan kecepatan menyamping benda sehingga ia terus “jatuh mengitari” pusatnya.</p>
-      <div class="callout"><strong>Contoh hitungan:</strong> Mars (<code>a ≈ 1,52 AU</code>) → <code>T ≈ √(1,52³) = 1,87 tahun</code> (aslinya 1,88 tahun). <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+orbits+explained" target="_blank" rel="noopener noreferrer">Video hukum Kepler ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card">
-          <h3>Hukum Kepler I</h3>
-          <p>Orbit planet berbentuk elips dengan Matahari di salah satu fokus (lingkaran = kasus <code>e = 0</code>).</p>
-          <code class="formula">b² = a²(1 − e²)  ·  c = ae</code>
-          <ul class="formula-notes">
-            <li><code>a, b</code><span>Setengah sumbu panjang (jarak rata-rata) &amp; pendek elips.</span></li>
-            <li><code>e</code><span>Eksentrisitas (<code>0 ≤ e &lt; 1</code>): <code>0</code> = lingkaran, makin dekat <code>1</code> = makin lonjong.</span></li>
-            <li><code>c = ae</code><span>Jarak pusat elips ke titik fokus (Matahari).</span></li>
-          </ul>
+      <div class="eyebrow">Tema 05 · Gerak langit</div>
+      <h2>Orbit, Gravitasi, dan Hukum Kepler</h2>
+      <p>Orbit adalah keseimbangan antara tarikan gravitasi ke pusat dan kecepatan menyamping benda sehingga ia terus “jatuh mengitari” pusatnya. Klik tautan di bawah tiap rumus untuk penjelasan detailnya.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Hukum Kepler I · Orbit Elips</h3>
+          <p>Orbit planet berbentuk elips dengan Matahari di salah satu fokus (lingkaran = kasus e = 0).</p>
+          <code class="formula">b² = a²(1 − e²)</code>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=orbit#kepler-1">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
-        <article class="lesson-card">
-          <h3>Hukum Kepler II</h3>
-          <p>Luas yang disapu garis planet–Matahari selalu sama tiap selang waktu sama (cepat di perihelion, lambat di aphelion).</p>
+        <article class="card">
+          <h3>Hukum Kepler II · Luas Sama</h3>
+          <p>Garis planet–Matahari menyapu luas sama dalam waktu sama—lebih cepat saat dekat Matahari.</p>
           <code class="formula">dA/dt = L / (2m)</code>
-          <ul class="formula-notes">
-            <li><code>dA/dt</code><span>Laju penyapuan luas tiap waktu (<code>d</code> = perubahan sangat kecil).</span></li>
-            <li><code>L, m</code><span>Momentum sudut orbit (tetap/kekal) &amp; massa planet → nilai <code>dA/dt</code> konstan.</span></li>
-          </ul>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=orbit#kepler-2">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
-        <article class="lesson-card">
-          <h3>Hukum Kepler III</h3>
-          <p>Kuadrat periode orbit berbanding lurus dengan pangkat tiga jarak rata-ratanya.</p>
-          <code class="formula">T² ∝ a³  →  T² = 4π²a³/[G(M+m)]</code>
-          <ul class="formula-notes">
-            <li><code>∝</code><span><strong>Sebanding dengan</strong>: artinya <code>T² = k · a³</code> dengan konstanta <code>k</code> tetap untuk massa pusat sama.</span></li>
-            <li><code>T, a</code><span>Periode orbit (s/tahun) &amp; sumbu semi-mayor (m/AU).</span></li>
-            <li><code>4π²/[G(M+m)]</code><span>Nilai pasti <code>k</code> dari Newton yang mengubah <code>∝</code> jadi <code>=</code> (Tata Surya: <code>T² ≈ a³</code>).</span></li>
-          </ul>
+        <article class="card">
+          <h3>Hukum Kepler III · Periode Orbit</h3>
+          <p>Kuadrat periode orbit sebanding (∝) dengan pangkat tiga sumbu semi-mayor orbitnya.</p>
+          <code class="formula">T² ∝ a³</code>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=orbit#kepler-3">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
-        <article class="lesson-card">
+        <article class="card">
           <h3>Hukum Gravitasi Newton</h3>
-          <p>Dua benda bermassa saling tarik-menarik; gaya bertambah dengan massa dan turun cepat dengan kuadrat jarak.</p>
+          <p>Dua benda bermassa saling tarik-menarik; gaya bertambah dengan massa dan turun dengan kuadrat jarak.</p>
           <code class="formula">F = G m₁m₂ / r²</code>
-          <ul class="formula-notes">
-            <li><code>F, G</code><span>Gaya gravitasi (N) &amp; konstanta <code>G = 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code>.</span></li>
-            <li><code>m₁, m₂</code><span>Massa kedua benda (kg); dikalikan satu sama lain.</span></li>
-            <li><code>1 / r²</code><span>Kuadrat terbalik jarak: jarak 2× jauh → gaya tinggal <code>1/4</code>; 3× jauh → tinggal <code>1/9</code>.</span></li>
-          </ul>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=orbit#newton">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
       </div>
-      <details class="detail-box" open>
-        <summary>Detail rumus Gravitasi Newton &amp; turunannya (g = GM/r²)</summary>
-        <ul class="formula-notes">
-          <li><code>Aksi–reaksi</code><span>Bumi menarik Matahari dengan gaya <code>F</code> sama besarnya, tetapi percepatan Bumi jauh lebih besar karena massanya jauh lebih kecil.</span></li>
-          <li><code>g = GM / r²</code><span>Percepatan gravitasi permukaan (di Bumi <code>g ≈ 9,8 m/s²</code>); tidak bergantung massa benda yang jatuh.</span></li>
-          <li><code>Rotasi planet</code><span>Bukan akibat hukum Kepler, melainkan sisa momentum sudut piringan protoplanet yang diubah tumbukan &amp; pasang surut.</span></li>
-        </ul>
-      </details>
-      <details class="detail-box" open>
-        <summary>Mengapa orbit planet berbentuk elips (bukan lingkaran sempurna)?</summary>
-        <ul class="formula-notes">
-          <li><code>Hukum 1/r²</code><span>Gaya gravitasi kuadrat terbalik selalu menghasilkan <em>irisan kerucut</em>; untuk benda terikat (<code>E &lt; 0</code>) lintasannya pasti elips.</span></li>
-          <li><code>Syarat kecepatan</code><span>Lingkaran sempurna butuh kelajuan pas <code>v = √(GM/r)</code> di sudut 90°. Sedikit lebih lambat/cepat (di bawah <code>v_lepas = √(2GM/r)</code>) membuat planet berayun dekat–jauh membentuk elips.</span></li>
-          <li><code>Perturbasi</code><span>Tumbukan saat pembentukan dan tarikan planet lain (terutama Jupiter) menjaga <code>e &gt; 0</code>. Contoh: Venus <code>0,007</code>, Bumi <code>0,017</code>, Mars <code>0,093</code>, Merkurius <code>0,206</code>.</span></li>
-        </ul>
-      </details>
+      <div class="extra-links">
+        <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=orbit#elips">Kenapa orbit planet berbentuk elips? Pencet aku untuk penjelasan lebih detail →</a>
+        <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=orbit#simbol">Kamus simbol (∝, ≈, d/dt, r⃗) →</a>
+      </div>
+      <div class="note"><strong>Contoh hitungan:</strong> Mars (a ≈ 1,52 AU) → T ≈ √(1,52³) = 1,87 tahun Bumi (aslinya 1,88 tahun). <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+orbits+explained" target="_blank" rel="noopener noreferrer">Video hukum Kepler ↗</a></div>
     </section>
 
     <section class="lesson" id="matahari">
-      <div class="eyebrow">Tema 6 · Bintang terdekat</div>
-      <h2>Matahari dan cuaca antariksa</h2>
-      <p>Bintang deret utama kelas <strong>G2V</strong> (~4,6 miliar tahun; inti ~15 juta K, permukaan ~5.778 K) yang stabil berkat keseimbangan tekanan fusi dan gravitasi.</p>
-      <div class="callout"><strong>Dampak cuaca antariksa:</strong> Lontaran massa korona (CME) dapat memicu badai geomagnetik, gangguan GPS/satelit, dan aurora di lintang lebih rendah. <a href="https://www.youtube.com/results?search_query=NASA+Sun+solar+activity+space+weather" target="_blank" rel="noopener noreferrer">Video cuaca antariksa ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Lapisan Matahari</h3><p>Inti → zona radiatif → zona konvektif → <strong>fotosfer</strong> (permukaan tampak) → kromosfer → <strong>korona</strong> (atmosfer luar jutaan kelvin).</p></article>
-        <article class="lesson-card">
-          <h3>Fusi nuklir &amp; E = Δm·c²</h3>
-          <p>4 proton bergabung menjadi 1 helium; 0,7% selisih massa (~4 juta ton/detik) berubah jadi energi.</p>
-          <code class="formula">E = Δm · c²</code>
-          <ul class="formula-notes">
-            <li><code>E, Δm</code><span>Energi (Joule) &amp; massa yang diubah (kg).</span></li>
-            <li><code>c²</code><span>Kuadrat kecepatan cahaya (<code>≈ 9 × 10¹⁶ m²/s²</code>).</span></li>
-          </ul>
+      <div class="eyebrow">Tema 06 · Bintang terdekat</div>
+      <h2>Matahari dan Cuaca Antariksa</h2>
+      <p>Bintang deret utama kelas G2V berusia ~4,6 miliar tahun (inti ~15 juta K, permukaan ~5.778 K) yang stabil berkat keseimbangan tekanan fusi dan gravitasi.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Lapisan Matahari</h3>
+          <p>Inti → zona radiatif → zona konvektif → fotosfer (permukaan tampak) → kromosfer → korona (atmosfer luar jutaan kelvin).</p>
         </article>
-        <article class="lesson-card"><h3>Bintik &amp; siklus 11 tahun</h3><p>Pelintiran medan magnet memunculkan bintik dingin (~3.800 K), suar Matahari (<em>flare</em>), dan CME dalam siklus ~11 tahun.</p></article>
-        <article class="lesson-card"><h3>Angin surya &amp; aurora</h3><p>Partikel bermuatan (300–800 km/s) dibelokkan medan magnet Bumi ke kutub, memicu pendaran oksigen (hijau/merah) &amp; nitrogen (biru/ungu).</p></article>
+        <article class="card">
+          <h3>Fusi Nuklir &amp; Energi</h3>
+          <p>Empat inti hidrogen bergabung jadi helium; 0,7% selisih massa berubah langsung menjadi energi cahaya dan panas.</p>
+          <code class="formula">E = Δm · c²</code>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=matahari#fusi">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Bintik &amp; Siklus 11 Tahun</h3>
+          <p>Pelintiran medan magnet memunculkan bintik dingin (~3.800 K), suar Matahari (flare), dan lontaran massa korona (CME) dalam siklus ~11 tahun.</p>
+        </article>
+        <article class="card">
+          <h3>Angin Surya &amp; Aurora</h3>
+          <p>Partikel bermuatan (300–800 km/s) dibelokkan medan magnet Bumi ke kutub dan menumbuk oksigen/nitrogen di atmosfer atas membentuk aurora.</p>
+        </article>
       </div>
+      <div class="note"><strong>Cuaca antariksa:</strong> CME kuat dapat memicu badai geomagnetik dan gangguan GPS/satelit. <a href="https://www.youtube.com/results?search_query=NASA+Sun+solar+activity+space+weather" target="_blank" rel="noopener noreferrer">Video cuaca antariksa ↗</a></div>
     </section>
 
     <section class="lesson" id="bintang">
-      <div class="eyebrow">Tema 7 · Siklus hidup bintang</div>
-      <h2>Bintang, dari kelahiran hingga sisa akhirnya</h2>
-      <p><strong>Massa awal</strong> menentukan seluruh nasib bintang: bintang masif bersinar jauh lebih terang namun jauh lebih cepat kehabisan bahan bakar.</p>
-      <div class="callout"><strong>Perbandingan umur:</strong> Matahari ~10 miliar tahun; bintang 20 M☉ hanya ~10 juta tahun; katai merah bisa triliunan tahun. <a href="https://www.youtube.com/results?search_query=NASA+star+life+cycle+explained" target="_blank" rel="noopener noreferrer">Video siklus bintang ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Protobintang → Deret utama</h3><p>Awan gas runtuh memanas; saat inti mencapai ~10 juta K, fusi hidrogen menyala dan bintang masuk tahap deret utama.</p></article>
-        <article class="lesson-card"><h3>Warna &amp; suhu (OBAFGKM)</h3><p>Biru-putih = paling panas (&gt;30.000 K), putih-kuning = sedang (~5.800 K, Matahari), merah = paling dingin (~3.000 K).</p></article>
-        <article class="lesson-card"><h3>Bintang bermassa rendah–menengah</h3><p>Mengembang jadi <strong>raksasa merah</strong> → melepas <strong>nebula planeter</strong> → menyisakan inti padat <strong>katai putih</strong>.</p></article>
-        <article class="lesson-card"><h3>Bintang masif (&gt;8 M☉)</h3><p>Membentuk inti besi → runtuh memicu ledakan <strong>supernova</strong> (penyebar unsur berat) → menyisakan <strong>bintang neutron</strong> atau <strong>lubang hitam</strong>.</p></article>
+      <div class="eyebrow">Tema 07 · Siklus hidup bintang</div>
+      <h2>Bintang, dari Kelahiran hingga Akhirnya</h2>
+      <p>Massa awal menentukan segalanya: bintang masif bersinar jauh lebih terang namun jauh lebih cepat kehabisan bahan bakar nuklir.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Protobintang → Deret Utama</h3>
+          <p>Awan gas runtuh memanas; saat inti mencapai ~10 juta K, fusi hidrogen menyala stabil dan bintang masuk tahap deret utama.</p>
+        </article>
+        <article class="card">
+          <h3>Warna &amp; Suhu (OBAFGKM)</h3>
+          <p>Biru-putih = paling panas (&gt;30.000 K), putih-kuning = sedang (~5.800 K, Matahari), merah = paling dingin (~3.000 K).</p>
+        </article>
+        <article class="card">
+          <h3>Bintang Bermassa Rendah–Menengah</h3>
+          <p>Mengembang menjadi raksasa merah → melepas nebula planeter → menyisakan inti padat katai putih seukuran Bumi.</p>
+        </article>
+        <article class="card">
+          <h3>Bintang Masif (&gt;8 M☉)</h3>
+          <p>Membentuk inti besi → runtuh memicu ledakan supernova (penyebar unsur berat) → menyisakan bintang neutron atau lubang hitam.</p>
+        </article>
       </div>
+      <div class="note"><strong>Perbandingan umur:</strong> Matahari ~10 miliar tahun; bintang 20 M☉ hanya ~10 juta tahun; katai merah bisa bertahan triliunan tahun. <a href="https://www.youtube.com/results?search_query=NASA+star+life+cycle+explained" target="_blank" rel="noopener noreferrer">Video siklus bintang ↗</a></div>
     </section>
 
     <section class="lesson" id="objek-ekstrem">
-      <div class="eyebrow">Tema 8 · Lingkungan ekstrem</div>
-      <h2>Nebula, bintang neutron, dan lubang hitam</h2>
-      <p>Sisa bintang masif menciptakan kerapatan dan gravitasi paling ekstrem di alam semesta.</p>
-      <div class="callout"><strong>Catatan:</strong> Cahaya terang di sekitar lubang hitam berasal dari gas panas di <em>cakram akresi</em> di luar horizon peristiwa, bukan dari dalamnya. <a href="https://www.youtube.com/results?search_query=NASA+black+hole+event+horizon+explained" target="_blank" rel="noopener noreferrer">Video lubang hitam ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Nebula</h3><p>Awan gas/debu: tempat lahir bintang (emisi/refleksi/gelap) atau sisa ledakan bintang (seperti Nebula Kepiting).</p></article>
-        <article class="lesson-card"><h3>Bintang neutron &amp; pulsar</h3><p>Inti ~1,4–2,2 M☉ berdiameter hanya ~20 km. <strong>Pulsar</strong> berotasi super cepat dan menyapu berkas radio seperti mercusuar.</p></article>
-        <article class="lesson-card">
-          <h3>Lubang hitam &amp; horizon</h3>
-          <p>Saat massa inti &gt;2–3 M☉, gravitasi tak tertahankan lagi. Radius horizonnya:</p>
-          <code class="formula">Rₛ = 2GM / c²</code>
-          <ul class="formula-notes">
-            <li><code>Rₛ, M</code><span>Jari-jari horizon peristiwa (m) &amp; massa lubang hitam (kg).</span></li>
-            <li><code>G, c</code><span>Konstanta gravitasi &amp; kecepatan cahaya (<code>3 × 10⁸ m/s</code>).</span></li>
-          </ul>
+      <div class="eyebrow">Tema 08 · Lingkungan ekstrem</div>
+      <h2>Nebula, Bintang Neutron, dan Lubang Hitam</h2>
+      <p>Akhir hidup bintang masif menciptakan kerapatan dan gravitasi paling ekstrem di alam semesta.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Nebula</h3>
+          <p>Awan gas dan debu antarbintang—bisa menjadi tempat lahir bintang baru (seperti Nebula Orion) atau sisa ledakan supernova (Nebula Kepiting).</p>
         </article>
-        <article class="lesson-card"><h3>Gelombang gravitasi</h3><p>Tabrakan lubang hitam/bintang neutron mengirim riak ruang-waktu berkecepatan cahaya yang dideteksi LIGO sejak 2015.</p></article>
+        <article class="card">
+          <h3>Bintang Neutron &amp; Pulsar</h3>
+          <p>Inti bintang ~1,4–2,2 M☉ yang dipadatkan menjadi bola berdiameter ~20 km. Pulsar berputar cepat dan memancarkan berkas radio seperti mercusuar.</p>
+        </article>
+        <article class="card">
+          <h3>Lubang Hitam &amp; Horizon</h3>
+          <p>Di balik horizon peristiwa, kecepatan lepas melampaui kecepatan cahaya sehingga tidak ada yang dapat kembali keluar.</p>
+          <code class="formula">Rₛ = 2GM / c²</code>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=objek-ekstrem#blackhole">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Akresi &amp; Gelombang Gravitasi</h3>
+          <p>Gas panas di luar horizon membentuk cakram akresi bersinar-X. Tabrakan lubang hitam memancarkan riak ruang-waktu yang dideteksi LIGO.</p>
+        </article>
       </div>
+      <div class="note"><a href="https://www.youtube.com/results?search_query=NASA+black+hole+event+horizon+explained" target="_blank" rel="noopener noreferrer">Tonton video penjelasan lubang hitam ↗</a></div>
     </section>
 
     <section class="lesson" id="eksoplanet">
-      <div class="eyebrow">Tema 9 · Dunia di bintang lain</div>
-      <h2>Eksoplanet dan pencarian kehidupan</h2>
-      <p>Lebih dari <strong>5.500 eksoplanet</strong> telah ditemukan mengorbit bintang selain Matahari.</p>
-      <div class="callout"><strong>Metode transit:</strong> Penurunan cahaya bintang saat planet melintas (<code>ΔF/F ≈ (R_planet/R_bintang)²</code>) langsung memberi tahu ukuran planetnya. <a href="https://www.youtube.com/results?search_query=NASA+exoplanet+transit+method+explained" target="_blank" rel="noopener noreferrer">Video metode transit ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Transit &amp; kecepatan radial</h3><p><strong>Transit</strong> mengukur radius &amp; periode; <strong>kecepatan radial</strong> (Doppler) mengukur massa → gabungannya menghasilkan massa jenis planet.</p></article>
-        <article class="lesson-card"><h3>Pencitraan langsung &amp; mikrolensa</h3><p>Koronagraf memblokir silau bintang untuk memotret planet muda; pelensaan mikro mendeteksi pembelokan cahaya oleh gravitasi planet jauh.</p></article>
-        <article class="lesson-card"><h3>Zona laik huni</h3><p>Rentang jarak yang memungkinkan air cair di permukaan—tetapi atmosfer, efek rumah kaca, dan medan magnet juga menentukan.</p></article>
-        <article class="lesson-card"><h3>Biosignatur</h3><p>Teleskop seperti JWST menganalisis spektrum atmosfer (uap air, CO₂, metana, O₂), namun harus dibedakan hati-hati dari proses nonbiologis.</p></article>
+      <div class="eyebrow">Tema 09 · Dunia di bintang lain</div>
+      <h2>Eksoplanet dan Pencarian Kehidupan</h2>
+      <p>Lebih dari 5.500 eksoplanet telah ditemukan mengorbit bintang selain Matahari, membuktikan bahwa sistem planet amat melimpah di Bima Sakti.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Transit &amp; Kecepatan Radial</h3>
+          <p>Metode transit mengukur radius &amp; periode dari peredupan bintang; kecepatan radial (Doppler) mengukur massa—gabungannya mengungkap massa jenis planet.</p>
+        </article>
+        <article class="card">
+          <h3>Pencitraan Langsung &amp; Mikrolensa</h3>
+          <p>Koronagraf menutup silau bintang untuk memotret planet muda; pelensaan mikro mendeteksi pembelokan cahaya oleh gravitasi planet jauh.</p>
+        </article>
+        <article class="card">
+          <h3>Zona Laik Huni</h3>
+          <p>Rentang jarak yang memungkinkan air cair di permukaan, namun atmosfer, efek rumah kaca, dan medan magnet juga sangat menentukan.</p>
+        </article>
+        <article class="card">
+          <h3>Spektroskopi &amp; Biosignatur</h3>
+          <p>Teleskop seperti JWST membaca spektrum atmosfer (uap air, CO₂, metana, O₂), tetap diverifikasi ketat agar tidak tertukar proses nonbiologis.</p>
+        </article>
       </div>
+      <div class="note"><a href="https://www.youtube.com/results?search_query=NASA+exoplanet+transit+method+explained" target="_blank" rel="noopener noreferrer">Tonton video metode transit eksoplanet ↗</a></div>
     </section>
 
     <section class="lesson" id="galaksi">
       <div class="eyebrow">Tema 10 · Kota-kota bintang</div>
-      <h2>Bima Sakti, galaksi, dan struktur kosmik</h2>
-      <p>Galaksi berisi miliaran bintang, gas, debu, lubang hitam supermasif, dan materi gelap yang terikat gravitasi.</p>
-      <div class="callout"><strong>Tetangga terdekat:</strong> Andromeda (M31) berjarak ~2,5 juta tahun cahaya dan mendekati Bima Sakti (~110 km/s). <a href="https://www.youtube.com/results?search_query=NASA+Milky+Way+Andromeda+galaxies+explained" target="_blank" rel="noopener noreferrer">Video galaksi ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Bima Sakti</h3><p>Galaksi spiral berbatang berdiameter ~100.000 ly; Tata Surya di ~26.000 ly dari pusat dengan 1 orbit galaktik ≈ 230 juta tahun.</p></article>
-        <article class="lesson-card"><h3>Bentuk galaksi</h3><p><strong>Spiral</strong> (kaya gas &amp; bintang muda), <strong>elips</strong> (bintang tua, minim gas), dan <strong>tak beraturan</strong> (sering akibat interaksi gravitasi).</p></article>
-        <article class="lesson-card"><h3>Jaringan kosmik</h3><p>Galaksi berkumpul dalam grup, gugus, dan supergugus membentuk jaring filamen 3D yang mengelilingi ruang kosong (<em>void</em>).</p></article>
-        <article class="lesson-card"><h3>Materi gelap</h3><p>Sekitar <strong>85% materi</strong> tidak memancarkan cahaya, terdeteksi dari kurva rotasi galaksi &amp; pelensaan gravitasi; partikelnya masih diteliti.</p></article>
+      <h2>Bima Sakti, Galaksi, dan Struktur Kosmik</h2>
+      <p>Galaksi adalah sistem raksasa berisi miliaran bintang, gas, debu, lubang hitam supermasif, serta materi gelap yang terikat gravitasi.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Rumah Kita: Bima Sakti</h3>
+          <p>Galaksi spiral berbatang berdiameter ~100.000 tahun cahaya; Tata Surya berada ~26.000 tahun cahaya dari pusat dengan 1 orbit galaktik ≈ 230 juta tahun.</p>
+        </article>
+        <article class="card">
+          <h3>Bentuk Galaksi</h3>
+          <p>Spiral (kaya gas &amp; bintang muda), elips (bintang tua, minim gas), dan tak beraturan (sering akibat interaksi atau tabrakan gravitasi).</p>
+        </article>
+        <article class="card">
+          <h3>Gugus &amp; Jaringan Kosmik</h3>
+          <p>Galaksi berkumpul dalam grup, gugus, dan supergugus membentuk filamen 3D yang mengelilingi ruang kosong raksasa (void).</p>
+        </article>
+        <article class="card">
+          <h3>Materi Gelap</h3>
+          <p>Sekitar 85% materi tidak memancarkan cahaya, terdeteksi dari kurva rotasi galaksi (Vera Rubin) dan pelensaan gravitasi; partikelnya masih diteliti.</p>
+        </article>
       </div>
+      <div class="note"><strong>Tetangga besar terdekat:</strong> Andromeda (M31) berjarak ~2,5 juta tahun cahaya dan mendekati Bima Sakti (~110 km/s). <a href="https://www.youtube.com/results?search_query=NASA+Milky+Way+Andromeda+galaxies+explained" target="_blank" rel="noopener noreferrer">Video galaksi ↗</a></div>
     </section>
 
     <section class="lesson" id="kosmologi">
-      <div class="eyebrow">Tema 11 · Sejarah dan masa depan kosmos</div>
-      <h2>Kosmologi dan alam semesta</h2>
-      <p>Kosmologi mempelajari asal-usul, pemuaian, dan komposisi alam semesta berusia <strong>~13,8 miliar tahun</strong>.</p>
-      <div class="callout"><strong>Hukum Hubble (<code>v = H₀ · d</code>):</strong> Semakin jauh jarak galaksi (<code>d</code>), semakin cepat ia tampak menjauh (<code>v</code>) karena ruang mengembang. <a href="https://www.youtube.com/results?search_query=NASA+Big+Bang+cosmic+microwave+background+explained" target="_blank" rel="noopener noreferrer">Video kosmologi ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Model Big Bang</h3><p>Bukan ledakan di ruang kosong, melainkan pemuaian ruang-waktu dari keadaan awal amat panas &amp; rapat yang membentuk ~75% H dan ~25% He.</p></article>
-        <article class="lesson-card"><h3>Redshift kosmologis</h3><p>Pemuaian ruang meregangkan gelombang cahaya galaksi jauh ke arah merah (galaksi lokal tetap terikat oleh gravitasi lokal).</p></article>
-        <article class="lesson-card"><h3>CMB (Latar Gelombang Mikro)</h3><p>Cahaya purba yang bebas merambat saat alam semesta berusia ~380.000 tahun, kini mendingin menjadi radiasi gelombang mikro bersuhu <code>2,725 K</code>.</p></article>
-        <article class="lesson-card"><h3>Komposisi alam semesta</h3><p>Pemuaian kosmik kini dipercepat oleh <strong>~68% energi gelap</strong>, bersama <strong>~27% materi gelap</strong> dan hanya <strong>~5% materi biasa</strong>.</p></article>
+      <div class="eyebrow">Tema 11 · Sejarah kosmos</div>
+      <h2>Kosmologi dan Alam Semesta</h2>
+      <p>Kosmologi mempelajari asal-usul, pemuaian, komposisi, dan masa depan alam semesta berusia ~13,8 miliar tahun.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Model Big Bang</h3>
+          <p>Bukan ledakan di ruang kosong, melainkan pemuaian ruang-waktu dari keadaan awal amat panas &amp; rapat yang melahirkan ~75% hidrogen dan ~25% helium.</p>
+        </article>
+        <article class="card">
+          <h3>Hukum Hubble (Pemuaian)</h3>
+          <p>Makin jauh sebuah galaksi, makin cepat ia tampak menjauh karena ruang di antara galaksi mengembang.</p>
+          <code class="formula">v = H₀ · d</code>
+          <a class="detail-link" href="/learn/formulas?page=lessons&amp;from=kosmologi#hubble">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Latar Gelombang Mikro (CMB)</h3>
+          <p>Cahaya purba yang bebas merambat saat alam semesta berusia ~380.000 tahun, kini mendingin menjadi radiasi gelombang mikro bersuhu 2,725 K.</p>
+        </article>
+        <article class="card">
+          <h3>Komposisi Alam Semesta</h3>
+          <p>Pemuaian kosmik kini dipercepat oleh ~68% energi gelap, bersama ~27% materi gelap dan hanya ~5% materi biasa.</p>
+        </article>
       </div>
+      <div class="note"><a href="https://www.youtube.com/results?search_query=NASA+Big+Bang+cosmic+microwave+background+explained" target="_blank" rel="noopener noreferrer">Tonton video Big Bang &amp; CMB ↗</a></div>
     </section>
 
     <section class="lesson" id="eksplorasi">
       <div class="eyebrow">Tema 12 · Cara ilmu berkembang</div>
-      <h2>Teleskop, misi antariksa, dan penelitian</h2>
-      <p>Astronomi modern memadukan observatorium darat, teleskop antariksa, wahana robotik, dan arsip data terbuka.</p>
-      <div class="callout"><strong>Warna foto teleskop:</strong> Pada citra inframerah (JWST) atau sinar-X, warna representatif dipakai untuk memvisualisasikan gelombang tak kasatmata. <a href="https://www.youtube.com/results?search_query=NASA+space+exploration+missions+telescopes" target="_blank" rel="noopener noreferrer">Video eksplorasi ↗</a></div>
-      <div class="lesson-grid">
-        <article class="lesson-card"><h3>Multi-panjang-gelombang</h3><p>Radio, inframerah, optik, UV, sinar-X, gamma, plus gelombang gravitasi &amp; neutrino melengkapi gambaran satu objek yang sama.</p></article>
-        <article class="lesson-card"><h3>Jenis misi antariksa</h3><p><strong>Flyby</strong> (Voyager), <strong>Orbiter</strong> (Cassini, Juno), <strong>Rover</strong> (Perseverance), dan <strong>Sample Return</strong> (OSIRIS-REx, Hayabusa2).</p></article>
-        <article class="lesson-card"><h3>Kalibrasi &amp; peer review</h3><p>Data mentah dikalibrasi, ketidakpastian dihitung, lalu diuji terbuka oleh komunitas ilmiah global.</p></article>
-        <article class="lesson-card"><h3>Mulai mengamati sendiri</h3><p>Mulailah dari fase Bulan, planet terang, dan rasi utama dengan mata telanjang atau binokuler di langit gelap.</p></article>
+      <h2>Teleskop, Misi Antariksa, dan Penelitian</h2>
+      <p>Astronomi modern memadukan teleskop darat raksasa, observatorium antariksa, wahana robotik, dan arsip data terbuka.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Multi-Panjang-Gelombang</h3>
+          <p>Radio, inframerah, optik, UV, sinar-X, gamma, plus gelombang gravitasi dan neutrino menyingkap sisi berbeda dari objek yang sama.</p>
+        </article>
+        <article class="card">
+          <h3>Jenis Misi Antariksa</h3>
+          <p>Flyby (Voyager), Orbiter (Cassini, Juno), Rover (Perseverance), dan Sample Return (OSIRIS-REx, Hayabusa2).</p>
+        </article>
+        <article class="card">
+          <h3>Kalibrasi &amp; Peer Review</h3>
+          <p>Data mentah dikalibrasi, ketidakpastian dihitung, lalu dipublikasikan terbuka agar ilmuwan lain dapat menguji ulang hasilnya.</p>
+        </article>
+        <article class="card">
+          <h3>Mulai Mengamati Sendiri</h3>
+          <p>Mulailah dari fase Bulan, planet terang, dan rasi utama dengan mata telanjang atau binokuler di langit gelap.</p>
+        </article>
       </div>
-      <div class="callout"><strong>Keselamatan mutlak:</strong> jangan pernah melihat Matahari langsung lewat mata, binokuler, atau teleskop tanpa <strong>filter Matahari bersertifikat ISO 12312-2</strong>.</div>
+      <div class="note"><strong>Keselamatan mutlak:</strong> Jangan pernah melihat Matahari langsung lewat mata, binokuler, atau teleskop tanpa filter Matahari bersertifikat ISO 12312-2.</div>
     </section>
 
-    <section class="glossary" id="glosarium">
+    <section class="lesson" id="glosarium">
       <div class="eyebrow">Referensi cepat</div>
-      <h2>Glosarium astronomi</h2>
-      <dl>
-        <div><dt>AU (Astronomical Unit)</dt><dd>Jarak rata-rata Bumi–Matahari (~149,6 juta km).</dd></div>
-        <div><dt>Tahun cahaya &amp; Parsec</dt><dd>1 tahun cahaya ≈ 9,46 triliun km; 1 parsec ≈ 3,26 tahun cahaya.</dd></div>
-        <div><dt>Sumbu semi-mayor (a)</dt><dd>Setengah sumbu terpanjang orbit elips sekaligus jarak rata-rata ke Matahari.</dd></div>
-        <div><dt>Eksentrisitas (e)</dt><dd>Kelonjongan orbit: <code>0</code> = lingkaran, <code>0&lt;e&lt;1</code> = elips, <code>1</code> = parabola, <code>&gt;1</code> = hiperbola.</dd></div>
-        <div><dt>Simbol ∝ (Sebanding)</dt><dd>Perbandingan tetap antar dua besaran (<code>T² ∝ a³</code> → <code>T² = k · a³</code>).</dd></div>
-        <div><dt>Kecepatan lepas</dt><dd>Kelajuan minimal untuk lepas dari gravitasi: <code>v_lepas = √(2GM/r)</code>.</dd></div>
-        <div><dt>Perihelion &amp; Aphelion</dt><dd>Titik terdekat (tercepat) dan terjauh (terlambat) orbit dari Matahari.</dd></div>
-        <div><dt>Perturbasi gravitasi</dt><dd>Gangguan tarikan planet lain (mis. Jupiter) yang perlahan mengubah orbit.</dd></div>
-        <div><dt>Spektrum &amp; Redshift</dt><dd>Uraian panjang gelombang cahaya &amp; pergeserannya ke arah merah.</dd></div>
-        <div><dt>Horizon peristiwa</dt><dd>Batas lubang hitam tempat cahaya dari dalam tidak dapat melarikan diri.</dd></div>
-        <div><dt>Eksoplanet</dt><dd>Planet yang mengorbit bintang selain Matahari.</dd></div>
-        <div><dt>CMB</dt><dd>Cahaya purba dari alam semesta usia ~380.000 tahun (suhu kini 2,725 K).</dd></div>
+      <h2>Glosarium Astronomi</h2>
+      <dl class="glossary-list">
+        <div class="glossary-item"><dt>AU (Astronomical Unit)</dt><dd>Jarak rata-rata Bumi–Matahari (~149,6 juta km).</dd></div>
+        <div class="glossary-item"><dt>Tahun cahaya &amp; Parsec</dt><dd>1 tahun cahaya ≈ 9,46 triliun km; 1 parsec ≈ 3,26 tahun cahaya.</dd></div>
+        <div class="glossary-item"><dt>Sumbu semi-mayor (a)</dt><dd>Setengah sumbu terpanjang orbit elips sekaligus jarak rata-rata ke Matahari.</dd></div>
+        <div class="glossary-item"><dt>Eksentrisitas (e)</dt><dd>Kelonjongan orbit: 0 = lingkaran, 0 &lt; e &lt; 1 = elips, 1 = parabola, &gt; 1 = hiperbola.</dd></div>
+        <div class="glossary-item"><dt>Simbol ∝ (Sebanding)</dt><dd>Rasio tetap antara dua besaran (T² ∝ a³ → T² = k · a³).</dd></div>
+        <div class="glossary-item"><dt>Kecepatan lepas</dt><dd>Kelajuan minimal untuk lepas dari gravitasi: v_lepas = √(2GM/r).</dd></div>
+        <div class="glossary-item"><dt>Perihelion &amp; Aphelion</dt><dd>Titik terdekat (tercepat) dan terjauh (terlambat) orbit dari Matahari.</dd></div>
+        <div class="glossary-item"><dt>Perturbasi gravitasi</dt><dd>Gangguan tarikan planet lain (mis. Jupiter) yang perlahan mengubah orbit.</dd></div>
+        <div class="glossary-item"><dt>Spektrum &amp; Redshift</dt><dd>Uraian panjang gelombang cahaya dan pergeserannya ke arah merah.</dd></div>
+        <div class="glossary-item"><dt>Horizon peristiwa</dt><dd>Batas lubang hitam tempat cahaya dari dalam tidak dapat melarikan diri.</dd></div>
+        <div class="glossary-item"><dt>Eksoplanet</dt><dd>Planet yang mengorbit bintang selain Matahari.</dd></div>
+        <div class="glossary-item"><dt>CMB</dt><dd>Cahaya purba dari alam semesta usia ~380.000 tahun (suhu kini 2,725 K).</dd></div>
       </dl>
     </section>
 
-    <section class="sources-section" id="bacaan">
+    <section class="lesson" id="bacaan">
       <div class="eyebrow">Lanjutkan belajar</div>
-      <h2>Sumber tepercaya dan panduan lanjutan</h2>
-      <p>Untuk materi lebih dalam, mulailah dari lembaga astronomi dan misi yang menerbitkan data serta penjelasan ilmiah.</p>
-      <div class="sources">
-        <a class="lesson-link" href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer">NASA · Tata Surya ↗</a>
-        <a class="lesson-link" href="https://science.nasa.gov/universe/" target="_blank" rel="noopener noreferrer">NASA · Alam Semesta ↗</a>
-        <a class="lesson-link" href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener noreferrer">NASA · Eksoplanet ↗</a>
-        <a class="lesson-link" href="https://www.esa.int/Science_Exploration/Space_Science" target="_blank" rel="noopener noreferrer">ESA · Sains antariksa ↗</a>
-        <a class="lesson-link" href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">International Astronomical Union ↗</a>
-        <a class="lesson-link" href="/learn">Buka panduan astronomi interaktif →</a>
+      <h2>Sumber Tepercaya</h2>
+      <div class="link-row">
+        <a href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer">NASA · Tata Surya ↗</a>
+        <a href="https://science.nasa.gov/universe/" target="_blank" rel="noopener noreferrer">NASA · Alam Semesta ↗</a>
+        <a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener noreferrer">NASA · Eksoplanet ↗</a>
+        <a href="https://www.esa.int/Science_Exploration/Space_Science" target="_blank" rel="noopener noreferrer">ESA · Sains Antariksa ↗</a>
+        <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">IAU ↗</a>
+        <a href="/learn">Buka Panduan Astronomi →</a>
       </div>
     </section>
 
     <footer>
-      <a href="/">Kembali ke beranda</a>
-      <span>Materi pengantar untuk pembelajaran; angka astronomi ditulis sebagai perkiraan.</span>
+      <a href="/">← Kembali ke beranda</a>
+      <span>Pelajaran Astronomi · 12 Tema Pengantar</span>
     </footer>
   </main>
 </body>
