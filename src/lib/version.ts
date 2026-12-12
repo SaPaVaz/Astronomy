@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Mode Offline penuh untuk semua halaman web & aplikasi + penjelasan orbit elips di Solar System.";
+export const APP_RELEASE_NOTE = "Install aplikasi langsung 1 klik tanpa pesan syarat tambahan (ID aplikasi baru).";

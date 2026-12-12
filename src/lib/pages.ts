@@ -164,23 +164,6 @@ const SHARED_HEAD_TAGS = `
     #pwa-install-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
     #pwa-install-btn img { width: 20px; height: 20px; border-radius: 5px; display: block; }
     #pwa-install-btn[hidden] { display: none !important; }
-    #pwa-install-toast {
-      position: fixed;
-      top: max(62px, calc(env(safe-area-inset-top) + 52px));
-      right: 16px;
-      z-index: 10003;
-      max-width: min(360px, calc(100vw - 32px));
-      padding: 11px 14px;
-      border: 1px solid #3ca6ff;
-      border-radius: 14px;
-      background: rgba(9, 20, 42, 0.96);
-      color: #eef6ff;
-      font: 500 13px/1.5 "Segoe UI", sans-serif;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(10px);
-      cursor: pointer;
-    }
-    #pwa-install-toast[hidden] { display: none !important; }
     #app-update-banner {
       position: fixed;
       left: 50%;
@@ -394,28 +377,15 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
   window.addEventListener("orientationchange", updateUI);
 })();
 </script>
-<button id="pwa-install-btn" type="button" hidden aria-label="Download Aplikasi Astronomy untuk HP dan Laptop">
+<button id="pwa-install-btn" type="button" hidden aria-label="Install Aplikasi Astronomy">
   <img src="/icons/icon-192.png?v=2" alt="">
   <span>Download App</span>
 </button>
-<div id="pwa-install-toast" hidden role="status"></div>
 <script>
 (() => {
   window.__astronomyDeferredInstallPrompt = window.__astronomyDeferredInstallPrompt || null;
   const isWelcome = document.body.classList.contains("page-welcome");
   const btn = document.getElementById("pwa-install-btn");
-  const toast = document.getElementById("pwa-install-toast");
-  let toastTimer = null;
-  const showInstallToast = (text) => {
-    if (!toast) return;
-    toast.textContent = text;
-    toast.hidden = false;
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 7500);
-  };
-  if (toast) {
-    toast.addEventListener("click", () => { toast.hidden = true; });
-  }
   const APP_SESSION_FLAG = "astronomy_running_as_app";
   const urlParams = new URLSearchParams(window.location.search);
   let wasAppSession = false;
@@ -473,46 +443,40 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     }
   }
 
-  if (btn && isWelcome && !isStandalone) {
-    btn.hidden = false;
-  }
+  const syncInstallButtons = () => {
+    const canInstallNow = Boolean(window.__astronomyDeferredInstallPrompt) && !isStandalone;
+    if (btn) btn.hidden = !(isWelcome && canInstallNow);
+    const welcomeWrap = document.getElementById("welcome-download-wrap");
+    if (welcomeWrap) welcomeWrap.hidden = !canInstallNow;
+  };
 
-  window.addEventListener("astronomy-install-ready", () => {
-    if (btn && isWelcome && !isStandalone) btn.hidden = false;
-  });
+  syncInstallButtons();
+
+  window.addEventListener("astronomy-install-ready", syncInstallButtons);
 
   window.addEventListener("appinstalled", () => {
     window.__astronomyDeferredInstallPrompt = null;
     window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
     window.dispatchEvent(new Event("astronomy-installed"));
-    if (toast) toast.hidden = true;
+    syncInstallButtons();
   });
 
   window.__astronomyTriggerDownload = async () => {
     const promptEvent = window.__astronomyDeferredInstallPrompt;
-    if (promptEvent) {
-      window.__astronomyDeferredInstallPrompt = null;
-      try {
-        promptEvent.prompt();
-        const choice = await promptEvent.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
-          showInstallToast("Memasang Astronomy… Akun otomatis log out agar mulai dari awal.");
-        }
-      } catch {}
-      return true;
+    if (!promptEvent) {
+      syncInstallButtons();
+      return false;
     }
-    const ua = navigator.userAgent || "";
-    const isIOS = /iPhone|iPad|iPod/i.test(ua);
-    const isAndroid = /Android/i.test(ua);
-    if (isIOS) {
-      showInstallToast("Di iPhone/iPad: ketuk Share (↑) di bawah → Tambahkan ke Layar Utama (Add to Home Screen).");
-    } else if (isAndroid) {
-      showInstallToast("Ketuk titik tiga (⋮) di pojok kanan atas browser → Install App (jika sudah terpasang, hapus dulu lalu refresh).");
-    } else {
-      showInstallToast("Klik ikon Install (⊕) di ujung kanan kotak URL di atas, atau buka menu ⋮ → Install Astronomy.");
-    }
-    return false;
+    window.__astronomyDeferredInstallPrompt = null;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
+      }
+    } catch {}
+    syncInstallButtons();
+    return true;
   };
 
   if (btn) {

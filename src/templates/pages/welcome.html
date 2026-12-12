@@ -433,7 +433,7 @@
         <a class="project" href="/lessons"><span class="project-icon">🔭</span><strong>Pelajaran Astronomi</strong><span>Jelajahi 12 tema utama astronomi</span></a>
         <a class="project" href="/satellite"><span class="project-icon">🛰️</span><strong>Rakit Satelit</strong><span>Susun komponen dalam misi interaktif</span></a>
       </div>
-      <div class="download-cta-wrap" id="welcome-download-wrap">
+      <div class="download-cta-wrap" id="welcome-download-wrap" hidden>
         <button type="button" class="download-cta" id="welcome-download-btn">
           <img src="/icons/icon-192.png?v=2" alt="">
           <span>⬇ Download Aplikasi Astronomy (HP &amp; Laptop)</span>
@@ -489,13 +489,14 @@
       let runningAsApp=false;
       try{runningAsApp=sessionStorage.getItem("astronomy_running_as_app")==="1";}catch{}
       const isStandalone=document.body.classList.contains("is-installed-app")||window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: minimal-ui)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||window.navigator.standalone===true||document.referrer.startsWith("android-app://")||new URLSearchParams(window.location.search).get("installed")==="1"||runningAsApp;
-      if(isStandalone&&wrap)wrap.hidden=true;
+      const syncWrap=()=>{if(wrap)wrap.hidden=isStandalone||!window.__astronomyDeferredInstallPrompt;};
+      syncWrap();
+      window.addEventListener("astronomy-install-ready",syncWrap);
+      window.addEventListener("astronomy-installed",syncWrap);
       if(btn){
         btn.addEventListener("click",()=>{
           if(typeof window.__astronomyTriggerDownload==="function"){
             window.__astronomyTriggerDownload();
-          }else{
-            window.location.href="/download";
           }
         });
       }
