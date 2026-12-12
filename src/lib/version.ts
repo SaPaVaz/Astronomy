@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Fitur Setting Bahasa (Indonesia / English) + perbaikan installer Desktop & Start Menu.";
+export const APP_RELEASE_NOTE = "Perbaikan pengubah bahasa (Indonesia / English) agar langsung berfungsi di semua halaman.";
