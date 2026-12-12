@@ -462,6 +462,17 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
   });
 
   window.__astronomyTriggerDownload = async () => {
+    const isWindows = /Windows/i.test(navigator.userAgent || "");
+    if (isWindows) {
+      window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
+      const link = document.createElement("a");
+      link.href = "/downloads/Astronomy-Setup.exe";
+      link.download = "Astronomy-Setup.exe";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      return true;
+    }
     const promptEvent = window.__astronomyDeferredInstallPrompt;
     if (promptEvent) {
       window.__astronomyDeferredInstallPrompt = null;

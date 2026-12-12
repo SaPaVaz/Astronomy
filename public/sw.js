@@ -50,8 +50,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  // Never cache dynamic API endpoints
-  if (url.pathname.startsWith("/api/")) return;
+  // Never intercept dynamic API endpoints or direct installer downloads
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/downloads/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
