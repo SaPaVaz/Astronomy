@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Galaxy Strike baru: Peta 12 Level, Highscore, Boss Auto-Aim + Black Hole 5 detik, & hapus emoji mahkota.";
+export const APP_RELEASE_NOTE = "Perpustakaan Buku baru: Quantum (Einstein, Bohr & the Great Debate) dan The Cosmos (Astronomy in the New Millennium) — bisa dibaca offline!";

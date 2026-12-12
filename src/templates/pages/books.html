@@ -1,0 +1,2019 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpustakaan Buku · Astronomy</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b16;
+      --bg-elev: rgba(16, 26, 48, 0.86);
+      --surface: rgba(255, 255, 255, 0.036);
+      --surface-hover: rgba(255, 255, 255, 0.065);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(126, 192, 255, 0.34);
+      --text: #eef4ff;
+      --muted: #b6c4dc;
+      --subtle: #7f93b5;
+      --accent: #7ec0ff;
+      --accent-2: #a992ff;
+      --gold: #f4c96b;
+      --green: #69d8a5;
+      --reader-size: 16px;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 75% 42% at 18% 0, rgba(54, 102, 184, 0.24), transparent 68%),
+        radial-gradient(ellipse 60% 38% at 86% 12%, rgba(120, 78, 198, 0.18), transparent 65%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #c7e3ff; }
+
+    .app {
+      width: min(1140px, 100%);
+      margin: 0 auto;
+      padding: 22px 22px 96px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 750;
+      font-size: 14px;
+      letter-spacing: .12em;
+    }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .topnav a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .15s ease;
+    }
+    .topnav a:hover, .topnav .active { color: var(--text); }
+    .topnav .active { font-weight: 650; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 26px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(28px, 4.6vw, 42px);
+      font-weight: 750;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* Shelf Grid */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(20, 33, 60, 0.88), rgba(10, 16, 30, 0.94));
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.42);
+    }
+
+    .book-card-top {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 20px;
+      padding: 22px 22px 16px;
+      align-items: center;
+    }
+
+    .book-cover {
+      width: 148px;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255,255,255,0.16);
+      flex-shrink: 0;
+    }
+    .book-cover svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .book-meta {
+      min-width: 0;
+    }
+
+    .book-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(126, 192, 255, 0.28);
+      background: rgba(126, 192, 255, 0.1);
+      color: #b7dcff;
+      font-size: 11.5px;
+      font-weight: 650;
+      margin-bottom: 10px;
+    }
+
+    .book-badge.purple {
+      border-color: rgba(169, 146, 255, 0.34);
+      background: rgba(169, 146, 255, 0.12);
+      color: #d6c8ff;
+    }
+
+    .book-meta h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .book-subtitle {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 550;
+    }
+
+    .book-author {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+
+    .book-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .book-card-footer {
+      margin-top: auto;
+      padding: 14px 22px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .book-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4fa8ff, #9b82ff);
+      transition: width .25s ease;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(126, 192, 255, 0.34);
+      background: rgba(31, 61, 108, 0.72);
+      color: #eef6ff;
+      font: 600 13.5px/1.2 "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(45, 86, 148, 0.9);
+      border-color: #8cc9ff;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2772c9, #5456c9);
+      border-color: rgba(155, 206, 255, 0.55);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #3284e0, #6669df);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--line);
+      color: var(--muted);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    .library-note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .library-note strong { color: var(--text); }
+
+    /* Reader View */
+    .reader-view[hidden], .shelf-view[hidden] { display: none !important; }
+
+    .reader-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 18px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--bg-elev);
+      backdrop-filter: blur(8px);
+    }
+
+    .reader-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .reader-book-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .reader-book-author {
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .reader-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .reader-layout.focus-mode {
+      grid-template-columns: minmax(0, 820px);
+      justify-content: center;
+    }
+    .reader-layout.focus-mode .reader-sidebar {
+      display: none;
+    }
+
+    .reader-sidebar {
+      position: sticky;
+      top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(13, 21, 39, 0.9);
+      padding: 16px;
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sidebar-head h3 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(5, 10, 22, 0.85);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(126, 192, 255, 0.18);
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font: 500 13px/1.4 "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background .14s ease, border-color .14s ease, color .14s ease;
+    }
+
+    .toc-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .toc-item.active {
+      background: rgba(61, 118, 204, 0.24);
+      border-color: rgba(126, 192, 255, 0.45);
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .toc-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cfe5ff;
+    }
+
+    .toc-item.read .toc-num {
+      background: rgba(105, 216, 165, 0.2);
+      color: var(--green);
+    }
+
+    .toc-label {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toc-star {
+      color: var(--gold);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Main Reading Pane */
+    .reader-main {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(16, 25, 46, 0.9), rgba(10, 16, 31, 0.94));
+      padding: 30px 32px 28px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+    }
+
+    .chapter-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chapter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .chapter-era {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d4e3fa;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .chapter-title {
+      margin: 6px 0 8px;
+      font-size: clamp(23px, 3.4vw, 31px);
+      line-height: 1.22;
+      color: #ffffff;
+    }
+
+    .chapter-lead {
+      margin: 0 0 22px;
+      font-size: calc(var(--reader-size) + 1px);
+      line-height: 1.72;
+      color: #cfe0fb;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter-body p {
+      margin: 0 0 16px;
+      font-size: var(--reader-size);
+      line-height: 1.85;
+      color: #d7e2f4;
+    }
+
+    .chapter-body h3 {
+      margin: 24px 0 10px;
+      font-size: calc(var(--reader-size) + 3px);
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .callout {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .callout.formula-box {
+      border-color: rgba(126, 192, 255, 0.28);
+      background: rgba(45, 96, 175, 0.14);
+    }
+
+    .callout.highlight-box {
+      border-color: rgba(169, 146, 255, 0.28);
+      background: rgba(102, 74, 178, 0.14);
+    }
+
+    .callout-title {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .callout.highlight-box .callout-title {
+      color: #cdbfff;
+    }
+
+    .formula-code {
+      display: block;
+      margin: 6px 0 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(5, 11, 24, 0.72);
+      border: 1px solid rgba(126, 192, 255, 0.2);
+      color: #e4f2ff;
+      font: 600 15px/1.45 Consolas, "Courier New", monospace;
+      overflow-x: auto;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .takeaways {
+      margin: 24px 0 20px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border-left: 3px solid var(--green);
+      background: rgba(42, 128, 95, 0.11);
+    }
+
+    .takeaways h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .takeaways ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 7px;
+      color: #d8eee4;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .chapter-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Quiz Box */
+    .quiz-panel {
+      margin-top: 8px;
+    }
+    .quiz-card {
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 14px;
+    }
+    .quiz-q {
+      font-weight: 650;
+      font-size: 15.5px;
+      color: #fff;
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 26, 48, 0.72);
+      color: var(--text);
+      font: 500 13.5px/1.4 "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background .14s ease, border-color .14s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: rgba(42, 74, 128, 0.72);
+      border-color: var(--accent);
+    }
+    .quiz-opt.correct {
+      background: rgba(28, 114, 79, 0.55);
+      border-color: var(--green);
+      color: #eafff5;
+    }
+    .quiz-opt.wrong {
+      background: rgba(145, 45, 65, 0.52);
+      border-color: #f08096;
+      color: #ffeaf0;
+    }
+    .quiz-explain {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #c2d9f7;
+    }
+    .quiz-score-banner {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(105, 216, 165, 0.35);
+      background: rgba(35, 116, 86, 0.18);
+      color: #dffbf0;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .shelf-grid { grid-template-columns: 1fr; }
+      .reader-layout { grid-template-columns: 1fr; }
+      .reader-sidebar { position: static; max-height: 310px; }
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 16px 14px 86px; }
+      .book-card-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .book-cover { width: 156px; }
+      .reader-main { padding: 20px 18px 22px; }
+      .callout-grid, .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="/">ASTRONOMY</a>
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="/">Beranda</a>
+        <a href="/solar">Visualizer</a>
+        <a href="/learn">Panduan</a>
+        <a href="/lessons">Pelajaran</a>
+        <a class="active" href="/books" aria-current="page">Perpustakaan Buku</a>
+        <a href="/game">Cosmic Quest</a>
+        <a href="/galaxy-strike">Galaxy Strike</a>
+      </nav>
+    </header>
+
+    <!-- LIBRARY SHELF VIEW -->
+    <section id="shelf-view" class="shelf-view">
+      <div class="hero">
+        <div class="eyebrow">Perpustakaan Digital · Offline Ready</div>
+        <h1>Buku Sains &amp; Astronomi Pilihan</h1>
+        <p>Pelajari dua buku referensi legendaris tentang lahirnya fisika kuantum dan eksplorasi alam semesta modern—disusun rapi per bab lengkap dengan rumus kunci, eksperimen pikiran, intisari bab, penanda bacaan, dan kuis pemahaman.</p>
+      </div>
+
+      <div class="shelf-grid" id="shelf-grid"></div>
+
+      <div class="library-note">
+        <strong>Catatan Pembaca:</strong> Setiap buku di perpustakaan ini disajikan sebagai <em>edisi panduan studi &amp; ringkasan komprehensif per bab</em> yang ditulis ulang secara orisinal untuk belajar cepat di web maupun aplikasi Astronomy (bisa dibaca 100% offline, dan progres bacamu otomatis tersimpan di perangkat ini).
+      </div>
+    </section>
+
+    <!-- BOOK READER VIEW -->
+    <section id="reader-view" class="reader-view" hidden>
+      <div class="reader-header">
+        <div class="reader-header-left">
+          <button type="button" class="btn btn-ghost btn-sm" id="back-to-shelf">← Semua Buku</button>
+          <div>
+            <div class="reader-book-title" id="reader-book-title"></div>
+            <div class="reader-book-author" id="reader-book-author"></div>
+          </div>
+        </div>
+        <div class="reader-tools">
+          <button type="button" class="btn btn-ghost btn-sm" id="font-dec" title="Perkecil huruf">A−</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="font-inc" title="Perbesar huruf">A+</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-focus">Mode Fokus</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-bookmark">☆ Bookmark</button>
+        </div>
+      </div>
+
+      <div class="reader-layout" id="reader-layout">
+        <aside class="reader-sidebar" aria-label="Daftar bab">
+          <div class="sidebar-head">
+            <h3>Daftar Bab</h3>
+            <span id="sidebar-progress" style="font-size:12px;color:#9cc9ff;font-weight:650;">0%</span>
+          </div>
+          <input type="search" id="chapter-search" class="search-input" placeholder="Cari bab atau topik…">
+          <div class="toc-list" id="toc-list"></div>
+        </aside>
+
+        <article class="reader-main" id="reader-main"></article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Perpustakaan Buku Astronomy · Tersedia offline di Web &amp; Aplikasi</span>
+      <span><a href="/">Beranda</a> · <a href="/learn">Panduan</a> · <a href="/lessons">Pelajaran</a> · <a href="/game">Cosmic Quest</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "astronomyBooksProgressV1";
+
+      const BOOKS = [
+        {
+          id: "quantum",
+          badge: "Fisika Kuantum & Sejarah Sains",
+          badgeClass: "purple",
+          title: "Quantum: Einstein, Bohr, and the Great Debate about the Nature of Reality",
+          shortTitle: "Quantum: Einstein, Bohr & the Great Debate",
+          author: "Manjit Kumar (2008)",
+          description: "Kisah dramatis lahirnya mekanika kuantum dan perdebatan intelektual terbesar abad ke-20 antara Albert Einstein dan Niels Bohr tentang apakah realitas alam semesta bersifat pasti atau probabilistik.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="qbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#14183d"/>
+                  <stop offset="55%" stop-color="#1f1747"/>
+                  <stop offset="100%" stop-color="#090d20"/>
+                </linearGradient>
+                <radialGradient id="qglow" cx="50%" cy="44%" r="44%">
+                  <stop offset="0%" stop-color="#8b7dff" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#8b7dff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#qbg)"/>
+              <rect width="240" height="336" fill="url(#qglow)"/>
+              <g fill="none" stroke="#9ec5ff" stroke-opacity="0.65" stroke-width="1.6">
+                <ellipse cx="120" cy="146" rx="76" ry="26" transform="rotate(-24 120 146)"/>
+                <ellipse cx="120" cy="146" rx="76" ry="26" transform="rotate(24 120 146)"/>
+                <ellipse cx="120" cy="146" rx="76" ry="26" transform="rotate(90 120 146)"/>
+              </g>
+              <circle cx="120" cy="146" r="14" fill="#f5c96a"/>
+              <circle cx="120" cy="146" r="22" fill="none" stroke="#f5c96a" stroke-opacity="0.4" stroke-dasharray="3 4"/>
+              <circle cx="58" cy="118" r="5" fill="#7be0ff"/>
+              <circle cx="182" cy="174" r="5" fill="#c79bff"/>
+              <circle cx="120" cy="70" r="4.5" fill="#ffffff"/>
+              <text x="120" y="38" text-anchor="middle" fill="#a8c9ff" font-size="10" font-family="Segoe UI, sans-serif" letter-spacing="3">MANJIT KUMAR</text>
+              <text x="120" y="254" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="2">QUANTUM</text>
+              <text x="120" y="278" text-anchor="middle" fill="#d5dcff" font-size="10.5" font-family="Segoe UI, sans-serif">Einstein, Bohr and the</text>
+              <text x="120" y="294" text-anchor="middle" fill="#f5c96a" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">GREAT DEBATE</text>
+              <line x1="54" y1="310" x2="186" y2="310" stroke="#7e94d4" stroke-opacity="0.45"/>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "q-1",
+              num: "01",
+              era: "1900 · Berlin",
+              title: "Radiasi Benda Hitam & Lahirnya Kuantum",
+              lead: "Pada penghujung abad ke-19, fisikawan yakin hampir seluruh rahasia alam telah terpecahkan—kecuali satu teka-teki kecil tentang warna cahaya yang dipancarkan benda panas.",
+              sections: [
+                {
+                  heading: "Krisis 'Bencana Ultraviolet'",
+                  paragraphs: [
+                    "Menurut fisika klasik Maxwell dan hukum Rayleigh–Jeans, sebuah benda hitam ideal yang dipanaskan seharusnya memancarkan energi tak terhingga pada frekuensi ultraviolet. Kenyataannya, tungku panas dan bintang tidak meledak dalam sinar ultraviolet—intensitas radiasinya justru memuncak pada panjang gelombang tertentu lalu turun tajam.",
+                    "Di Berlin, Max Planck berusaha memecahkan teka-teki ini lewat termodinamika. Pada Desember 1900, dalam apa yang kelak ia sebut sebagai 'tindakan keputusasaan', Planck memperkenalkan gagasan radikal: osilator atom tidak memancarkan atau menyerap energi secara mulus (kontinu), melainkan dalam paket-paket kecil diskrit yang disebut kuanta."
+                  ]
+                },
+                {
+                  heading: "Konstanta Planck Mengubah Fisika",
+                  paragraphs: [
+                    "Dengan membagi energi menjadi kelipatan bilangan bulat dari E = h·f, kurva teori Planck cocok sempurna dengan seluruh data eksperimen radiasi benda hitam. Meski begitu, Planck sendiri awalnya menganggap kuanta sekadar trik matematika agar persamaannya bekerja, bukan sifat sejati dari cahaya dan realitas."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "E = n · h · f   (h = 6,626 × 10⁻³⁴ J·s)",
+                explain: "Energi radiasi hanya dapat dilepas atau diserap dalam paket diskrit sebesar kelipatan bilangan bulat n dari konstanta Planck (h) dikali frekuensi cahaya (f)."
+              },
+              highlight: {
+                title: "Fakta Sejarah Kunci",
+                text: "14 Desember 1900 saat Planck mempresentasikan makalahnya di German Physical Society dianggap sebagai hari kelahiran resmi fisika kuantum."
+              },
+              takeaways: [
+                "Fisika klasik gagal menjelaskan spektrum radiasi benda hitam pada frekuensi tinggi (bencana ultraviolet).",
+                "Max Planck memecah energi menjadi paket diskrit (kuanta) dengan konstanta fundamental baru, h.",
+                "Gagasan Planck membuka pintu revolusi kuantum, meski ia sendiri masih berharap fisika klasik bisa diselamatkan."
+              ]
+            },
+            {
+              id: "q-2",
+              num: "02",
+              era: "1905 · Bern",
+              title: "Tahun Ajaib Einstein & Foton Cahaya",
+              lead: "Sementara Planck ragu terhadap gagasannya sendiri, seorang pegawai kantor paten muda bernama Albert Einstein melangkah jauh lebih berani: cahaya itu sendiri benar-benar terdiri dari partikel energi.",
+              sections: [
+                {
+                  heading: "Teka-Teki Efek Fotolistrik",
+                  paragraphs: [
+                    "Ketika cahaya disorotkan ke permukaan logam, elektron dapat terlepas (efek fotolistrik). Menurut teori gelombang klasik, memperbesar intensitas cahaya seharusnya membuat elektron melesat lebih kencang. Namun percobaan justru menunjukkan fakta aneh: cahaya merah seterang apa pun gagal melepaskan elektron dari logam tertentu, sedangkan cahaya ultraviolet redup langsung melontarkannya!",
+                    "Dalam makalahnya tahun 1905, Einstein menyatakan bahwa energi cahaya tidak tersebar merata seperti gelombang laut, melainkan terkonsentrasi dalam paket-paket energi (kelak dinamai foton). Satu foton berfrekuensi cukup tinggi sanggup menendang satu elektron keluar dari logam; intensitas hanya menambah jumlah foton, bukan energi tiap foton."
+                  ]
+                },
+                {
+                  heading: "Ironi Besar dalam Sejarah Sains",
+                  paragraphs: [
+                    "Makalah efek fotolistrik inilah—bukan relativitas—yang kelak mengantar Einstein meraih Hadiah Nobel Fisika 1921. Ironisnya, Einstein yang merupakan salah satu bapak pendiri teori kuantum justru kelak menjadi pengkritik paling gigih terhadap tafsir probabilistik mekanika kuantum modern."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Eₖ(maks) = h · f − φ",
+                explain: "Energi kinetik maksimum elektron yang terlepas sama dengan energi satu foton (h·f) dikurangi fungsi kerja (φ), yakni energi ikat minimum logam."
+              },
+              highlight: {
+                title: "Dualisme Gelombang–Partikel",
+                text: "Cahaya menampilkan sifat gelombang saat mengalami interferensi dan difraksi, tetapi bertindak sebagai partikel energi (foton) saat bertumbukan dengan elektron."
+              },
+              takeaways: [
+                "Einstein membuktikan kuanta bukan sekadar trik hitung Planck, melainkan sifat nyata dari cahaya.",
+                "Efek fotolistrik hanya terjadi jika frekuensi cahaya melampaui frekuensi ambang logam.",
+                "Dari sinilah lahir konsep dualisme gelombang–partikel untuk cahaya."
+              ]
+            },
+            {
+              id: "q-3",
+              num: "03",
+              era: "1913 · Kopenhagen",
+              title: "Model Atom Kuantum Niels Bohr",
+              lead: "Ernest Rutherford menemukan inti atom yang padat, tetapi menurut elektromagnetisme klasik, elektron yang mengorbit inti seharusnya jatuh berpilin dalam seperseratus miliar detik.",
+              sections: [
+                {
+                  heading: "Lintasan Terkuantisasi & Lompatan Kuantum",
+                  paragraphs: [
+                    "Niels Bohr menyelamatkan stabilitas atom dengan memasukkan konstanta Planck ke dalam struktur atom hidrogen. Bohr mengusulkan bahwa elektron hanya boleh menempati tingkat energi tertentu ('orbit stasioner') tanpa memancarkan radiasi.",
+                    "Radiasi baru terjadi saat elektron melakukan 'lompatan kuantum' seketika dari tingkat energi lebih tinggi ke tingkat lebih rendah, memancarkan satu foton dengan energi tepat sama dengan selisih kedua tingkat tersebut. Hasil perhitungannya cocok menakjubkan dengan deret garis spektrum Balmer hidrogen."
+                  ]
+                },
+                {
+                  heading: "Bibit Ketegangan dengan Einstein",
+                  paragraphs: [
+                    "Meski kagum pada keberhasilan Bohr, Einstein mulai resah oleh satu pertanyaan mendasar: kapan tepatnya sebuah elektron memutuskan untuk melompat, dan ke arah mana fotonnya melesat? Bohr menjawab bahwa proses itu bersifat acak secara intrinsik—ketidakpastian tanpa sebab tersembunyi—yang langsung memicu kegelisahan filosofis Einstein."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "ΔE = E₂ − E₁ = h · f   |   L = n · (h / 2π)",
+                explain: "Momentum sudut elektron (L) terkuantisasi dalam kelipatan ħ = h/2π, dan energi foton yang dipancarkan tepat sama dengan selisih dua tingkat energi atom."
+              },
+              highlight: {
+                title: "Lompatan Tanpa Lintasan Antara",
+                text: "Dalam model Bohr, elektron berpindah dari orbit E₂ ke E₁ tanpa pernah berada di ruang di antara keduanya—konsep yang memutus total intuisi mekanika klasik."
+              },
+              takeaways: [
+                "Model atom Bohr menjelaskan stabilitas atom dan garis spektrum diskrit atom hidrogen.",
+                "Konstanta Planck menentukan skala ukuran atom dan tingkat energi elektron.",
+                "Keacakan waktu lompatan kuantum menjadi awal ketidakcocokan pandangan Bohr dan Einstein."
+              ]
+            },
+            {
+              id: "q-4",
+              num: "04",
+              era: "1924–1926 · Paris, Göttingen & Zürich",
+              title: "Gelombang Materi, Matriks & Persamaan Schrödinger",
+              lead: "Dalam dua tahun yang eksplosif, generasi fisikawan muda membangun fondasi matematika penuh mekanika kuantum melalui dua jalur berbeda yang ternyata setara.",
+              sections: [
+                {
+                  heading: "Elektron sebagai Gelombang (de Broglie & Schrödinger)",
+                  paragraphs: [
+                    "Louis de Broglie (1924) mengajukan simetri indah: jika gelombang cahaya bisa bersifat partikel, maka partikel materi seperti elektron pun memiliki panjang gelombang λ = h/p. Ini langsung menjelaskan mengapa orbit Bohr terkuantisasi—hanya lintasan yang memuat kelipatan utuh gelombang berdiri elektron yang stabil!",
+                    "Terinspirasi de Broglie, Erwin Schrödinger (1926) merumuskan persamaan gelombang yang menggambarkan evolusi fungsi gelombang Ψ (psi). Banyak fisikawan senior, termasuk Einstein, bersorak karena berharap gelombang kontinu telah menyingkirkan 'lompatan kuantum' yang aneh."
+                  ]
+                },
+                {
+                  heading: "Mekanika Matriks & Tafsir Probabilitas Max Born",
+                  paragraphs: [
+                    "Setahun sebelumnya (1925), Werner Heisenberg bersama Max Born dan Pascual Jordan telah merumuskan mekanika matriks yang membuang sama sekali gambaran orbit elektron dan hanya fokus pada besaran teramati (frekuensi & intensitas spektrum).",
+                    "Tak lama kemudian terbukti kedua teori setara secara matematis. Pukulan terbesar bagi harapan realisme klasik datang dari Max Born (1926): fungsi gelombang Ψ bukanlah gelombang materi fisik, melainkan gelombang probabilitas—kuadrat amplitudonya |Ψ|² menyatakan peluang menemukan partikel di suatu titik."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "λ = h / p   |   iħ (∂Ψ/∂t) = ĤΨ   |   P = |Ψ|²",
+                explain: "Panjang gelombang materi de Broglie, persamaan evolusi gelombang Schrödinger, serta aturan probabilitas Born."
+              },
+              highlight: {
+                title: "Dua Bahasa, Satu Realitas Kuantum",
+                text: "Schrödinger dan Heisenberg sempat berdebat tajam tentang gambaran 'gelombang' vs 'matriks diskrit', sebelum terbukti keduanya adalah representasi matematika dari teori yang sama."
+              },
+              takeaways: [
+                "Materi seperti elektron juga menunjukkan sifat interferensi gelombang (λ = h/p).",
+                "Mekanika matriks Heisenberg dan persamaan gelombang Schrödinger menjadi tulang punggung teori kuantum modern.",
+                "Aturan Born menjadikan probabilitas sebagai inti fisika, bukan sekadar ketidaktahuan manusia."
+              ]
+            },
+            {
+              id: "q-5",
+              num: "05",
+              era: "1927 · Kopenhagen",
+              title: "Prinsip Ketidakpastian & Interpretasi Kopenhagen",
+              lead: "Heisenberg dan Bohr menyatukan seluruh potongan teka-teki kuantum menjadi kerangka filosofis paling berpengaruh—sekaligus paling kontroversial—dalam sains modern.",
+              sections: [
+                {
+                  heading: "Batas Pengetahuan Alam Semesta",
+                  paragraphs: [
+                    "Werner Heisenberg (1927) membuktikan bahwa kita mustahil mengetahui posisi (x) dan momentum (p) sebuah partikel kuantum secara bersamaan dengan ketelitian tak terbatas. Semakin tajam kita mengukur posisi elektron (misalnya dengan foton berenergi tinggi), semakin keras tumbukan foton itu mengacaukan momentumnya.",
+                    "Yang lebih mendalam: ketidakpastian ini bukan kelemahan alat ukur manusia, melainkan hukum dasar alam. Partikel kuantum memang tidak memiliki posisi dan momentum pasti sekaligus sebelum diukur."
+                  ]
+                },
+                {
+                  heading: "Komplementaritas & Tafsir Kopenhagen",
+                  paragraphs: [
+                    "Niels Bohr melengkapinya dengan Prinsip Komplementaritas: sifat gelombang dan partikel adalah dua wajah saling melengkapi dari satu objek kuantum. Susunan eksperimenlah yang menentukan wajah mana yang tampil, namun tidak pernah keduanya sekaligus.",
+                    "Gabungan aturan Born, ketidakpastian Heisenberg, keruntuhan fungsi gelombang saat pengukuran, dan komplementaritas Bohr dikenal sebagai Interpretasi Kopenhagen: sebelum diamati, dunia mikroskopis berada dalam superposisi kemungkinan."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Δx · Δp ≥ ħ / 2   |   ΔE · Δt ≥ ħ / 2",
+                explain: "Hasil kali ketidakpastian posisi (Δx) dan momentum (Δp)—maupun energi (ΔE) dan waktu (Δt)—tidak pernah bisa lebih kecil dari setengah konstanta Planck tereduksi (ħ/2)."
+              },
+              highlight: {
+                title: "Inti Interpretasi Kopenhagen",
+                text: "Tidak ada realitas klasik yang tetap sebelum pengukuran dilakukan. Fisika tidak menggambarkan 'apa yang ada di sana', melainkan apa yang dapat kita katakan tentang hasil eksperimen."
+              },
+              takeaways: [
+                "Prinsip Ketidakpastian Heisenberg adalah sifat bawaan alam, bukan cacat instrumen.",
+                "Komplementaritas Bohr menyatakan aspek gelombang dan partikel saling melengkapi tetapi saling meniadakan dalam satu pengukuran.",
+                "Interpretasi Kopenhagen menempatkan pengamat dan alat ukur di pusat gambaran realitas kuantum."
+              ]
+            },
+            {
+              id: "q-6",
+              num: "06",
+              era: "1927 & 1930 · Brussel",
+              title: "Pertarungan Besar: Konferensi Solvay V & VI",
+              lead: "Dua raksasa fisika—Albert Einstein dan Niels Bohr—berhadapan langsung dalam duel eksperimen pikiran paling legendaris sepanjang sejarah ilmu pengetahuan.",
+              sections: [
+                {
+                  heading: "Solvay Kelima (1927): 'Tuhan Tidak Bermain Dadu'",
+                  paragraphs: [
+                    "Di Hotel Metropole, Brussel, 29 fisikawan terbesar dunia berkumpul (17 di antaranya peraih atau calon peraih Hadiah Nobel). Setiap pagi saat sarapan, Einstein mengajukan eksperimen pikiran cerdas untuk meruntuhkan Prinsip Ketidakpastian—seperti variasi celah ganda dengan tirai bergerak untuk melacak jalur elektron sekaligus menjaga pola interferensi.",
+                    "Sepanjang hari Bohr bersama Heisenberg dan Pauli bekerja keras membedah celah argumen Einstein, lalu saat makan malam Bohr menunjukkan bahwa bagian tirai yang bergerak itu sendiri tunduk pada ketidakpastian kuantum sehingga pola interferensi lenyap! Ketika Einstein berseru 'Tuhan tidak bermain dadu dengan alam semesta', Bohr membalas tajam: 'Einstein, berhentilah memberi tahu Tuhan apa yang harus dilakukan!'"
+                  ]
+                },
+                {
+                  heading: "Solvay Keenam (1930): Kotak Foton yang Legendaris",
+                  paragraphs: [
+                    "Tiga tahun kemudian, Einstein kembali dengan senjata pamungkas: sebuah kotak berisi cahaya yang digantung pada neraca pegas, dilengkapi jam presisi yang membuka rana amat singkat untuk melepaskan tepat satu foton. Dengan menimbang perubahan massa kotak (E = mc²) dan membaca jam, Einstein mengklaim energi dan waktu pelepasan foton bisa diukur serentak, melanggar ΔE·Δt ≥ ħ/2!",
+                    "Bohr sempat terpukul dan begadang semalaman. Keesokan paginya ia mencetak kemenangan paling dramatis: saat foton keluar, kotak terangkat sedikit dalam medan gravitasi. Berdasarkan Relativitas Umum milik Einstein sendiri (dilatasi waktu gravitasi!), perubahan ketinggian jam mengubah laju detak jam tersebut—persis memulihkan ketidakpastian ΔE·Δt ≥ ħ/2!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "ΔE = Δm · c²   +   ΔT / T = g · Δq / c²   ⇒   ΔE · ΔT ≥ h",
+                explain: "Bohr menggabungkan kesetaraan massa-energi Einstein dengan dilatasi waktu gravitasi untuk membuktikan Kotak Foton tetap tunduk pada ketidakpastian Heisenberg."
+              },
+              highlight: {
+                title: "Mengapa Einstein Tetap Menolak?",
+                text: "Setelah 1930 Einstein mengakui mekanika kuantum konsisten secara internal, namun ia mengubah kritiknya: teori kuantum mungkin benar secara statistik, tetapi belum lengkap dalam menggambarkan realitas objektif."
+              },
+              takeaways: [
+                "Konferensi Solvay 1927 dan 1930 menjadi panggung utama duel intelektual Einstein vs Bohr.",
+                "Bohr mempertahankan konsistensi mekanika kuantum bahkan memakai Relativitas Umum Einstein sendiri pada kasus Kotak Foton.",
+                "Debat pun bergeser dari 'apakah teori kuantum konsisten?' menjadi 'apakah teori kuantum sudah lengkap?'."
+              ]
+            },
+            {
+              id: "q-7",
+              num: "07",
+              era: "1935 · Princeton & Oxford",
+              title: "Kucing Schrödinger & Paradoks EPR",
+              lead: "Einstein mengubah strategi serangannya: jika mekanika kuantum lengkap, maka alam semesta harus mengizinkan pengaruh instan melampaui kecepatan cahaya.",
+              sections: [
+                {
+                  heading: "Paradoks EPR & 'Spooky Action at a Distance'",
+                  paragraphs: [
+                    "Pada 1935, Albert Einstein, Boris Podolsky, dan Nathan Rosen (EPR) menerbitkan makalah terkenal yang mempertanyakan kelengkapan mekanika kuantum. Bayangkan dua partikel yang tercipta bersama sehingga sifatnya saling terikat (entangled), lalu terbang menjauh hingga terpisah jarak jutaan tahun cahaya.",
+                    "Jika kita mengukur momentum partikel A, kita seketika tahu pasti momentum partikel B tanpa menyentuhnya. Menurut Einstein, karena tidak ada sinyal yang boleh melebihi kecepatan cahaya (prinsip lokalitas), partikel B pasti sudah memiliki sifat pasti sejak awal ('variabel tersembunyi'). Menyebut pengukuran A memengaruhi B secara seketika ia ejek sebagai 'aksi menyeramkan dari kejauhan' (spooky action at a distance)."
+                  ]
+                },
+                {
+                  heading: "Kucing Schrödinger",
+                  paragraphs: [
+                    "Terinspirasi diskusi intens dengan Einstein, Erwin Schrödinger menciptakan eksperimen pikiran Kucing Schrödinger pada tahun yang sama. Seekor kucing ditempatkan dalam kotak tertutup bersama atom radioaktif yang memiliki peluang 50% meluruh dalam satu jam dan memicu racun.",
+                    "Menurut tafsir Kopenhagen yang diterapkan mentah-mentah, sebelum kotak dibuka kucing berada dalam superposisi hidup sekaligus mati. Schrödinger tidak bermaksud memuji keanehan ini—sebaliknya, ia ingin menunjukkan betapa absurdnya menerapkan superposisi kuantum secara naif ke benda makroskopis."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "|Ψ⟩ = (1/√2) ( |↑⟩ₐ|↓⟩ᵦ − |↓⟩ₐ|↑⟩ᵦ )",
+                explain: "Keadaan terikat (entangled state): kedua partikel A dan B tidak memiliki keadaan spin terpisah, melainkan satu fungsi gelombang gabungan walau terpisah sangat jauh."
+              },
+              highlight: {
+                title: "Tanggapan Bohr atas EPR",
+                text: "Bohr membantah bahwa dua partikel yang pernah berinteraksi tidak dapat lagi dianggap dua sistem terpisah—keduanya tetap satu kesatuan kuantum yang tak terpisahkan sampai pengukuran dilakukan."
+              },
+              takeaways: [
+                "Paradoks EPR menyingkap fenomena keterikatan kuantum (quantum entanglement).",
+                "Einstein meyakini adanya 'variabel tersembunyi lokal' sehingga realitas tetap objektif dan lokal.",
+                "Kucing Schrödinger menyoroti masalah pengukuran: di mana batas antara dunia kuantum dan dunia klasik?"
+              ]
+            },
+            {
+              id: "q-8",
+              num: "08",
+              era: "1964–Kini · CERN hingga Kosmos",
+              title: "Teorema Bell, Pembuktian Modern & Kaitan Astronomi",
+              lead: "Selama hampir 30 tahun debat Einstein–Bohr dianggap murni filsafat—sampai fisikawan Irlandia John Bell menemukan rumus untuk mengujinya langsung di laboratorium.",
+              sections: [
+                {
+                  heading: "Teorema Bell & Kemenangan Eksperimental Kuantum",
+                  paragraphs: [
+                    "Pada 1964, John Stewart Bell membuktikan ketaksamaan matematika (Ketaksamaan Bell): jika alam semesta benar-benar mengikuti 'realisme lokal' seperti harapan Einstein, maka korelasi hasil pengukuran dua partikel terikat memiliki batas maksimum tertentu. Namun mekanika kuantum memprediksi korelasi yang melampaui batas itu!",
+                    "Rangkaian eksperimen canggih oleh John Clauser (1972), Alain Aspect (1982), dan Anton Zeilinger (1990-an–2010-an)—yang bersama meraih Hadiah Nobel Fisika 2022—membuktikan secara meyakinkan: Ketaksamaan Bell dilanggar! Alam semesta benar-benar bersifat non-lokal secara kuantum, meski tetap tidak bisa dipakai mengirim pesan lebih cepat dari cahaya (sehingga Relativitas Einstein tetap aman)."
+                  ]
+                },
+                {
+                  heading: "Mengapa Fisika Kuantum Penting di Astronomi?",
+                  paragraphs: [
+                    "Tanpa fisika kuantum, kita tidak mungkin memahami alam semesta berskala raksasa! Matahari bersinar karena penerowongan kuantum (quantum tunneling) yang memungkinkan proton menembus tolakan listrik dan berfusi. Garis spektrum Bohr memungkinkan astronom mengetahui unsur kimia bintang dan galaksi miliaran tahun cahaya jauhnya.",
+                    "Bahkan stabilitas bintang katai putih dan bintang neutron ditopang oleh Prinsip Eksklusi Pauli (tekanan degenerasi elektron & neutron), sementara Stephen Hawking menggabungkan ketidakpastian kuantum dengan relativitas umum untuk meramalkan bahwa lubang hitam perlahan menguap lewat Radiasi Hawking!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "S ≤ 2 (Realisme Lokal Einstein)   vs   S = 2√2 ≈ 2,828 (Kuantum)",
+                explain: "Bentuk CHSH dari Ketaksamaan Bell: eksperimen modern secara konsisten mengukur S ≈ 2,8, membuktikan keterikatan kuantum sejati."
+              },
+              highlight: {
+                title: "Warisan Abadi Debat Besar",
+                text: "Meski Bohr menang pada uji Bell, keraguan tajam Einsteinlah yang memaksa fisikawan menemukan quantum entanglement—yang hari ini menjadi fondasi komputer kuantum, kriptografi kuantum, dan teleskop presisi."
+              },
+              takeaways: [
+                "Teorema Bell (1964) mengubah debat filosofis Einstein vs Bohr menjadi eksperimen fisika nyata.",
+                "Eksperimen Clauser, Aspect, dan Zeilinger (Nobel 2022) membuktikan realitas kuantum bersifat non-lokal.",
+                "Fisika kuantum menjelaskan fusi Matahari, spektrum bintang, bintang neutron, hingga radiasi Hawking."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Siapa ilmuwan yang pertama kali memperkenalkan paket energi diskrit (kuanta) pada tahun 1900 untuk memecahkan radiasi benda hitam?",
+              options: ["Max Planck", "Isaac Newton", "Galileo Galilei", "Edwin Hubble"],
+              answer: 0,
+              explain: "Max Planck merumuskan E = h·f pada Desember 1900 untuk menghindari bencana ultraviolet."
+            },
+            {
+              q: "Fenomena apa yang dijelaskan Albert Einstein pada 1905 dengan mengusulkan bahwa cahaya tersusun atas foton?",
+              options: ["Efek Doppler", "Efek Fotolistrik", "Gerhana Matahari", "Gaya Pasang Surut"],
+              answer: 1,
+              explain: "Einstein menjelaskan bahwa hanya foton berfrekuensi cukup tinggi yang mampu melepaskan elektron dari logam."
+            },
+            {
+              q: "Pada Konferensi Solvay 1930, teori siapa yang dipakai Niels Bohr untuk membantah eksperimen pikiran 'Kotak Foton' milik Einstein?",
+              options: ["Hukum Kepler", "Relativitas Umum milik Einstein sendiri", "Hukum Termodinamika Carnot", "Teori Nebula Kant"],
+              answer: 1,
+              explain: "Bohr menunjukkan jam pada kotak yang terangkat di medan gravitasi mengalami dilatasi waktu gravitasi dari Relativitas Umum Einstein, memulihkan ΔE·Δt ≥ ħ/2."
+            },
+            {
+              q: "Apa istilah yang digunakan Einstein dalam paradoks EPR (1935) untuk mengejek pengaruh instan antar partikel terikat?",
+              options: ["Bencana Ultraviolet", "Spooky action at a distance", "Ledakan Besar", "Batas Roche"],
+              answer: 1,
+              explain: "Einstein menyebut keterikatan kuantum jarak jauh sebagai 'spooky action at a distance' karena tampak melanggar lokalitas."
+            },
+            {
+              q: "Teorema siapa (1964) yang memungkinkan debat Einstein vs Bohr diuji langsung melalui eksperimen laboratorium?",
+              options: ["Teorema Pythagoras", "Teorema Bell", "Hukum Hubble", "Persamaan Drake"],
+              answer: 1,
+              explain: "John Bell menurunkan Ketaksamaan Bell; eksperimen Clauser, Aspect, dan Zeilinger membuktikan prediksi mekanika kuantum benar."
+            },
+            {
+              q: "Efek kuantum apa yang memungkinkan proton di inti Matahari berfusi walau suhunya secara klasik belum cukup mengatasi tolakan listrik?",
+              options: ["Penerowongan kuantum (quantum tunneling)", "Refleksi cermin", "Aberasi kromatik", "Presesi aksial"],
+              answer: 0,
+              explain: "Quantum tunneling memungkinkan proton menembus penghalang gaya Coulomb sehingga fusi hidrogen menjadi helium berlangsung stabil."
+            }
+          ]
+        },
+        {
+          id: "cosmos",
+          badge: "Astronomi Modern & Kosmologi",
+          badgeClass: "",
+          title: "The Cosmos: Astronomy in the New Millennium",
+          shortTitle: "The Cosmos: Astronomy in the New Millennium",
+          author: "Jay M. Pasachoff & Alex Filippenko",
+          description: "Panduan menyeluruh astronomi milenium baru—mulai dari rasi bintang, hukum orbit, teleskop ruang angkasa, planet dan eksoplanet, evolusi bintang, lubang hitam, hingga penemuan energi gelap dan nasib alam semesta.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#071733"/>
+                  <stop offset="52%" stop-color="#0c2852"/>
+                  <stop offset="100%" stop-color="#060c1c"/>
+                </linearGradient>
+                <radialGradient id="cneb" cx="52%" cy="42%" r="48%">
+                  <stop offset="0%" stop-color="#48c4ff" stop-opacity="0.58"/>
+                  <stop offset="55%" stop-color="#6d6bff" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#060c1c" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#cbg)"/>
+              <rect width="240" height="336" fill="url(#cneb)"/>
+              <g fill="#ffffff" opacity="0.8">
+                <circle cx="34" cy="54" r="1.4"/><circle cx="72" cy="78" r="1.1"/><circle cx="198" cy="64" r="1.6"/>
+                <circle cx="208" cy="118" r="1.2"/><circle cx="44" cy="186" r="1.3"/><circle cx="188" cy="198" r="1.5"/>
+                <circle cx="88" cy="48" r="1"/><circle cx="158" cy="82" r="1.1"/>
+              </g>
+              <g transform="translate(120 142) rotate(-22)">
+                <ellipse cx="0" cy="0" rx="74" ry="28" fill="none" stroke="#85d7ff" stroke-opacity="0.65" stroke-width="2"/>
+                <ellipse cx="0" cy="0" rx="52" ry="18" fill="none" stroke="#c0a8ff" stroke-opacity="0.65" stroke-width="1.6"/>
+                <ellipse cx="0" cy="0" rx="30" ry="10" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.4"/>
+                <circle cx="0" cy="0" r="11" fill="#fff3c4"/>
+              </g>
+              <circle cx="176" cy="108" r="10" fill="#4aa4f0"/>
+              <ellipse cx="176" cy="108" rx="19" ry="5.5" fill="none" stroke="#d5eaff" stroke-width="1.4" transform="rotate(-16 176 108)"/>
+              <text x="120" y="34" text-anchor="middle" fill="#9bd4ff" font-size="9" font-family="Segoe UI, sans-serif" letter-spacing="2">PASACHOFF · FILIPPENKO</text>
+              <text x="120" y="246" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="1.6">THE COSMOS</text>
+              <text x="120" y="272" text-anchor="middle" fill="#9bd4ff" font-size="10.5" font-family="Segoe UI, sans-serif">Astronomy in the</text>
+              <text x="120" y="289" text-anchor="middle" fill="#72e4c3" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif">NEW MILLENNIUM</text>
+              <line x1="54" y1="308" x2="186" y2="308" stroke="#6bb4ec" stroke-opacity="0.45"/>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "c-1",
+              num: "01",
+              era: "Skala Kosmos",
+              title: "Panorama Alam Semesta & Langit Malam",
+              lead: "Perjalanan memahami kosmos dimulai dari halaman rumah kita sendiri: memetakan langit malam, memahami jarak kosmik, fase Bulan, dan gerhana.",
+              sections: [
+                {
+                  heading: "Tangga Skala Alam Semesta",
+                  paragraphs: [
+                    "Pasachoff dan Filippenko mengajak kita melihat posisi Bumi dalam hierarki kosmik: Bumi mengorbit Matahari pada jarak 1 Satuan Astronomi (1 AU ≈ 150 juta km). Bintang terdekat setelah Matahari, Proxima Centauri, berjarak 4,24 tahun cahaya. Galaksi Bima Sakti membentang sekitar 100.000 tahun cahaya dan hanyalah satu dari ratusan miliar galaksi di alam semesta teramati (berdiameter ~93 miliar tahun cahaya).",
+                    "Karena cahaya bergerak pada kecepatan terbatas c ≈ 300.000 km/detik, setiap kali kita memandang benda langit jauh, kita sebenarnya sedang menatap masa lalu—melihat Matahari 8 menit lalu, Andromeda 2,5 juta tahun lalu, dan galaksi purba miliaran tahun silam."
+                  ]
+                },
+                {
+                  heading: "Bola Langit, Musim, Fase Bulan & Gerhana",
+                  paragraphs: [
+                    "Langit malam dibagi resmi oleh IAU menjadi 88 rasi bintang sebagai 'peta wilayah langit', lengkap dengan koordinat Right Ascension (RA) dan Deklinasi (Dec). Pergantian musim di Bumi bukan disebabkan jarak ke Matahari, melainkan kemiringan sumbu rotasi Bumi sebesar 23,5°.",
+                    "Sementara itu, fase Bulan muncul dari sudut pencahayaan Matahari yang kita lihat sepanjang revolusi Bulan (~29,5 hari sinodis). Saat Matahari, Bumi, dan Bulan sejajar tepat pada garis simpul orbitnya, terjadilah gerhana Matahari (Bulan menutupi Matahari hingga korona tampak berkilau) atau gerhana Bulan."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "1 AU ≈ 1,496 × 10⁸ km   |   1 ly ≈ 9,46 × 10¹² km   |   1 pc ≈ 3,26 ly",
+                explain: "Tiga satuan jarak utama astronomi: Satuan Astronomi (Tata Surya), tahun cahaya (antargalaksi/bintang), dan parsec (paralaks bintang)."
+              },
+              highlight: {
+                title: "Melihat Jauh = Melihat Masa Lalu",
+                text: "Teleskop adalah mesin waktu alami: cahaya dari galaksi berjarak 10 miliar tahun cahaya membawa potret alam semesta saat masih sangat muda."
+              },
+              takeaways: [
+                "Astronomi memakai AU, tahun cahaya, dan parsec untuk menjangkau skala kosmos yang luar biasa luas.",
+                "Kemiringan sumbu Bumi 23,5° adalah penyebab utama pergantian musim.",
+                "Gerhana Matahari total memberi kesempatan langka mengamati korona Matahari dari Bumi."
+              ]
+            },
+            {
+              id: "c-2",
+              num: "02",
+              era: "Revolusi Ilmiah",
+              title: "Dari Geosentris ke Hukum Kepler & Newton",
+              lead: "Bagaimana manusia mengubah cara pandang dari Bumi sebagai pusat segalanya menjadi pemahaman hukum fisika universal yang mengatur seluruh kosmos.",
+              sections: [
+                {
+                  heading: "Copernicus, Tycho Brahe & Tiga Hukum Kepler",
+                  paragraphs: [
+                    "Selama lebih dari seribu tahun, model geosentris Ptolemaios mendominasi dengan lingkaran-lingkaran kecil (episiklus) untuk menjelaskan gerak mundur semu (retrograde) planet. Nicolaus Copernicus (1543) menawarkan model heliosentris yang jauh lebih sederhana: Bumi dan planet lain mengelilingi Matahari.",
+                    "Memanfaatkan data posisi Mars super-presisi milik Tycho Brahe, Johannes Kepler merumuskan tiga hukum gerak planet: (1) orbit planet berbentuk elips dengan Matahari di salah satu fokusnya; (2) planet bergerak lebih cepat di perihelion dibanding aphelion (luas sapuan sama dalam waktu sama); dan (3) kuadrat periode orbit sebanding dengan pangkat tiga jarak rata-ratanya (T² ∝ a³)."
+                  ]
+                },
+                {
+                  heading: "Teleskop Galileo & Gravitasi Universal Newton",
+                  paragraphs: [
+                    "Galileo Galilei (1609–1610) mengarahkan teleskop ke langit dan menemukan bukti tak terbantahkan: kawah Bulan, empat satelit mengorbit Jupiter, serta fase penuh Venus yang mustahil terjadi pada sistem Ptolemaios.",
+                    "Puncaknya, Isaac Newton (1687) menyatukan gerak benda di Bumi dan langit melalui tiga Hukum Gerak dan Hukum Gravitasi Universal. Ia membuktikan secara matematis bahwa gaya gravitasi berbanding terbalik dengan kuadrat jarak (1/r²) secara alami melahirkan orbit elips Kepler!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "F = G · (m₁ · m₂) / r²   |   T² = [4π² / G(M + m)] · a³",
+                explain: "Hukum Gravitasi Universal Newton dan versi lengkap Hukum III Kepler yang memungkinkan astronom menimbang massa bintang, planet, dan lubang hitam!"
+              },
+              highlight: {
+                title: "Mengapa Versi Newton dari Hukum III Kepler Penting?",
+                text: "Dengan mengamati periode (T) dan jarak (a) satelit atau bintang ganda, astronom dapat menghitung massa (M) benda langit tanpa pernah menyentuhnya."
+              },
+              takeaways: [
+                "Model heliosentris menjelaskan gerak retrograde planet secara alami saat Bumi menyalip planet luar.",
+                "Tiga Hukum Kepler mendeskripsikan 'bagaimana' planet mengorbit; Gravitasi Newton menjelaskan 'mengapa'.",
+                "Hukum gravitasi universal berlaku sama di seluruh alam semesta."
+              ]
+            },
+            {
+              id: "c-3",
+              num: "03",
+              era: "Alat Pengamatan",
+              title: "Cahaya, Spektroskopi & Teleskop Milenium Baru",
+              lead: "Hampir semua pengetahuan kita tentang kosmos datang dari secercah cahaya—dan astronom modern membaca seluruh spektrum elektromagnetik, bukan hanya cahaya tampak.",
+              sections: [
+                {
+                  heading: "Membaca Sidik Jari Cahaya Bintang",
+                  paragraphs: [
+                    "Cahaya tampak hanyalah irisan tipis dari spektrum elektromagnetik yang membentang dari gelombang radio, mikro, inframerah, tampak, ultraviolet, sinar-X, hingga sinar gamma. Dari puncak warna benda panas (Hukum Wien), astronom mengukur suhu bintang: bintang biru sangat panas (>10.000 K), sedangkan bintang merah lebih dingin (~3.000 K).",
+                    "Melalui spektroskopi, pola garis gelap (serapan) dan terang (emisi) bertindak seperti kode batang unik untuk tiap unsur kimia. Sementara Efek Doppler (pergeseran merah/redshift atau biru/blueshift) mengungkap apakah bintang atau galaksi sedang menjauh, mendekat, atau berotasi."
+                  ]
+                },
+                {
+                  heading: "Teleskop Raksasa di Bumi & Antariksa",
+                  paragraphs: [
+                    "Teleskop modern tidak lagi sekadar memperbesar objek, melainkan mengumpulkan cahaya sebanyak mungkin dengan cermin besar (luas cermin ∝ D²) dan meningkatkan ketajaman sudut (resolusi). Optik adaptif mengoreksi kilauan atmosfer Bumi secara real-time.",
+                    "Untuk menangkap gelombang yang diblokir atmosfer Bumi (seperti inframerah, UV, sinar-X, dan sinar gamma), umat manusia meluncurkan observatorium ruang angkasa seperti Hubble Space Telescope, Chandra X-ray, dan James Webb Space Telescope (JWST), serta menggabungkan teleskop radio lintas benua (interferometri VLBI seperti Event Horizon Telescope)."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "λ_maks = 2,9 × 10⁶ nm·K / T   |   Δλ / λ₀ = v / c",
+                explain: "Hukum Pergeseran Wien untuk mengukur suhu bintang dari panjang gelombang puncak, dan rumus Efek Doppler non-relativistik untuk kecepatan radial."
+              },
+              highlight: {
+                title: "Astronomi Multi-Pembawa Pesan",
+                text: "Di milenium baru, astronom tidak hanya mengamati cahaya (foton), tetapi juga gelombang gravitasi (LIGO/Virgo) dan partikel neutrino kosmik!"
+              },
+              takeaways: [
+                "Spektroskopi mengungkap komposisi kimia, suhu, kerapatan, dan gerak benda langit.",
+                "Diameter bukaan teleskop menentukan daya kumpul cahaya dan ketajaman citra.",
+                "Teleskop ruang angkasa membuka jendela inframerah, UV, sinar-X, dan sinar gamma yang tersaring atmosfer Bumi."
+              ]
+            },
+            {
+              id: "c-4",
+              num: "04",
+              era: "Tata Surya Bagian Dalam",
+              title: "Asal-Usul Tata Surya & Planet Kebumian",
+              lead: "Empat dunia berbatu di dekat Matahari—Merkurius, Venus, Bumi, dan Mars—lahir dari awan debu yang sama, namun berevolusi menuju nasib yang sangat berbeda.",
+              sections: [
+                {
+                  heading: "Hipotesis Nebula Surya (4,6 Miliar Tahun Lalu)",
+                  paragraphs: [
+                    "Tata Surya terbentuk dari keruntuhan gravitasi awan gas dan debu dingin (nebula surya) yang berputar makin cepat hingga memipih menjadi cakram protoplanet. Di dekat pusat yang panas, hanya batuan dan logam yang mampu memadat menjadi planet kebumian; di luar 'garis salju' yang dingin, es dan gas melimpah membentuk inti raksasa gas dan es."
+                  ]
+                },
+                {
+                  heading: "Perbandingan Empat Dunia Berbatu",
+                  paragraphs: [
+                    "Merkurius adalah dunia terkecil dan tercepat mengorbit, penuh kawah tanpa atmosfer berarti, dengan inti besi sangat besar. Venus—sering disebut kembaran ukuran Bumi—terperangkap efek rumah kaca ekstrem akibat atmosfer CO₂ tebal sehingga suhu permukaannya mencapai ~465 °C, cukup panas untuk melelehkan timah!",
+                    "Bumi berada di zona laik huni dengan air cair, medan magnet pelindung dari inti cair, atmosfer kaya nitrogen–oksigen, tektonik lempeng aktif, serta Bulan besar (hasil tumbukan purba Theia) yang menstabilkan kemiringan sumbu Bumi. Mars yang berkarat kini dingin dan kering, namun lembah sungai purba, delta kawah Jezero, dan mineral lempung yang ditemukan rover membuktikan Mars dulu memiliki air cair."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Urutan Dalam: Merkurius (0,39 AU) · Venus (0,72 AU) · Bumi (1,00 AU) · Mars (1,52 AU)",
+                explain: "Semua planet kebumian berukuran relatif kecil, berkerapatan tinggi (~3,9–5,5 g/cm³), memiliki sedikit atau tanpa bulan, dan tidak bercincin."
+              },
+              highlight: {
+                title: "Pelajaran Iklim dari Venus & Mars",
+                text: "Mempelajari Venus (pemanasan rumah kaca tak terkendali) dan Mars (hilangnya atmosfer dan air) membantu ilmuwan memahami betapa rapuh dan berharganya keseimbangan iklim Bumi."
+              },
+              takeaways: [
+                "Cakram protoplanet menjelaskan mengapa seluruh planet mengorbit sebidang dan searah.",
+                "Efek rumah kaca ekstrem menjadikan Venus planet terpanas meski Merkurius lebih dekat ke Matahari.",
+                "Bukti geologi dan rover menunjukkan Mars pernah basah miliaran tahun silam."
+              ]
+            },
+            {
+              id: "c-5",
+              num: "05",
+              era: "Tata Surya Bagian Luar",
+              title: "Planet Raksasa, Bulan Es & Benda Kecil",
+              lead: "Di balik Sabuk Asteroid membentang kerajaan para raksasa gas dan es, sistem cincin megah, bulan-bulan dengan samudra bawah permukaan, serta sisa purba pembentukan Tata Surya.",
+              sections: [
+                {
+                  heading: "Raksasa Gas & Raksasa Es",
+                  paragraphs: [
+                    "Jupiter adalah raja planet (massanya melebihi 2,5 kali gabungan semua planet lain), didominasi hidrogen dan helium dengan badai Bintik Merah Raksasa dan medan magnet amat kuat. Saturnus terkenal dengan sistem cincin es spektakuler yang terbentuk di sekitar Batas Roche dan kerapatan rata-ratanya lebih rendah dari air.",
+                    "Lebih jauh lagi terdapat Uranus (raksasa es biru-kehijauan yang miring ekstrem ~98° sehingga tampak 'menggelinding' di orbitnya) dan Neptunus yang biru pekat dengan angin supersonik tercepat di Tata Surya (>2.000 km/jam)."
+                  ]
+                },
+                {
+                  heading: "Bulan-Bulan Menakjubkan, Pluto & Komet",
+                  paragraphs: [
+                    "Beberapa kandidat terbaik pencarian kehidupan di Tata Surya justru bukan planet, melainkan bulan: Io (paling vulkanik), Europa (Jupiter) dan Enceladus (Saturnus) yang menyembunyikan samudra air asin cair di bawah kerak es akibat pemanasan pasang surut, serta Titan yang memiliki atmosfer pekat dan danau metana cair.",
+                    "Di luar Neptunus terbentang Sabuk Kuiper (rumah planet katai Pluto dan Arrokoth) serta Awan Oort yang amat jauh—sumber komet es yang memancarkan ekor gas dan debu saat mendekati Matahari. Asteroid dan meteorit menjadi kapsul waktu kimia dari lahirnya Tata Surya."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "R_Roche ≈ 2,44 · R_planet · (ρ_planet / ρ_satelit)^(1/3)",
+                explain: "Di dalam Batas Roche, gaya pasang surut planet lebih kuat dari gravitasi diri sebuah satelit sehingga satelit hancur membentuk cincin."
+              },
+              highlight: {
+                title: "Mengapa Pluto Menjadi Planet Katai (2006)?",
+                text: "Pluto tetap bulat dan mengorbit Matahari, tetapi belum 'membersihkan jalur orbitnya' dari banyak benda lain seukurannya di Sabuk Kuiper (seperti Eris)."
+              },
+              takeaways: [
+                "Jupiter & Saturnus adalah raksasa gas (H/He); Uranus & Neptunus adalah raksasa es (air, amonia, metana).",
+                "Europa dan Enceladus memiliki samudra air cair bawah es yang berpotensi mendukung kehidupan mikroba.",
+                "Asteroid, Sabuk Kuiper, dan komet menyimpan rekaman bahan mentah awal Tata Surya."
+              ]
+            },
+            {
+              id: "c-6",
+              num: "06",
+              era: "Era Eksoplanet",
+              title: "Eksoplanet: Ribuan Dunia di Luar Tata Surya",
+              lead: "Sejak penemuan 51 Pegasi b pada 1995, ribuan planet pengorbit bintang lain telah ditemukan—membuktikan bahwa planet adalah hal yang lumrah di Bima Sakti.",
+              sections: [
+                {
+                  heading: "Bagaimana Astronom Menemukan Planet yang Redup?",
+                  paragraphs: [
+                    "Karena planet tidak memancarkan cahaya sendiri dan tertutup silau bintang induknya, astronom mengandalkan metode tidak langsung yang cerdas. Metode Kecepatan Radial mendeteksi 'goyangan' halus bintang akibat tarikan gravitasi planet melalui pergeseran Doppler spektrumnya.",
+                    "Metode Transit (dipopulerkan teleskop Kepler dan TESS) memantau kedipan kecil kecerahan bintang saat planet melintas tepat di depannya. Gabungan kedua metode ini memungkinkan kita mengetahui ukuran sekaligus massa planet—sehingga kepadatannya (berbatu atau bergas) bisa dihitung!"
+                  ]
+                },
+                {
+                  heading: "Keanekaragaman Dunia Baru",
+                  paragraphs: [
+                    "Temuan eksoplanet mengejutkan teori lama: ditemukan banyak 'Hot Jupiter' (raksasa gas yang mengorbit amat dekat ke bintangnya dalam hitungan hari), 'Super-Bumi' (planet berbatu lebih besar dari Bumi yang tidak ada di Tata Surya kita), serta sistem padat seperti TRAPPIST-1 dengan tujuh planet seukuran Bumi. Kini JWST mulai menganalisis spektrum atmosfer eksoplanet untuk mencari uap air, CO₂, dan tanda kimia kehidupan."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "ΔF / F = (R_planet / R_bintang)²",
+                explain: "Kedalaman penurunan cahaya bintang saat transit sebanding dengan perbandingan luas penampang planet terhadap bintang induknya."
+              },
+              highlight: {
+                title: "Lebih Banyak Planet daripada Bintang",
+                text: "Analisis statistik misi Kepler menunjukkan bahwa secara rata-rata terdapat setidaknya satu planet untuk setiap bintang di Galaksi Bima Sakti."
+              },
+              takeaways: [
+                "Metode transit mengukur jari-jari planet; kecepatan radial mengukur massa minimum planet.",
+                "Hot Jupiter dan Super-Bumi membuktikan arsitektur sistem planet amat beragam dan dinamis.",
+                "Spektroskopi transit JWST kini membedah komposisi atmosfer eksoplanet."
+              ]
+            },
+            {
+              id: "c-7",
+              num: "07",
+              era: "Fisika Bintang",
+              title: "Matahari & Klasifikasi Bintang",
+              lead: "Matahari adalah bintang terdekat yang menjadi laboratorium alam untuk memahami milyaran bintang lain di langit lewat Diagram Hertzsprung–Russell.",
+              sections: [
+                {
+                  heading: "Mesin Fusi di Jantung Matahari",
+                  paragraphs: [
+                    "Pada suhu inti ~15 juta Kelvin, Matahari menggabungkan empat inti hidrogen (proton) menjadi satu inti helium melalui rantai proton–proton. Sebagian kecil massa (~0,7%) berubah menjadi energi murni sesuai E = mc², menghasilkan tekanan radiasi keluar yang menyeimbangkan tarikan gravitasi ke dalam (kesetimbangan hidrostatik).",
+                    "Di permukaan (fotosfer, ~5.800 K), medan magnet yang terpilin memunculkan bintik Matahari (sunspots) dengan siklus ~11 tahun, prominensa, suar Matahari (solar flare), serta hembusan angin surya yang memicu aurora di kutub Bumi."
+                  ]
+                },
+                {
+                  heading: "Mengukur Bintang & Diagram H–R",
+                  paragraphs: [
+                    "Jarak bintang dekat diukur secara geometris memakai paralaks tahunan (d = 1/p dalam parsec). Bintang diklasifikasikan berdasarkan suhu permukaan dari paling panas ke dingin: O – B – A – F – G – K – M (Matahari adalah bintang kuning kelas G2V).",
+                    "Ketika luminositas bintang diplot melawan suhunya dalam Diagram Hertzsprung–Russell (H–R), ~90% bintang jatuh di pita diagonal Deret Utama (membakar hidrogen di inti), sementara sisanya menempati wilayah Raksasa Merah, Superraksasa, dan Katai Putih."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "d = 1 / p   |   L = 4π R² σ T⁴   |   E = Δm · c²",
+                explain: "Rumus paralaks jarak bintang (d dalam parsec, p dalam detik busur), Hukum Stefan–Boltzmann untuk luminositas bintang, dan energi fusi nuklir."
+              },
+              highlight: {
+                title: "Massa Menentukan Takdir Bintang",
+                text: "Bintang bermassa besar bersinar jauh lebih terang dan panas, tetapi menghabiskan bahan bakarnya dalam jutaan tahun saja—sedangkan katai merah kecil dapat hidup triliunan tahun!"
+              },
+              takeaways: [
+                "Fusi hidrogen menjadi helium menjaga Matahari bersinar stabil selama ~10 miliar tahun.",
+                "Urutan spektrum O-B-A-F-G-K-M mencerminkan suhu permukaan bintang (biru panas hingga merah dingin).",
+                "Diagram H–R adalah peta utama untuk memahami jenis, ukuran, dan tahap hidup bintang."
+              ]
+            },
+            {
+              id: "c-8",
+              num: "08",
+              era: "Siklus Hidup Bintang",
+              title: "Evolusi Bintang, Supernova & Lubang Hitam",
+              lead: "Bintang lahir dari debu kosmik, menempah unsur-unsur kehidupan di intinya, lalu mengakhiri hidupnya sebagai katai putih yang tenang atau ledakan supernova dahsyat.",
+              sections: [
+                {
+                  heading: "Nasib Bintang Bermassa Sedang vs Masif",
+                  paragraphs: [
+                    "Ketika hidrogen di inti bintang mirip Matahari habis, inti menyusut dan memanas sementara lapisan luarnya mengembang menjadi Raksasa Merah. Setelah membakar helium menjadi karbon dan oksigen, bintang melepaskan selubung gas indahnya sebagai Nebula Planet dan menyisakan inti panas padat bernama Katai Putih (terbatas di bawah Batas Chandrasekhar ~1,4 massa Matahari).",
+                    "Bintang bermassa tinggi (>8 massa Matahari) mampu melangsungkan fusi unsur demi unsur—karbon, neon, oksigen, silikon—hingga terbentuk inti besi. Karena fusi besi justru menyerap energi, inti runtuh dalam sepersekian detik dan memicu ledakan Supernova Tipe II yang sejenak menyaingi terangnya satu galaksi sekaligus menyebarkan unsur berat ke ruang angkasa!"
+                  ]
+                },
+                {
+                  heading: "Bintang Neutron, Pulsar & Lubang Hitam",
+                  paragraphs: [
+                    "Jika sisa inti supernova bermassa sekitar 1,4–3 massa Matahari, elektron dan proton tertekan menjadi Bintang Neutron seukuran kota (~20 km) namun lebih masif dari Matahari; yang berotasi cepat dan memancarkan berkas radio disebut Pulsar.",
+                    "Jika sisa intinya lebih berat lagi, tidak ada gaya yang sanggup menahan gravitasi: lahirlah Lubang Hitam dengan horizon peristiwa seukuran Jari-jari Schwarzschild (Rₛ = 2GM/c²). Kini observatorium LIGO mendeteksi gelombang gravitasi dari tabrakan lubang hitam dan bintang neutron (kilonova, pabrik unsur emas dan platinum!)."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Rₛ = 2 G M / c²   |   M_Ch ≈ 1,4 M☉",
+                explain: "Jari-jari Schwarzschild (batas horizon peristiwa lubang hitam tak berotasi) dan Batas Chandrasekhar (massa maksimum katai putih)."
+              },
+              highlight: {
+                title: "Kita Adalah Debu Bintang",
+                text: "Karbon dalam tubuh kita, oksigen yang kita hirup, kalsium di tulang, hingga besi dalam darah semuanya ditempa di jantung bintang purba dan disebar oleh ledakan supernova."
+              },
+              takeaways: [
+                "Matahari kelak akan menjadi Raksasa Merah, lalu Nebula Planet, dan akhirnya Katai Putih.",
+                "Bintang masif berakhir dengan supernova inti runtuh, menyisakan Bintang Neutron atau Lubang Hitam.",
+                "Deteksi gelombang gravitasi LIGO dan foto bayangan lubang hitam EHT memvalidasi Relativitas Umum di medan gravitasi ekstrem."
+              ]
+            },
+            {
+              id: "c-9",
+              num: "09",
+              era: "Struktur Besar",
+              title: "Galaksi Bima Sakti, Kuasar & Materi Gelap",
+              lead: "Dari rumah spiral kita Bima Sakti hingga kuasar superterang di ujung kosmos—dan misteri besar bahwa sebagian besar massa galaksi tidak terlihat oleh mata maupun teleskop.",
+              sections: [
+                {
+                  heading: "Bima Sakti & Kebun Binatang Galaksi",
+                  paragraphs: [
+                    "Galaksi Bima Sakti adalah galaksi spiral berbatang berdiameter ~100.000 tahun cahaya yang memuat ratusan miliar bintang, debu, dan gas. Tata Surya kita berada ~26.000 tahun cahaya dari pusat galaksi, tempat bersemayamnya lubang hitam supermasif Sagittarius A* (Sgr A*) bermassa ~4 juta massa Matahari.",
+                    "Edwin Hubble mengelompokkan galaksi menjadi Spiral (kaya gas & pembentukan bintang muda), Elips (didominasi bintang tua kekuningan), dan Tak Beraturan. Di pusat banyak galaksi jauh terdapat Inti Galaksi Aktif (AGN) dan Kuasar—lubang hitam supermasif bermassa jutaan hingga miliaran Matahari yang melahap gas hingga memancarkan cahaya paling terang di alam semesta."
+                  ]
+                },
+                {
+                  heading: "Misteri Materi Gelap (Dark Matter)",
+                  paragraphs: [
+                    "Pengamatan kurva rotasi galaksi oleh Vera Rubin dan lainnya menemukan kejutan besar: bintang-bintang di pinggir galaksi spiral mengorbit jauh terlalu cepat—seharusnya mereka sudah terlempar keluar jika hanya diikat gravitasi bintang dan gas yang tampak!",
+                    "Bukti dari gugus galaksi dan efek lensa gravitasi (pembelokan cahaya galaksi latar oleh massa tak tampak) mengonfirmasi bahwa ~85% materi di alam semesta adalah Materi Gelap—materi misterius yang tidak memancarkan atau menyerap cahaya tetapi menyediakan 'kerangka gravitasi' tempat galaksi tumbuh."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "v_orbit = √(G · M(r) / r)",
+                explain: "Karena v_orbit tetap datar (konstan) hingga jarak r yang sangat jauh dari pusat galaksi, massa total M(r) harus terus bertambah—membuktikan keberadaan halo Materi Gelap."
+              },
+              highlight: {
+                title: "Masa Depan Bima Sakti & Andromeda",
+                text: "Galaksi tetangga kita, Andromeda (M31), sedang bergerak mendekat ~110 km/detik dan diperkirakan akan bergabung dengan Bima Sakti sekitar 4–5 miliar tahun lagi."
+              },
+              takeaways: [
+                "Hampir setiap galaksi besar menyimpan lubang hitam supermasif di pusatnya (termasuk Sgr A* di Bima Sakti).",
+                "Kuasar ditenagai cakram akresi panas di sekitar lubang hitam supermasif.",
+                "Kurva rotasi datar dan lensa gravitasi membuktikan keberadaan Materi Gelap (~27% kandungan kosmos)."
+              ]
+            },
+            {
+              id: "c-10",
+              num: "10",
+              era: "Kosmologi & Astrobiologi",
+              title: "Big Bang, Energi Gelap & Kehidupan di Kosmos",
+              lead: "Bab penutup yang menjawab pertanyaan terbesar manusia: bagaimana alam semesta bermula, mengapa pemuaiannya justru makin cepat, dan apakah kita sendirian?",
+              sections: [
+                {
+                  heading: "Bukti Big Bang & Penemuan Energi Gelap",
+                  paragraphs: [
+                    "Pada 1929, Edwin Hubble menemukan bahwa semakin jauh sebuah galaksi, semakin cepat ia menjauh dari kita (Hukum Hubble, v = H₀·d)—tanda bahwa ruang itu sendiri sedang memuai sejak Dentuman Besar (Big Bang) sekitar 13,8 miliar tahun silam. Tiga pilar bukti utama Big Bang adalah pemuaian Hubble, kelimpahan unsur purba (~75% hidrogen, ~25% helium), dan Radiasi Latar Gelombang Mikro Kosmik (CMB) bersuhu 2,725 K—gema cahaya pertama saat alam semesta berusia 380.000 tahun.",
+                    "Kejutan terbesar kosmologi modern datang pada 1998 (salah satu tim penemunya melibatkan Alex Filippenko, penulis buku ini!): pengamatan Supernova Tipe Ia yang sangat jauh menunjukkan pemuaian alam semesta tidak melambat karena gravitasi, melainkan justru DIPERCEPAT! Pendorong misterius yang menyusun ~68% total energi kosmos ini disebut Energi Gelap (Dark Energy)."
+                  ]
+                },
+                {
+                  heading: "Astrobiologi & Pencarian Kehidupan",
+                  paragraphs: [
+                    "Dengan komposisi kosmos sekitar 68% Energi Gelap, 27% Materi Gelap, dan hanya ~5% materi atom biasa, kita tetap memiliki miliaran galaksi dan triliunan planet. Astrobiologi mempelajari syarat kehidupan (air cair, kimia karbon, sumber energi, dan zona laik huni) serta memakai Persamaan Drake untuk memperkirakan jumlah peradaban cerdas yang mungkin berkomunikasi di Bima Sakti."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "v = H₀ · d   |   Komposisi Kosmos: 68% Energi Gelap · 27% Materi Gelap · 5% Materi Biasa",
+                explain: "Hukum Hubble menghubungkan kecepatan resesi galaksi (v) dengan jaraknya (d) lewat Konstanta Hubble H₀ (~70 km/s/Mpc)."
+              },
+              highlight: {
+                title: "Peran Penulis dalam Sejarah Kosmologi",
+                text: "Alex Filippenko adalah satu-satunya astronom yang tergabung di kedua tim peneliti (Supernova Cosmology Project & High-Z Supernova Search Team) yang menemukan percepatan pemuaian alam semesta (Nobel Fisika 2011)."
+              },
+              takeaways: [
+                "Big Bang didukung oleh Hukum Hubble, rasio unsur H/He purba, dan peta CMB bersuhu 2,725 K.",
+                "Supernova Tipe Ia membuktikan pemuaian alam semesta sedang dipercepat oleh Energi Gelap (~68%).",
+                "Pencarian kehidupan meluas dari samudra Europa/Enceladus hingga atmosfer eksoplanet lewat JWST."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Apa penyebab utama terjadinya pergantian musim di Bumi?",
+              options: ["Perubahan jarak Bumi ke Matahari", "Kemiringan sumbu rotasi Bumi sebesar 23,5°", "Fase-fase Bulan", "Rotasi Galaksi Bima Sakti"],
+              answer: 1,
+              explain: "Kemiringan sumbu 23,5° membuat sudut datang sinar Matahari dan lama siang hari berubah sepanjang tahun."
+            },
+            {
+              q: "Metode apakah yang digunakan teleskop Kepler dan TESS untuk mendeteksi ribuan eksoplanet?",
+              options: ["Metode Transit (penurunan cahaya bintang saat planet melintas)", "Mengirim rover ke bintang lain", "Merekam suara dari luar angkasa", "Mengukur gerhana Bulan"],
+              answer: 0,
+              explain: "Saat eksoplanet melintas di depan bintang induknya, kecerahan bintang turun sedikit secara berkala."
+            },
+            {
+              q: "Urutan kelas spektrum bintang dari paling panas ke paling dingin pada Diagram H–R adalah...",
+              options: ["A-B-C-D-E-F-G", "O-B-A-F-G-K-M", "M-K-G-F-A-B-O", "G-O-B-A-F-K-M"],
+              answer: 1,
+              explain: "Kelas O adalah bintang biru paling panas, Matahari berada di kelas G, dan kelas M adalah katai merah paling dingin."
+            },
+            {
+              q: "Fenomena pengamatan bintang di pinggir galaksi yang mengorbit lebih cepat dari prediksi materi tampak menjadi bukti kuat adanya...",
+              options: ["Energi surya", "Materi Gelap (Dark Matter)", "Efek rumah kaca", "Batas Roche"],
+              answer: 1,
+              explain: "Vera Rubin menunjukkan kurva rotasi datar galaksi spiral membutuhkan massa tak tampak (halo Materi Gelap)."
+            },
+            {
+              q: "Objek langit apa yang digunakan tim peneliti (termasuk Alex Filippenko) pada 1998 untuk membuktikan pemuaian alam semesta dipercepat?",
+              options: ["Supernova Tipe Ia", "Komet Halley", "Bintik Matahari", "Cincin Saturnus"],
+              answer: 0,
+              explain: "Supernova Tipe Ia bertindak sebagai 'lilin standar' superterang yang menunjukkan galaksi jauh tampak lebih redup (lebih jauh) akibat percepatan pemuaian oleh Energi Gelap."
+            },
+            {
+              q: "Berapa perkiraan persentase materi atom biasa (bintang, planet, gas, dan tubuh kita) dari seluruh kandungan energi alam semesta?",
+              options: ["Sekitar 95%", "Sekitar 50%", "Sekitar 5%", "Sekitar 68%"],
+              answer: 2,
+              explain: "Sekitar 68% Energi Gelap, 27% Materi Gelap, dan hanya sekitar 5% materi barionik biasa."
+            }
+          ]
+        }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { read: {}, bookmarks: {}, lastChapter: {}, fontSize: 16 };
+          const parsed = JSON.parse(raw);
+          return {
+            read: parsed.read && typeof parsed.read === "object" ? parsed.read : {},
+            bookmarks: parsed.bookmarks && typeof parsed.bookmarks === "object" ? parsed.bookmarks : {},
+            lastChapter: parsed.lastChapter && typeof parsed.lastChapter === "object" ? parsed.lastChapter : {},
+            fontSize: typeof parsed.fontSize === "number" ? Math.max(13, Math.min(22, parsed.fontSize)) : 16
+          };
+        } catch {
+          return { read: {}, bookmarks: {}, lastChapter: {}, fontSize: 16 };
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function applyFontSize() {
+        document.documentElement.style.setProperty("--reader-size", state.fontSize + "px");
+      }
+      applyFontSize();
+
+      let activeBookId = null;
+      let activeChapterIndex = 0; // 0..chapters.length-1, or chapters.length for quiz
+      let searchQuery = "";
+      let quizAnswers = {};
+
+      const shelfView = document.getElementById("shelf-view");
+      const shelfGrid = document.getElementById("shelf-grid");
+      const readerView = document.getElementById("reader-view");
+      const readerLayout = document.getElementById("reader-layout");
+      const readerBookTitle = document.getElementById("reader-book-title");
+      const readerBookAuthor = document.getElementById("reader-book-author");
+      const tocList = document.getElementById("toc-list");
+      const readerMain = document.getElementById("reader-main");
+      const sidebarProgress = document.getElementById("sidebar-progress");
+      const chapterSearch = document.getElementById("chapter-search");
+      const bookmarkBtn = document.getElementById("toggle-bookmark");
+      const focusBtn = document.getElementById("toggle-focus");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getBookProgress(book) {
+        const readSet = state.read[book.id] || [];
+        const count = book.chapters.filter((ch) => readSet.includes(ch.id)).length;
+        const pct = Math.round((count / book.chapters.length) * 100);
+        return { count, total: book.chapters.length, pct };
+      }
+
+      function isChapterRead(bookId, chId) {
+        return Array.isArray(state.read[bookId]) && state.read[bookId].includes(chId);
+      }
+
+      function markChapterRead(bookId, chId, value) {
+        if (!Array.isArray(state.read[bookId])) state.read[bookId] = [];
+        const idx = state.read[bookId].indexOf(chId);
+        if (value && idx === -1) state.read[bookId].push(chId);
+        if (!value && idx !== -1) state.read[bookId].splice(idx, 1);
+        saveState();
+      }
+
+      function isBookmarked(bookId, chId) {
+        return Array.isArray(state.bookmarks[bookId]) && state.bookmarks[bookId].includes(chId);
+      }
+
+      function toggleBookmark(bookId, chId) {
+        if (!Array.isArray(state.bookmarks[bookId])) state.bookmarks[bookId] = [];
+        const idx = state.bookmarks[bookId].indexOf(chId);
+        if (idx === -1) state.bookmarks[bookId].push(chId);
+        else state.bookmarks[bookId].splice(idx, 1);
+        saveState();
+      }
+
+      function renderShelf() {
+        shelfGrid.innerHTML = BOOKS.map((book) => {
+          const prog = getBookProgress(book);
+          const resumeIdx = typeof state.lastChapter[book.id] === "number" ? state.lastChapter[book.id] : 0;
+          const btnLabel = prog.count > 0 ? "Lanjutkan Membaca" : "Mulai Membaca";
+          return `
+            <article class="book-card">
+              <div class="book-card-top">
+                <div class="book-cover">${book.coverSvg}</div>
+                <div class="book-meta">
+                  <span class="book-badge ${book.badgeClass}">${escapeHtml(book.badge)}</span>
+                  <h2>${escapeHtml(book.shortTitle)}</h2>
+                  <div class="book-subtitle">${escapeHtml(book.title)}</div>
+                  <div class="book-author">Penulis: ${escapeHtml(book.author)} · ${book.chapters.length} Bab + Kuis</div>
+                  <p class="book-desc">${escapeHtml(book.description)}</p>
+                </div>
+              </div>
+              <div class="book-card-footer">
+                <div class="book-progress-row">
+                  <span>Progres baca: ${prog.count} dari ${prog.total} bab</span>
+                  <strong>${prog.pct}%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%"></div></div>
+                <div class="book-actions">
+                  <button type="button" class="btn btn-primary" data-open-book="${book.id}" data-ch-index="${resumeIdx}">📖 ${btnLabel}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-open-book="${book.id}" data-ch-index="${book.chapters.length}">📝 Kuis Buku</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        shelfGrid.querySelectorAll("[data-open-book]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bookId = btn.getAttribute("data-open-book");
+            const idx = Number(btn.getAttribute("data-ch-index") || "0");
+            openBook(bookId, idx);
+          });
+        });
+      }
+
+      function getActiveBook() {
+        return BOOKS.find((b) => b.id === activeBookId) || null;
+      }
+
+      function openBook(bookId, chapterIdx) {
+        const book = BOOKS.find((b) => b.id === bookId);
+        if (!book) return;
+        activeBookId = book.id;
+        activeChapterIndex = Math.max(0, Math.min(book.chapters.length, Number(chapterIdx) || 0));
+        searchQuery = "";
+        chapterSearch.value = "";
+        quizAnswers[book.id] = quizAnswers[book.id] || {};
+        shelfView.hidden = true;
+        readerView.hidden = false;
+        readerBookTitle.textContent = book.shortTitle;
+        readerBookAuthor.textContent = "Oleh " + book.author;
+        try {
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set("book", book.id);
+          window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search);
+        } catch {}
+        renderReader();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function closeBook() {
+        activeBookId = null;
+        readerView.hidden = true;
+        shelfView.hidden = false;
+        try {
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.delete("book");
+          window.history.replaceState({}, "", nextUrl.pathname);
+        } catch {}
+        renderShelf();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderToc(book) {
+        const prog = getBookProgress(book);
+        sidebarProgress.textContent = prog.pct + "% (" + prog.count + "/" + prog.total + ")";
+        const q = searchQuery.trim().toLowerCase();
+        const itemsHtml = book.chapters.map((ch, idx) => {
+          const hay = (ch.title + " " + ch.lead + " " + ch.era + " " + ch.sections.map((s) => s.heading + " " + s.paragraphs.join(" ")).join(" ")).toLowerCase();
+          if (q && !hay.includes(q)) return "";
+          const isRead = isChapterRead(book.id, ch.id);
+          const isStar = isBookmarked(book.id, ch.id);
+          const isActive = activeChapterIndex === idx;
+          return `
+            <button type="button" class="toc-item ${isActive ? "active" : ""} ${isRead ? "read" : ""}" data-select-ch="${idx}">
+              <span class="toc-num">${isRead ? "✓" : ch.num}</span>
+              <span class="toc-label">${escapeHtml(ch.title)}</span>
+              ${isStar ? '<span class="toc-star" title="Ditandai">★</span>' : ""}
+            </button>
+          `;
+        }).join("");
+
+        const quizActive = activeChapterIndex === book.chapters.length;
+        const quizBtn = `
+          <button type="button" class="toc-item ${quizActive ? "active" : ""}" data-select-ch="${book.chapters.length}">
+            <span class="toc-num">Q</span>
+            <span class="toc-label">Kuis Pemahaman (${book.quiz.length} Soal)</span>
+          </button>
+        `;
+
+        tocList.innerHTML = (itemsHtml || '<div style="padding:10px;font-size:13px;color:#8fa4c6;">Tidak ada bab yang cocok.</div>') + quizBtn;
+        tocList.querySelectorAll("[data-select-ch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeChapterIndex = Number(btn.getAttribute("data-select-ch"));
+            renderReader();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      function renderQuiz(book) {
+        bookmarkBtn.hidden = true;
+        const answers = quizAnswers[book.id] || {};
+        const answeredCount = Object.keys(answers).length;
+        const correctCount = book.quiz.reduce((acc, item, i) => acc + (answers[i] === item.answer ? 1 : 0), 0);
+
+        readerMain.innerHTML = `
+          <div class="chapter-kicker">
+            <span class="chapter-tag">Uji Pemahaman · ${escapeHtml(book.shortTitle)}</span>
+            <span class="chapter-era">${book.quiz.length} Soal</span>
+          </div>
+          <h2 class="chapter-title">Kuis Buku: ${escapeHtml(book.shortTitle)}</h2>
+          <p class="chapter-lead">Uji seberapa kuat pemahamanmu setelah membaca seluruh bab buku ini. Klik jawaban untuk melihat pembahasan langsung.</p>
+          <div class="quiz-score-banner">
+            <span>Skor saat ini: ${correctCount} / ${book.quiz.length} benar (${answeredCount}/${book.quiz.length} terjawab)</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="quiz-reset-btn">Ulangi Kuis</button>
+          </div>
+          <div class="quiz-panel">
+            ${book.quiz.map((item, qIdx) => {
+              const chosen = answers[qIdx];
+              const isAnswered = typeof chosen === "number";
+              return `
+                <div class="quiz-card">
+                  <p class="quiz-q">${qIdx + 1}. ${escapeHtml(item.q)}</p>
+                  <div class="quiz-options">
+                    ${item.options.map((opt, oIdx) => {
+                      let cls = "";
+                      if (isAnswered) {
+                        if (oIdx === item.answer) cls = "correct";
+                        else if (oIdx === chosen) cls = "wrong";
+                      }
+                      return `<button type="button" class="quiz-opt ${cls}" data-q="${qIdx}" data-o="${oIdx}" ${isAnswered ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
+                    }).join("")}
+                  </div>
+                  ${isAnswered ? `<div class="quiz-explain">${chosen === item.answer ? "✓ Benar! " : "✕ Belum tepat. "}${escapeHtml(item.explain)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="chapter-actions-bar">
+            <button type="button" class="btn btn-ghost" id="prev-ch-btn">← Kembali ke Bab ${book.chapters.length}</button>
+            <button type="button" class="btn btn-primary" id="done-shelf-btn">Kembali ke Rak Buku</button>
+          </div>
+        `;
+
+        readerMain.querySelectorAll(".quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qIdx = Number(btn.getAttribute("data-q"));
+            const oIdx = Number(btn.getAttribute("data-o"));
+            quizAnswers[book.id][qIdx] = oIdx;
+            renderQuiz(book);
+          });
+        });
+
+        const resetBtn = document.getElementById("quiz-reset-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            quizAnswers[book.id] = {};
+            renderQuiz(book);
+          });
+        }
+        const prevBtn = document.getElementById("prev-ch-btn");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", () => {
+            activeChapterIndex = book.chapters.length - 1;
+            renderReader();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        const shelfBtn = document.getElementById("done-shelf-btn");
+        if (shelfBtn) shelfBtn.addEventListener("click", closeBook);
+      }
+
+      function renderReader() {
+        const book = getActiveBook();
+        if (!book) return;
+        state.lastChapter[book.id] = activeChapterIndex;
+        saveState();
+        renderToc(book);
+
+        if (activeChapterIndex >= book.chapters.length) {
+          renderQuiz(book);
+          return;
+        }
+
+        const ch = book.chapters[activeChapterIndex];
+        bookmarkBtn.hidden = false;
+        const starred = isBookmarked(book.id, ch.id);
+        bookmarkBtn.textContent = starred ? "★ Tersimpan" : "☆ Bookmark";
+
+        const isRead = isChapterRead(book.id, ch.id);
+        const sectionsHtml = ch.sections.map((sec) => `
+          <h3>${escapeHtml(sec.heading)}</h3>
+          ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        `).join("");
+
+        readerMain.innerHTML = `
+          <div class="chapter-kicker">
+            <span class="chapter-tag">Bab ${escapeHtml(ch.num)} dari ${book.chapters.length}</span>
+            <span class="chapter-era">${escapeHtml(ch.era)}</span>
+          </div>
+          <h2 class="chapter-title">${escapeHtml(ch.title)}</h2>
+          <p class="chapter-lead">${escapeHtml(ch.lead)}</p>
+
+          <div class="chapter-body">
+            ${sectionsHtml}
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout formula-box">
+              <div class="callout-title">Rumus &amp; Konsep Kunci</div>
+              <code class="formula-code">${escapeHtml(ch.formula.expr)}</code>
+              <p>${escapeHtml(ch.formula.explain)}</p>
+            </div>
+            <div class="callout highlight-box">
+              <div class="callout-title">${escapeHtml(ch.highlight.title)}</div>
+              <p>${escapeHtml(ch.highlight.text)}</p>
+            </div>
+          </div>
+
+          <div class="takeaways">
+            <h4>Intisari Bab ${escapeHtml(ch.num)}</h4>
+            <ul>
+              ${ch.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="chapter-actions-bar">
+            <button type="button" class="btn ${isRead ? "btn-ghost" : "btn-primary"}" id="mark-read-btn">
+              ${isRead ? "✓ Sudah Dibaca (Batal)" : "✓ Tandai Bab Selesai Dibaca"}
+            </button>
+            <div class="nav-pager">
+              <button type="button" class="btn btn-ghost" id="prev-ch-btn" ${activeChapterIndex === 0 ? "disabled" : ""}>← Bab Sebelumnya</button>
+              <button type="button" class="btn btn-primary" id="next-ch-btn">
+                ${activeChapterIndex < book.chapters.length - 1 ? "Bab Selanjutnya →" : "Lanjut ke Kuis Buku →"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("mark-read-btn").addEventListener("click", () => {
+          markChapterRead(book.id, ch.id, !isRead);
+          renderReader();
+        });
+
+        document.getElementById("prev-ch-btn").addEventListener("click", () => {
+          if (activeChapterIndex > 0) {
+            activeChapterIndex -= 1;
+            renderReader();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+
+        document.getElementById("next-ch-btn").addEventListener("click", () => {
+          markChapterRead(book.id, ch.id, true);
+          activeChapterIndex = Math.min(book.chapters.length, activeChapterIndex + 1);
+          renderReader();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      document.getElementById("back-to-shelf").addEventListener("click", closeBook);
+      document.getElementById("font-dec").addEventListener("click", () => {
+        state.fontSize = Math.max(13, state.fontSize - 1);
+        applyFontSize();
+        saveState();
+      });
+      document.getElementById("font-inc").addEventListener("click", () => {
+        state.fontSize = Math.min(22, state.fontSize + 1);
+        applyFontSize();
+        saveState();
+      });
+      focusBtn.addEventListener("click", () => {
+        const focused = readerLayout.classList.toggle("focus-mode");
+        focusBtn.textContent = focused ? "Tampilkan Bab" : "Mode Fokus";
+      });
+      bookmarkBtn.addEventListener("click", () => {
+        const book = getActiveBook();
+        if (!book || activeChapterIndex >= book.chapters.length) return;
+        const ch = book.chapters[activeChapterIndex];
+        toggleBookmark(book.id, ch.id);
+        renderReader();
+      });
+      chapterSearch.addEventListener("input", () => {
+        searchQuery = chapterSearch.value;
+        const book = getActiveBook();
+        if (book) renderToc(book);
+      });
+
+      // Init: check ?book=quantum or ?book=cosmos
+      renderShelf();
+      const params = new URLSearchParams(window.location.search);
+      const initialBook = params.get("book");
+      if (initialBook && BOOKS.some((b) => b.id === initialBook)) {
+        const savedIdx = state.lastChapter[initialBook] || 0;
+        openBook(initialBook, savedIdx);
+      }
+    })();
+  </script>
+</body>
+</html>

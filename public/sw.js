@@ -1,4 +1,4 @@
-const CACHE_NAME = "astronomy-app-v9";
+const CACHE_NAME = "astronomy-app-v10";
 const PRECACHE_URLS = [
   "/",
   "/solar",
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   "/learn",
   "/learn/formulas",
   "/lessons",
+  "/books",
   "/satellite",
   "/download",
   "/manifest.json",

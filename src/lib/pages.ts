@@ -11,6 +11,7 @@ export type PageName =
   | "learn"
   | "formulas"
   | "lessons"
+  | "books"
   | "game"
   | "streak"
   | "galaxy-strike"
@@ -758,6 +759,23 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     "Toko": "Shop",
     "Pencapaian": "Achievements",
     "Pelajaran": "Lessons",
+    "Perpustakaan Buku": "Book Library",
+    "Buku": "Books",
+    "Baca ringkasan lengkap Quantum & The Cosmos": "Read full Quantum & The Cosmos guides",
+    "Buku Sains & Astronomi Pilihan": "Featured Science & Astronomy Books",
+    "Perpustakaan Digital · Offline Ready": "Digital Library · Offline Ready",
+    "← Semua Buku": "← All Books",
+    "Daftar Bab": "Chapters",
+    "Mode Fokus": "Focus Mode",
+    "Tampilkan Bab": "Show Chapters",
+    "Mulai Membaca": "Start Reading",
+    "Lanjutkan Membaca": "Continue Reading",
+    "Kuis Buku": "Book Quiz",
+    "← Bab Sebelumnya": "← Previous Chapter",
+    "Bab Selanjutnya →": "Next Chapter →",
+    "Lanjut ke Kuis Buku →": "Continue to Book Quiz →",
+    "Kembali ke Rak Buku": "Back to Bookshelf",
+    "Ulangi Kuis": "Retry Quiz",
     "Member": "Members",
     "Jelajahi alam semesta.": "Explore the universe.",
     "Lihat semua misi": "View all missions",
@@ -965,6 +983,7 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
               .replace("Nama yang ditampilkan", "Display name")
               .replace("Tulis nama akunmu", "Enter your display name")
               .replace("Contoh: Melanggar aturan…", "Example: Rule violation…")
+              .replace("Cari bab atau topik…", "Search chapters or topics…")
           : origPh;
         if (inp.getAttribute("placeholder") !== nextPh) {
           inp.setAttribute("placeholder", nextPh);
