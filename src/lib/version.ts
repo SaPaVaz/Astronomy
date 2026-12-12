@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Perbaikan pengubah bahasa (Indonesia / English) agar langsung berfungsi di semua halaman.";
+export const APP_RELEASE_NOTE = "Hapus permanen akun test Astronaut & sinkron daftar akun terhapus di panel Admin.";

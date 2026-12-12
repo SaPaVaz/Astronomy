@@ -1476,7 +1476,8 @@
         const res = await fetch("/api/admin/members", { cache: "no-store", credentials: "same-origin" });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Gagal memuat daftar member.");
-        adminMembersList = Array.isArray(data.members) ? data.members : [];
+        const isDeleted = typeof window.__astronomyIsDeletedMember === "function" ? window.__astronomyIsDeletedMember : () => false;
+        adminMembersList = (Array.isArray(data.members) ? data.members : []).filter(m => !isDeleted(m.id));
         adminMembersLoaded = true;
       } catch (err) {
         adminMembersError = err.message || "Gagal memuat daftar member.";
@@ -1523,8 +1524,8 @@
                 const isSelf = m.id === activeAccountId;
                 const modBtns = isSelf
                   ? ""
-                  : `<button type="button" class="btn-kick" data-action="kick-member" data-id="${escapeHtml(m.id)}">⚡ Kick (2 mnt)</button><button type="button" class="btn-ban" data-action="ban-member" data-id="${escapeHtml(m.id)}">⛔ Ban</button>` +
-                    (modBadgeText ? `<button type="button" class="btn-unban" data-action="unban-member" data-id="${escapeHtml(m.id)}">🔓 Unban</button>` : "");
+                  : `<button type="button" class="btn-kick" translate="no" data-action="kick-member" data-id="${escapeHtml(m.id)}">⚡ Kick (2 mnt)</button><button type="button" class="btn-ban" translate="no" data-action="ban-member" data-id="${escapeHtml(m.id)}">⛔ Ban</button>` +
+                    (modBadgeText ? `<button type="button" class="btn-unban" translate="no" data-action="unban-member" data-id="${escapeHtml(m.id)}">🔓 Unban</button>` : "");
                 actionHtml = roleBtn + modBtns;
               }
               return `<article class="admin-member-row ${m.role === "admin" ? "is-admin" : ""}">

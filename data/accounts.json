@@ -1,10 +1,5 @@
 {
   "users": {
-    "0835b9a40ea6c78a6401f0093d3277767397faa846a10572b99aacd2a5f110a4": {
-      "name": "Astronaut",
-      "email": "test@example.com",
-      "photo": null
-    },
     "5ecf06c945c5fc363ad8f0cf490684a4": {
       "username": "someonehavenewaccoun12344321@gmail.com",
       "name": "Someone ??",
@@ -23,10 +18,6 @@
     }
   },
   "sessions": {
-    "36f9f8bf4651ca82e8d7fe4f07bde0d941265a410436907dfac6f75ae3eebf9c": {
-      "user_id": "0835b9a40ea6c78a6401f0093d3277767397faa846a10572b99aacd2a5f110a4",
-      "expires_at": 1798507032
-    },
     "9d175c27a02b0e9f4658c2a4851953779ebd1e6ff7705d8d9942abde652d4596": {
       "user_id": "04c24012b41d4cf45fd73ea898a200fb",
       "expires_at": 1798509911

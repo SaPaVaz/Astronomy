@@ -424,12 +424,35 @@
     throw lastError;
   };
 
+  const DELETED_MEMBERS_KEY = "astronomy_admin_deleted_ids";
+  const getDeletedMemberIds = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(DELETED_MEMBERS_KEY) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch { return []; }
+  };
+  const markMemberDeletedLocally = userId => {
+    if (!userId) return;
+    try {
+      const ids = getDeletedMemberIds();
+      if (!ids.includes(userId)) {
+        ids.push(userId);
+        localStorage.setItem(DELETED_MEMBERS_KEY, JSON.stringify(ids));
+      }
+    } catch {}
+  };
+  window.__astronomyIsDeletedMember = userId => getDeletedMemberIds().includes(userId);
+
   window.__astronomyModerateMember = async payload => {
-    return fetchJsonWithRetry("/api/admin/members/moderate", {
+    const out = await fetchJsonWithRetry("/api/admin/members/moderate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (out && out.deleted && payload && payload.userId) {
+      markMemberDeletedLocally(payload.userId);
+    }
+    return out;
   };
 
   let banTargetMember = null;
@@ -541,7 +564,8 @@
     membersList.replaceChildren();
     try {
       const data = await fetchJsonWithRetry("/api/admin/members", { cache: "no-store" });
-      const members = Array.isArray(data.members) ? data.members : [];
+      const deletedSet = new Set(getDeletedMemberIds());
+      const members = (Array.isArray(data.members) ? data.members : []).filter(m => !deletedSet.has(m.id));
       const adminCount = members.filter(m => m.role === "admin").length;
       const memberCount = members.length - adminCount;
       membersStatus.textContent = `Total ${members.length} akun · ${adminCount} Admin · ${memberCount} Member.`;
@@ -616,6 +640,7 @@
             const kickBtn = document.createElement("button");
             kickBtn.type = "button";
             kickBtn.className = "member-action-btn kick";
+            kickBtn.setAttribute("translate", "no");
             kickBtn.textContent = "⚡ Kick (2 mnt)";
             kickBtn.addEventListener("click", async () => {
               kickBtn.disabled = true;
@@ -631,6 +656,7 @@
             const banBtn = document.createElement("button");
             banBtn.type = "button";
             banBtn.className = "member-action-btn ban";
+            banBtn.setAttribute("translate", "no");
             banBtn.textContent = "⛔ Ban";
             banBtn.addEventListener("click", () => {
               window.__astronomyOpenBanDialog(m, async out => {
