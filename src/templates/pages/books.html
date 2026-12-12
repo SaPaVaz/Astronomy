@@ -106,12 +106,223 @@
       color: var(--muted);
     }
 
+    /* Room Switcher */
+    .room-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 6px 0 22px;
+    }
+
+    .room-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(17, 27, 50, 0.85), rgba(9, 15, 29, 0.92));
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+
+    .room-tab:hover {
+      transform: translateY(-2px);
+      border-color: rgba(126, 192, 255, 0.42);
+      color: var(--text);
+    }
+
+    .room-tab.active.room-special {
+      border-color: rgba(244, 201, 107, 0.62);
+      background: linear-gradient(145deg, rgba(52, 39, 18, 0.52), rgba(20, 22, 48, 0.94));
+      box-shadow: 0 14px 36px rgba(244, 201, 107, 0.14);
+      color: #fff;
+    }
+
+    .room-tab.active.room-astronomy {
+      border-color: rgba(126, 192, 255, 0.65);
+      background: linear-gradient(145deg, rgba(22, 54, 98, 0.62), rgba(11, 20, 42, 0.94));
+      box-shadow: 0 14px 36px rgba(79, 168, 255, 0.16);
+      color: #fff;
+    }
+
+    .room-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .room-tab.active.room-special .room-icon {
+      background: rgba(244, 201, 107, 0.16);
+      border-color: rgba(244, 201, 107, 0.42);
+    }
+
+    .room-tab.active.room-astronomy .room-icon {
+      background: rgba(126, 192, 255, 0.18);
+      border-color: rgba(126, 192, 255, 0.46);
+    }
+
+    .room-tab-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .room-tab-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 750;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .room-count {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      color: #dceaff;
+    }
+
+    .room-tab.active.room-special .room-count {
+      background: rgba(244, 201, 107, 0.2);
+      color: #ffe39c;
+    }
+
+    .room-tab-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .room-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(22, 34, 62, 0.8), rgba(10, 17, 32, 0.92));
+    }
+
+    .room-banner.special {
+      border-color: rgba(244, 201, 107, 0.35);
+      background: linear-gradient(135deg, rgba(64, 48, 22, 0.34), rgba(22, 22, 54, 0.92));
+    }
+
+    .room-banner-kicker {
+      font-size: 11.5px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .room-banner.special .room-banner-kicker {
+      color: var(--gold);
+    }
+
+    .room-banner h2 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      color: #fff;
+    }
+
+    .room-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 660px;
+      line-height: 1.55;
+    }
+
+    .room-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .room-controls[hidden] { display: none !important; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font: 600 12.5px/1.2 "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+
+    .filter-pill:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+
+    .filter-pill.active {
+      background: rgba(58, 124, 214, 0.28);
+      border-color: rgba(126, 192, 255, 0.56);
+      color: #ffffff;
+    }
+
+    .room-search {
+      width: min(290px, 100%);
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(7, 13, 27, 0.88);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .room-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(126, 192, 255, 0.18);
+    }
+
     /* Shelf Grid */
     .shelf-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
       margin-top: 12px;
+    }
+
+    .book-card.special-card {
+      border-color: rgba(244, 201, 107, 0.3);
+      background: linear-gradient(155deg, rgba(32, 30, 56, 0.92), rgba(11, 16, 32, 0.96));
+    }
+
+    .book-card.special-card:hover {
+      border-color: rgba(244, 201, 107, 0.6);
+      box-shadow: 0 26px 56px rgba(244, 201, 107, 0.12);
     }
 
     .book-card {
@@ -175,6 +386,18 @@
       border-color: rgba(169, 146, 255, 0.34);
       background: rgba(169, 146, 255, 0.12);
       color: #d6c8ff;
+    }
+
+    .book-badge.gold {
+      border-color: rgba(244, 201, 107, 0.38);
+      background: rgba(244, 201, 107, 0.14);
+      color: #ffe39d;
+    }
+
+    .book-badge.teal {
+      border-color: rgba(105, 216, 165, 0.36);
+      background: rgba(105, 216, 165, 0.12);
+      color: #a8f0cf;
     }
 
     .book-meta h2 {
@@ -720,6 +943,7 @@
     }
 
     @media (max-width: 960px) {
+      .room-switcher { grid-template-columns: 1fr; }
       .shelf-grid { grid-template-columns: 1fr; }
       .reader-layout { grid-template-columns: 1fr; }
       .reader-sidebar { position: static; max-height: 310px; }
@@ -752,15 +976,58 @@
     <!-- LIBRARY SHELF VIEW -->
     <section id="shelf-view" class="shelf-view">
       <div class="hero">
-        <div class="eyebrow">Perpustakaan Digital · Offline Ready</div>
-        <h1>Buku Sains &amp; Astronomi Pilihan</h1>
-        <p>Pelajari dua buku referensi legendaris tentang lahirnya fisika kuantum dan eksplorasi alam semesta modern—disusun rapi per bab lengkap dengan rumus kunci, eksperimen pikiran, intisari bab, penanda bacaan, dan kuis pemahaman.</p>
+        <div class="eyebrow">Perpustakaan Digital · 2 Ruangan · Offline Ready</div>
+        <h1>Perpustakaan Buku Astronomi</h1>
+        <p>Pilih ruangan yang ingin kamu masuki: <strong>Ruangan Khusus</strong> untuk dua buku utama pilihan (<em>Quantum</em> &amp; <em>The Cosmos</em>), atau <strong>Ruang Buku Astronomi</strong> yang berisi koleksi lengkap buku klasik dan modern seputar alam semesta.</p>
+      </div>
+
+      <div class="room-switcher" role="tablist" aria-label="Pilih ruangan perpustakaan">
+        <button type="button" class="room-tab room-special active" id="tab-room-special" data-room="special" role="tab" aria-selected="true">
+          <span class="room-icon" aria-hidden="true">✨</span>
+          <div class="room-tab-body">
+            <div class="room-tab-title">
+              <span>Ruangan Khusus</span>
+              <span class="room-count" id="count-special">2 Buku Utama</span>
+            </div>
+            <div class="room-tab-desc">Koleksi spesial: Quantum (Einstein, Bohr &amp; the Great Debate) &amp; The Cosmos: Astronomy in the New Millennium.</div>
+          </div>
+        </button>
+
+        <button type="button" class="room-tab room-astronomy" id="tab-room-astronomy" data-room="astronomy" role="tab" aria-selected="false">
+          <span class="room-icon" aria-hidden="true">🌌</span>
+          <div class="room-tab-body">
+            <div class="room-tab-title">
+              <span>Ruang Buku Astronomi</span>
+              <span class="room-count" id="count-astronomy">8 Buku Astronomi</span>
+            </div>
+            <div class="room-tab-desc">Rak buku astronomi lengkap: kosmologi, lubang hitam, astrofisika modern, Tata Surya, hingga panduan teleskop.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="room-banner special" id="room-banner">
+        <div>
+          <div class="room-banner-kicker" id="room-banner-kicker">RUANGAN KHUSUS · KOLEKSI UNGGULAN</div>
+          <h2 id="room-banner-title">Ruangan Khusus: Quantum &amp; The Cosmos</h2>
+          <p id="room-banner-desc">Dua buku referensi pilihan utama ditempatkan khusus di ruangan ini lengkap dengan pembahasan mendalam per bab, rumus kunci, dan kuis interaktif.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="switch-other-room-btn">Masuk ke Ruang Buku Astronomi →</button>
+      </div>
+
+      <div class="room-controls" id="astronomy-controls" hidden>
+        <div class="filter-pills" id="category-filters">
+          <button type="button" class="filter-pill active" data-cat="all">Semua Buku</button>
+          <button type="button" class="filter-pill" data-cat="kosmologi">Kosmologi &amp; Semesta</button>
+          <button type="button" class="filter-pill" data-cat="fisika">Lubang Hitam &amp; Astrofisika</button>
+          <button type="button" class="filter-pill" data-cat="pengamatan">Tata Surya &amp; Teleskop</button>
+        </div>
+        <input type="search" id="book-search" class="room-search" placeholder="Cari judul atau penulis buku…">
       </div>
 
       <div class="shelf-grid" id="shelf-grid"></div>
 
       <div class="library-note">
-        <strong>Catatan Pembaca:</strong> Setiap buku di perpustakaan ini disajikan sebagai <em>edisi panduan studi &amp; ringkasan komprehensif per bab</em> yang ditulis ulang secara orisinal untuk belajar cepat di web maupun aplikasi Astronomy (bisa dibaca 100% offline, dan progres bacamu otomatis tersimpan di perangkat ini).
+        <strong>Catatan Pembaca:</strong> Setiap buku di kedua ruangan perpustakaan ini disajikan sebagai <em>edisi panduan studi &amp; ringkasan komprehensif per bab</em> yang ditulis ulang secara orisinal untuk belajar cepat di web maupun aplikasi Astronomy (bisa dibaca 100% offline, dan progres bacamu otomatis tersimpan di perangkat ini).
       </div>
     </section>
 
@@ -768,7 +1035,7 @@
     <section id="reader-view" class="reader-view" hidden>
       <div class="reader-header">
         <div class="reader-header-left">
-          <button type="button" class="btn btn-ghost btn-sm" id="back-to-shelf">← Semua Buku</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="back-to-shelf">← Kembali ke Ruangan</button>
           <div>
             <div class="reader-book-title" id="reader-book-title"></div>
             <div class="reader-book-author" id="reader-book-author"></div>
@@ -809,8 +1076,10 @@
       const BOOKS = [
         {
           id: "quantum",
-          badge: "Fisika Kuantum & Sejarah Sains",
-          badgeClass: "purple",
+          room: "special",
+          category: "fisika",
+          badge: "Ruangan Khusus · Fisika Kuantum",
+          badgeClass: "gold",
           title: "Quantum: Einstein, Bohr, and the Great Debate about the Nature of Reality",
           shortTitle: "Quantum: Einstein, Bohr & the Great Debate",
           author: "Manjit Kumar (2008)",
@@ -1175,8 +1444,10 @@
         },
         {
           id: "cosmos",
-          badge: "Astronomi Modern & Kosmologi",
-          badgeClass: "",
+          room: "special",
+          category: "kosmologi",
+          badge: "Ruangan Khusus · Astronomi Modern",
+          badgeClass: "gold",
           title: "The Cosmos: Astronomy in the New Millennium",
           shortTitle: "The Cosmos: Astronomy in the New Millennium",
           author: "Jay M. Pasachoff & Alex Filippenko",
@@ -1614,6 +1885,1438 @@
               explain: "Sekitar 68% Energi Gelap, 27% Materi Gelap, dan hanya sekitar 5% materi barionik biasa."
             }
           ]
+        },
+        {
+          id: "sagan-cosmos",
+          room: "astronomy",
+          category: "kosmologi",
+          badge: "Kosmologi & Sains Populer",
+          badgeClass: "",
+          title: "Cosmos: A Personal Voyage through Space and Time",
+          shortTitle: "Cosmos",
+          author: "Carl Sagan (1980)",
+          description: "Karya klasik Carl Sagan yang memadukan astronomi, sejarah peradaban, biologi kosmik, dan filsafat sains—mengajak kita berlayar di 'Kapal Imajinasi' melintasi 13,8 miliar tahun evolusi kosmos.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="sgbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#051029"/>
+                  <stop offset="55%" stop-color="#132c5c"/>
+                  <stop offset="100%" stop-color="#070a1b"/>
+                </linearGradient>
+                <radialGradient id="sgglow" cx="50%" cy="42%" r="45%">
+                  <stop offset="0%" stop-color="#ffbf66" stop-opacity="0.6"/>
+                  <stop offset="55%" stop-color="#4ba7ff" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#051029" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#sgbg)"/>
+              <rect width="240" height="336" fill="url(#sgglow)"/>
+              <circle cx="120" cy="140" r="64" fill="none" stroke="#85c4ff" stroke-opacity="0.35" stroke-dasharray="4 5"/>
+              <circle cx="120" cy="140" r="40" fill="none" stroke="#ffd28a" stroke-opacity="0.55"/>
+              <circle cx="120" cy="140" r="14" fill="#ffe1a8"/>
+              <circle cx="160" cy="140" r="6" fill="#59b8ff"/>
+              <text x="120" y="38" text-anchor="middle" fill="#a8d1ff" font-size="10.5" font-family="Segoe UI, sans-serif" letter-spacing="3">CARL SAGAN</text>
+              <text x="120" y="256" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="3">COSMOS</text>
+              <text x="120" y="282" text-anchor="middle" fill="#ffd999" font-size="10.5" font-family="Segoe UI, sans-serif">Perjalanan Melintasi Ruang &amp; Waktu</text>
+              <line x1="56" y1="304" x2="184" y2="304" stroke="#7fb3e8" stroke-opacity="0.45"/>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "sg-1",
+              num: "01",
+              era: "Samudra Kosmik",
+              title: "Tepi Samudra Kosmik & Kalender Kosmik",
+              lead: "Carl Sagan membuka petualangan dengan kalimat abadi: 'Kosmos adalah segala yang pernah ada, sedang ada, atau akan pernah ada.'",
+              sections: [
+                {
+                  heading: "Alamat Kosmik Kita & Kalender Kosmik",
+                  paragraphs: [
+                    "Bumi hanyalah planet kecil yang mengitari bintang biasa di pinggiran Galaksi Bima Sakti, satu dari ratusan miliar galaksi. Untuk membantu otak manusia membayangkan usia alam semesta (~13,8 miliar tahun), Sagan memadatkan seluruh sejarah kosmos ke dalam satu tahun kalender: Big Bang terjadi 1 Januari pukul 00:00, Bima Sakti lahir Maret, Tata Surya baru terbentuk awal September, dinosaurus muncul 25 Desember, dan seluruh sejarah peradaban manusia tertulis berlangsung pada 14 detik terakhir tanggal 31 Desember!"
+                  ]
+                },
+                {
+                  heading: "Perpustakaan Alexandria & Semangat Sains",
+                  paragraphs: [
+                    "Sagan mengisahkan Eratosthenes di Alexandria kuno (~240 SM) yang hanya memakai bayangan tongkat di dua kota dan matematika sederhana untuk menghitung keliling Bumi dengan akurasi luar biasa. Baginya, sains adalah lilin di kegelapan: perpaduan rasa ingin tahu terbuka dan pengujian kritis terhadap bukti."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Keliling Bumi = (360° / 7,2°) × 800 km ≈ 40.000 km",
+                explain: "Metode jenius Eratosthenes: selisih sudut bayangan Matahari 7,2° antara Syene dan Alexandria setara 1/50 keliling penuh Bumi."
+              },
+              highlight: {
+                title: "Kutipan Ikonik",
+                text: "'Di suatu tempat, sesuatu yang luar biasa sedang menunggu untuk diketahui.' — Carl Sagan."
+              },
+              takeaways: [
+                "Kalender Kosmik menunjukkan betapa mudanya umat manusia dibanding usia alam semesta.",
+                "Pengamatan sederhana yang teliti (seperti Eratosthenes) sanggup mengungkap skala planet kita.",
+                "Sains berkembang berkat keberanian bertanya dan menguji gagasan dengan alam."
+              ]
+            },
+            {
+              id: "sg-2",
+              num: "02",
+              era: "Sejarah Astronomi",
+              title: "Harmoni Dunia: Kepler & Lahirnya Hukum Orbit",
+              lead: "Kisah pergeseran dari mistisisme astrologi menuju sains astronomi presisi lewat perjuangan Johannes Kepler.",
+              sections: [
+                {
+                  heading: "Ketika Data Mengalahkan Prasangka",
+                  paragraphs: [
+                    "Selama bertahun-tahun Johannes Kepler mencoba memaksakan orbit planet ke dalam lingkaran sempurna. Namun data pengamatan Mars milik Tycho Brahe melenceng 8 menit busur dari lingkaran. Alih-alih mengabaikan selisih sekecil itu, Kepler mempercayai data pengamatan—hingga akhirnya menemukan bahwa orbit planet berbentuk elips!",
+                    "Keputusan Kepler untuk tunduk pada fakta pengamatan walau menghancurkan teori favoritnya sendiri menjadi salah satu momen paling mulia dalam sejarah metode ilmiah."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "P² = a³   (P dalam tahun, a dalam AU)",
+                explain: "Hukum III Kepler memperlihatkan harmoni matematis yang mengikat jarak dan periode seluruh planet di Tata Surya."
+              },
+              highlight: {
+                title: "Pelajaran Metode Ilmiah",
+                text: "Ketika teori indah bertabrakan dengan data pengamatan yang akurat, teori itulah yang harus diperbaiki."
+              },
+              takeaways: [
+                "Ketelitian 8 menit busur dari data Tycho Brahe mengantar Kepler menemukan orbit elips.",
+                "Astronomi modern lahir saat kita memisahkan pengamatan ilmiah dari ramalan astrologi."
+              ]
+            },
+            {
+              id: "sg-3",
+              num: "03",
+              era: "Evolusi Kosmos",
+              title: "Tulang Belakang Malam & Kehidupan Bintang",
+              lead: "Dari mitologi kuno tentang Bima Sakti hingga kesadaran bahwa atom-atom tubuh kita berasal dari jantung bintang purba.",
+              sections: [
+                {
+                  heading: "Kita Terbuat dari Bahan Bintang",
+                  paragraphs: [
+                    "Carl Sagan mempopulerkan kebenaran astrofisika paling puitis: selain hidrogen dari Big Bang, hampir semua unsur kimia penyusun Bumi dan tubuh manusia—karbon dalam DNA, kalsium di tulang, besi dalam darah—ditempa melalui reaksi fusi nuklir di dalam bintang yang kemudian meledak sebagai supernova miliaran tahun lalu.",
+                    "Dengan demikian, manusia bukan makhluk asing yang terpisah dari alam semesta; kita adalah 'cara kosmos mengenal dirinya sendiri'."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "4 ¹H → ⁴He + energi   →   ¹²C, ¹⁶O, ⁵⁶Fe (Nukleosintesis Bintang)",
+                explain: "Reaksi fusi berjenjang di inti bintang mengubah hidrogen ringan menjadi unsur-unsur berat penyusun planet dan kehidupan."
+              },
+              highlight: {
+                title: "We Are Made of Starstuff",
+                text: "Atom tangan kiri dan tangan kananmu mungkin berasal dari dua bintang berbeda yang meledak jauh sebelum Matahari lahir."
+              },
+              takeaways: [
+                "Unsur berat penyusun kehidupan lahir melalui nukleosintesis bintang dan supernova.",
+                "Galaksi Bima Sakti adalah kumpulan ratusan miliar bintang yang tampak seperti pita susu di langit gelap."
+              ]
+            },
+            {
+              id: "sg-4",
+              num: "04",
+              era: "Ruang & Waktu",
+              title: "Perjalanan Ruang-Waktu & Pencarian Kehidupan",
+              lead: "Menjelajahi batas kecepatan cahaya, dilatasi waktu Einstein, wahana Voyager, dan harapan menemukan kehidupan lain di kosmos.",
+              sections: [
+                {
+                  heading: "Pesan Emas ke Bintang-Bintang",
+                  paragraphs: [
+                    "Sagan memimpin tim perancang Golden Record pada wahana Voyager 1 dan 2—piringan berlapis emas berisi salam 55 bahasa, musik dari berbagai budaya, suara alam Bumi, dan peta pulsar menuju Matahari. Meski kemungkinan ditemukan peradaban lain amat kecil, piringan itu adalah surat cinta umat manusia untuk kosmos.",
+                    "Ia juga menekankan pentingnya menggunakan teknologi dan sains secara bijak agar peradaban Bumi bertahan melewati masa remajanya dan suatu hari menjadi penjelajah antarbintang."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "N = R* · fₚ · nₑ · fₗ · fᵢ · f_c · L",
+                explain: "Persamaan Drake yang dibahas Sagan untuk memperkirakan jumlah peradaban cerdas yang mampu berkomunikasi di Bima Sakti."
+              },
+              highlight: {
+                title: "Golden Record Voyager",
+                text: "Voyager 1 kini telah melampaui 24 miliar km dari Bumi dan membawa rekaman suara serta musik umat manusia melintasi ruang antarbintang."
+              },
+              takeaways: [
+                "Kecepatan cahaya membatasi perjalanan antarbintang, tetapi relativitas khusus memperlambat waktu bagi penjelajah berkecepatan mendekati c.",
+                "Kelangsungan peradaban bergantung pada kebijaksanaan memakai ilmu pengetahuan."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Dalam Kalender Kosmik Carl Sagan (1 tahun = usia alam semesta), kapan seluruh sejarah tertulis umat manusia berlangsung?",
+              options: ["Bulan Maret", "Bulan September", "14 detik terakhir tanggal 31 Desember", "1 Januari pagi"],
+              answer: 2,
+              explain: "Dalam skala 13,8 miliar tahun yang dipadatkan ke 1 tahun, seluruh sejarah peradaban manusia hanya berlangsung di beberapa detik terakhir 31 Desember."
+            },
+            {
+              q: "Bagaimana Eratosthenes di Alexandria kuno berhasil mengukur keliling Bumi?",
+              options: ["Menggunakan satelit GPS", "Membandingkan sudut bayangan tongkat di Syene dan Alexandria", "Mengukur pasang surut Bulan", "Memakai teleskop radio"],
+              answer: 1,
+              explain: "Eratosthenes mengukur selisih sudut bayangan 7,2° di dua kota berjarak ~800 km untuk mendapatkan keliling ~40.000 km."
+            },
+            {
+              q: "Apa arti ungkapan terkenal Carl Sagan 'We are made of starstuff'?",
+              options: ["Manusia berasal dari Mars", "Unsur kimia penyusun tubuh kita (karbon, oksigen, besi) ditempa di dalam bintang purba", "Bintang terbuat dari air", "Bumi lebih tua dari Matahari"],
+              answer: 1,
+              explain: "Unsur-unsur lebih berat dari helium diproduksi lewat fusi nuklir bintang dan disebar ke ruang angkasa oleh supernova."
+            },
+            {
+              q: "Apa nama piringan pesan umat manusia yang dirancang tim Carl Sagan di wahana Voyager 1 dan 2?",
+              options: ["Golden Record", "Hubble Disc", "Solar Plaque", "Kepler Map"],
+              answer: 0,
+              explain: "Voyager Golden Record memuat salam berbagai bahasa, musik dunia, suara alam, dan lokasi Bumi terhadap pulsar."
+            }
+          ]
+        },
+        {
+          id: "hawking-time",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Lubang Hitam & Kosmologi",
+          badgeClass: "purple",
+          title: "A Brief History of Time: From the Big Bang to Black Holes",
+          shortTitle: "A Brief History of Time",
+          author: "Stephen Hawking (1988)",
+          description: "Buku fenomenal Stephen Hawking yang menjelaskan ruang-waktu melengkung, asal-usul Big Bang, sifat lubang hitam, Radiasi Hawking, panah waktu, hingga pencarian teori pemersatu fisika.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="hkbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b081b"/>
+                  <stop offset="55%" stop-color="#1d113b"/>
+                  <stop offset="100%" stop-color="#070912"/>
+                </linearGradient>
+                <radialGradient id="hkglow" cx="50%" cy="42%" r="42%">
+                  <stop offset="0%" stop-color="#ff8d4d" stop-opacity="0.72"/>
+                  <stop offset="48%" stop-color="#9e5cff" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#070912" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#hkbg)"/>
+              <rect width="240" height="336" fill="url(#hkglow)"/>
+              <ellipse cx="120" cy="140" rx="82" ry="20" fill="none" stroke="#ffad6b" stroke-width="2.4" transform="rotate(-14 120 140)"/>
+              <circle cx="120" cy="140" r="30" fill="#03050a" stroke="#ffd299" stroke-width="1.6"/>
+              <ellipse cx="120" cy="140" rx="58" ry="12" fill="none" stroke="#c3a3ff" stroke-opacity="0.7" transform="rotate(-14 120 140)"/>
+              <text x="120" y="36" text-anchor="middle" fill="#c9baff" font-size="9.5" font-family="Segoe UI, sans-serif" letter-spacing="2.4">STEPHEN HAWKING</text>
+              <text x="120" y="242" text-anchor="middle" fill="#ffffff" font-size="18.5" font-weight="800" font-family="Segoe UI, sans-serif">A BRIEF HISTORY</text>
+              <text x="120" y="268" text-anchor="middle" fill="#ffbe78" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="2">OF TIME</text>
+              <text x="120" y="292" text-anchor="middle" fill="#c7d5f2" font-size="10" font-family="Segoe UI, sans-serif">Big Bang · Lubang Hitam · Ruang-Waktu</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "hk-1",
+              num: "01",
+              era: "Relativitas",
+              title: "Ruang, Waktu & Kerucut Cahaya",
+              lead: "Einstein meruntuhkan gagasan waktu mutlak Newton: waktu dan ruang terjalin menjadi satu kain dinamis bernama ruang-waktu.",
+              sections: [
+                {
+                  heading: "Waktu Tidak Berjalan Sama untuk Semua Orang",
+                  paragraphs: [
+                    "Dalam Relativitas Khusus (1905), kecepatan cahaya c adalah konstan bagi setiap pengamat. Konsekuensinya, jam yang bergerak cepat berdetak lebih lambat (dilatasi waktu). Lalu dalam Relativitas Umum (1915), Einstein menunjukkan gravitasi bukan gaya tarik tak terlihat, melainkan kelengkungan kain ruang-waktu akibat massa dan energi!",
+                    "Semakin kuat medan gravitasi (misalnya dekat permukaan Bumi atau lubang hitam), semakin lambat waktu mengalir—fenomena nyata yang bahkan harus dikompensasi setiap hari oleh satelit GPS."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "E = m · c²   |   c ≈ 299.792 km/s",
+                explain: "Satu-satunya persamaan yang sengaja dipertahankan Hawking dalam bukunya: kesetaraan massa dan energi."
+              },
+              highlight: {
+                title: "Kerucut Cahaya (Light Cone)",
+                text: "Semua peristiwa yang bisa memengaruhi kita berada di dalam kerucut cahaya masa lalu; tidak ada sinyal atau sebab-akibat yang mampu keluar dari kerucut cahaya."
+              },
+              takeaways: [
+                "Ruang dan waktu bukan panggung kaku, melainkan ruang-waktu 4 dimensi yang melengkung oleh massa.",
+                "Gravitasi memperlambat laju waktu dan membelokkan lintasan cahaya."
+              ]
+            },
+            {
+              id: "hk-2",
+              num: "02",
+              era: "Kosmologi",
+              title: "Alam Semesta Mengembang & Awal Waktu",
+              lead: "Penemuan Edwin Hubble tentang galaksi yang saling menjauh memaksa sains mengakui bahwa alam semesta memiliki permulaan.",
+              sections: [
+                {
+                  heading: "Teorema Singularitas Penrose–Hawking",
+                  paragraphs: [
+                    "Jika alam semesta hari ini terus mengembang, maka bila film kosmos diputar mundur, seluruh materi dan ruang pernah memadat ke satu titik berkerapatan tak hingga: singularitas Big Bang. Bersama Roger Penrose, Hawking membuktikan bahwa berdasarkan Relativitas Umum klasik, alam semesta memang bermula dari singularitas.",
+                    "Namun kemudian Hawking menambahkan sentuhan mekanika kuantum melalui 'Usulan Tanpa Batas' (No-Boundary Proposal): dalam waktu imajiner, ruang-waktu awal berbentuk seperti Kutub Selatan Bumi—berhingga tetapi tanpa tepi tajam atau awal yang ganjil!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Usia Alam Semesta ≈ 1 / H₀ ≈ 13,8 Miliar Tahun",
+                explain: "Laju pemuaian kosmik (Konstanta Hubble) memberi petunjuk langsung berapa lama ruang telah mengembang sejak Big Bang."
+              },
+              highlight: {
+                title: "Apa yang Ada Sebelum Big Bang?",
+                text: "Menurut Hawking, menanyakan apa yang terjadi sebelum Big Bang sama seperti bertanya 'apa yang ada di sebelah selatan Kutub Selatan'—waktu itu sendiri lahir bersama alam semesta."
+              },
+              takeaways: [
+                "Alam semesta tidak statis, melainkan terus memuai sejak ~13,8 miliar tahun lalu.",
+                "Menggabungkan kuantum dan gravitasi dibutuhkan untuk memahami momen pertama Big Bang."
+              ]
+            },
+            {
+              id: "hk-3",
+              num: "03",
+              era: "Penemuan Terbesar Hawking",
+              title: "Lubang Hitam Tidak Sepenuhnya Hitam (Radiasi Hawking)",
+              lead: "Pada 1974 Stephen Hawking mengejutkan dunia fisika: berkat efek kuantum, lubang hitam ternyata memancarkan radiasi dan perlahan menguap!",
+              sections: [
+                {
+                  heading: "Pasangan Partikel Virtual di Horizon Peristiwa",
+                  paragraphs: [
+                    "Menurut Relativitas Umum saja, tidak ada satu pun yang bisa lolos dari horizon peristiwa lubang hitam. Namun mekanika kuantum menyatakan ruang hampa tidak benar-benar kosong: pasangan partikel–antipartikel virtual terus muncul dan saling memusnahkan dalam sekejap.",
+                    "Tepat di tepi horizon peristiwa, satu partikel dari pasangan itu bisa tersedot masuk (membawa energi negatif ke dalam lubang hitam) sementara pasangannya lolos ke luar angkasa sebagai radiasi panas! Perlahan-lahan massa lubang hitam menyusut—inilah Radiasi Hawking."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "T_H = (ħ · c³) / (8π · G · M · k_B)",
+                explain: "Suhu Radiasi Hawking berbanding terbalik dengan massa lubang hitam (M): makin kecil lubang hitam, makin panas dan cepat ia menguap!"
+              },
+              highlight: {
+                title: "Jembatan Relativitas, Kuantum & Termodinamika",
+                text: "Rumus suhu Hawking menyatukan empat konstanta besar fisika sekaligus: ħ (kuantum), c (relativitas), G (gravitasi), dan k_B (termodinamika)."
+              },
+              takeaways: [
+                "Radiasi Hawking membuktikan lubang hitam memiliki suhu dan entropi.",
+                "Lubang hitam bermassa bintang menguap amat lambat (jauh lebih lama dari usia alam semesta), sedangkan lubang hitam mikro menguap sangat cepat."
+              ]
+            },
+            {
+              id: "hk-4",
+              num: "04",
+              era: "Misteri Waktu",
+              title: "Tiga Panah Waktu & Teori Segalanya",
+              lead: "Mengapa kita mengingat masa lalu tetapi tidak mengingat masa depan, padahal hukum fisika mikro tampak simetris?",
+              sections: [
+                {
+                  heading: "Entropi & Arah Waktu",
+                  paragraphs: [
+                    "Hawking membedakan tiga 'panah waktu': panah termodinamika (ketidakteraturan/entropi selalu meningkat—cangkir jatuh pecah, tidak menyatu kembali), panah psikologis (kita mengingat masa lalu karena otak menambah entropi saat merekam memori), dan panah kosmologis (arah pemuaian alam semesta).",
+                    "Di akhir buku, Hawking membahas impian terbesar fisika: menyatukan Relativitas Umum (skala kosmik) dan Mekanika Kuantum (skala subatomik) menjadi satu Teori Gravitasi Kuantum yang utuh."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "ΔS ≥ 0   (Hukum II Termodinamika)",
+                explain: "Entropi total sistem tertutup cenderung selalu naik, menentukan arah maju dari masa lalu menuju masa depan."
+              },
+              highlight: {
+                title: "Mengapa Ketiga Panah Waktu Searah?",
+                text: "Karena alam semesta bermula dalam keadaan entropi yang sangat rendah dan teratur, peningkatan ketidakteraturan seiring waktu menciptakan aliran masa lalu → masa depan."
+              },
+              takeaways: [
+                "Panah waktu termodinamika (peningkatan entropi) menggerakkan panah psikologis ingatan manusia.",
+                "Menyatukan relativitas umum dan fisika kuantum tetap menjadi tantangan puncak astrofisika modern."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Menurut Stephen Hawking, efek mekanika kuantum di dekat horizon peristiwa membuat lubang hitam dapat...",
+              options: ["Berubah menjadi planet berbatu", "Memancarkan Radiasi Hawking dan perlahan menguap", "Berhenti memiliki gravitasi", "Mengorbit Bumi"],
+              answer: 1,
+              explain: "Pasangan partikel virtual di tepi horizon peristiwa menghasilkan Radiasi Hawking yang perlahan mengurangi massa lubang hitam."
+            },
+            {
+              q: "Besaran termodinamika apa yang menentukan arah 'panah waktu' dari masa lalu ke masa depan?",
+              options: ["Peningkatan entropi (ketidakteraturan)", "Penurunan gravitasi", "Rotasi Bulan", "Warna cahaya bintang"],
+              answer: 0,
+              explain: "Hukum II Termodinamika (ΔS ≥ 0) membuat sistem bergerak dari keadaan teratur menuju lebih tidak teratur."
+            },
+            {
+              q: "Bagaimana hubungan antara massa lubang hitam dan suhu Radiasi Hawking-nya?",
+              options: ["Makin kecil massanya, makin panas suhunya", "Makin besar massanya, makin panas suhunya", "Selalu tepat 0 °C", "Tidak bergantung massa"],
+              answer: 0,
+              explain: "Dari T_H ∝ 1/M, lubang hitam yang lebih kecil memiliki suhu Radiasi Hawking lebih tinggi dan menguap lebih cepat."
+            },
+            {
+              q: "Dalam Relativitas Umum, gravitasi dijelaskan sebagai...",
+              options: ["Medan listrik biasa", "Kelengkungan kain ruang-waktu akibat massa dan energi", "Tekanan udara atmosfer", "Gaya magnet Matahari"],
+              answer: 1,
+              explain: "Massa dan energi melengkungkan ruang-waktu, dan kelengkungan itu menentukan lintasan gerak benda serta cahaya."
+            }
+          ]
+        },
+        {
+          id: "tyson-hurry",
+          room: "astronomy",
+          category: "kosmologi",
+          badge: "Astrofisika Ringkas",
+          badgeClass: "",
+          title: "Astrophysics for People in a Hurry",
+          shortTitle: "Astrophysics for People in a Hurry",
+          author: "Neil deGrasse Tyson (2017)",
+          description: "Panduan padat, cerdas, dan segar tentang hal-hal terpenting di alam semesta: detik pertama Big Bang, hukum fisika universal, materi gelap, energi gelap, ruang antargalaksi, dan perspektif kosmik.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="tybg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#061224"/>
+                  <stop offset="50%" stop-color="#0f2b4c"/>
+                  <stop offset="100%" stop-color="#040814"/>
+                </linearGradient>
+                <radialGradient id="tyglow" cx="50%" cy="40%" r="44%">
+                  <stop offset="0%" stop-color="#4de0ff" stop-opacity="0.58"/>
+                  <stop offset="100%" stop-color="#061224" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#tybg)"/>
+              <rect width="240" height="336" fill="url(#tyglow)"/>
+              <circle cx="120" cy="134" r="54" fill="none" stroke="#66e0ff" stroke-width="2" stroke-dasharray="10 6"/>
+              <circle cx="120" cy="134" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.5"/>
+              <polygon points="120,104 128,126 150,134 128,142 120,164 112,142 90,134 112,126" fill="#e9fbff"/>
+              <text x="120" y="34" text-anchor="middle" fill="#8ce8ff" font-size="9" font-family="Segoe UI, sans-serif" letter-spacing="1.8">NEIL DEGRASSE TYSON</text>
+              <text x="120" y="236" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800" font-family="Segoe UI, sans-serif">ASTROPHYSICS</text>
+              <text x="120" y="260" text-anchor="middle" fill="#9ae8ff" font-size="12" font-weight="600" font-family="Segoe UI, sans-serif">for People in a Hurry</text>
+              <text x="120" y="286" text-anchor="middle" fill="#a8bedb" font-size="10" font-family="Segoe UI, sans-serif">Intisari Cepat Kosmos Modern</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "ty-1",
+              num: "01",
+              era: "Detik Pertama",
+              title: "Kisah Terbesar: Dari Era Planck ke Atom Pertama",
+              lead: "Seluruh alam semesta pernah lebih kecil dari titik akhir kalimat ini—lalu meledak memuai menjadi ratusan miliar galaksi.",
+              sections: [
+                {
+                  heading: "Tarian Partikel & Antimateri",
+                  paragraphs: [
+                    "Pada sepertriliun detik pertama setelah Big Bang, kuark, elektron, dan foton berinteraksi dalam sup superpanas. Materi dan antimateri hampir saling memusnahkan sempurna—untungnya ada kelebihan amat kecil: untuk setiap 1 miliar antimateri, ada 1 miliar + 1 materi biasa! Kelebihan satu-per-miliar inilah yang membentuk seluruh bintang, planet, dan diri kita hari ini.",
+                    "Setelah 380.000 tahun, alam semesta mendingin hingga ~3.000 K sehingga elektron menyatu dengan inti membentuk atom netral dan cahaya CMB akhirnya bebas melesat."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Rasio Asimetri Materi : Antimateri ≈ 1.000.000.001 : 1.000.000.000",
+                explain: "Sisa super-kecil materi biasa inilah yang selamat dari anihilasi awal dan membentuk seluruh galaksi di alam semesta."
+              },
+              highlight: {
+                title: "Keajaiban Detik Pertama",
+                text: "Tiga menit pertama Big Bang sudah menentukan kelimpahan dasar hidrogen dan helium untuk miliaran tahun berikutnya."
+              },
+              takeaways: [
+                "Asimetri kecil antara materi dan antimateri menyelamatkan alam semesta dari kehampaan total.",
+                "Radiasi CMB (2,725 K) adalah foto bayi alam semesta pada usia 380.000 tahun."
+              ]
+            },
+            {
+              id: "ty-2",
+              num: "02",
+              era: "Hukum Universal",
+              title: "Di Bumi Seperti di Langit & Tabel Periodik Kosmik",
+              lead: "Hukum fisika yang menjatuhkan apel di kebun adalah hukum yang sama yang mengikat galaksi miliaran tahun cahaya jauhnya.",
+              sections: [
+                {
+                  heading: "Universalitas Hukum Alam",
+                  paragraphs: [
+                    "Spektroskopi membuktikan bahwa bintang di ujung alam semesta mengandung unsur kimia persis sama dengan tabel periodik di laboratorium sekolah: hidrogen, helium, karbon, oksigen, besi. Bahkan helium pertama kali ditemukan lewat garis spektrum Matahari (1868) sebelum ditemukan di Bumi!",
+                    "Tyson juga mengingatkan bahwa objek besar di luar angkasa cenderung berbentuk bulat karena gravitasi menarik massa merata ke pusat (kesetimbangan hidrostatik), sedangkan rotasi cepat membuat planet seperti Saturnus sedikit pepat di kutub."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Gravitasi + Tekanan Internal → Bentuk Bola (Planet & Bintang)",
+                explain: "Semakin masif benda langit, gaya gravitasinya melampaui kekuatan batuan sehingga meratakan permukaannya menjadi bola."
+              },
+              highlight: {
+                title: "Helium: Unsur dari Matahari",
+                text: "Nama 'Helium' berasal dari Helios (dewa Matahari Yunani) karena garis spektrumnya ditemukan di korona Matahari 27 tahun sebelum ditemukan di Bumi."
+              },
+              takeaways: [
+                "Hukum gravitasi, elektromagnetisme, dan kimia berlaku seragam di seluruh alam semesta.",
+                "Bentuk bola planet dan bintang adalah hasil alami tarikan gravitasi dari segala arah."
+              ]
+            },
+            {
+              id: "ty-3",
+              num: "03",
+              era: "Sisi Gelap Kosmos",
+              title: "Materi Gelap, Energi Gelap & Ruang Antargalaksi",
+              lead: "Semua bintang, planet, dan nebula yang kita lihat ternyata hanyalah 5% dari alam semesta—95% sisanya masih misterius!",
+              sections: [
+                {
+                  heading: "Dua Misteri Terbesar Astrofisika",
+                  paragraphs: [
+                    "Fritz Zwicky (1933) mengamati gugus galaksi Coma bergerak terlalu cepat untuk tetap menyatu tanpa massa tambahan yang tak terlihat—kelak dikonfirmasi Vera Rubin sebagai Materi Gelap (~27%). Tanpa lem gravitasi Materi Gelap, galaksi akan tercerai-berai.",
+                    "Sementara itu Energi Gelap (~68%) bekerja seperti tekanan vakum antigravitasi yang membuat pemuaian ruang semakin ngebut dari waktu ke waktu—membuat galaksi-galaksi jauh kelak menghilang melampaui cakrawala pengamatan kita."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "100% Kosmos = 68% Energi Gelap + 27% Materi Gelap + 5% Materi Biasa",
+                explain: "Tyson menyebut keduanya 'pengingat kerendahan hati' bahwa sains masih punya misteri raksasa untuk dipecahkan."
+              },
+              highlight: {
+                title: "Ruang Antargalaksi Tidak Kosong",
+                text: "Di antara galaksi terdapat galaksi katai redup, bintang pelarian, gas superpanas jutaan kelvin, sinar kosmik berenergi ekstrem, dan energi vakum."
+              },
+              takeaways: [
+                "Materi Gelap menarik dan membantu galaksi terbentuk; Energi Gelap mendorong ruang memuai makin cepat.",
+                "Ruang kosong antargalaksi sesungguhnya penuh aktivitas astrofisika berenergi tinggi."
+              ]
+            },
+            {
+              id: "ty-4",
+              num: "04",
+              era: "Refleksi",
+              title: "Perspektif Kosmik",
+              lead: "Mengapa mempelajari alam semesta membuat kita bukan merasa kecil dan tak berarti, melainkan lebih terhubung dan rendah hati.",
+              sections: [
+                {
+                  heading: "Bumi adalah Kapal Bersama Kita",
+                  paragraphs: [
+                    "Perspektif kosmik memperlihatkan bahwa konflik egois dan batas sempit di permukaan Bumi tampak amat kecil jika dilihat dari orbit. Namun pada saat yang sama, kita luar biasa secara kimiawi: kita tidak sekadar tinggal di alam semesta—alam semesta hidup di dalam diri kita.",
+                    "Menjaga rasa ingin tahu sains dan merawat planet Bumi adalah buah paling indah dari memahami astrofisika."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Perspektif Kosmik = Kerendahan Hati + Rasa Ingin Tahu + Keterhubungan",
+                explain: "Astrofisika menyadarkan kita akan keterkaitan biologis dengan Bumi, kimiawi dengan planet, dan atomik dengan seluruh kosmos."
+              },
+              highlight: {
+                title: "Pesan Utama Tyson",
+                text: "'Alam semesta tidak berkewajiban masuk akal bagi kita—tetapi justru itulah yang membuatnya amat menakjubkan untuk dipelajari.'"
+              },
+              takeaways: [
+                "Kita terhubung secara atomik dengan bintang dan galaksi di seluruh kosmos.",
+                "Perspektif kosmik menumbuhkan rasa tanggung jawab bersama menjaga planet Bumi."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Unsur kimia apa yang pertama kali ditemukan melalui spektrum Matahari sebelum ditemukan di Bumi?",
+              options: ["Besi", "Helium", "Emas", "Kalsium"],
+              answer: 1,
+              explain: "Helium ditemukan lewat garis spektrum kuning terang saat pengamatan Matahari tahun 1868."
+            },
+            {
+              q: "Siapa astronom yang pertama kali menyimpulkan keberadaan 'materi gelap' saat mengamati kecepatan galaksi di Gugus Coma pada 1933?",
+              options: ["Fritz Zwicky", "Galileo Galilei", "Tycho Brahe", "Johannes Kepler"],
+              answer: 0,
+              explain: "Fritz Zwicky mendapati galaksi-galaksi di Gugus Coma bergerak jauh terlalu cepat untuk diikat oleh materi tampak saja."
+            },
+            {
+              q: "Mengapa planet besar dan bintang cenderung berbentuk bulat?",
+              options: ["Karena gravitasi menarik massa merata ke arah pusat", "Karena angin surya mengikis sudutnya", "Karena tabrakan komet", "Karena medan magnet"],
+              answer: 0,
+              explain: "Pada benda bermassa besar, gravitasi melampaui kekuatan struktural batuan hingga membentuk bola."
+            },
+            {
+              q: "Menurut Tyson, kira-kira berapa persen isi alam semesta yang berupa materi gelap + energi gelap yang masih misterius?",
+              options: ["5%", "25%", "50%", "Sekitar 95%"],
+              answer: 3,
+              explain: "Energi gelap (~68%) ditambah materi gelap (~27%) mencapai sekitar 95% dari total kandungan energi-massa alam semesta."
+            }
+          ]
+        },
+        {
+          id: "pale-blue-dot",
+          room: "astronomy",
+          category: "pengamatan",
+          badge: "Tata Surya & Eksplorasi",
+          badgeClass: "teal",
+          title: "Pale Blue Dot: A Vision of the Human Future in Space",
+          shortTitle: "Pale Blue Dot",
+          author: "Carl Sagan (1994)",
+          description: "Terinspirasi foto ikonik Bumi dari jarak 6 miliar km oleh Voyager 1, buku ini mengulas penjelajahan planet-planet Tata Surya dan visi jangka panjang manusia menjadi spesies antarplanet.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="pbbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#040915"/>
+                  <stop offset="55%" stop-color="#0b1830"/>
+                  <stop offset="100%" stop-color="#03060f"/>
+                </linearGradient>
+                <linearGradient id="pbray" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffd594" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#ffcf8c" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#ffd594" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#pbbg)"/>
+              <polygon points="150,0 205,0 92,336 38,336" fill="url(#pbray)"/>
+              <circle cx="122" cy="144" r="22" fill="none" stroke="#6cc8ff" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+              <circle cx="122" cy="144" r="5.5" fill="#7dd6ff"/>
+              <circle cx="122" cy="144" r="10" fill="#7dd6ff" opacity="0.24"/>
+              <text x="120" y="38" text-anchor="middle" fill="#9bcfff" font-size="10.5" font-family="Segoe UI, sans-serif" letter-spacing="3">CARL SAGAN</text>
+              <text x="120" y="246" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif">PALE BLUE</text>
+              <text x="120" y="274" text-anchor="middle" fill="#7dd6ff" font-size="26" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="4">DOT</text>
+              <text x="120" y="298" text-anchor="middle" fill="#b7cae6" font-size="9.5" font-family="Segoe UI, sans-serif">Foto Bumi dari 6 Miliar Km</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "pb-1",
+              num: "01",
+              era: "14 Februari 1990",
+              title: "Titik Biru Pucat di Seberkas Cahaya Matahari",
+              lead: "Atas permintaan Carl Sagan, wahana Voyager 1 memutar kameranya ke belakang dari tepi Tata Surya dan memotret Bumi—hanya selebar 0,12 piksel!",
+              sections: [
+                {
+                  heading: "Seluruh Sejarah Manusia dalam Satu Titik",
+                  paragraphs: [
+                    "Pada 14 Februari 1990, dari jarak sekitar 6 miliar kilometer (~40 AU), Voyager 1 mengabadikan 'Family Portrait' Tata Surya. Bumi tampak sebagai sebutir debu biru pucat yang menggantung di dalam seberkas sinar Matahari yang terpantul pada kamera.",
+                    "Di titik mungil itulah semua orang yang pernah kita kenal, seluruh pahlawan, ilmuwan, kebahagiaan, dan penderitaan sejarah manusia pernah berlangsung. Foto itu menjadi seruan abadi untuk lebih menyayangi sesama dan menjaga satu-satunya rumah yang kita miliki."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Jarak Potret Voyager 1 ≈ 6 × 10⁹ km ≈ 40 AU  (waktu tempuh sinyal ~5,5 jam)",
+                explain: "Sinyal radio yang membawa foto Pale Blue Dot membutuhkan lebih dari 5,5 jam melaju dengan kecepatan cahaya untuk tiba di Bumi."
+              },
+              highlight: {
+                title: "Pesan Ekologi Kosmik",
+                text: "Belum ada pertolongan yang akan datang dari tempat lain untuk menyelamatkan kita dari diri kita sendiri—tanggung jawab menjaga titik biru pucat ini ada di tangan kita."
+              },
+              takeaways: [
+                "Foto Pale Blue Dot diambil Voyager 1 pada jarak ~6 miliar km (40 AU).",
+                "Melihat Bumi dari luar angkasa menumbuhkan kesadaran ekologis dan persatuan umat manusia."
+              ]
+            },
+            {
+              id: "pb-2",
+              num: "02",
+              era: "Penurunan Ego Kosmik",
+              title: "Rangkaian Penurunan Tahta Manusia di Kosmos",
+              lead: "Sejarah astronomi adalah rangkaian pelajaran kerendahan hati bahwa kita bukanlah pusat fisik alam semesta.",
+              sections: [
+                {
+                  heading: "Dari Pusat Semesta ke Pinggiran Galaksi",
+                  paragraphs: [
+                    "Copernicus menunjukkan Bumi bukan pusat Tata Surya; Shapley menunjukkan Matahari bukan pusat Bima Sakti; Edwin Hubble membuktikan Bima Sakti hanyalah satu di antara ratusan miliar galaksi. Setiap penemuan meruntuhkan kesombongan geosentris kita.",
+                    "Namun Sagan menegaskan bahwa arti penting kita tidak datang dari 'lokasi istimewa', melainkan dari kesadaran, kasih sayang, dan kemampuan kita memahami kosmos!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Prinsip Kopernikan: Bumi tidak menempati posisi pusat istimewa di alam semesta",
+                explain: "Prinsip ini menjadi fondasi kosmologi modern bahwa hukum alam bekerja sama di setiap sudut ruang."
+              },
+              highlight: {
+                title: "Makna Sejati Kemanusiaan",
+                text: "Bukan karena kita di pusat alam semesta kita berharga, melainkan karena kita mampu bertanya, belajar, dan peduli."
+              },
+              takeaways: [
+                "Setiap revolusi astronomi memperluas cakrawala sekaligus mengajarkan kerendahan hati.",
+                "Prinsip Kopernikan menuntun pencarian eksoplanet dan kehidupan lain."
+              ]
+            },
+            {
+              id: "pb-3",
+              num: "03",
+              era: "Penjelajahan Planet",
+              title: "Menjelajahi Mars, Titan & Dunia-Dunia Tata Surya",
+              lead: "Mengapa robot penjelajah dan kelak manusia menjelajahi dunia lain di Tata Surya—dan pelajaran apa yang mereka bawa pulang untuk Bumi?",
+              sections: [
+                {
+                  heading: "Laboratorium Planet Tetangga",
+                  paragraphs: [
+                    "Sagan meninjau misi Mariner, Viking, Venera, Voyager, dan Galileo yang membuka wajah asli dunia tetangga: awan asam sulfat Venus, badai debu dan ngarai raksasa Valles Marineris di Mars, gunung es bulan Uranus, hingga kabut organik kaya nitrogen–metana di bulan Titan milik Saturnus.",
+                    "Membandingkan atmosfer berbagai planet melahirkan ilmu 'planetologi komparatif', yang vital untuk memprediksi perubahan iklim dan ancaman asteroid dekat Bumi (NEO)."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Planetologi Komparatif: Venus (Panas Ekstrem) · Bumi (Seimbang) · Mars (Beku Kering)",
+                explain: "Membandingkan tiga planet berbatu ini membantu memetakan batas stabilitas iklim dan air cair."
+              },
+              highlight: {
+                title: "Titan sebagai Bumi Purba yang Membeku",
+                text: "Atmosfer Titan yang kaya molekul organik memberi gambaran tentang kimia pra-kehidupan Bumi miliaran tahun lalu."
+              },
+              takeaways: [
+                "Misi robotik luar angkasa membuka wawasan langsung tentang geologi dan iklim planet lain.",
+                "Pemantauan asteroid dekat Bumi penting untuk melindungi peradaban dari tumbukan besar seperti pemusnah dinosaurus."
+              ]
+            },
+            {
+              id: "pb-4",
+              num: "04",
+              era: "Masa Depan",
+              title: "Menjadi Spesies Antarplanet",
+              lead: "Dalam rentang jutaan tahun, bertahan hanya di satu planet membawa risiko besar—eksplorasi antariksa adalah asuransi jangka panjang kehidupan.",
+              sections: [
+                {
+                  heading: "Dari Mars ke Bintang Terdekat",
+                  paragraphs: [
+                    "Sagan membayangkan langkah bertahap umat manusia: pertama merawat Bumi dan mengirim misi robotik presisi, lalu membangun pos penelitian di Bulan, Mars, dan asteroid, hingga berabad-abad mendatang mengembangkan teknologi propulsi baru untuk menjangkau sistem bintang lain.",
+                    "Bukan untuk melarikan diri dari Bumi yang rusak, melainkan untuk memperluas kehidupan dan pengetahuan manusia secara bertanggung jawab."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Tahap Eksplorasi: Orbit Bumi → Bulan & Mars → Sabuk Asteroid → Bintang Terdekat",
+                explain: "Setiap tahap membutuhkan penguasaan energi bersih, daur ulang ekosistem tertutup, dan kerja sama global."
+              },
+              highlight: {
+                title: "Visi Jangka Panjang",
+                text: "Seperti nenek moyang pengembara kita dahulu, dorongan menjelajah adalah bagian tak terpisahkan dari jiwa manusia."
+              },
+              takeaways: [
+                "Eksplorasi ruang angkasa berjalan seiring dengan upaya menjaga kelestarian Bumi.",
+                "Kerja sama internasional adalah kunci membawa manusia kembali ke Bulan dan menuju Mars."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Wahana antariksa mana yang memotret foto ikonik 'Pale Blue Dot' pada 14 Februari 1990?",
+              options: ["Apollo 11", "Voyager 1", "Teleskop Hubble", "Curiosity"],
+              answer: 1,
+              explain: "Voyager 1 memutar kameranya dari jarak ~6 miliar km atas usulan Carl Sagan."
+            },
+            {
+              q: "Apa nama prinsip dalam astronomi yang menyatakan Bumi tidak menempati posisi pusat istimewa di alam semesta?",
+              options: ["Prinsip Kopernikan", "Hukum Archimedes", "Prinsip Pascal", "Aturan Born"],
+              answer: 0,
+              explain: "Prinsip Kopernikan terinspirasi revolusi Copernicus yang memindahkan Bumi dari pusat semesta."
+            },
+            {
+              q: "Bulan milik Saturnus mana yang disoroti Sagan karena atmosfer tebal kaya molekul organik mirip Bumi purba?",
+              options: ["Phobos", "Titan", "Io", "Triton"],
+              answer: 1,
+              explain: "Titan memiliki atmosfer nitrogen padat dengan kabut hidrokarbon dan danau metana/etana cair."
+            },
+            {
+              q: "Berapa lama kira-kira sinyal radio dari jarak 6 miliar km (40 AU) membutuhkan waktu untuk sampai ke Bumi?",
+              options: ["8 menit", "Sekitar 5,5 jam", "1 detik", "10 tahun"],
+              answer: 1,
+              explain: "Cahaya menempuh 1 AU dalam ~8,3 menit, sehingga 40 AU memakan waktu ~330 menit atau ~5,5 jam."
+            }
+          ]
+        },
+        {
+          id: "elegant-universe",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Teori Dawai & Ruang-Waktu",
+          badgeClass: "purple",
+          title: "The Elegant Universe: Superstrings, Hidden Dimensions, and the Ultimate Theory",
+          shortTitle: "The Elegant Universe",
+          author: "Brian Greene (1999)",
+          description: "Penjelasan jernih tentang benturan Relativitas Umum dan Mekanika Kuantum, serta bagaimana Teori Dawai (String Theory) dan dimensi ekstra mencoba menyatukan seluruh gaya alam semesta.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="egbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#140d2e"/>
+                  <stop offset="55%" stop-color="#251657"/>
+                  <stop offset="100%" stop-color="#080a1c"/>
+                </linearGradient>
+                <radialGradient id="egglow" cx="50%" cy="42%" r="45%">
+                  <stop offset="0%" stop-color="#c084ff" stop-opacity="0.58"/>
+                  <stop offset="100%" stop-color="#080a1c" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#egbg)"/>
+              <rect width="240" height="336" fill="url(#egglow)"/>
+              <g fill="none" stroke-width="2">
+                <path d="M40,145 C75,80 165,210 200,145" stroke="#8ad8ff"/>
+                <path d="M40,145 C75,210 165,80 200,145" stroke="#d5a3ff"/>
+                <path d="M55,112 C100,175 140,115 185,178" stroke="#ffd88d" stroke-opacity="0.75"/>
+                <ellipse cx="120" cy="145" rx="48" ry="48" stroke="#ffffff" stroke-opacity="0.24" stroke-dasharray="4 4"/>
+              </g>
+              <text x="120" y="36" text-anchor="middle" fill="#d7bfff" font-size="10" font-family="Segoe UI, sans-serif" letter-spacing="3">BRIAN GREENE</text>
+              <text x="120" y="246" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="Segoe UI, sans-serif">THE ELEGANT</text>
+              <text x="120" y="272" text-anchor="middle" fill="#c7a4ff" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="2">UNIVERSE</text>
+              <text x="120" y="296" text-anchor="middle" fill="#b7cae8" font-size="10" font-family="Segoe UI, sans-serif">Teori Dawai &amp; Dimensi Tersembunyi</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "eg-1",
+              num: "01",
+              era: "Konflik Besar Fisika",
+              title: "Dua Pilar yang Saling Bertabrakan",
+              lead: "Fisika abad ke-20 berdiri di atas dua teori luar biasa akurat—tetapi keduanya tidak bisa digabungkan begitu saja di dalam lubang hitam atau Big Bang.",
+              sections: [
+                {
+                  heading: "Relativitas yang Mulus vs Kuantum yang Bergejolak",
+                  paragraphs: [
+                    "Relativitas Umum menggambarkan kain ruang-waktu yang mulus dan tenang pada skala bintang dan galaksi. Sebaliknya, Mekanika Kuantum memperlihatkan bahwa pada skala amat kecil (skala Planck ~10⁻³⁵ meter), ruang-waktu justru bergejolak dahsyat ('buih kuantum') akibat prinsip ketidakpastian.",
+                    "Ketika fisikawan mencoba menerapkan kedua teori sekaligus—seperti di pusat lubang hitam atau momen nol Big Bang—persamaannya meledak menghasilkan jawaban tak terhingga yang tidak masuk akal."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Panjang Planck: ℓ_P = √(ħG / c³) ≈ 1,6 × 10⁻³⁵ m",
+                explain: "Skala panjang ekstrem di mana efek gravitasi dan mekanika kuantum sama-sama kuat dan tidak bisa dipisahkan."
+              },
+              highlight: {
+                title: "Mengapa Butuh Teori Baru?",
+                text: "Alam semesta hanya satu; mustahil ia punya dua set hukum fisika yang saling bertentangan. Diperlukan teori gravitasi kuantum yang menyatukan keduanya."
+              },
+              takeaways: [
+                "Relativitas Umum menguasai skala kosmik; Mekanika Kuantum menguasai skala atom dan subatom.",
+                "Keduanya bentrok saat menghitung pusat lubang hitam dan awal Big Bang."
+              ]
+            },
+            {
+              id: "eg-2",
+              num: "02",
+              era: "Simfoni Kosmik",
+              title: "Dawai Kosmik sebagai Penyusun Dasar Materi",
+              lead: "Alih-alih partikel titik berdimensi nol, Teori Dawai mengusulkan bahwa penyusun terkecil alam semesta adalah filamen energi bergetar superkecil.",
+              sections: [
+                {
+                  heading: "Nada Getaran Menentukan Jenis Partikel",
+                  paragraphs: [
+                    "Bayangkan senar biola: satu senar yang sama bisa menghasilkan nada C, D, atau G tergantung pola getarannya. Dalam Teori Dawai, satu dawai energi mikroskopis menghasilkan elektron pada satu pola getaran, kuark pada pola lain, foton pada pola lain—dan secara ajaib, salah satu pola getaran dawai tertutup tepat memiliki sifat graviton (partikel pembawa gravitasi)!",
+                    "Karena dawai memiliki ukuran kecil namun bukan titik nol, ia 'meredam' gejolak ruang-waktu ekstrem pada skala Planck sehingga konflik matematika dengan gravitasi teratasi."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Partikel Elementer = Mode Getaran Resonansi Dawai Energi (skala ~ℓ_P)",
+                explain: "Massa dan muatan partikel ditentukan oleh frekuensi dan pola getaran dawai."
+              },
+              highlight: {
+                title: "Gravitasi Muncul Otomatis",
+                text: "Keindahan terbesar Teori Dawai adalah ia tidak perlu 'memaksa' gravitasi masuk—keberadaan graviton justru konsekuensi otomatis dari matematikanya!"
+              },
+              takeaways: [
+                "Dalam Teori Dawai, seluruh partikel dan gaya adalah 'nada' berbeda dari dawai fundamental yang sama.",
+                "Ukuran terbatas dawai melunakkan singularitas titik yang sebelumnya merusak gravitasi kuantum."
+              ]
+            },
+            {
+              id: "eg-3",
+              num: "03",
+              era: "Geometri Ekstra",
+              title: "Dimensi Tersembunyi & Ruang Calabi–Yau",
+              lead: "Agar matematika Teori Dawai konsisten, alam semesta membutuhkan lebih dari 3 dimensi ruang—di mana dimensi sisanya bersembunyi?",
+              sections: [
+                {
+                  heading: "Analogi Tali Jemuran & Semut",
+                  paragraphs: [
+                    "Dari jauh, seutas tali jemuran tampak hanya berdimensi satu (maju–mundur). Namun bagi semut kecil yang merayap di atasnya, tali itu memiliki dimensi kedua yang melingkar mengelilingi ketebalannya!",
+                    "Demikian pula, Teori Superstring memprediksi 9 dimensi ruang + 1 dimensi waktu (total 10 dimensi, atau 11 dalam Teori-M): 3 dimensi ruang membentang luas menjadi kosmos kita, sedangkan 6 dimensi sisanya tergulung amat rapat pada skala submikroskopis dalam bentuk geometris rumit bernama manifold Calabi–Yau."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "10 Dimensi (Superstring) = 3 Ruang Besar + 6 Ruang Tergulung + 1 Waktu",
+                explain: "Bentuk gulungan 6 dimensi ekstra (Calabi–Yau) memengaruhi bagaimana dawai bergetar, yang menentukan konstanta fisika alam semesta."
+              },
+              highlight: {
+                title: "Teori-M (M-Theory)",
+                text: "Edward Witten menunjukkan bahwa lima versi Teori Dawai yang berbeda ternyata adalah sudut pandang berbeda dari satu teori induk 11-dimensi bernama Teori-M."
+              },
+              takeaways: [
+                "Dimensi ekstra dapat hadir di setiap titik ruang tanpa terlihat jika tergulung pada skala Planck.",
+                "Teori-M menyatukan lima teori dawai sekaligus memperkenalkan objek berdimensi lebih tinggi (brane)."
+              ]
+            },
+            {
+              id: "eg-4",
+              num: "04",
+              era: "Status Eksperimental",
+              title: "Tantangan Pembuktian & Masa Depan Fisika",
+              lead: "Teori Dawai menawarkan keindahan matematika luar biasa—namun sains selalu menuntut bukti pengamatan nyata.",
+              sections: [
+                {
+                  heading: "Mencari Jejak Kosmologis",
+                  paragraphs: [
+                    "Karena energi untuk melihat langsung dawai skala Planck jauh melampaui akselerator partikel di Bumi saat ini, para fisikawan mencari jejak tidak langsung: tanda supersimetri di LHC, jejak dimensi ekstra pada pola Radiasi Latar Gelombang Mikro Kosmik (CMB), atau sinyal gelombang gravitasi purba dari dawai kosmik raksasa.",
+                    "Terlepas dari apakah Teori Dawai kelak terbukti final atau digantikan teori baru, teknik matematikanya telah memperkaya pemahaman kita tentang entropi lubang hitam dan fisika kuantum."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Uji Tidak Langsung: Peta CMB + Gelombang Gravitasi Purba + Entropi Lubang Hitam",
+                explain: "Pengamatan kosmologi presisi menjadi laboratorium alami berenergi tertinggi di alam semesta."
+              },
+              highlight: {
+                title: "Kejujuran Ilmiah",
+                text: "Brian Greene menekankan bahwa sampai diuji eksperimen, Teori Dawai tetap merupakan kandidat teori yang sangat menjanjikan—bukan dogma yang sudah final."
+              },
+              takeaways: [
+                "Teori Dawai berhasil menghitung entropi lubang hitam secara mikroskopis sejalan dengan rumus Hawking–Bekenstein.",
+                "Pembuktian eksperimental langsung masih menjadi tantangan terbesar fisika teoretis abad ke-21."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Dua teori besar fisika apa yang berusaha disatukan oleh Teori Dawai?",
+              options: ["Relativitas Umum dan Mekanika Kuantum", "Hukum Ohm dan Hukum Pascal", "Biologi dan Geologi", "Hukum Kepler dan Efek Doppler"],
+              answer: 0,
+              explain: "Teori Dawai dirancang sebagai teori gravitasi kuantum untuk menyatukan Relativitas Umum dan Mekanika Kuantum."
+            },
+            {
+              q: "Dalam Teori Dawai, apa yang membedakan satu partikel dasar (seperti elektron) dari partikel lain (seperti foton)?",
+              options: ["Warnanya", "Pola atau frekuensi getaran dawai energinya", "Suhu ruangan", "Arah rotasi Bumi"],
+              answer: 1,
+              explain: "Seperti nada berbeda pada senar musik, pola getaran berbeda menghasilkan partikel elementer berbeda."
+            },
+            {
+              q: "Mengapa dimensi ruang ekstra dalam Teori Dawai tidak kita lihat sehari-hari?",
+              options: ["Karena dimensi ekstra berada di galaksi lain", "Karena tergulung amat kecil pada skala submikroskopis", "Karena hanya muncul malam hari", "Karena tertutup awan"],
+              answer: 1,
+              explain: "Dimensi ekstra terkompaktifikasi (tergulung amat rapat) dalam geometri Calabi–Yau pada skala sekitar panjang Planck."
+            },
+            {
+              q: "Berapa total dimensi ruang-waktu dalam Teori-M yang menyatukan lima versi Teori Dawai?",
+              options: ["4 dimensi", "6 dimensi", "11 dimensi", "100 dimensi"],
+              answer: 2,
+              explain: "Teori-M bekerja pada 11 dimensi (10 dimensi ruang + 1 dimensi waktu)."
+            }
+          ]
+        },
+        {
+          id: "black-holes-warps",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Relativitas & LIGO",
+          badgeClass: "purple",
+          title: "Black Holes and Time Warps: Einstein's Outrageous Legacy",
+          shortTitle: "Black Holes and Time Warps",
+          author: "Kip S. Thorne (1994)",
+          description: "Ditulis oleh peraih Nobel Fisika & penasihat ilmiah film Interstellar, Kip Thorne mengisahkan sejarah lubang hitam, bintang neutron, lubang cacing, hingga perburuan gelombang gravitasi LIGO.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="bhbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0a0814"/>
+                  <stop offset="55%" stop-color="#22132e"/>
+                  <stop offset="100%" stop-color="#05060c"/>
+                </linearGradient>
+                <radialGradient id="bhglow" cx="50%" cy="42%" r="44%">
+                  <stop offset="0%" stop-color="#ff9944" stop-opacity="0.8"/>
+                  <stop offset="52%" stop-color="#cc4466" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#05060c" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#bhbg)"/>
+              <rect width="240" height="336" fill="url(#bhglow)"/>
+              <ellipse cx="120" cy="142" rx="86" ry="18" fill="none" stroke="#ffba6b" stroke-width="3"/>
+              <ellipse cx="120" cy="142" rx="46" ry="46" fill="none" stroke="#ffcf88" stroke-opacity="0.6" stroke-width="2"/>
+              <circle cx="120" cy="142" r="30" fill="#020308"/>
+              <text x="120" y="36" text-anchor="middle" fill="#ffc999" font-size="10" font-family="Segoe UI, sans-serif" letter-spacing="3">KIP S. THORNE</text>
+              <text x="120" y="244" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800" font-family="Segoe UI, sans-serif">BLACK HOLES</text>
+              <text x="120" y="269" text-anchor="middle" fill="#ffbe78" font-size="16" font-weight="700" font-family="Segoe UI, sans-serif">&amp; TIME WARPS</text>
+              <text x="120" y="294" text-anchor="middle" fill="#c7c5df" font-size="10" font-family="Segoe UI, sans-serif">Warisan Relativitas · Wormhole · LIGO</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "bh-1",
+              num: "01",
+              era: "1916–1967",
+              title: "Dari Keraguan Einstein hingga Nama 'Black Hole'",
+              lead: "Ironisnya, Albert Einstein sendiri semula mengira bintang yang runtuh menjadi lubang hitam tidak mungkin benar-benar terjadi di alam.",
+              sections: [
+                {
+                  heading: "Schwarzschild, Chandrasekhar & Oppenheimer",
+                  paragraphs: [
+                    "Hanya beberapa bulan setelah Einstein menerbitkan Relativitas Umum, Karl Schwarzschild menemukan solusi eksak pertama untuk ruang-waktu di sekitar massa bola padat (melahirkan Jari-jari Schwarzschild). Pada 1930, Subrahmanyan Chandrasekhar muda menghitung batas massa katai putih (~1,4 massa Matahari), dan J. Robert Oppenheimer bersama Hartland Snyder (1939) menunjukkan bintang masif memang akan runtuh melampaui horizon peristiwa!",
+                    "Baru pada 1960-an—setelah kuasar dan pulsar ditemukan—fisikawan John Wheeler mempopulerkan nama 'Black Hole' (Lubang Hitam), membuka era keemasan riset relativitas."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Rₛ = 2GM / c²   (≈ 3 km per massa Matahari)",
+                explain: "Jika seluruh massa Matahari dipadatkan hingga jari-jarinya kurang dari ~3 km, terbentuklah horizon peristiwa lubang hitam."
+              },
+              highlight: {
+                title: "Lubang Hitam Berotasi (Kerr)",
+                text: "Roy Kerr (1963) menemukan solusi lubang hitam berotasi yang menyeret ruang-waktu di sekitarnya (frame-dragging)—inilah jenis lubang hitam nyata di alam semesta."
+              },
+              takeaways: [
+                "Lubang hitam diprediksi lewat matematika Relativitas Umum puluhan tahun sebelum bukti pengamatannya muncul.",
+                "Teorema 'No-Hair' menyatakan lubang hitam stabil sepenuhnya ditentukan hanya oleh tiga sifat: massa, spin, dan muatan listrik."
+              ]
+            },
+            {
+              id: "bh-2",
+              num: "02",
+              era: "Fisika Ekstrem",
+              title: "Horizon Peristiwa, Gaya Pasang Surut & Spaghetifikasi",
+              lead: "Apa yang sesungguhnya dialami astronot jika jatuh menuju lubang hitam bermassa bintang versus lubang hitam supermasif?",
+              sections: [
+                {
+                  heading: "Dua Sudut Pandang yang Sangat Berbeda",
+                  paragraphs: [
+                    "Bagi pengamat jauh, astronot yang mendekati horizon peristiwa tampak melambat, cahayanya memerah ekstrem (redshift gravitasi), lalu membeku memudar di tepi horizon. Namun bagi sang astronot sendiri, jam tangannya berdetak normal dan ia melewati horizon peristiwa tanpa menabrak dinding fisik apa pun!",
+                    "Bedanya pada gaya pasang surut: di lubang hitam kecil (~10 massa Matahari), perbedaan tarikan gravitasi antara kaki dan kepala merenggangkannya menjadi tipis ('spaghetifikasi') bahkan sebelum mencapai horizon. Sebaliknya, pada lubang hitam supermasif (miliaran massa Matahari), gaya pasang surut di horizon amat lembut—spaghetifikasi baru terjadi jauh di dalam mendekati singularitas."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Gaya Pasang Surut di Horizon ∝ 1 / M²",
+                explain: "Semakin masif lubang hitam, semakin lemah gaya pasang surut tepat di horizon peristiwanya!"
+              },
+              highlight: {
+                title: "Batas Tanpa Kembali",
+                text: "Begitu melewati horizon peristiwa, seluruh arah masa depan di dalam kerucut cahaya mengarah ke pusat singularitas—menghindari pusat sama mustahilnya dengan menghindari hari esok."
+              },
+              takeaways: [
+                "Horizon peristiwa adalah batas satu arah ruang-waktu, bukan permukaan padat.",
+                "Lubang hitam supermasif memiliki gaya pasang surut jauh lebih lembut di horizonnya dibanding lubang hitam bermassa bintang."
+              ]
+            },
+            {
+              id: "bh-3",
+              num: "03",
+              era: "Spekulasi Fisika",
+              title: "Lubang Cacing (Wormhole) & Batas Perjalanan Waktu",
+              lead: "Saat Carl Sagan meminta bantuan ilmiah untuk novel Contact, Kip Thorne menyelidiki secara serius apakah lubang cacing yang bisa dilewati mungkin menurut fisika!",
+              sections: [
+                {
+                  heading: "Jalan Pintas Ruang-Waktu & Materi Eksotis",
+                  paragraphs: [
+                    "Secara matematis, Relativitas Umum mengizinkan 'lubang cacing' (jembatan Einstein–Rosen) yang menghubungkan dua titik jauh ruang-waktu. Masalahnya, lubang cacing alami langsung runtuh tertutup sebelum cahaya pun sempat lewat.",
+                    "Thorne menghitung bahwa agar lubang cacing tetap terbuka, tenggorokannya harus ditopang 'materi eksotis' berkerapatan energi negatif (efek yang sangat lemah pernah terlihat pada efek Casimir kuantum). Namun apakah hukum gravitasi kuantum mengizinkan energi negatif dalam jumlah kosmik masih menjadi tanda tanya besar—dan 'Dugaan Perlindungan Kronologi' Hawking menduga alam melarang mesin waktu makroskopis."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Syarat Wormhole Terbuka: Kerapatan Energi Rata-Rata Negatif (⟨ρ⟩ < 0)",
+                explain: "Gravitasi tolak dari materi eksotis diperlukan untuk mencegah tenggorokan lubang cacing runtuh menutup."
+              },
+              highlight: {
+                title: "Dari Sains ke Interstellar",
+                text: "Riset Kip Thorne tentang lubang cacing dan lubang hitam berotasi kelak menjadi dasar visualisasi superakurat lubang hitam Gargantua di film Interstellar!"
+              },
+              takeaways: [
+                "Wormhole diizinkan secara geometris oleh persamaan Einstein, tetapi membutuhkan materi eksotis untuk tetap terbuka.",
+                "Uji batas wormhole dan perjalanan waktu membantu fisikawan memahami batas hukum gravitasi kuantum."
+              ]
+            },
+            {
+              id: "bh-4",
+              num: "04",
+              era: "Simfoni Ruang-Waktu",
+              title: "Gelombang Gravitasi & Kemenangan LIGO",
+              lead: "Kip Thorne ikut merintis proyek ambisius selama puluhan tahun untuk 'mendengar' riak ruang-waktu dari tabrakan lubang hitam.",
+              sections: [
+                {
+                  heading: "Mendengar Tabrakan Dua Lubang Hitam (2015)",
+                  paragraphs: [
+                    "Saat dua lubang hitam saling mengorbit kencang lalu bertabrakan, mereka mengirimkan riak kelengkungan ruang-waktu yang merambat dengan kecepatan cahaya: gelombang gravitasi. Karena riak yang sampai ke Bumi hanya meregangkan ruang sebesar sepersepuluh ribu diameter proton, banyak ilmuwan dulu mengira LIGO mustahil berhasil.",
+                    "Namun pada 14 September 2015, dua detektor interferometer laser 4 km LIGO di AS mencatat sinyal 'chirp' jernih GW150914 dari penggabungan dua lubang hitam berjarak 1,3 miliar tahun cahaya—menghadiahi Kip Thorne, Rainer Weiss, dan Barry Barish Hadiah Nobel Fisika 2017!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Regangan Ruang LIGO: ΔL / L ≈ 10⁻²¹   (ΔL ≈ 10⁻¹⁸ m pada lengan 4 km)",
+                explain: "LIGO mengukur perubahan panjang lengan laser yang ribuan kali lebih kecil dari ukuran inti atom proton!"
+              },
+              highlight: {
+                title: "Indra Baru Memahami Kosmos",
+                text: "Jika teleskop optik dan radio adalah 'mata' kita memandang alam semesta, maka detektor gelombang gravitasi LIGO/Virgo adalah 'telinga' pertama kita mendengar sisi gelap kosmos."
+              },
+              takeaways: [
+                "Gelombang gravitasi adalah riak kain ruang-waktu itu sendiri, merambat secepat cahaya.",
+                "Deteksi GW150914 (2015) membuktikan langsung keberadaan sistem lubang hitam ganda yang bertabrakan."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Siapa fisikawan yang mempopulerkan istilah 'Black Hole' (Lubang Hitam) pada akhir 1960-an?",
+              options: ["John Archibald Wheeler", "Isaac Newton", "Niels Bohr", "Edwin Hubble"],
+              answer: 0,
+              explain: "John Wheeler mempopulerkan nama 'black hole' menggantikan istilah lama 'bintang beku' atau 'bintang runtuh gravitasi'."
+            },
+            {
+              q: "Dibanding lubang hitam bermassa bintang, gaya pasang surut tepat di horizon peristiwa lubang hitam supermasif adalah...",
+              options: ["Jauh lebih lemah (lembut)", "Jauh lebih kuat", "Sama persis", "Mendorong keluar"],
+              answer: 0,
+              explain: "Gaya pasang surut di horizon peristiwa berbanding terbalik dengan kuadrat massa (1/M²), sehingga lubang hitam supermasif lebih lembut di tepinya."
+            },
+            {
+              q: "Apa nama observatorium laser berbentuk huruf L sepanjang 4 km yang pertama kali mendeteksi gelombang gravitasi tahun 2015?",
+              options: ["JWST", "LIGO", "CERN", "Voyager"],
+              answer: 1,
+              explain: "LIGO (Laser Interferometer Gravitational-Wave Observatory) mendeteksi sinyal GW150914 dari tabrakan dua lubang hitam."
+            },
+            {
+              q: "Menurut perhitungan Kip Thorne, bahan hipotetis apa yang dibutuhkan agar tenggorokan lubang cacing (wormhole) tetap terbuka?",
+              options: ["Besi padat", "Materi eksotis berenergi negatif", "Gas helium", "Es air murni"],
+              answer: 1,
+              explain: "Kerapatan energi negatif diperlukan untuk menghasilkan gravitasi tolak yang menahan lubang cacing agar tidak langsung menutup."
+            }
+          ]
+        },
+        {
+          id: "modern-astrophysics",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Buku Teks Astrofisika",
+          badgeClass: "",
+          title: "An Introduction to Modern Astrophysics (Big Orange Book)",
+          shortTitle: "Modern Astrophysics",
+          author: "Bradley W. Carroll & Dale A. Ostlie",
+          description: "Referensi klasik mahasiswa astronomi sedunia yang mengupas sisi matematis & fisis alam semesta: mekanika orbit, radiasi bintang, struktur interior bintang, sisa bintang degenerat, hingga kosmologi.",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="mabg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2c1507"/>
+                  <stop offset="52%" stop-color="#4d240b"/>
+                  <stop offset="100%" stop-color="#140b08"/>
+                </linearGradient>
+                <radialGradient id="maglow" cx="50%" cy="40%" r="46%">
+                  <stop offset="0%" stop-color="#ff9f43" stop-opacity="0.62"/>
+                  <stop offset="100%" stop-color="#140b08" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#mabg)"/>
+              <rect width="240" height="336" fill="url(#maglow)"/>
+              <g stroke="#ffd39a" stroke-opacity="0.7" fill="none" stroke-width="1.5">
+                <line x1="48" y1="186" x2="192" y2="186"/>
+                <line x1="48" y1="78" x2="48" y2="186"/>
+                <path d="M62,92 Q115,126 178,174" stroke="#7fd4ff" stroke-width="2.5"/>
+                <circle cx="152" cy="108" r="16" stroke="#ff825c" stroke-width="2"/>
+                <circle cx="88" cy="166" r="5" fill="#ffffff"/>
+              </g>
+              <text x="120" y="34" text-anchor="middle" fill="#ffd9a8" font-size="9.5" font-family="Segoe UI, sans-serif" letter-spacing="2">CARROLL &amp; OSTLIE</text>
+              <text x="120" y="242" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="Segoe UI, sans-serif">MODERN</text>
+              <text x="120" y="268" text-anchor="middle" fill="#ffba72" font-size="19" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="1.2">ASTROPHYSICS</text>
+              <text x="120" y="294" text-anchor="middle" fill="#e8cfa8" font-size="10" font-family="Segoe UI, sans-serif">Orbit · Atmosfer Bintang · Kosmologi</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "ma-1",
+              num: "01",
+              era: "Mekanika Langit",
+              title: "Bola Langit, Mekanika Orbit & Teorema Virial",
+              lead: "Fondasi kuantitatif astronomi dimulai dari sistem koordinat ekuatorial, penurunan Hukum Kepler dari hukum Newton, dan keseimbangan energi sistem gravitasi.",
+              sections: [
+                {
+                  heading: "Persamaan Vis-Viva & Teorema Virial",
+                  paragraphs: [
+                    "Dari kekekalan energi mekanik dan momentum sudut, lahirlah Persamaan Vis-Viva yang menentukan kecepatan tepat planet, satelit, atau wahana antariksa di setiap titik orbit elipsnya—dasar utama manuver transfer orbit Hohmann ke Mars!",
+                    "Sementara itu, Teorema Virial (2K + U = 0) menyatakan bahwa pada sistem terikat gravitasi yang stabil (seperti bintang atau gugus galaksi), energi kinetik rata-rata tepat setengah dari besar energi potensial gravitasinya. Anehnya, jika bintang kehilangan energi lewat radiasi, intinya justru berkontraksi dan MEMANAS!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "v² = G·M·(2/r − 1/a)   |   2⟨K⟩ + ⟨U⟩ = 0",
+                explain: "Persamaan Vis-Viva untuk kecepatan orbit elips (jarak r, sumbu semi-mayor a) dan Teorema Virial untuk sistem gravitasi stabil."
+              },
+              highlight: {
+                title: "Kapasitas Panas Negatif Bintang",
+                text: "Berkat Teorema Virial, saat awan protostellar memancarkan panas keluar, separuh energi gravitasinya berubah menjadi panas internal hingga inti cukup panas menyalakan fusi nuklir!"
+              },
+              takeaways: [
+                "Persamaan Vis-Viva adalah rumus wajib dalam navigasi orbit satelit dan planet.",
+                "Teorema Virial menghubungkan suhu inti bintang dan gerak galaksi langsung dengan massanya."
+              ]
+            },
+            {
+              id: "ma-2",
+              num: "02",
+              era: "Radiasi & Spektra",
+              title: "Magnitudo, Fluks & Persamaan Saha–Boltzmann",
+              lead: "Bagaimana astronom mengubah seberkas cahaya bintang menjadi angka presisi suhu, tekanan, dan komposisi kimia atmosfer bintang.",
+              sections: [
+                {
+                  heading: "Skala Magnitudo & Rahasia Klasifikasi OBAFGKM",
+                  paragraphs: [
+                    "Kecerahan bintang diukur dalam skala magnitudo logaritmik: selisih 5 magnitudo tepat berarti perbandingan fluks cahaya 100 kali (1 magnitudo ≈ 2,512×). Membandingkan magnitudo tampak (m) dan magnitudo mutlak (M) menghasilkan modulus jarak untuk menghitung jarak bintang dan galaksi.",
+                    "Cecilia Payne-Gaposchkin (1925) menggabungkan persamaan Boltzmann (eksitasi atom) dan persamaan Saha (ionisasi atom) untuk membuktikan bahwa perbedaan garis spektrum O-B-A-F-G-K-M terutama disebabkan perbedaan SUHU, bukan komposisi kimia—dan bahwa bintang mayoritas tersusun dari hidrogen dan helium!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "m − M = 5 log₁₀(d / 10 pc)   |   F = L / (4π d²)",
+                explain: "Modulus jarak (d dalam parsec) dan hukum kuadrat terbalik fluks cahaya bintang."
+              },
+              highlight: {
+                title: "Terobosan Cecilia Payne (1925)",
+                text: "Disertasi PhD Cecilia Payne disebut sebagai salah satu tesis paling brilian dalam sejarah astronomi karena mengungkap komposisi sejati bintang-bintang di alam semesta."
+              },
+              takeaways: [
+                "Makin kecil (atau makin negatif) angka magnitudo, makin terang objek langit tersebut.",
+                "Persamaan Boltzmann dan Saha menjelaskan mengapa garis hidrogen terkuat pada bintang kelas A (~10.000 K)."
+              ]
+            },
+            {
+              id: "ma-3",
+              num: "03",
+              era: "Interior Bintang",
+              title: "Empat Persamaan Struktur Bintang & Transport Energi",
+              lead: "Model komputer bintang seluruhnya dibangun di atas empat persamaan diferensial dasar keseimbangan massa, gravitasi, energi, dan suhu.",
+              sections: [
+                {
+                  heading: "Kesetimbangan Hidrostatik & Siklus Fusi",
+                  paragraphs: [
+                    "Di setiap lapisan bintang, tekanan gas + radiasi ke luar harus persis menahan berat lapisan di atasnya (kesetimbangan hidrostatik). Energi yang dihasilkan di inti melalui rantai proton–proton (bintang mirip Matahari) atau siklus CNO (bintang lebih masif dan panas) merambat keluar melalui radiasi foton atau arus konveksi.",
+                    "Menakjubkan: foton sinar gamma yang lahir di inti Matahari terus terserap dan terpancar ulang dalam 'jalan acak' selama puluhan ribu hingga seratus ribu tahun sebelum akhirnya mencapai fotosfer dan meluncur ke Bumi dalam 8 menit!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "dP/dr = −G · M(r) · ρ(r) / r²   |   L ∝ M^3.5 (Deret Utama)",
+                explain: "Persamaan kesetimbangan hidrostatik dan relasi massa–luminositas bintang deret utama."
+              },
+              highlight: {
+                title: "Relasi Massa–Luminositas",
+                text: "Karena L ∝ M^3.5, bintang bermassa 10× Matahari bersinar ~3.000× lebih terang—sehingga bahan bakarnya habis ratusan kali lebih cepat!"
+              },
+              takeaways: [
+                "Struktur bintang ditentukan oleh kesetimbangan hidrostatik, kekekalan massa, pembangkitan energi nuklir, dan transport radiasi/konveksi.",
+                "Bintang lebih masif membakar bahan bakar jauh lebih boros (umur ∝ M / L ∝ M⁻²·⁵)."
+              ]
+            },
+            {
+              id: "ma-4",
+              num: "04",
+              era: "Benda Kompak & Kosmologi",
+              title: "Materi Degenerat & Persamaan Friedmann",
+              lead: "Dari tekanan kuantum yang menopang katai putih hingga persamaan yang mengatur pemuaian seluruh alam semesta.",
+              sections: [
+                {
+                  heading: "Tekanan Degenerasi Kuantum & Persamaan Kosmologi",
+                  paragraphs: [
+                    "Pada bintang mati seperti Katai Putih dan Bintang Neutron, tidak ada lagi fusi nuklir—yang menahan keruntuhan gravitasi adalah tekanan degenerasi kuantum (Prinsip Eksklusi Pauli: dua elektron atau neutron tidak boleh menempati keadaan kuantum identik). Jika massa melampaui Batas Chandrasekhar (~1,4 M☉) atau batas TOV (~2–3 M☉), degenerasi kalah dan lahirlah supernova atau lubang hitam.",
+                    "Di skala terbesar, Persamaan Friedmann (diturunkan dari Relativitas Umum) menghubungkan laju pemuaian alam semesta H(t) dengan kerapatan materi, radiasi, kelengkungan ruang, dan konstanta kosmologi Λ (Energi Gelap)."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "H² = (ȧ/a)² = (8πG/3)ρ − kc²/a² + Λc²/3",
+                explain: "Persamaan Friedmann: persamaan induk kosmologi modern yang menentukan sejarah dan masa depan pemuaian alam semesta."
+              },
+              highlight: {
+                title: "Model Standar ΛCDM",
+                text: "Pengukuran CMB (Planck) dan supernova cocok presisi dengan model ΛCDM: alam semesta datar (k = 0) yang didominasi Energi Gelap (Λ) dan Materi Gelap Dingin (CDM)."
+              },
+              takeaways: [
+                "Prinsip Eksklusi Pauli dari mekanika kuantum menentukan stabilitas katai putih dan bintang neutron.",
+                "Persamaan Friedmann menjadi alat utama kosmolog menghitung usia, geometri, dan takdir kosmos."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Persamaan apa yang digunakan untuk menghitung kecepatan orbit planet atau satelit di titik mana pun pada lintasan elipsnya?",
+              options: ["Persamaan Vis-Viva", "Hukum Hooke", "Hukum Ohm", "Persamaan Bernoulli"],
+              answer: 0,
+              explain: "Persamaan Vis-Viva: v² = GM(2/r − 1/a) berasal langsung dari kekekalan energi mekanik dalam orbit gravitasi."
+            },
+            {
+              q: "Selisih 5 magnitudo antara dua bintang menunjukkan perbedaan tingkat kecerahan (fluks) sebesar...",
+              options: ["5 kali lipat", "10 kali lipat", "100 kali lipat", "1.000 kali lipat"],
+              answer: 2,
+              explain: "Skala magnitudo didefinisikan sehingga perbedaan 5 magnitudo persis sama dengan rasio fluks 100 : 1."
+            },
+            {
+              q: "Siapa astronom yang membuktikan pada 1925 bahwa bintang-bintang mayoritas tersusun atas hidrogen dan helium?",
+              options: ["Cecilia Payne-Gaposchkin", "Tycho Brahe", "Ptolemaios", "Christiaan Huygens"],
+              answer: 0,
+              explain: "Menggunakan persamaan Saha dan Boltzmann, Cecilia Payne menunjukkan hidrogen dan helium mendominasi atmosfer bintang."
+            },
+            {
+              q: "Tekanan kuantum apakah yang menopang bintang Katai Putih agar tidak runtuh oleh gravitasinya sendiri?",
+              options: ["Tekanan degenerasi elektron (Prinsip Eksklusi Pauli)", "Tekanan udara oksigen", "Tekanan angin surya", "Gaya gesek asteroid"],
+              answer: 0,
+              explain: "Elektron yang dipadatkan sangat rapat tunduk pada Prinsip Eksklusi Pauli sehingga menghasilkan tekanan degenerasi penahan gravitasi."
+            }
+          ]
+        },
+        {
+          id: "turn-left-orion",
+          room: "astronomy",
+          category: "pengamatan",
+          badge: "Panduan Teleskop & Langit",
+          badgeClass: "teal",
+          title: "Turn Left at Orion: Hundreds of Night Sky Objects to See in a Home Telescope",
+          shortTitle: "Turn Left at Orion",
+          author: "Guy Consolmagno & Dan M. Davis",
+          description: "Buku panduan pengamatan langit malam paling populer bagi pemilik teleskop pemula & binokular—cara menemukan kawah Bulan, cincin Saturnus, Nebula Orion, hingga galaksi Andromeda lewat teknik star-hopping!",
+          coverSvg: `
+            <svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#051624"/>
+                  <stop offset="55%" stop-color="#0c2d45"/>
+                  <stop offset="100%" stop-color="#040b14"/>
+                </linearGradient>
+                <radialGradient id="orglow" cx="50%" cy="42%" r="44%">
+                  <stop offset="0%" stop-color="#4de8c8" stop-opacity="0.46"/>
+                  <stop offset="100%" stop-color="#040b14" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="240" height="336" fill="url(#orbg)"/>
+              <rect width="240" height="336" fill="url(#orglow)"/>
+              <g stroke="#92e3ff" stroke-opacity="0.65" stroke-width="1.5" fill="none">
+                <polyline points="82,82 104,136 120,140 136,144 158,88"/>
+                <polyline points="104,136 86,192"/>
+                <polyline points="136,144 156,194"/>
+                <line x1="82" y1="82" x2="158" y2="88"/>
+                <line x1="86" y1="192" x2="156" y2="194"/>
+              </g>
+              <g fill="#ffffff">
+                <circle cx="82" cy="82" r="4.5" fill="#ff9f6b"/>
+                <circle cx="158" cy="88" r="3.5"/>
+                <circle cx="104" cy="136" r="3.2"/>
+                <circle cx="120" cy="140" r="3.2"/>
+                <circle cx="136" cy="144" r="3.2"/>
+                <circle cx="86" cy="192" r="3.5"/>
+                <circle cx="156" cy="194" r="4.8" fill="#9ee5ff"/>
+                <circle cx="120" cy="162" r="5" fill="#70f0d0" opacity="0.7"/>
+              </g>
+              <text x="120" y="34" text-anchor="middle" fill="#8eead5" font-size="9" font-family="Segoe UI, sans-serif" letter-spacing="1.6">CONSOLMAGNO &amp; DAVIS</text>
+              <text x="120" y="244" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="Segoe UI, sans-serif">TURN LEFT</text>
+              <text x="120" y="270" text-anchor="middle" fill="#79f2d4" font-size="21" font-weight="800" font-family="Segoe UI, sans-serif" letter-spacing="2">AT ORION</text>
+              <text x="120" y="294" text-anchor="middle" fill="#b7d8e8" font-size="10" font-family="Segoe UI, sans-serif">Panduan Praktis Teleskop &amp; Langit</text>
+            </svg>
+          `,
+          chapters: [
+            {
+              id: "or-1",
+              num: "01",
+              era: "Dasar Pengamatan",
+              title: "Memilih Teleskop, Adaptasi Gelap & Teknik Star-Hopping",
+              lead: "Rahasia mengamati langit malam bukan perbesaran ekstrem, melainkan bukaan lensa/cermin yang cukup, mata yang teradaptasi gelap, dan seni melompat antar bintang.",
+              sections: [
+                {
+                  heading: "Aturan Emas Pengamat Langit Pemula",
+                  paragraphs: [
+                    "Jangan tergoda iklan teleskop 'perbesaran 600×'! Kualitas teleskop ditentukan oleh diameter bukaan (aperture): makin lebar cermin atau lensa (misalnya Dobsonian 150–200 mm atau refraktor 80–100 mm), makin banyak cahaya redup galaksi dan nebula yang terkumpul.",
+                    "Beri waktu 20–30 menit bagi matamu beradaptasi dengan gelap (gunakan senter merah redup agar adaptasi malam tidak rusak). Gunakan teknik 'star-hopping': mulai dari bintang terang yang mudah dikenali, lalu 'lompat' mengikuti pola segitiga atau garis bintang lewat finder scope hingga menemukan objek redup!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Perbesaran = f_teleskop / f_eyepiece   |   Perbesaran Maks ≈ 2 × Diameter (mm)",
+                explain: "Panjang fokus teleskop dibagi panjang fokus lensa mata (eyepiece) menentukan perbesaran; mulai selalu dengan perbesaran rendah (eyepiece 25 mm)."
+              },
+              highlight: {
+                title: "Teknik Averted Vision (Melirik Samping)",
+                text: "Sel batang mata kita yang paling peka terhadap cahaya redup berada di tepi retina—jadi objek nebula redup sering tampak lebih terang jika kamu melihat sedikit ke sampingnya!"
+              },
+              takeaways: [
+                "Diameter bukaan (aperture) jauh lebih penting daripada klaim perbesaran besar.",
+                "Adaptasi gelap 20–30 menit dan teknik averted vision menggandakan kemampuan mata melihat objek redup."
+              ]
+            },
+            {
+              id: "or-2",
+              num: "02",
+              era: "Target Pertama",
+              title: "Menjelajahi Kawah Bulan & Planet-Planet Terang",
+              lead: "Objek terbaik untuk malam pertama bersama teleskop adalah Bulan di fase sabit/kuartir serta planet Jupiter dan Saturnus.",
+              sections: [
+                {
+                  heading: "Mengapa Bulan Purnama Bukan Waktu Terbaik?",
+                  paragraphs: [
+                    "Saat Bulan Purnama, sinar Matahari jatuh tegak lurus sehingga permukaan Bulan tampak datar dan terlalu menyilaukan. Sebaliknya, pada fase sabit atau kuartir, amatilah sepanjang garis batas terang–gelap (terminator): bayangan panjang membuat kawah Tycho, Copernicus, dan pegunungan Apennines tampak tiga dimensi super tajam!",
+                    "Arahkan teleskop ke Jupiter untuk melihat 4 bulan Galilean (Io, Europa, Ganymede, Callisto) yang berubah posisi tiap malam serta dua pita awan utamanya; arahkan ke Saturnus dan rasakan momen tak terlupakan melihat cincinnya secara langsung dengan matamu sendiri."
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Target Pemula: Terminator Bulan · 4 Bulan Jupiter · Cincin Saturnus · Fase Venus",
+                explain: "Semua target ini tampak memukau bahkan dengan teleskop rumahan 70–100 mm atau binokular 10×50."
+              },
+              highlight: {
+                title: "Jangan Pernah Melihat Matahari Tanpa Filter Khusus!",
+                text: "Mengarahkan teleskop atau binokular ke Matahari tanpa filter surya tersertifikasi (ISO 12312-2) di ujung depan lensa dapat menyebabkan kebutaan permanen seketika."
+              },
+              takeaways: [
+                "Amati Bulan di sekitar garis terminator saat fase sabit/kuartir untuk detail kawah paling dramatis.",
+                "Perubahan posisi empat bulan Jupiter dari jam ke jam adalah bukti hidup mekanika orbit."
+              ]
+            },
+            {
+              id: "or-3",
+              num: "03",
+              era: "Objek Langit Dalam",
+              title: "Berburu Nebula Orion (M42), Pleiades & Andromeda (M31)",
+              lead: "Sesuai judul bukunya: mulai dari tiga bintang Sabuk Orion, belok sedikit ke pedangnya, dan saksikan tempat lahirnya bintang-bintang baru!",
+              sections: [
+                {
+                  heading: "Permata Katalog Messier",
+                  paragraphs: [
+                    "Tepat di bawah tiga bintang sejajar Sabuk Orion (Alnitak, Alnilam, Mintaka), tampak kabut berkilau bahkan dengan mata telanjang di langit gelap: itulah Nebula Orion (M42), awan gas pembentuk bintang berjarak ~1.344 tahun cahaya dengan gugus bintang muda Trapezium di jantungnya.",
+                    "Target langit dalam lainnya yang mudah untuk pemula: Gugus Bintang Pleiades (M45, Tujuh Putri) di Taurus yang tampak seperti taburan berlian biru di binokular, Gugus Ganda di Perseus, serta Galaksi Andromeda (M31)—objek terjauh yang dapat dilihat mata telanjang manusia (2,5 juta tahun cahaya)!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Katalog Messier: M1–M110   (M42 = Nebula Orion · M45 = Pleiades · M31 = Andromeda)",
+                explain: "Charles Messier menyusun daftar 110 objek kabur agar pemburu komet tidak keliru—kini menjadi daftar target favorit astronom amatir."
+              },
+              highlight: {
+                title: "Kenapa Nebula Tampak Abu-Abu di Teleskop?",
+                text: "Foto astronomi memakai eksposur panjang untuk menangkap warna merah/biru nebula; mata manusia di kondisi gelap memakai sel batang yang peka cahaya tetapi tidak menangkap warna, sehingga nebula tampak berkilau putih-perak atau kehijauan lembut."
+              },
+              takeaways: [
+                "Sabuk Orion adalah kompas langit paling mudah untuk menemukan Nebula Orion (M42), Sirius, dan Pleiades (M45).",
+                "Mengetahui rupa asli objek di lensa mata (bukan foto eksposur panjang) membuat pengamatan jauh lebih memuaskan."
+              ]
+            },
+            {
+              id: "or-4",
+              num: "04",
+              era: "Langit Musiman",
+              title: "Peta Langit Sepanjang Tahun & Jurnal Pengamatan",
+              lead: "Karena Bumi berevolusi mengelilingi Matahari, setiap musim menghadirkan galeri rasi bintang dan objek langit dalam yang berbeda.",
+              sections: [
+                {
+                  heading: "Kebiasaan Astronom Amatir Hebat",
+                  paragraphs: [
+                    "Di pertengahan tahun (Juni–Agustus), rasi Scorpius dan Sagittarius membawa pusat Galaksi Bima Sakti melintas tinggi di langit—kaya gugus bintang dan Nebula Laguna (M8). Di akhir–awal tahun (Desember–Februari), rasi Orion, Canis Major (Sirius), dan Gemini mendominasi langit malam.",
+                    "Buatlah buku catatan atau sketsa sederhana setiap kali mengamati: catat tanggal, kondisi langit, eyepiece yang dipakai, dan detail yang kamu lihat. Menggambar sketsa melatih matamu menangkap detail halus yang semula terlewat!"
+                  ]
+                }
+              ],
+              formula: {
+                expr: "Pergerakan Bintang: ~4 menit lebih awal tiap malam (≈ 30° per bulan)",
+                explain: "Rotasi sidereal Bumi (23 jam 56 menit) membuat rasi bintang terbit 4 menit lebih cepat setiap malam, menciptakan siklus langit tahunan."
+              },
+              highlight: {
+                title: "Keunggulan Langit Khatulistiwa Indonesia",
+                text: "Pengamat di dekat khatulistiwa seperti Indonesia beruntung dapat melihat hampir seluruh rasi langit utara maupun selatan (termasuk Salib Selatan/Crux dan Awan Magellan) sepanjang tahun!"
+              },
+              takeaways: [
+                "Rasi bintang bergeser 4 menit lebih awal tiap malam mengikuti revolusi Bumi.",
+                "Mencatat dan membuat sketsa pengamatan melatih ketajaman mata astronom amatir."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Spesifikasi teleskop mana yang paling menentukan kemampuan mengumpulkan cahaya objek langit redup?",
+              options: ["Warna tabung teleskop", "Diameter bukaan lensa/cermin (aperture)", "Klaim perbesaran 600× di kotak", "Berat tripod"],
+              answer: 1,
+              explain: "Makin besar diameter bukaan (aperture), makin banyak cahaya terkumpul dan makin tajam resolusinya."
+            },
+            {
+              q: "Kapan waktu terbaik mengamati kawah Bulan lewat teleskop agar detail bayangannya tampak paling dramatis?",
+              options: ["Saat Bulan Purnama penuh", "Saat fase sabit atau kuartir di sekitar garis terminator", "Saat siang terik tepat dekat Matahari", "Saat gerhana Matahari"],
+              answer: 1,
+              explain: "Di sekitar garis terminator (batas siang–malam Bulan), sinar Matahari miring sehingga bayangan dinding kawah tampak sangat tegas."
+            },
+            {
+              q: "Objek langit dalam terkenal apakah yang berada tepat di bawah tiga bintang Sabuk Orion?",
+              options: ["Galaksi Andromeda (M31)", "Nebula Orion (M42)", "Cincin Saturnus", "Awan Magellan"],
+              answer: 1,
+              explain: "Nebula Orion (M42) terletak di 'pedang' Orion tepat di selatan tiga bintang Sabuk Orion."
+            },
+            {
+              q: "Apa fungsi teknik 'averted vision' (melihat agak ke samping objek) saat mengamati nebula redup?",
+              options: ["Memanfaatkan sel batang di tepi retina yang lebih peka cahaya redup", "Menghindari kilauan bulan", "Mengubah fokus lensa otomatis", "Memperbesar ukuran planet"],
+              answer: 0,
+              explain: "Bagian tepi retina mata manusia lebih banyak memiliki sel batang yang sangat sensitif terhadap cahaya lemah."
+            }
+          ]
         }
       ];
 
@@ -1643,6 +3346,9 @@
       }
       applyFontSize();
 
+      let activeRoom = "special";
+      let activeCategory = "all";
+      let bookSearchQuery = "";
       let activeBookId = null;
       let activeChapterIndex = 0; // 0..chapters.length-1, or chapters.length for quiz
       let searchQuery = "";
@@ -1650,6 +3356,18 @@
 
       const shelfView = document.getElementById("shelf-view");
       const shelfGrid = document.getElementById("shelf-grid");
+      const tabRoomSpecial = document.getElementById("tab-room-special");
+      const tabRoomAstronomy = document.getElementById("tab-room-astronomy");
+      const countSpecialEl = document.getElementById("count-special");
+      const countAstronomyEl = document.getElementById("count-astronomy");
+      const roomBanner = document.getElementById("room-banner");
+      const roomBannerKicker = document.getElementById("room-banner-kicker");
+      const roomBannerTitle = document.getElementById("room-banner-title");
+      const roomBannerDesc = document.getElementById("room-banner-desc");
+      const switchOtherRoomBtn = document.getElementById("switch-other-room-btn");
+      const astronomyControls = document.getElementById("astronomy-controls");
+      const categoryFilters = document.getElementById("category-filters");
+      const bookSearchInput = document.getElementById("book-search");
       const readerView = document.getElementById("reader-view");
       const readerLayout = document.getElementById("reader-layout");
       const readerBookTitle = document.getElementById("reader-book-title");
@@ -1700,13 +3418,68 @@
         saveState();
       }
 
+      function setRoom(room, updateUrl) {
+        activeRoom = room === "astronomy" ? "astronomy" : "special";
+        if (updateUrl !== false) {
+          try {
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set("room", activeRoom);
+            nextUrl.searchParams.delete("book");
+            window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search);
+          } catch {}
+        }
+        renderShelf();
+      }
+
       function renderShelf() {
-        shelfGrid.innerHTML = BOOKS.map((book) => {
+        const specialCount = BOOKS.filter((b) => b.room === "special").length;
+        const astroCount = BOOKS.filter((b) => b.room === "astronomy").length;
+        if (countSpecialEl) countSpecialEl.textContent = specialCount + " Buku Utama";
+        if (countAstronomyEl) countAstronomyEl.textContent = astroCount + " Buku Astronomi";
+
+        const isSpecial = activeRoom === "special";
+        tabRoomSpecial.classList.toggle("active", isSpecial);
+        tabRoomSpecial.setAttribute("aria-selected", String(isSpecial));
+        tabRoomAstronomy.classList.toggle("active", !isSpecial);
+        tabRoomAstronomy.setAttribute("aria-selected", String(!isSpecial));
+
+        roomBanner.classList.toggle("special", isSpecial);
+        if (isSpecial) {
+          roomBannerKicker.textContent = "RUANGAN KHUSUS · KOLEKSI UNGGULAN";
+          roomBannerTitle.textContent = "Ruangan Khusus: Quantum & The Cosmos";
+          roomBannerDesc.textContent = "Dua buku referensi pilihan utama ditempatkan eksklusif di ruangan ini lengkap dengan pembahasan mendalam per bab, rumus kunci, dan kuis interaktif.";
+          switchOtherRoomBtn.textContent = "Masuk ke Ruang Buku Astronomi (" + astroCount + " Buku) →";
+          astronomyControls.hidden = true;
+        } else {
+          roomBannerKicker.textContent = "RUANG KOLEKSI ASTRONOMI · " + astroCount + " BUKU";
+          roomBannerTitle.textContent = "Ruang Buku Astronomi";
+          roomBannerDesc.textContent = "Jelajahi koleksi buku astronomi klasik dan modern seputar kosmologi, lubang hitam, astrofisika, Tata Surya, hingga panduan pengamatan teleskop.";
+          switchOtherRoomBtn.textContent = "← Kembali ke Ruangan Khusus (2 Buku)";
+          astronomyControls.hidden = false;
+        }
+
+        const q = bookSearchQuery.trim().toLowerCase();
+        const filtered = BOOKS.filter((book) => {
+          if (book.room !== activeRoom) return false;
+          if (!isSpecial && activeCategory !== "all" && book.category !== activeCategory) return false;
+          if (!isSpecial && q) {
+            const hay = (book.title + " " + book.shortTitle + " " + book.author + " " + book.description + " " + book.badge).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          shelfGrid.innerHTML = '<div style="grid-column:1/-1;padding:28px;border:1px dashed rgba(255,255,255,0.18);border-radius:16px;text-align:center;color:#9db2d3;">Belum ada buku yang cocok dengan pencarianmu di ruangan ini.</div>';
+          return;
+        }
+
+        shelfGrid.innerHTML = filtered.map((book) => {
           const prog = getBookProgress(book);
           const resumeIdx = typeof state.lastChapter[book.id] === "number" ? state.lastChapter[book.id] : 0;
           const btnLabel = prog.count > 0 ? "Lanjutkan Membaca" : "Mulai Membaca";
           return `
-            <article class="book-card">
+            <article class="book-card ${book.room === "special" ? "special-card" : ""}">
               <div class="book-card-top">
                 <div class="book-cover">${book.coverSvg}</div>
                 <div class="book-meta">
@@ -1748,6 +3521,7 @@
       function openBook(bookId, chapterIdx) {
         const book = BOOKS.find((b) => b.id === bookId);
         if (!book) return;
+        activeRoom = book.room || "special";
         activeBookId = book.id;
         activeChapterIndex = Math.max(0, Math.min(book.chapters.length, Number(chapterIdx) || 0));
         searchQuery = "";
@@ -1756,9 +3530,10 @@
         shelfView.hidden = true;
         readerView.hidden = false;
         readerBookTitle.textContent = book.shortTitle;
-        readerBookAuthor.textContent = "Oleh " + book.author;
+        readerBookAuthor.textContent = "Oleh " + book.author + (book.room === "special" ? " · Ruangan Khusus" : " · Ruang Buku Astronomi");
         try {
           const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set("room", activeRoom);
           nextUrl.searchParams.set("book", book.id);
           window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search);
         } catch {}
@@ -1773,7 +3548,8 @@
         try {
           const nextUrl = new URL(window.location.href);
           nextUrl.searchParams.delete("book");
-          window.history.replaceState({}, "", nextUrl.pathname);
+          nextUrl.searchParams.set("room", activeRoom);
+          window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search);
         } catch {}
         renderShelf();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1977,6 +3753,21 @@
         });
       }
 
+      tabRoomSpecial.addEventListener("click", () => setRoom("special"));
+      tabRoomAstronomy.addEventListener("click", () => setRoom("astronomy"));
+      switchOtherRoomBtn.addEventListener("click", () => setRoom(activeRoom === "special" ? "astronomy" : "special"));
+      categoryFilters.querySelectorAll("[data-cat]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeCategory = pill.getAttribute("data-cat") || "all";
+          categoryFilters.querySelectorAll("[data-cat]").forEach((p) => p.classList.toggle("active", p === pill));
+          renderShelf();
+        });
+      });
+      bookSearchInput.addEventListener("input", () => {
+        bookSearchQuery = bookSearchInput.value;
+        renderShelf();
+      });
+
       document.getElementById("back-to-shelf").addEventListener("click", closeBook);
       document.getElementById("font-dec").addEventListener("click", () => {
         state.fontSize = Math.max(13, state.fontSize - 1);
@@ -2005,9 +3796,13 @@
         if (book) renderToc(book);
       });
 
-      // Init: check ?book=quantum or ?book=cosmos
-      renderShelf();
+      // Init: check ?room=special|astronomy or ?book=<id>
       const params = new URLSearchParams(window.location.search);
+      const initialRoom = params.get("room");
+      if (initialRoom === "astronomy" || initialRoom === "special") {
+        activeRoom = initialRoom;
+      }
+      renderShelf();
       const initialBook = params.get("book");
       if (initialBook && BOOKS.some((b) => b.id === initialBook)) {
         const savedIdx = state.lastChapter[initialBook] || 0;

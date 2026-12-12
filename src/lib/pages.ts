@@ -760,6 +760,16 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     "Pencapaian": "Achievements",
     "Pelajaran": "Lessons",
     "Perpustakaan Buku": "Book Library",
+    "Perpustakaan Buku Astronomi": "Astronomy Book Library",
+    "Perpustakaan Digital · 2 Ruangan · Offline Ready": "Digital Library · 2 Rooms · Offline Ready",
+    "Ruangan Khusus": "Special Room",
+    "Ruang Buku Astronomi": "Astronomy Books Room",
+    "← Kembali ke Ruangan": "← Back to Room",
+    "Semua Buku": "All Books",
+    "Kosmologi & Semesta": "Cosmology & Universe",
+    "Lubang Hitam & Astrofisika": "Black Holes & Astrophysics",
+    "Tata Surya & Teleskop": "Solar System & Telescopes",
+    "Ruangan Khusus: Quantum & The Cosmos + 8 buku astronomi": "Special Room: Quantum & The Cosmos + 8 astronomy books",
     "Buku": "Books",
     "Baca ringkasan lengkap Quantum & The Cosmos": "Read full Quantum & The Cosmos guides",
     "Buku Sains & Astronomi Pilihan": "Featured Science & Astronomy Books",
@@ -984,6 +994,7 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
               .replace("Tulis nama akunmu", "Enter your display name")
               .replace("Contoh: Melanggar aturan…", "Example: Rule violation…")
               .replace("Cari bab atau topik…", "Search chapters or topics…")
+              .replace("Cari judul atau penulis buku…", "Search book title or author…")
           : origPh;
         if (inp.getAttribute("placeholder") !== nextPh) {
           inp.setAttribute("placeholder", nextPh);
