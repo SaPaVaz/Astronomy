@@ -750,7 +750,7 @@
     let progressIdentityReady = false;
     let progressRestoreGeneration = 0;
     let quizClueShown = false, dailyClueShown = false;
-    let adminMembersList = [], adminMembersLoaded = false, adminMembersError = "", adminMembersFilter = "";
+    let adminMembersList = [], adminMembersLoaded = false, adminMembersError = "", adminMembersFilter = "", adminCloudDbActive = null;
     const MAX_LEVELS = WORLD_LEVEL_COUNTS.reduce((total, count) => total + count, 0);
     const emptyState = () => ({progressVersion:2,xp:0,coins:0,stars:0,lives:5,livesDate:new Date().toISOString().slice(0,10),completed:[],questionRewards:[],discoveries:[],achievements:[],dailyDate:"",dailyDone:false,dailyStreak:0,lastDailyDate:"",streakClaimDate:"",redeemedCodes:[],discountVouchers:[],activeVoucherCode:"",activeVoucher:null,updatedAt:0});
     let state = emptyState();
@@ -1483,6 +1483,7 @@
         if (!res.ok) throw new Error(data.error || "Gagal memuat daftar member.");
         const isDeleted = typeof window.__astronomyIsDeletedMember === "function" ? window.__astronomyIsDeletedMember : () => false;
         adminMembersList = (Array.isArray(data.members) ? data.members : []).filter(m => !isDeleted(m.id));
+        adminCloudDbActive = Boolean(data.cloudDb);
         adminMembersLoaded = true;
       } catch (err) {
         adminMembersError = err.message || "Gagal memuat daftar member.";
@@ -1545,8 +1546,14 @@
                 <div class="admin-member-actions">${actionHtml}</div>
               </article>`;
             }).join("");
+      const dbNotice = adminCloudDbActive === true
+        ? `<p style="margin:0 0 12px;color:#83dfb0;font-size:12px"><strong>✓ Cloud Database Aktif:</strong> Semua akun, status Admin/Member, dan Ban tersimpan permanen.</p>`
+        : adminCloudDbActive === false
+          ? `<p style="margin:0 0 12px;color:#ffd085;font-size:12px"><strong>⚠ Cloud Database belum terhubung di Vercel:</strong> Data masih di memori sementara server sehingga bisa berubah saat reload. Hubungkan <strong>Upstash for Redis (Free)</strong> di Vercel → Storage lalu Redeploy agar 100% permanen.</p>`
+          : "";
       screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Panel Khusus Admin</div><h1>Daftar Member &amp; Admin</h1></div><p>${adminMembersList.length} akun · ${totalAdmin} Admin · ${totalMember} Member</p></div>
         <section class="panel">
+          ${dbNotice}
           <p class="muted" style="margin-top:0">Hanya Admin yang dapat melihat halaman ini. Kamu bisa melihat profil, username/email setiap akun, lalu mengangkatnya menjadi <strong>Admin</strong> atau tetap sebagai <strong>Member</strong>.</p>
           <div class="admin-toolbar">
             <input id="admin-member-search" type="search" placeholder="Cari nama atau username/gmail…" value="${escapeHtml(adminMembersFilter)}">

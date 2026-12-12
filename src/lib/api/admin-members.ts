@@ -6,10 +6,8 @@ import {
   resolveUserRole,
   withAccountLock,
 } from "@/lib/auth";
+import { isCloudKvEnabled } from "@/lib/cloud-kv";
 import { jsonResponse } from "@/lib/storage";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   let authenticated;
@@ -63,7 +61,7 @@ export async function GET(request: Request) {
         });
     });
 
-    return jsonResponse(200, { members });
+    return jsonResponse(200, { members, cloudDb: isCloudKvEnabled() });
   } catch (error) {
     return jsonResponse(500, {
       error: error instanceof Error ? error.message : String(error),

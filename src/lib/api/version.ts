@@ -1,13 +1,13 @@
+import { getCloudKvStatus } from "@/lib/cloud-kv";
 import { APP_RELEASE_NOTE, APP_VERSION } from "@/lib/version";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 export async function GET() {
+  const kv = getCloudKvStatus();
   return new Response(
     JSON.stringify({
       version: APP_VERSION,
       note: APP_RELEASE_NOTE,
+      cloudDb: kv.enabled,
     }),
     {
       status: 200,

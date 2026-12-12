@@ -1,12 +1,43 @@
-function getKvConfig(): { url: string; token: string } | null {
-  const url = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "").trim();
-  const token = (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "").trim();
-  if (!url || !token) return null;
-  return { url: url.replace(/\/+$/, ""), token };
+function getKvConfig(): { url: string; token: string; source: string } | null {
+  const directPairs: Array<[string, string]> = [
+    ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+    ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  ];
+
+  for (const [urlKey, tokenKey] of directPairs) {
+    const url = (process.env[urlKey] || "").trim();
+    const token = (process.env[tokenKey] || "").trim();
+    if (url && token) {
+      return { url: url.replace(/\/+$/, ""), token, source: urlKey };
+    }
+  }
+
+  // Also detect custom-prefixed Vercel Storage env vars (e.g. ASTRONOMY_KV_REST_API_URL / *_UPSTASH_REDIS_REST_URL)
+  for (const [key, rawVal] of Object.entries(process.env)) {
+    const url = (rawVal || "").trim();
+    if (!url || !/^https?:\/\//i.test(url)) continue;
+    if (key.endsWith("_KV_REST_API_URL")) {
+      const prefix = key.slice(0, -"_KV_REST_API_URL".length);
+      const token = (process.env[`${prefix}_KV_REST_API_TOKEN`] || "").trim();
+      if (token) return { url: url.replace(/\/+$/, ""), token, source: key };
+    }
+    if (key.endsWith("_UPSTASH_REDIS_REST_URL")) {
+      const prefix = key.slice(0, -"_UPSTASH_REDIS_REST_URL".length);
+      const token = (process.env[`${prefix}_UPSTASH_REDIS_REST_TOKEN`] || "").trim();
+      if (token) return { url: url.replace(/\/+$/, ""), token, source: key };
+    }
+  }
+
+  return null;
 }
 
 export function isCloudKvEnabled(): boolean {
   return getKvConfig() !== null;
+}
+
+export function getCloudKvStatus(): { enabled: boolean; source: string | null } {
+  const cfg = getKvConfig();
+  return { enabled: Boolean(cfg), source: cfg ? cfg.source : null };
 }
 
 async function kvCommand<T = unknown>(command: Array<string>): Promise<T | null> {
