@@ -332,7 +332,7 @@
         <button data-view="shop">Toko</button>
         <button data-view="achievements">Pencapaian</button>
         <button data-view="ranking">Ranking</button>
-        <button data-view="members" id="nav-members-btn" hidden>👑 Member</button>
+        <button data-view="members" id="nav-members-btn" hidden>Member</button>
         <a class="course-link" href="/galaxy-strike">Galaxy Strike</a>
         <a class="course-link" href="/lessons">Pelajaran</a>
         <button type="button" id="theme-toggle" aria-label="Ganti tema">☀️ Light</button>
@@ -1115,7 +1115,7 @@
     }
     function nextLevel() { return LEVELS.find(level => !state.completed.includes(level.id)); }
     function updateProfile() {
-      const roleTag = isAdmin() ? `<span class="gold"><strong>👑 ADMIN</strong></span>` : "";
+      const roleTag = isAdmin() ? `<span class="gold"><strong>ADMIN</strong></span>` : "";
       const lifeText = isAdmin() ? `❤️ ∞ (Unlimited)` : (state.lives > 5 ? `❤️ ${state.lives} nyawa` : `❤️ ${state.lives}/5 nyawa`);
       profile.innerHTML = `${roleTag}<span><strong>${rankName()}</strong> · Level ${playerLevel()}</span><span>${state.xp} XP</span><span>${state.coins} koin</span><span>${state.stars} bintang</span><span class="life-count" aria-label="${isAdmin() ? "Nyawa unlimited" : state.lives + " nyawa"}">${lifeText}</span><span>Streak ${currentStreak()} hari</span>`;
     }
@@ -1499,7 +1499,7 @@
         return renderHome();
       }
       if (!adminMembersLoaded && !adminMembersError) {
-        screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Khusus Admin</div><h1>👑 Daftar Member</h1></div><p>Memuat akun…</p></div><section class="panel"><p class="muted">Mengambil daftar akun yang terdaftar…</p></section>`;
+        screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Khusus Admin</div><h1>Daftar Member</h1></div><p>Memuat akun…</p></div><section class="panel"><p class="muted">Mengambil daftar akun yang terdaftar…</p></section>`;
         loadAdminMembers(true);
         return;
       }
@@ -1517,7 +1517,7 @@
               const avatarHtml = m.photoUrl
                 ? `<img src="${escapeHtml(m.photoUrl)}?v=${Date.now()}" alt="${escapeHtml(m.name)}" onerror="this.parentElement.textContent='👤'">`
                 : "👤";
-              const roleText = m.isOwner ? "👑 OWNER · ADMIN" : m.role === "admin" ? "👑 ADMIN" : "👤 MEMBER";
+              const roleText = m.isOwner ? "OWNER · ADMIN" : m.role === "admin" ? "ADMIN" : "👤 MEMBER";
               const modBadgeText = typeof window.__astronomyFormatModerationBadge === "function" ? window.__astronomyFormatModerationBadge(m.moderation) : "";
               const modPillHtml = modBadgeText ? `<span class="admin-mod-pill">${escapeHtml(modBadgeText)}</span>` : "";
               const userLabel = m.username.includes("@") ? m.username : `@${m.username}`;
@@ -1545,7 +1545,7 @@
                 <div class="admin-member-actions">${actionHtml}</div>
               </article>`;
             }).join("");
-      screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Panel Khusus Admin</div><h1>👑 Daftar Member &amp; Admin</h1></div><p>${adminMembersList.length} akun · ${totalAdmin} Admin · ${totalMember} Member</p></div>
+      screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Panel Khusus Admin</div><h1>Daftar Member &amp; Admin</h1></div><p>${adminMembersList.length} akun · ${totalAdmin} Admin · ${totalMember} Member</p></div>
         <section class="panel">
           <p class="muted" style="margin-top:0">Hanya Admin yang dapat melihat halaman ini. Kamu bisa melihat profil, username/email setiap akun, lalu mengangkatnya menjadi <strong>Admin</strong> atau tetap sebagai <strong>Member</strong>.</p>
           <div class="admin-toolbar">
@@ -1610,7 +1610,7 @@
           }).then(async res => {
             const out = await res.json();
             if (!res.ok) throw new Error(out.error || "Gagal mengubah tingkatan.");
-            notify(`${out.member.name} sekarang menjadi ${out.member.role === "admin" ? "Admin 👑" : "Member 👤"}.`);
+            notify(`${out.member.name} sekarang menjadi ${out.member.role === "admin" ? "Admin " : "Member 👤"}.`);
             await loadAdminMembers(true);
           }).catch(err => {
             notify(err.message || "Gagal mengubah tingkatan.");

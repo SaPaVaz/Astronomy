@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Penyatuan API agar semua akun baru langsung masuk daftar Member + proteksi Owner & Cloud KV.";
+export const APP_RELEASE_NOTE = "Galaxy Strike baru: Peta 12 Level, Highscore, Boss Auto-Aim + Black Hole 5 detik, & hapus emoji mahkota.";
