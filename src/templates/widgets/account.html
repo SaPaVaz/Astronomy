@@ -121,8 +121,10 @@
   .ban-perm-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px; font-weight: 600; color: #ffd0d6; cursor: pointer; }
   .ban-reason-input {
     width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid #526b8e; border-radius: 9px;
-    background: #101c31; color: #eef4ff; font: 13px "Segoe UI",sans-serif;
+    background: #101c31; color: #eef4ff; font: 13px "Segoe UI",sans-serif; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
   }
+  .ban-reason-input:focus { border-color: #58b4ff; box-shadow: 0 0 0 2px rgba(88, 180, 255, 0.22); }
   .ban-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
   .ban-footer button {
     min-height: 38px; padding: 8px 14px; border: 1px solid #526b8e; border-radius: 10px;
@@ -368,16 +370,44 @@
       : `⛔ BANNED (sisa ${formatModRemaining(rem)})`;
   };
 
+  const fetchJsonWithRetry = async (url, options = {}, retries = 2) => {
+    let lastError = null;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const res = await fetch(url, { credentials: "same-origin", ...options });
+        const raw = await res.text();
+        let data = {};
+        if (raw) {
+          try { data = JSON.parse(raw); } catch { data = {}; }
+        }
+        if (!res.ok) {
+          const msg = (data && data.error) || `Permintaan gagal (HTTP ${res.status}).`;
+          const err = new Error(msg);
+          err.noRetry = res.status >= 400 && res.status < 500;
+          throw err;
+        }
+        return data;
+      } catch (err) {
+        lastError = err;
+        if (err && err.noRetry) break;
+        if (attempt < retries) {
+          await new Promise(resolve => setTimeout(resolve, 450 * (attempt + 1)));
+        }
+      }
+    }
+    const rawMsg = lastError && lastError.message ? String(lastError.message) : "";
+    if (!rawMsg || /failed to fetch|networkerror|load failed/i.test(rawMsg)) {
+      throw new Error("Koneksi ke server sedang terganggu. Periksa internet lalu coba klik lagi.");
+    }
+    throw lastError;
+  };
+
   window.__astronomyModerateMember = async payload => {
-    const res = await fetch("/api/admin/members/moderate", {
+    return fetchJsonWithRetry("/api/admin/members/moderate", {
       method: "POST",
-      credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const out = await res.json();
-    if (!res.ok) throw new Error(out.error || "Gagal memproses tindakan moderasi.");
-    return out;
   };
 
   let banTargetMember = null;
@@ -389,7 +419,19 @@
       banSubmitBtn.textContent = disabled ? "🗑️ Ban Selamanya & Hapus Akun" : "⛔ Terapkan Ban";
     }
   };
-  if (banPermEl) banPermEl.addEventListener("change", syncBanInputsDisabled);
+  if (banPermEl) banPermEl.addEventListener("change", () => { syncBanInputsDisabled(); banErrorEl.textContent = ""; });
+  [banDaysEl, banHoursEl, banMinutesEl, banSecondsEl, banReasonEl].forEach(el => {
+    if (!el) return;
+    el.addEventListener("input", () => { if (banErrorEl) banErrorEl.textContent = ""; });
+  });
+  if (banReasonEl) {
+    banReasonEl.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (banSubmitBtn && !banSubmitBtn.disabled) banSubmitBtn.click();
+      }
+    });
+  }
   document.querySelectorAll("[data-ban-preset]").forEach(btn => {
     btn.addEventListener("click", () => {
       const val = btn.dataset.banPreset;
@@ -476,9 +518,7 @@
     membersStatus.textContent = "Memuat daftar member…";
     membersList.replaceChildren();
     try {
-      const response = await fetch("/api/admin/members", { cache: "no-store", credentials: "same-origin" });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Gagal memuat daftar member.");
+      const data = await fetchJsonWithRetry("/api/admin/members", { cache: "no-store" });
       const members = Array.isArray(data.members) ? data.members : [];
       const adminCount = members.filter(m => m.role === "admin").length;
       const memberCount = members.length - adminCount;
@@ -536,14 +576,11 @@
           roleBtn.addEventListener("click", async () => {
             roleBtn.disabled = true;
             try {
-              const res = await fetch("/api/admin/members/role", {
+              await fetchJsonWithRetry("/api/admin/members/role", {
                 method: "POST",
-                credentials: "same-origin",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ userId: m.id, role: nextRole }),
               });
-              const out = await res.json();
-              if (!res.ok) throw new Error(out.error || "Gagal mengubah tingkatan.");
               await renderMembersDialog();
               window.dispatchEvent(new Event("cosmic-account-changed"));
             } catch (err) {

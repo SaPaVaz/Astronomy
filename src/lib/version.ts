@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Ban Selamanya sekarang langsung menghapus akun Astronomy target secara permanen.";
+export const APP_RELEASE_NOTE = "Perbaikan koneksi & input alasan pada modal Ban Admin (auto-retry tanpa Failed to fetch).";
