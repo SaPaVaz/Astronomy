@@ -229,6 +229,75 @@ const SHARED_HEAD_TAGS = `
       pointer-events: none;
     }
     #offline-status-pill[hidden] { display: none !important; }
+    #lang-open-btn {
+      position: fixed;
+      left: 18px;
+      bottom: 72px;
+      z-index: 9998;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #526b8e;
+      border-radius: 999px;
+      background: rgba(16, 28, 49, 0.92);
+      color: #eef4ff;
+      font: 600 12px "Segoe UI", sans-serif;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    #lang-open-btn:hover { transform: translateY(-1px); border-color: #7cc0ff; }
+    @media (max-width: 560px) {
+      #lang-open-btn { left: 10px; bottom: 62px; height: 34px; padding: 0 10px; font-size: 11.5px; }
+    }
+    #lang-dialog {
+      width: min(360px, calc(100% - 28px));
+      padding: 22px;
+      border: 1px solid #526b8e;
+      border-radius: 18px;
+      background: #0c1527;
+      color: #eef4ff;
+      font: 14px "Segoe UI", sans-serif;
+      box-shadow: 0 20px 70px #000b;
+    }
+    #lang-dialog::backdrop { background: #020611bd; backdrop-filter: blur(5px); }
+    #lang-dialog h3 { margin: 0 0 6px; font-size: 18px; }
+    #lang-dialog p { margin: 0 0 14px; color: #aabbd2; font-size: 13px; }
+    .lang-close {
+      float: right;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid #526b8e;
+      border-radius: 9px;
+      background: #17243a;
+      color: #eef4ff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .lang-options { display: grid; gap: 9px; }
+    .lang-choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #3c5478;
+      border-radius: 12px;
+      background: #132138;
+      color: #eef4ff;
+      font: 600 14px "Segoe UI", sans-serif;
+      cursor: pointer;
+      text-align: left;
+    }
+    .lang-choice.active {
+      border-color: #3ca6ff;
+      background: linear-gradient(135deg, rgba(27, 120, 242, 0.34), rgba(14, 30, 58, 0.96));
+    }
+    .lang-choice small { color: #9cb6d8; font-weight: 500; font-size: 12px; }
     body.is-installed-app #pwa-install-btn,
     body.is-installed-app #welcome-download-wrap {
       display: none !important;
@@ -629,6 +698,290 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
   syncOfflinePill();
   window.addEventListener("offline", syncOfflinePill);
   window.addEventListener("online", syncOfflinePill);
+})();
+</script>
+<button id="lang-open-btn" type="button" aria-label="Pengaturan Bahasa" title="Pengaturan Bahasa / Language">🌐 <span id="lang-btn-code">ID</span></button>
+<dialog id="lang-dialog" aria-labelledby="lang-dialog-title">
+  <button class="lang-close" id="lang-dialog-close" type="button" aria-label="Tutup">×</button>
+  <h3 id="lang-dialog-title">Pengaturan Bahasa</h3>
+  <p id="lang-dialog-desc">Pilih bahasa tampilan aplikasi &amp; web Astronomy.</p>
+  <div class="lang-options">
+    <button type="button" class="lang-choice" data-set-lang="id"><span>🇮🇩 Bahasa Indonesia</span><small>Default</small></button>
+    <button type="button" class="lang-choice" data-set-lang="en"><span>🇬🇧 English</span><small>International</small></button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const LANG_KEY = "astronomy_lang";
+  const openBtn = document.getElementById("lang-open-btn");
+  const codeSpan = document.getElementById("lang-btn-code");
+  const dialog = document.getElementById("lang-dialog");
+  const closeBtn = document.getElementById("lang-dialog-close");
+  const titleEl = document.getElementById("lang-dialog-title");
+  const descEl = document.getElementById("lang-dialog-desc");
+  if (!openBtn || !dialog) return;
+
+  const EN_EXACT = {
+    "Pilih petualanganmu untuk menjelajahi Tata Surya, mempelajari astronomi, atau merakit satelit.": "Choose your adventure to explore the Solar System, learn astronomy, or build a satellite.",
+    "Simulasikan orbit delapan planet": "Simulate the orbits of all eight planets",
+    "Eksplorasi misi dan quiz luar angkasa": "Explore space missions and astronomy quizzes",
+    "Terbang dan lawan armada alien": "Fly and battle incoming alien fleets",
+    "Panduan Astronomi": "Astronomy Guide",
+    "Panduan astronomi": "Astronomy Guide",
+    "Baca penjelasan dan contoh astronomi": "Read clear astronomy guides and examples",
+    "Pelajaran Astronomi": "Astronomy Lessons",
+    "Pelajaran astronomi": "Astronomy Lessons",
+    "Jelajahi 12 tema utama astronomi": "Explore 12 core astronomy topics",
+    "Rakit Satelit": "Build a Satellite",
+    "Game rakit satelit": "Satellite Builder Game",
+    "Susun komponen dalam misi interaktif": "Assemble components in interactive missions",
+    "⬇ Download Aplikasi Astronomy (HP & Laptop)": "⬇ Download Astronomy App (Mobile & Laptop)",
+    "Download App": "Download App",
+    "Visualizer orbit delapan planet mengelilingi Matahari": "Orbit visualizer of the eight planets around the Sun",
+    "Jeda": "Pause",
+    "Lanjutkan": "Resume",
+    "Ulangi": "Reset",
+    "Kecepatan": "Speed",
+    "Jejak orbit": "Orbit trails",
+    "Nama planet": "Planet names",
+    "Planet (klik untuk tampil/sembunyi)": "Planets (click to show/hide)",
+    "Rotasi dan orbit planet": "Planet rotation and orbits",
+    "Mengapa orbit planet berbentuk elips?": "Why are planetary orbits elliptical?",
+    "Mengapa planet berputar?": "Why do planets spin?",
+    "Tiga hukum Kepler untuk orbit": "Kepler's Three Laws of Orbits",
+    "Pencet aku untuk penjelasan rumus elips & gravitasi lebih detailnya →": "Click me for a detailed formula breakdown of ellipses & gravity →",
+    "Beranda": "Home",
+    "Misi": "Missions",
+    "Peta": "Star Map",
+    "Belajar": "Learn",
+    "Koleksi": "Collection",
+    "Toko": "Shop",
+    "Pencapaian": "Achievements",
+    "Pelajaran": "Lessons",
+    "👑 Member": "👑 Members",
+    "Jelajahi alam semesta.": "Explore the universe.",
+    "Lihat semua misi": "View all missions",
+    "Tantangan harian · +45 XP": "Daily challenge · +45 XP",
+    "Tantangan harian selesai": "Daily challenge completed",
+    "Tantangan harian": "Daily Challenge",
+    "Mulai tantangan": "Start challenge",
+    "Sudah diselesaikan hari ini": "Completed today",
+    "Buka halaman Streak →": "Open Streak page →",
+    "Klik untuk klaim & info hadiah →": "Click to claim & view rewards →",
+    "LEVEL PEMAIN": "PLAYER LEVEL",
+    "MISI SELESAI": "MISSIONS COMPLETED",
+    "BENDA DITEMUKAN": "OBJECTS DISCOVERED",
+    "STREAK HARIAN": "DAILY STREAK",
+    "Peringkat astronot": "Astronaut Rank",
+    "Jalur ekspedisi": "Expedition Path",
+    "Pilih level": "Choose Level",
+    "Selesai": "Completed",
+    "Terkunci": "Locked",
+    "Level berikutnya": "Next level",
+    "Soal berikutnya": "Next question",
+    "Selesaikan level": "Complete level",
+    "Kembali ke jalur": "Back to path",
+    "Kembali ke dashboard": "Back to dashboard",
+    "Kembali ke Beranda": "Back to Home",
+    "← Kembali ke Beranda": "← Back to Home",
+    "← Kembali ke pembahasan": "← Back to topic",
+    "Lihat semua rumus": "Show all formulas",
+    "Toko astronot": "Astronaut Shop",
+    "Toko nyawa": "Lives Shop",
+    "Buka toko nyawa": "Open lives shop",
+    "+1 Nyawa": "+1 Life",
+    "+5 Nyawa": "+5 Lives",
+    "Beli 1 nyawa": "Buy 1 life",
+    "Beli 5 nyawa": "Buy 5 lives",
+    "Ambil 1 nyawa (Gratis)": "Claim 1 life (Free)",
+    "Ambil 5 nyawa (Gratis)": "Claim 5 lives (Free)",
+    "Redeem Kode Diskon": "Redeem Discount Code",
+    "Redeem Kode": "Redeem Code",
+    "Tas": "Bag",
+    "Gunakan Diskon": "Use Discount",
+    "Buka Tas": "Open Bag",
+    "💡 Lihat Klue (Admin)": "💡 View Clue (Admin)",
+    "Panel Khusus Admin": "Admin Only Panel",
+    "👑 Daftar Member & Admin": "👑 Members & Admins",
+    "↻ Muat Ulang": "↻ Reload",
+    "⬆ Angkat Admin": "⬆ Promote to Admin",
+    "⬇ Jadikan Member": "⬇ Set as Member",
+    "⚡ Kick (2 mnt)": "⚡ Kick (2 min)",
+    "⛔ Ban": "⛔ Ban",
+    "🔓 Unban": "🔓 Unban",
+    "Owner Utama": "Primary Owner",
+    "Pengaturan akun": "Account Settings",
+    "Email atau nama pengguna": "Email or username",
+    "Kata sandi": "Password",
+    "Nama tampilan": "Display name",
+    "Masuk": "Sign in",
+    "Daftar dan masuk": "Sign up & sign in",
+    "Buat akun baru": "Create new account",
+    "Sudah punya akun? Masuk": "Already have an account? Sign in",
+    "Simpan nama": "Save name",
+    "Pilih foto profil": "Choose profile photo",
+    "Keluar": "Sign out",
+    "👑 Kelola Member & Admin": "👑 Manage Members & Admins",
+    "Pilih backsound": "Choose Background Music",
+    "1. Bawaan · Space ambient": "1. Built-in · Space ambient",
+    "2. Pilih musik dari File Explorer": "2. Pick music from File Explorer",
+    "+ Pilih / Tambah Musik dari File Explorer": "+ Pick / Add Music from File Explorer",
+    "Putar": "Play",
+    "Putar Ulang": "Replay",
+    "Hapus": "Delete",
+    "Berhenti": "Stop",
+    "Sembunyikan": "Hide",
+    "Musik": "Music",
+    "Update Sekarang": "Update Now",
+    "Nanti": "Later",
+    "Tutup": "Close",
+    "Update baru tersedia!": "New update available!",
+    "📡 Mode Offline · Semua halaman & game tetap aktif": "📡 Offline Mode · All pages & games stay active",
+    "Batal": "Cancel",
+    "⛔ Terapkan Ban": "⛔ Apply Ban",
+    "🗑️ Ban Selamanya & Hapus Akun": "🗑️ Ban Permanently & Delete Account",
+    "⛔ Banned Akun": "⛔ Ban Account",
+    "Mengerti": "Got it",
+    "Jalur karier": "Career Path",
+    "Ranking astronom": "Astronomer Ranking",
+    "Hapus progress lokal": "Reset local progress",
+    "Nyawa": "Lives",
+    "Unlimited · Admin": "Unlimited · Admin",
+  };
+
+  const EN_PATTERNS = [
+    [/^Waktu simulasi: (.+) tahun$/, "Simulation time: $1 years"],
+    [/^Lanjutkan · Level (\d+)$/, "Continue · Level $1"],
+    [/^(\d+) \/ (\d+) selesai$/, "$1 / $2 completed"],
+    [/^(\d+) hari$/, "$1 days"],
+    [/^Streak (\d+) hari$/, "Streak $1 days"],
+    [/^(\d+) koin$/, "$1 coins"],
+    [/^(\d+) bintang$/, "$1 stars"],
+    [/^❤️ (\d+)\/5 nyawa$/, "❤️ $1/5 lives"],
+    [/^❤️ (\d+) nyawa$/, "❤️ $1 lives"],
+    [/^GRATIS \(0 koin\)$/, "FREE (0 coins)"],
+    [/^Update baru tersedia! \((.+)\)$/, "New update available! ($1)"],
+    [/^Astronomy berhasil diperbarui!$/, "Astronomy updated successfully!"],
+  ];
+
+  const origTextMap = new WeakMap();
+  const origAttrMap = new WeakMap();
+  let currentLang = "id";
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "en" || saved === "id") currentLang = saved;
+  } catch {}
+
+  const translateString = (raw, lang) => {
+    if (lang !== "en") return raw;
+    const trimmed = raw.trim();
+    if (!trimmed) return raw;
+    if (Object.prototype.hasOwnProperty.call(EN_EXACT, trimmed)) {
+      return raw.replace(trimmed, EN_EXACT[trimmed]);
+    }
+    for (let i = 0; i < EN_PATTERNS.length; i++) {
+      if (EN_PATTERNS[i][0].test(trimmed)) {
+        return raw.replace(trimmed, trimmed.replace(EN_PATTERNS[i][0], EN_PATTERNS[i][1]));
+      }
+    }
+    return raw;
+  };
+
+  let applying = false;
+  const applyLanguage = (root) => {
+    if (applying) return;
+    applying = true;
+    try {
+      document.documentElement.lang = currentLang;
+      codeSpan.textContent = currentLang.toUpperCase();
+      titleEl.textContent = currentLang === "en" ? "Language Settings" : "Pengaturan Bahasa";
+      descEl.textContent = currentLang === "en"
+        ? "Choose the display language for Astronomy web & app."
+        : "Pilih bahasa tampilan aplikasi & web Astronomy.";
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setLang === currentLang);
+      });
+
+      const targetRoot = root || document.body;
+      if (!targetRoot) return;
+      const walker = document.createTreeWalker(targetRoot, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA") continue;
+        if (parent.closest && parent.closest("#lang-dialog")) continue;
+        const val = node.nodeValue || "";
+        if (!origTextMap.has(node)) {
+          origTextMap.set(node, val);
+        } else if (currentLang === "en") {
+          const prevOrig = origTextMap.get(node);
+          const expectedEn = translateString(prevOrig, "en");
+          if (val !== expectedEn && val !== prevOrig) {
+            origTextMap.set(node, val);
+          }
+        } else {
+          const prevOrig = origTextMap.get(node);
+          if (val !== prevOrig && translateString(prevOrig, "en") !== val) {
+            origTextMap.set(node, val);
+          }
+        }
+        const baseText = origTextMap.get(node);
+        const nextText = translateString(baseText, currentLang);
+        if (node.nodeValue !== nextText) {
+          node.nodeValue = nextText;
+        }
+      }
+
+      const inputs = targetRoot.querySelectorAll ? targetRoot.querySelectorAll("input[placeholder]") : [];
+      inputs.forEach((inp) => {
+        if (!origAttrMap.has(inp)) origAttrMap.set(inp, inp.getAttribute("placeholder") || "");
+        const origPh = origAttrMap.get(inp);
+        const nextPh = currentLang === "en"
+          ? origPh
+              .replace("Masukkan kode redeem…", "Enter redeem code…")
+              .replace("Cari nama atau username/gmail…", "Search name or username/email…")
+              .replace("Email atau nama pengguna", "Email or username")
+              .replace("Minimal 8 karakter", "Minimum 8 characters")
+              .replace("Nama yang ditampilkan", "Display name")
+              .replace("Tulis nama akunmu", "Enter your display name")
+              .replace("Contoh: Melanggar aturan…", "Example: Rule violation…")
+          : origPh;
+        if (inp.getAttribute("placeholder") !== nextPh) {
+          inp.setAttribute("placeholder", nextPh);
+        }
+      });
+    } finally {
+      applying = false;
+    }
+  };
+
+  let moTimer = null;
+  const observer = new MutationObserver(() => {
+    if (applying || currentLang === "id") return;
+    if (moTimer) clearTimeout(moTimer);
+    moTimer = setTimeout(() => applyLanguage(document.body), 40);
+  });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  openBtn.addEventListener("click", () => {
+    applyLanguage(document.body);
+    if (!dialog.open) dialog.showModal();
+  });
+  if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.setLang === "en" ? "en" : "id";
+      currentLang = next;
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+      applyLanguage(document.body);
+      dialog.close();
+    });
+  });
+
+  applyLanguage(document.body);
 })();
 </script>`;
 

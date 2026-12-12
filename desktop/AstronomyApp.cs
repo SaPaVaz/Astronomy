@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -56,6 +57,18 @@ namespace AstronomyDesktop
             }
         }
 
+        [DllImport("shell32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern void SHChangeNotify(int wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
+
+        private static void NotifyShellChanged()
+        {
+            try
+            {
+                SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+            }
+            catch { }
+        }
+
         [STAThread]
         private static void Main(string[] args)
         {
@@ -64,13 +77,21 @@ namespace AstronomyDesktop
 
             bool hasUninstall = false;
             bool hasInstaller = false;
+            bool hasSilentInstall = false;
             if (args != null)
             {
                 foreach (string arg in args)
                 {
                     if (string.Equals(arg, "--uninstall", StringComparison.OrdinalIgnoreCase)) hasUninstall = true;
                     if (string.Equals(arg, "--installer", StringComparison.OrdinalIgnoreCase)) hasInstaller = true;
+                    if (string.Equals(arg, "--install", StringComparison.OrdinalIgnoreCase)) hasSilentInstall = true;
                 }
+            }
+
+            if (hasSilentInstall)
+            {
+                InstallApp();
+                return;
             }
 
             if (hasUninstall)
@@ -230,6 +251,7 @@ namespace AstronomyDesktop
 
             CreateShortcut(DesktopShortcutPath, targetExe, InstalledIconPath, AppDisplayName);
             CreateShortcut(StartMenuShortcutPath, targetExe, InstalledIconPath, AppDisplayName);
+            NotifyShellChanged();
 
             using (RegistryKey key = Registry.CurrentUser.CreateSubKey(UninstallRegKey))
             {
