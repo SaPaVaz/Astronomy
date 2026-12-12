@@ -127,8 +127,12 @@
     .orbit-explanation h3 { margin: 0 0 8px; font-size: 16px; }
     .orbit-explanation p, .orbit-explanation li { color: #c3cee0; line-height: 1.65; }
     .orbit-explanation p { margin: 0 0 12px; }
-    .orbit-explanation ol { margin: 0; padding-left: 22px; }
+    .orbit-explanation ol { margin: 0 0 14px; padding-left: 22px; }
+    .orbit-explanation ul { margin: 0 0 14px; padding-left: 20px; }
     .orbit-explanation li + li { margin-top: 6px; }
+    .orbit-explanation h3 + p, .orbit-explanation ol + h3, .orbit-explanation ul + h3 { margin-top: 14px; }
+    .formula-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: #7ec0ff; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+    .formula-cta:hover { color: #cce6ff; text-decoration: underline; }
     footer { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
 
     @media (max-width: 720px) {
@@ -199,6 +203,13 @@
       <p>Rotasi adalah putaran planet pada porosnya; orbit (revolusi) adalah perjalanan planet mengelilingi Matahari. Angka berikut merupakan perkiraan.</p>
       <div id="planet-facts-list" class="planet-facts-grid"></div>
       <article class="orbit-explanation">
+        <h3>Mengapa orbit planet berbentuk elips?</h3>
+        <p>Orbit planet berbentuk <strong>elips (lonjong)</strong> — bukan lingkaran sempurna — karena keseimbangan dinamis antara <strong>gravitasi Matahari</strong> dan <strong>gerak maju (inersia)</strong> planet:</p>
+        <ul>
+          <li><strong>Lingkaran sempurna butuh kecepatan yang sangat presisi:</strong> agar orbit benar-benar bulat, kecepatan planet harus tepat satu angka pasti di setiap titik. Di alam nyata, planet terbentuk dari piringan gas dan tumbukan yang tidak pernah seragam, sehingga kecepatan dan arahnya selalu sedikit berbeda.</li>
+          <li><strong>Cepat di dekat Matahari, lambat di jauh Matahari:</strong> saat planet bergerak menjauh menuju titik terjauh (<strong>aphelion</strong>), tarikan gravitasi Matahari (<strong>F = G·M·m / r²</strong>) memperlambatnya. Begitu kecepatannya turun, gravitasi menariknya jatuh kembali ke arah Matahari hingga melaju paling cepat di titik terdekat (<strong>perihelion</strong>), lalu melontarkannya lagi ke sisi berlawanan — siklus inilah yang membentuk kurva elips tertutup.</li>
+          <li><strong>Sifat hukum kuadrat terbalik &amp; tarikan planet lain:</strong> secara matematis (Hukum Gravitasi Newton), gaya yang melemah mengikuti <code>1/r²</code> secara alami menghasilkan orbit tertutup berbentuk elips dengan Matahari di salah satu titik fokusnya. Tarikan gravitasi antarplanet (seperti Jupiter) juga ikut memengaruhi tingkat kelonjongan (<strong>eksentrisitas <em>e</em></strong>): Merkurius paling lonjong (<em>e</em> ≈ 0,206), sedangkan Bumi hampir bulat (<em>e</em> ≈ 0,017).</li>
+        </ul>
         <h3>Mengapa planet berputar?</h3>
         <p>Planet terbentuk dari piringan gas dan debu yang sudah bergerak. Saat materi berkumpul, kekekalan momentum sudut mempertahankan putaran itu. Tumbukan dan gaya pasang surut kemudian mengubah kecepatan atau kemiringan putarannya. Hukum Kepler tidak menyebabkan rotasi poros; hukum itu menjelaskan gerak orbit planet mengelilingi Matahari.</p>
         <h3>Tiga hukum Kepler untuk orbit</h3>
@@ -207,6 +218,7 @@
           <li><strong>Hukum II:</strong> garis penghubung planet–Matahari menyapu luas yang sama dalam waktu yang sama; planet bergerak lebih cepat saat lebih dekat ke Matahari.</li>
           <li><strong>Hukum III:</strong> kuadrat periode orbit sebanding dengan pangkat tiga sumbu semi-mayor (<strong>T² ∝ a³</strong>). Karena itu, planet yang lebih jauh umumnya memerlukan waktu lebih lama untuk mengorbit Matahari.</li>
         </ol>
+        <a class="formula-cta" href="/learn/formulas?page=solar#elips">Pencet aku untuk penjelasan rumus elips &amp; gravitasi lebih detailnya →</a>
       </article>
     </section>
 

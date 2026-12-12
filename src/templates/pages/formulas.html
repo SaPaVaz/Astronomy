@@ -607,7 +607,9 @@
         }
 
         let backTarget = currentTopic.dataset.back || "/learn";
-        if (pageParam === "lessons" && fromParam && allowedLessonsFrom.has(fromParam)) {
+        if (pageParam === "solar") {
+          backTarget = "/solar";
+        } else if (pageParam === "lessons" && fromParam && allowedLessonsFrom.has(fromParam)) {
           backTarget = `/lessons#${fromParam}`;
         } else if (pageParam === "lessons") {
           backTarget = "/lessons";

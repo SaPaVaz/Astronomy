@@ -865,6 +865,17 @@
           }
         }
       } catch {
+        try {
+          const cachedRaw = localStorage.getItem("astronomy_cached_account");
+          const cachedUser = cachedRaw ? JSON.parse(cachedRaw) : null;
+          if (cachedUser && typeof cachedUser.id === "string" && /^[a-f0-9]{32}$/.test(cachedUser.id)) {
+            activeAccountId = cachedUser.id;
+            activeUserRole = cachedUser.role === "admin" ? "admin" : "member";
+            storageKey = `${SAVE_KEY}:account:${cachedUser.id}`;
+            const navMembersBtn = document.getElementById("nav-members-btn");
+            if (navMembersBtn) navMembersBtn.hidden = !isAdmin();
+          }
+        } catch {}
         state = loadState(storageKey);
       }
       if (generation !== progressRestoreGeneration) return;
@@ -873,6 +884,7 @@
       refreshLives();
       render();
     }
+    window.addEventListener("online", () => { restoreServerProgress(); });
     window.addEventListener("cosmic-account-changed", () => {
       progressIdentityReady = false;
       activeAccountId = null;

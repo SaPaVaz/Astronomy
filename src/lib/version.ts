@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Perbaikan koneksi & input alasan pada modal Ban Admin (auto-retry tanpa Failed to fetch).";
+export const APP_RELEASE_NOTE = "Mode Offline penuh untuk semua halaman web & aplikasi + penjelasan orbit elips di Solar System.";

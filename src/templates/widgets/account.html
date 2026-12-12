@@ -285,9 +285,31 @@
     document.getElementById("local-display-name-row").hidden = !registering;
     document.getElementById("local-password").autocomplete = registering ? "new-password" : "current-password";
   };
+  const ACCOUNT_CACHE_KEY = "astronomy_cached_account";
+  const saveCachedAccount = user => {
+    try {
+      if (user) {
+        localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({
+          id: user.id, name: user.name, username: user.username,
+          role: user.role || "member", isOwner: Boolean(user.isOwner), photo: Boolean(user.photo)
+        }));
+      } else {
+        localStorage.removeItem(ACCOUNT_CACHE_KEY);
+      }
+    } catch {}
+  };
+  const readCachedAccount = () => {
+    try {
+      const raw = localStorage.getItem(ACCOUNT_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.id && parsed.username ? parsed : null;
+    } catch { return null; }
+  };
   const setUser = user => {
     currentUserId = user ? user.id : null;
     window.__astronomyCurrentUser = user || null;
+    saveCachedAccount(user);
     signedOut.hidden = Boolean(user);
     signedIn.hidden = !user;
     const isAdmin = Boolean(user && user.role === "admin");
@@ -665,7 +687,20 @@
       try { await window.__astronomyFreshResetPromise; } catch {}
     }
     if (seq !== loadAccountSeq) return false;
-    const response = await fetch("/api/account", {cache:"no-store", credentials:"same-origin"});
+    let response;
+    try {
+      response = await fetch("/api/account", {cache:"no-store", credentials:"same-origin"});
+    } catch {
+      const cached = readCachedAccount();
+      if (cached) {
+        setUser(cached);
+        setStatus("Mode Offline · akun tersimpan di perangkat tetap aktif.");
+        return true;
+      }
+      setUser(null);
+      setStatus("Mode Offline · kamu tetap bisa menjelajahi semua materi dan bermain.");
+      return false;
+    }
     if (seq !== loadAccountSeq) return false;
     if (!response.ok) throw new Error("Status akun tidak dapat dimuat.");
     const result = await response.json();
@@ -690,8 +725,9 @@
     setUser(result.authenticated ? result.user : null);
     return result.authenticated;
   };
+  window.addEventListener("online", () => { loadAccount().catch(() => {}); });
   setInterval(() => {
-    if (currentUserId && document.visibilityState === "visible") {
+    if (currentUserId && navigator.onLine !== false && document.visibilityState === "visible") {
       loadAccount().catch(() => {});
     }
   }, 30000);

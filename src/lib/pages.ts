@@ -226,6 +226,26 @@ const SHARED_HEAD_TAGS = `
       font: 600 12px "Segoe UI", sans-serif;
       cursor: pointer;
     }
+    #offline-status-pill {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 10004;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border: 1px solid #3ca6ff;
+      border-radius: 999px;
+      background: rgba(9, 20, 42, 0.94);
+      color: #dceeff;
+      font: 600 12px "Segoe UI", sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    #offline-status-pill[hidden] { display: none !important; }
     body.is-installed-app #pwa-install-btn,
     body.is-installed-app #welcome-download-wrap {
       display: none !important;
@@ -617,6 +637,17 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     if (document.visibilityState === "visible") checkForUpdate();
   });
   window.addEventListener("focus", checkForUpdate);
+})();
+</script>
+<div id="offline-status-pill" hidden role="status" aria-live="polite">📡 Mode Offline · Semua halaman &amp; game tetap aktif</div>
+<script>
+(() => {
+  const pill = document.getElementById("offline-status-pill");
+  if (!pill) return;
+  const syncOfflinePill = () => { pill.hidden = navigator.onLine !== false; };
+  syncOfflinePill();
+  window.addEventListener("offline", syncOfflinePill);
+  window.addEventListener("online", syncOfflinePill);
 })();
 </script>`;
 

@@ -1,15 +1,37 @@
-const CACHE_NAME = "astronomy-app-v4";
+const CACHE_NAME = "astronomy-app-v5";
 const PRECACHE_URLS = [
   "/",
+  "/solar",
+  "/game",
+  "/game/streak",
+  "/galaxy-strike",
+  "/learn",
+  "/learn/formulas",
+  "/lessons",
+  "/satellite",
+  "/download",
   "/manifest.json",
   "/favicon.png?v=2",
   "/icons/icon-192.png?v=2",
   "/icons/icon-512.png?v=2",
+  "/icons/icon-maskable-512.png?v=2",
+  "/icons/apple-touch-icon.png?v=2",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).catch(() => {})
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.allSettled(
+        PRECACHE_URLS.map(async (url) => {
+          try {
+            const response = await fetch(new Request(url, { cache: "reload" }));
+            if (response && response.ok) {
+              await cache.put(url, response);
+            }
+          } catch {}
+        })
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -31,6 +53,32 @@ self.addEventListener("fetch", (event) => {
   // Never cache dynamic API endpoints
   if (url.pathname.startsWith("/api/")) return;
 
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(url.pathname, copy.clone()).catch(() => {});
+              cache.put(request, copy).catch(() => {});
+            }).catch(() => {});
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cache = await caches.open(CACHE_NAME);
+          return (
+            (await cache.match(request)) ||
+            (await cache.match(url.pathname, { ignoreSearch: true })) ||
+            (await cache.match(request, { ignoreSearch: true })) ||
+            (await cache.match("/"))
+          );
+        })
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(request)
       .then((response) => {
@@ -40,6 +88,13 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
+      .catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return (
+          (await cache.match(request)) ||
+          (await cache.match(request, { ignoreSearch: true })) ||
+          (await cache.match(url.pathname))
+        );
+      })
   );
 });
