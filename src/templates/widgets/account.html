@@ -236,6 +236,7 @@
   const openPhotoImg = document.getElementById("account-open-photo");
   const openPhotoPlaceholder = document.getElementById("account-open-placeholder");
   let currentUserId = null;
+  let currentUserIsOwner = false;
   let loadAccountSeq = 0;
   let authMode = "register";
   const setStatus = message => { status.textContent = message; };
@@ -314,6 +315,7 @@
     signedIn.hidden = !user;
     const isAdmin = Boolean(user && user.role === "admin");
     const isOwner = Boolean(user && user.isOwner);
+    currentUserIsOwner = isOwner;
     document.getElementById("account-open-name").textContent = user
       ? (isAdmin ? `👑 ${user.name}` : user.name)
       : "Create Account";
@@ -614,29 +616,33 @@
           ownerBtn.disabled = true;
           actionsWrap.appendChild(ownerBtn);
         } else {
-          const roleBtn = document.createElement("button");
-          roleBtn.type = "button";
-          roleBtn.className = "member-action-btn" + (m.role === "member" ? " promote" : "");
-          const nextRole = m.role === "admin" ? "member" : "admin";
-          roleBtn.textContent = nextRole === "admin" ? "⬆ Angkat Admin" : "⬇ Jadikan Member";
-          roleBtn.addEventListener("click", async () => {
-            roleBtn.disabled = true;
-            try {
-              await fetchJsonWithRetry("/api/admin/members/role", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ userId: m.id, role: nextRole }),
-              });
-              await renderMembersDialog();
-              window.dispatchEvent(new Event("cosmic-account-changed"));
-            } catch (err) {
-              membersStatus.textContent = err.message;
-              roleBtn.disabled = false;
-            }
-          });
-          actionsWrap.appendChild(roleBtn);
+          if (currentUserIsOwner) {
+            const roleBtn = document.createElement("button");
+            roleBtn.type = "button";
+            roleBtn.className = "member-action-btn" + (m.role === "member" ? " promote" : "");
+            roleBtn.setAttribute("translate", "no");
+            const nextRole = m.role === "admin" ? "member" : "admin";
+            roleBtn.textContent = nextRole === "admin" ? "⬆ Angkat Admin" : "⬇ Unadmin";
+            roleBtn.addEventListener("click", async () => {
+              roleBtn.disabled = true;
+              try {
+                await fetchJsonWithRetry("/api/admin/members/role", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ userId: m.id, role: nextRole }),
+                });
+                await renderMembersDialog();
+                window.dispatchEvent(new Event("cosmic-account-changed"));
+              } catch (err) {
+                membersStatus.textContent = err.message;
+                roleBtn.disabled = false;
+              }
+            });
+            actionsWrap.appendChild(roleBtn);
+          }
 
-          if (m.id !== currentUserId) {
+          const canModerate = m.id !== currentUserId && (currentUserIsOwner || m.role !== "admin");
+          if (canModerate) {
             const kickBtn = document.createElement("button");
             kickBtn.type = "button";
             kickBtn.className = "member-action-btn kick";

@@ -1,10 +1,8 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { getAuthenticatedUser, readAccountStore, withAccountLock } from "@/lib/auth";
+import { isCloudKvEnabled, kvGetString } from "@/lib/cloud-kv";
 import { getProfilePhotoDir, jsonResponse } from "@/lib/storage";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 const PHOTO_MIME_TYPES: Record<string, string> = {
   png: "image/png",
@@ -53,6 +51,24 @@ export async function GET(
   const mimeType = PHOTO_MIME_TYPES[extension];
   if (!mimeType) {
     return jsonResponse(404, { error: "Foto profil belum tersedia." });
+  }
+
+  if (isCloudKvEnabled()) {
+    try {
+      const remoteBase64 = await kvGetString(`astronomy:photo:${id}`);
+      if (remoteBase64) {
+        const photo = Buffer.from(remoteBase64, "base64");
+        return new Response(new Uint8Array(photo), {
+          status: 200,
+          headers: {
+            "Content-Type": mimeType,
+            "Cache-Control": "no-store",
+          },
+        });
+      }
+    } catch {
+      // Fallback to local/tmp file
+    }
   }
 
   const candidatePaths = [

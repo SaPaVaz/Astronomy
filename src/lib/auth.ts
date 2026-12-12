@@ -1,6 +1,9 @@
 import crypto from "node:crypto";
 import fsp from "node:fs/promises";
+import { isCloudKvEnabled, kvGetJson, kvSetJson } from "./cloud-kv";
 import { createMutex, getAccountsPath, jsonResponse, writeJsonAtomic } from "./storage";
+
+const ACCOUNTS_KV_KEY = "astronomy:accounts:v1";
 
 export const SESSION_COOKIE_NAME = "cosmic_session";
 export const SESSION_MAX_AGE = 30 * 24 * 60 * 60;
@@ -189,24 +192,28 @@ export function isValidHexId(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{32}$/.test(value);
 }
 
-export async function readAccountStore(): Promise<AccountStore> {
+function isValidAccountStore(store: unknown): store is AccountStore {
+  return Boolean(
+    store &&
+      typeof store === "object" &&
+      !Array.isArray(store) &&
+      typeof (store as AccountStore).users === "object" &&
+      (store as AccountStore).users !== null &&
+      !Array.isArray((store as AccountStore).users) &&
+      typeof (store as AccountStore).sessions === "object" &&
+      (store as AccountStore).sessions !== null &&
+      !Array.isArray((store as AccountStore).sessions)
+  );
+}
+
+async function readLocalAccountStore(): Promise<AccountStore> {
   try {
     const raw = await fsp.readFile(getAccountsPath(), "utf-8");
     const store = JSON.parse(raw) as unknown;
-    if (
-      !store ||
-      typeof store !== "object" ||
-      Array.isArray(store) ||
-      typeof (store as AccountStore).users !== "object" ||
-      (store as AccountStore).users === null ||
-      Array.isArray((store as AccountStore).users) ||
-      typeof (store as AccountStore).sessions !== "object" ||
-      (store as AccountStore).sessions === null ||
-      Array.isArray((store as AccountStore).sessions)
-    ) {
+    if (!isValidAccountStore(store)) {
       throw new Error("Format data akun tidak valid.");
     }
-    return store as AccountStore;
+    return store;
   } catch (error) {
     const code = (error as NodeJS.ErrnoException)?.code;
     if (code === "ENOENT") {
@@ -219,7 +226,31 @@ export async function readAccountStore(): Promise<AccountStore> {
   }
 }
 
+export async function readAccountStore(): Promise<AccountStore> {
+  if (isCloudKvEnabled()) {
+    try {
+      const remote = await kvGetJson<AccountStore>(ACCOUNTS_KV_KEY);
+      if (isValidAccountStore(remote)) {
+        return remote;
+      }
+      const seed = await readLocalAccountStore();
+      await kvSetJson(ACCOUNTS_KV_KEY, seed).catch(() => {});
+      return seed;
+    } catch {
+      // Fallback to local/tmp store if KV transiently fails
+    }
+  }
+  return readLocalAccountStore();
+}
+
 export async function writeAccountStore(store: AccountStore): Promise<void> {
+  if (isCloudKvEnabled()) {
+    try {
+      await kvSetJson(ACCOUNTS_KV_KEY, store);
+    } catch {
+      // Continue writing local/tmp fallback
+    }
+  }
   await writeJsonAtomic(getAccountsPath(), store);
 }
 
@@ -457,6 +488,16 @@ export async function getAuthenticatedUser(
         role,
         isOwner: isOwnerAccount(username, email),
       };
+      // Ensure accounts arriving with a valid signed session are visible in the shared store
+      if (!storedUser && username) {
+        store.users[signed.uid] = {
+          username,
+          name: mergedUser.name,
+          role,
+          photo: mergedUser.photo ?? null,
+        };
+        await writeAccountStore(store).catch(() => {});
+      }
       return { userId: signed.uid, user: mergedUser };
     });
   }

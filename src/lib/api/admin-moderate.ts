@@ -7,14 +7,13 @@ import {
   isSameOrigin,
   readAccountStore,
   readJsonBody,
+  resolveUserRole,
   withAccountLock,
   writeAccountStore,
   type ModerationStatus,
 } from "@/lib/auth";
+import { isCloudKvEnabled, kvDelete } from "@/lib/cloud-kv";
 import { getAccountProgressDir, getProfilePhotoDir, jsonResponse } from "@/lib/storage";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 const KICK_DURATION_MS = 2 * 60 * 1000;
 const MAX_BAN_DURATION_MS = 100 * 365 * 24 * 60 * 60 * 1000;
@@ -128,6 +127,12 @@ export async function POST(request: Request) {
           error: "Akun Owner utama tidak dapat di-kick atau di-banned.",
         };
       }
+      if (!authenticated.user.isOwner && resolveUserRole(target) === "admin" && action !== "unban") {
+        return {
+          status: 403 as const,
+          error: "Hanya Owner utama yang dapat melakukan kick atau ban terhadap sesama Admin.",
+        };
+      }
 
       const targetName = target.name || target.username || targetId;
       const targetUsername = target.username || target.email || targetId;
@@ -156,6 +161,10 @@ export async function POST(request: Request) {
         await fsp.unlink(path.join(getAccountProgressDir(), `${targetId}.json`)).catch(() => {});
         if (targetPhotoExt) {
           await fsp.unlink(path.join(getProfilePhotoDir(), `${targetId}.${targetPhotoExt}`)).catch(() => {});
+        }
+        if (isCloudKvEnabled()) {
+          await kvDelete(`astronomy:photo:${targetId}`).catch(() => {});
+          await kvDelete(`astronomy:progress:${targetId}`).catch(() => {});
         }
       } else {
         target.moderation = moderation;

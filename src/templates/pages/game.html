@@ -745,6 +745,7 @@
     let storageKey = SAVE_KEY;
     let activeAccountId = null;
     let activeUserRole = "member";
+    let activeUserIsOwner = false;
     const isAdmin = () => activeUserRole === "admin";
     let progressIdentityReady = false;
     let progressRestoreGeneration = 0;
@@ -837,12 +838,14 @@
         if (!accountResponse.ok) throw new Error(accountResult.error || `HTTP ${accountResponse.status}`);
         const accountId = accountResult.authenticated && accountResult.user ? accountResult.user.id : null;
         const accountRole = accountResult.authenticated && accountResult.user && accountResult.user.role === "admin" ? "admin" : "member";
+        const accountIsOwner = Boolean(accountResult.authenticated && accountResult.user && accountResult.user.isOwner);
         if (accountResult.authenticated && (typeof accountId !== "string" || !/^[a-f0-9]{32}$/.test(accountId))) {
           throw new Error("Identitas akun tidak valid.");
         }
         if (generation !== progressRestoreGeneration) return;
         activeAccountId = accountId;
         activeUserRole = accountRole;
+        activeUserIsOwner = accountIsOwner;
         const navMembersBtn = document.getElementById("nav-members-btn");
         if (navMembersBtn) navMembersBtn.hidden = !isAdmin();
         if (!isAdmin() && view === "members") view = "home";
@@ -871,6 +874,7 @@
           if (cachedUser && typeof cachedUser.id === "string" && /^[a-f0-9]{32}$/.test(cachedUser.id)) {
             activeAccountId = cachedUser.id;
             activeUserRole = cachedUser.role === "admin" ? "admin" : "member";
+            activeUserIsOwner = Boolean(cachedUser.isOwner);
             storageKey = `${SAVE_KEY}:account:${cachedUser.id}`;
             const navMembersBtn = document.getElementById("nav-members-btn");
             if (navMembersBtn) navMembersBtn.hidden = !isAdmin();
@@ -889,6 +893,7 @@
       progressIdentityReady = false;
       activeAccountId = null;
       activeUserRole = "member";
+      activeUserIsOwner = false;
       adminMembersLoaded = false;
       const navMembersBtn = document.getElementById("nav-members-btn");
       if (navMembersBtn) navMembersBtn.hidden = true;
@@ -1518,15 +1523,17 @@
               const userLabel = m.username.includes("@") ? m.username : `@${m.username}`;
               let actionHtml = `<button type="button" disabled>Owner Utama</button>`;
               if (!m.isOwner) {
-                const roleBtn = m.role === "admin"
-                  ? `<button type="button" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="member">⬇ Jadikan Member</button>`
-                  : `<button type="button" class="clue-btn" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="admin">⬆ Angkat Admin</button>`;
-                const isSelf = m.id === activeAccountId;
-                const modBtns = isSelf
+                const roleBtn = activeUserIsOwner
+                  ? (m.role === "admin"
+                    ? `<button type="button" translate="no" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="member">⬇ Unadmin</button>`
+                    : `<button type="button" class="clue-btn" translate="no" data-action="set-member-role" data-id="${escapeHtml(m.id)}" data-role="admin">⬆ Angkat Admin</button>`)
+                  : "";
+                const canModerate = m.id !== activeAccountId && (activeUserIsOwner || m.role !== "admin");
+                const modBtns = !canModerate
                   ? ""
                   : `<button type="button" class="btn-kick" translate="no" data-action="kick-member" data-id="${escapeHtml(m.id)}">⚡ Kick (2 mnt)</button><button type="button" class="btn-ban" translate="no" data-action="ban-member" data-id="${escapeHtml(m.id)}">⛔ Ban</button>` +
                     (modBadgeText ? `<button type="button" class="btn-unban" translate="no" data-action="unban-member" data-id="${escapeHtml(m.id)}">🔓 Unban</button>` : "");
-                actionHtml = roleBtn + modBtns;
+                actionHtml = (roleBtn + modBtns) || `<button type="button" disabled>Admin</button>`;
               }
               return `<article class="admin-member-row ${m.role === "admin" ? "is-admin" : ""}">
                 <div class="admin-member-avatar">${avatarHtml}</div>

@@ -1,5 +1,6 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
+import { isCloudKvEnabled, kvGetJson, kvSetJson } from "./cloud-kv";
 import { createMutex, getAccountProgressDir, getGuestProgressPath, writeJsonAtomic } from "./storage";
 
 export const MAX_GAME_LEVELS = 30;
@@ -186,6 +187,14 @@ function resolveProgressPath(accountId: string | null): string {
 export async function readProgress(accountId: string | null): Promise<unknown> {
   const progressPath = resolveProgressPath(accountId);
   return withProgressLock(async () => {
+    if (accountId && isCloudKvEnabled()) {
+      try {
+        const remote = await kvGetJson<unknown>(`astronomy:progress:${accountId}`);
+        if (remote !== null) return remote;
+      } catch {
+        // Fallback to local/tmp
+      }
+    }
     try {
       const raw = await fsp.readFile(progressPath, "utf-8");
       return JSON.parse(raw);
@@ -203,6 +212,13 @@ export async function readProgress(accountId: string | null): Promise<unknown> {
 export async function writeProgress(accountId: string | null, data: SavedProgress): Promise<void> {
   const progressPath = resolveProgressPath(accountId);
   await withProgressLock(async () => {
+    if (accountId && isCloudKvEnabled()) {
+      try {
+        await kvSetJson(`astronomy:progress:${accountId}`, data);
+      } catch {
+        // Continue writing local/tmp fallback
+      }
+    }
     await writeJsonAtomic(progressPath, data);
   });
 }

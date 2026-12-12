@@ -11,9 +11,6 @@ import {
 } from "@/lib/auth";
 import { jsonResponse } from "@/lib/storage";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) {
     return jsonResponse(403, { error: "Permintaan lintas situs ditolak." });
@@ -31,8 +28,8 @@ export async function POST(request: Request) {
   if (!authenticated) {
     return jsonResponse(401, { error: "Masuk ke akun terlebih dahulu." });
   }
-  if (authenticated.user.role !== "admin") {
-    return jsonResponse(403, { error: "Akses ditolak. Hanya Admin yang dapat mengubah tingkatan akun." });
+  if (!authenticated.user.isOwner) {
+    return jsonResponse(403, { error: "Akses ditolak. Hanya Owner utama yang dapat mengangkat atau menurunkan Admin." });
   }
 
   const parsed = await readJsonBody(request, 4096);

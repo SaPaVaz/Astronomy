@@ -9,10 +9,8 @@ import {
   withAccountLock,
   writeAccountStore,
 } from "@/lib/auth";
+import { isCloudKvEnabled, kvGetString, kvSetString } from "@/lib/cloud-kv";
 import { getProfilePhotoDir, jsonResponse, writeFileAtomic } from "@/lib/storage";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 const PHOTO_MIME_TYPES: Record<string, string> = {
   png: "image/png",
@@ -75,18 +73,26 @@ export async function GET(request: Request) {
     return jsonResponse(404, { error: "Foto profil belum tersedia." });
   }
 
+  let photo: Buffer | null = null;
+  let lastError: unknown = null;
+  if (isCloudKvEnabled()) {
+    try {
+      const remoteBase64 = await kvGetString(`astronomy:photo:${userId}`);
+      if (remoteBase64) photo = Buffer.from(remoteBase64, "base64");
+    } catch {}
+  }
   const candidatePaths = [
     path.join(getProfilePhotoDir(), `${userId}.${extension}`),
     path.join(process.cwd(), "data", "profile-photos", `${userId}.${extension}`),
   ];
-  let photo: Buffer | null = null;
-  let lastError: unknown = null;
-  for (const candidate of candidatePaths) {
-    try {
-      photo = await fsp.readFile(candidate);
-      break;
-    } catch (error) {
-      lastError = error;
+  if (!photo) {
+    for (const candidate of candidatePaths) {
+      try {
+        photo = await fsp.readFile(candidate);
+        break;
+      } catch (error) {
+        lastError = error;
+      }
     }
   }
   if (!photo) {
@@ -158,6 +164,9 @@ export async function POST(request: Request) {
   let cookieHeader: string | undefined;
   try {
     await writeFileAtomic(photoPath, photo);
+    if (isCloudKvEnabled()) {
+      await kvSetString(`astronomy:photo:${userId}`, base64Payload).catch(() => {});
+    }
     const updateResult = await withAccountLock(async () => {
       const store = await readAccountStore();
       const storedUser = store.users[userId];
