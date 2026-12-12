@@ -5,4 +5,4 @@ const commitSha =
   "";
 
 export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Install aplikasi langsung 1 klik tanpa pesan syarat tambahan (ID aplikasi baru).";
+export const APP_RELEASE_NOTE = "Tombol Download Aplikasi 1 klik langsung install atau unduh file Astronomy-App.html.";

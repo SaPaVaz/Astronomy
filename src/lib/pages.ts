@@ -444,10 +444,10 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
   }
 
   const syncInstallButtons = () => {
-    const canInstallNow = Boolean(window.__astronomyDeferredInstallPrompt) && !isStandalone;
-    if (btn) btn.hidden = !(isWelcome && canInstallNow);
+    const showInBrowser = !isStandalone;
+    if (btn) btn.hidden = !(isWelcome && showInBrowser);
     const welcomeWrap = document.getElementById("welcome-download-wrap");
-    if (welcomeWrap) welcomeWrap.hidden = !canInstallNow;
+    if (welcomeWrap) welcomeWrap.hidden = !showInBrowser;
   };
 
   syncInstallButtons();
@@ -463,19 +463,25 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
 
   window.__astronomyTriggerDownload = async () => {
     const promptEvent = window.__astronomyDeferredInstallPrompt;
-    if (!promptEvent) {
+    if (promptEvent) {
+      window.__astronomyDeferredInstallPrompt = null;
+      try {
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
+        }
+      } catch {}
       syncInstallButtons();
-      return false;
+      return true;
     }
-    window.__astronomyDeferredInstallPrompt = null;
-    try {
-      promptEvent.prompt();
-      const choice = await promptEvent.userChoice;
-      if (choice && choice.outcome === "accepted") {
-        window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
-      }
-    } catch {}
-    syncInstallButtons();
+    window.__astronomyFreshResetPromise = window.__astronomyResetFreshStart(false);
+    const link = document.createElement("a");
+    link.href = "/api/download-app?t=" + Date.now();
+    link.download = "Astronomy-App.html";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     return true;
   };
 
