@@ -1035,19 +1035,70 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
 })();
 </script>`;
 
+const GLOBAL_HOME_BUTTON = `
+<style id="global-home-btn-style">
+  #global-home-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9998;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #3c5273;
+    border-radius: 50%;
+    background: rgba(16, 28, 49, 0.92);
+    color: #dbeaff;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(8px);
+    transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+  }
+  #global-home-btn:hover {
+    background: #1d3152;
+    border-color: #79b8ff;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  #global-home-btn:focus-visible {
+    outline: 2px solid #79b8ff;
+    outline-offset: 2px;
+  }
+  #global-home-btn svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+  @media (max-width: 1200px) {
+    body:not(.page-welcome) .topbar { padding-right: 52px; }
+  }
+  @media (max-width: 600px) {
+    #global-home-btn { top: 10px; right: 10px; width: 38px; height: 38px; }
+    #global-home-btn svg { width: 18px; height: 18px; }
+  }
+</style>
+<a id="global-home-btn" href="/" aria-label="Kembali ke Beranda" title="Kembali ke Beranda">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+  </svg>
+</a>`;
+
 export function renderHtmlPage(pageName: PageName): Response {
   let html = htmlCache.get(pageName);
   if (!html || process.env.NODE_ENV !== "production") {
     const pageHtml = loadTemplate(path.join("pages", `${pageName}.html`));
     const accountWidget = loadTemplate(path.join("widgets", "account.html"));
     const musicWidget = loadTemplate(path.join("widgets", "music.html"));
+    const homeButton = pageName === "welcome" ? "" : GLOBAL_HOME_BUTTON;
     html = pageHtml
       .replace(
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
       )
       .replace("<head>", `<head>${SHARED_HEAD_TAGS}`)
-      .replace("<body>", `<body class="page-${pageName}">`)
+      .replace("<body>", `<body class="page-${pageName}">${homeButton}`)
       .replace(
         "</body>",
         `${accountWidget}${musicWidget}${MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT}\n</body>`

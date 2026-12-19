@@ -227,6 +227,25 @@
     }
     .note strong { color: var(--text); font-weight: 600; }
 
+    .topic-intro {
+      margin: 14px 0 20px;
+      padding: 14px 16px;
+      border: 1px solid rgba(126, 192, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(126, 192, 255, 0.055);
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.68;
+    }
+    .topic-intro strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-size: 12.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
     /* Code block */
     pre {
       overflow-x: auto;
@@ -736,25 +755,25 @@
         <span class="menu-card-icon">🔥</span>
         <span class="menu-card-num">Bab 09</span>
         <strong>Blackbody &amp; Wien</strong>
-        <span class="menu-card-desc">Tebak suhu bintang dari warna cahayanya</span>
+        <span class="menu-card-desc">Membahas hubungan warna &amp; suhu bintang—kenapa bintang panas biru dan bintang dingin merah</span>
       </button>
       <button type="button" class="menu-card" data-open-topic="spektroskopi">
         <span class="menu-card-icon">🌈</span>
         <span class="menu-card-num">Bab 10</span>
         <strong>Spektroskopi &amp; Fraunhofer</strong>
-        <span class="menu-card-desc">Baca "barcode" unsur kimia pada bintang</span>
+        <span class="menu-card-desc">Membahas cara mengetahui bahan kimia bintang lewat garis gelap "barcode" pada pelangi cahayanya</span>
       </button>
       <button type="button" class="menu-card" data-open-topic="doppler">
         <span class="menu-card-icon">🚨</span>
         <span class="menu-card-num">Bab 11</span>
         <strong>Doppler &amp; Redshift</strong>
-        <span class="menu-card-desc">Ukur kecepatan galaksi dari geseran warna</span>
+        <span class="menu-card-desc">Membahas cara mengukur apakah bintang/galaksi menjauh atau mendekat dari pergeseran warnanya</span>
       </button>
       <button type="button" class="menu-card" data-open-topic="spectrum-analyzer">
         <span class="menu-card-icon">🔭</span>
         <span class="menu-card-num">Bab 12 · Proyek</span>
         <strong>SDSS Spectrum Analyzer</strong>
-        <span class="menu-card-desc">Analisis data bintang asli dari teleskop SDSS</span>
+        <span class="menu-card-desc">Praktik langsung membuka &amp; membaca data spektrum bintang asli dari teleskop SDSS DR17</span>
       </button>
     </section>
 
@@ -987,6 +1006,10 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     <section class="topic" id="blackbody">
       <div class="eyebrow">09 · Warna &amp; suhu bintang</div>
       <h2>Blackbody Radiation &amp; Hukum Wien</h2>
+      <div class="topic-intro">
+        <strong>Bab ini membahas tentang apa?</strong>
+        Bab ini menjelaskan bagaimana astronom bisa <b>mengetahui suhu permukaan bintang yang jauhnya ratusan tahun cahaya cukup dari warnanya saja</b>. Kamu akan belajar arti radiasi benda hitam (<em>blackbody</em>), kenapa bintang panas tampak biru sementara bintang dingin tampak merah (Hukum Wien), serta mencoba langsung simulator pengubah suhu bintang.
+      </div>
       <p>Pernah lihat besi yang dipanaskan? Mula-mula warnanya <strong>merah redup</strong>, makin panas jadi <strong>oranye–kuning</strong>, lalu <strong>putih kebiruan</strong> saat super panas. Bintang bekerja dengan cara yang sama! Benda panas yang memancarkan cahaya murni karena suhunya disebut <strong>benda hitam (blackbody)</strong>—dan warnanya langsung membocorkan seberapa panas bintang itu.</p>
       <div class="grid">
         <article class="card">
@@ -1054,6 +1077,10 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     <section class="topic" id="spektroskopi">
       <div class="eyebrow">10 · Barcode cahaya bintang</div>
       <h2>Spektroskopi Atom &amp; Garis Fraunhofer</h2>
+      <div class="topic-intro">
+        <strong>Bab ini membahas tentang apa?</strong>
+        Bab ini menjelaskan cara ilmuwan <b>menebak bahan kimia penyusun sebuah bintang</b> (seperti Hidrogen, Kalsium, Natrium, Magnesium, dan Besi) tanpa pernah mengambil sampelnya. Kita akan mengenal pelangi cahaya bintang dan pola garis gelap <b>Garis Fraunhofer</b> yang bekerja persis seperti "barcode" rahasia milik setiap unsur atom.
+      </div>
       <p>Bayangkan <strong>barcode di bungkus makanan supermarket</strong>: tiap produk punya pola garis hitam yang berbeda. Cahaya bintang juga begitu! Saat cahaya bintang dipecah jadi pelangi, muncul garis-garis gelap tipis bernama <strong>Garis Fraunhofer</strong>—itulah "barcode" yang memberi tahu bahan kimia apa saja yang ada di atmosfer bintang.</p>
       <div class="grid">
         <article class="card">
@@ -1094,6 +1121,10 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     <section class="topic" id="doppler">
       <div class="eyebrow">11 · Seperti sirine ambulans di luar angkasa</div>
       <h2>Efek Doppler Relativistik &amp; Redshift</h2>
+      <div class="topic-intro">
+        <strong>Bab ini membahas tentang apa?</strong>
+        Bab ini menjelaskan cara astronom <b>mengukur apakah bintang atau galaksi sedang menjauh atau mendekati Bumi, beserta kecepatannya</b>. Kamu akan memahami kenapa cahaya galaksi yang menjauh bergeser ke arah merah (<b>Redshift</b>), yang mendekat bergeser ke biru (<b>Blueshift</b>), dan kenapa kecepatan super tinggi harus dihitung dengan rumus Einstein (Doppler Relativistik).
+      </div>
       <p>Ingat bunyi <strong>sirine ambulans</strong>? Saat mendekat suaranya terdengar tinggi/melengking, saat menjauh langsung turun jadi rendah. Cahaya bintang mengalami hal yang persis sama! Bedanya bukan nada suara yang berubah, melainkan <strong>posisi garis warnanya</strong>.</p>
       <div class="grid">
         <article class="card">
@@ -1168,6 +1199,10 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     <section class="topic" id="spectrum-analyzer">
       <div class="eyebrow">12 · Proyek praktik data asli</div>
       <h2>Proyek: Stellar Spectrum Analyzer (Data Asli SDSS)</h2>
+      <div class="topic-intro">
+        <strong>Bab ini membahas tentang apa?</strong>
+        Bab ini adalah <b>proyek praktik langsung memakai data bintang &amp; galaksi sungguhan</b> hasil pemotretan teleskop <b>SDSS (Sloan Digital Sky Survey DR17)</b>. Di sini kamu bisa membuka langsung halaman spektrum bintang panas, bintang mirip Matahari, katai merah, hingga galaksi ber-redshift di SDSS SkyServer—sekaligus mengunduh berkas <code>.fits</code> aslinya untuk dianalisis memakai Python.
+      </div>
       <p>Kamu bisa langsung membuka dan mengunduh <strong>data spektrum bintang &amp; galaksi asli dari teleskop SDSS (Sloan Digital Sky Survey DR17)</strong> lewat tautan resmi di bawah ini. Di halaman SDSS SkyServer kamu bisa langsung melihat grafik pelangi cahaya, garis Fraunhofer, suhu/kelas bintang, hingga nilai redshift-nya, atau mengunduh berkas <code>.fits</code> aslinya untuk diolah sendiri dengan Python.</p>
 
       <div class="grid">
