@@ -40,7 +40,11 @@ export async function GET(
     extension = await withAccountLock(async () => {
       const store = await readAccountStore();
       const target = store.users[id];
-      return target && typeof target.photo === "string" ? target.photo : "";
+      const storedExt = target && typeof target.photo === "string" ? target.photo : "";
+      if (id === authenticated.userId && typeof authenticated.user.photo === "string" && authenticated.user.photo) {
+        return isCloudKvEnabled() ? (storedExt || authenticated.user.photo) : authenticated.user.photo;
+      }
+      return storedExt;
     });
   } catch (error) {
     return jsonResponse(500, {

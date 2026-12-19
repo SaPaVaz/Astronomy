@@ -241,6 +241,16 @@
   let authMode = "register";
   const setStatus = message => { status.textContent = message; };
   const photoCacheKey = userId => `cosmicAccountPhoto:${userId}`;
+  window.__astronomyPhotoVersion = window.__astronomyPhotoVersion || Date.now();
+  window.__astronomyGetCachedPhoto = userId => {
+    if (!userId) return null;
+    try {
+      const cached = localStorage.getItem(photoCacheKey(userId));
+      return cached && cached.startsWith("data:image/") ? cached : null;
+    } catch {
+      return null;
+    }
+  };
   const showPhotoSource = source => {
     const hasSource = Boolean(source);
     photoImg.hidden = !hasSource;
@@ -576,14 +586,20 @@
         return;
       }
       for (const m of members) {
+        const isSelf = Boolean(currentUserId && m.id === currentUserId);
+        const displayName = (isSelf && window.__astronomyCurrentUser && window.__astronomyCurrentUser.name)
+          ? window.__astronomyCurrentUser.name
+          : m.name;
+        const localPhoto = isSelf ? window.__astronomyGetCachedPhoto(m.id) : null;
+        const photoSrc = localPhoto || (m.photoUrl ? `${m.photoUrl}?v=${window.__astronomyPhotoVersion || Date.now()}` : null);
         const card = document.createElement("div");
         card.className = "member-card" + (m.role === "admin" ? " is-admin" : "");
         const avatar = document.createElement("div");
         avatar.className = "member-avatar";
-        if (m.photoUrl) {
+        if (photoSrc) {
           const img = document.createElement("img");
-          img.src = `${m.photoUrl}?v=${Date.now()}`;
-          img.alt = m.name;
+          img.src = photoSrc;
+          img.alt = displayName;
           img.onerror = () => { avatar.textContent = "👤"; };
           avatar.appendChild(img);
         } else {
@@ -592,7 +608,7 @@
         const meta = document.createElement("div");
         meta.className = "member-meta";
         const nameEl = document.createElement("strong");
-        nameEl.textContent = m.name;
+        nameEl.textContent = displayName;
         const userEl = document.createElement("small");
         userEl.textContent = m.username.includes("@") ? m.username : `@${m.username}`;
         const pill = document.createElement("span");
@@ -828,6 +844,8 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Nama akun gagal disimpan.");
       await loadAccount();
+      if (membersDialog && membersDialog.open) renderMembersDialog();
+      window.dispatchEvent(new CustomEvent("cosmic-profile-updated", { detail: window.__astronomyCurrentUser || { id: currentUserId, name } }));
       setStatus("Nama akun berhasil diperbarui.");
     } catch (error) { setStatus(error.message); }
   });
@@ -854,11 +872,15 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Foto profil gagal disimpan.");
       const cached = await compressPhotoForCache(dataUrl);
-      if (currentUserId) {
-        try { localStorage.setItem(photoCacheKey(currentUserId), cached); } catch {}
+      const targetUserId = currentUserId || (window.__astronomyCurrentUser && window.__astronomyCurrentUser.id);
+      if (targetUserId) {
+        try { localStorage.setItem(photoCacheKey(targetUserId), cached); } catch {}
       }
+      window.__astronomyPhotoVersion = Date.now();
       showPhotoSource(cached);
       await loadAccount();
+      if (membersDialog && membersDialog.open) renderMembersDialog();
+      window.dispatchEvent(new CustomEvent("cosmic-profile-updated", { detail: window.__astronomyCurrentUser || { id: targetUserId, photo: true } }));
       setStatus("Foto profil berhasil disimpan.");
     } catch (error) { setStatus(error.message); }
     finally { event.target.value = ""; }

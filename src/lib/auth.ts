@@ -476,19 +476,24 @@ export async function getAuthenticatedUser(
         email,
         role: storedUser?.role ?? signed.rl,
       });
+      const cloudKv = isCloudKvEnabled();
+      const storedName = storedUser && typeof storedUser.name === "string" && storedUser.name ? storedUser.name : null;
+      const storedPhoto = storedUser && typeof storedUser.photo === "string" && storedUser.photo ? storedUser.photo : null;
+      const resolvedName = cloudKv
+        ? (storedName || signed.nm || signed.un)
+        : (signed.nm || storedName || signed.un);
+      const resolvedPhoto = cloudKv
+        ? (storedPhoto ?? signed.ph ?? null)
+        : (signed.ph ?? storedPhoto ?? null);
       const mergedUser: AccountUser & { username: string; name: string; role: UserRole; isOwner: boolean } = {
         ...(storedUser && typeof storedUser === "object" ? storedUser : {}),
         username,
-        name:
-          signed.nm ||
-          (storedUser && typeof storedUser.name === "string" ? storedUser.name : signed.un),
-        photo:
-          signed.ph ??
-          (storedUser && typeof storedUser.photo === "string" ? storedUser.photo : null),
+        name: resolvedName,
+        photo: resolvedPhoto,
         role,
         isOwner: isOwnerAccount(username, email),
       };
-      // Ensure accounts arriving with a valid signed session are visible in the shared store
+      // Ensure accounts arriving with a valid signed session stay synced in the store
       if (!storedUser && username) {
         store.users[signed.uid] = {
           username,
@@ -496,6 +501,14 @@ export async function getAuthenticatedUser(
           role,
           photo: mergedUser.photo ?? null,
         };
+        await writeAccountStore(store).catch(() => {});
+      } else if (
+        storedUser &&
+        !cloudKv &&
+        (storedUser.name !== mergedUser.name || (storedUser.photo ?? null) !== (mergedUser.photo ?? null))
+      ) {
+        storedUser.name = mergedUser.name;
+        storedUser.photo = mergedUser.photo ?? null;
         await writeAccountStore(store).catch(() => {});
       }
       return { userId: signed.uid, user: mergedUser };

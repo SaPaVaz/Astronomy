@@ -50,19 +50,25 @@ export async function POST(request: Request) {
     cookieHeader = await withAccountLock(async () => {
       const store = await readAccountStore();
       const existing = store.users[authenticated.userId];
+      const nextPhoto = authenticated.user.photo ?? existing?.photo ?? null;
       if (existing && typeof existing === "object") {
         existing.name = name;
+        if (nextPhoto && !existing.photo) {
+          existing.photo = nextPhoto;
+        }
       } else {
         store.users[authenticated.userId] = {
           username: authenticated.user.username,
           name,
-          photo: authenticated.user.photo ?? null,
+          role: authenticated.user.role,
+          photo: nextPhoto,
         };
       }
       const nextCookie = issueSessionCookie(store, authenticated.userId, request, {
         username: authenticated.user.username,
         name,
-        photo: existing?.photo ?? authenticated.user.photo ?? null,
+        photo: nextPhoto,
+        role: authenticated.user.role,
       });
       await writeAccountStore(store);
       return nextCookie;

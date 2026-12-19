@@ -171,19 +171,25 @@ export async function POST(request: Request) {
       const store = await readAccountStore();
       const storedUser = store.users[userId];
       const previous = storedUser && typeof storedUser === "object" ? storedUser.photo : null;
+      const currentName = authenticated.user.name || storedUser?.name || authenticated.user.username;
       if (storedUser && typeof storedUser === "object") {
         storedUser.photo = format.extension;
+        if (authenticated.user.name) {
+          storedUser.name = authenticated.user.name;
+        }
       } else {
         store.users[userId] = {
           username: authenticated.user.username,
-          name: authenticated.user.name,
+          name: currentName,
+          role: authenticated.user.role,
           photo: format.extension,
         };
       }
       const nextCookie = issueSessionCookie(store, userId, request, {
         username: authenticated.user.username,
-        name: storedUser?.name ?? authenticated.user.name,
+        name: currentName,
         photo: format.extension,
+        role: authenticated.user.role,
       });
       await writeAccountStore(store);
       return { previous, nextCookie };

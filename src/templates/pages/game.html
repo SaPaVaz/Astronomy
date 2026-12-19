@@ -903,6 +903,28 @@
       render();
       restoreServerProgress();
     });
+    window.addEventListener("cosmic-profile-updated", event => {
+      const updated = event && event.detail ? event.detail : window.__astronomyCurrentUser;
+      const updatedId = (updated && updated.id) || activeAccountId;
+      if (updatedId && Array.isArray(adminMembersList) && adminMembersList.length) {
+        adminMembersList = adminMembersList.map(m => {
+          if (m.id !== updatedId) return m;
+          return {
+            ...m,
+            name: (updated && updated.name) ? updated.name : m.name,
+            hasPhoto: (updated && updated.photo) ? true : m.hasPhoto,
+            photoUrl: (updated && updated.photo) ? `/api/admin/members/${encodeURIComponent(m.id)}/photo` : m.photoUrl,
+          };
+        });
+      }
+      if (isAdmin()) {
+        adminMembersLoaded = false;
+        if (view === "members") {
+          renderMembers();
+          loadAdminMembers(true);
+        }
+      }
+    });
     function notify(message) {
       toast.textContent = message;
       toast.hidden = false;
@@ -1505,9 +1527,16 @@
         loadAdminMembers(true);
         return;
       }
+      const selfId = activeAccountId || (window.__astronomyCurrentUser && window.__astronomyCurrentUser.id) || null;
+      const resolveMemberName = m => {
+        if (selfId && m.id === selfId && window.__astronomyCurrentUser && window.__astronomyCurrentUser.name) {
+          return window.__astronomyCurrentUser.name;
+        }
+        return m.name;
+      };
       const q = adminMembersFilter.trim().toLowerCase();
       const filtered = q
-        ? adminMembersList.filter(m => (m.name || "").toLowerCase().includes(q) || (m.username || "").toLowerCase().includes(q))
+        ? adminMembersList.filter(m => (resolveMemberName(m) || "").toLowerCase().includes(q) || (m.username || "").toLowerCase().includes(q))
         : adminMembersList;
       const totalAdmin = adminMembersList.filter(m => m.role === "admin").length;
       const totalMember = adminMembersList.length - totalAdmin;
@@ -1516,8 +1545,14 @@
         : filtered.length === 0
           ? `<p class="muted">Tidak ada akun yang cocok.</p>`
           : filtered.map(m => {
-              const avatarHtml = m.photoUrl
-                ? `<img src="${escapeHtml(m.photoUrl)}?v=${Date.now()}" alt="${escapeHtml(m.name)}" onerror="this.parentElement.textContent='👤'">`
+              const isSelf = Boolean(selfId && m.id === selfId);
+              const displayName = resolveMemberName(m);
+              const localPhoto = isSelf && typeof window.__astronomyGetCachedPhoto === "function"
+                ? window.__astronomyGetCachedPhoto(m.id)
+                : null;
+              const photoSrc = localPhoto || (m.photoUrl ? `${m.photoUrl}?v=${window.__astronomyPhotoVersion || Date.now()}` : null);
+              const avatarHtml = photoSrc
+                ? `<img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(displayName)}" onerror="this.parentElement.textContent='👤'">`
                 : "👤";
               const roleText = m.isOwner ? "OWNER · ADMIN" : m.role === "admin" ? "ADMIN" : "👤 MEMBER";
               const modBadgeText = typeof window.__astronomyFormatModerationBadge === "function" ? window.__astronomyFormatModerationBadge(m.moderation) : "";
@@ -1540,7 +1575,7 @@
               return `<article class="admin-member-row ${m.role === "admin" ? "is-admin" : ""}">
                 <div class="admin-member-avatar">${avatarHtml}</div>
                 <div class="admin-member-info">
-                  <strong>${escapeHtml(m.name)}</strong>
+                  <strong>${escapeHtml(displayName)}</strong>
                   <small>${escapeHtml(userLabel)}</small>
                   <span class="admin-role-pill ${m.role === "admin" ? "admin" : ""}">${roleText}</span>${modPillHtml}
                 </div>
