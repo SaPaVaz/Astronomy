@@ -1081,20 +1081,26 @@ const GLOBAL_HOME_BUTTON = `
     border-color: #6b97bd;
     color: #0f1b2e;
   }
-  @media (max-width: 1620px) {
-    body:not(.page-welcome) .topbar,
+  body.page-game .topbar {
+    padding-right: 76px !important;
+  }
+  @media (max-width: 1700px) {
+    body:not(.page-welcome):not(.page-game) .topbar,
     body.page-solar header,
     body.page-galaxy-strike .head {
-      padding-right: 60px;
+      padding-right: 64px;
     }
   }
   @media (max-width: 600px) {
     #global-home-btn { top: 10px; right: 10px; width: 38px; height: 38px; }
     #global-home-btn svg { width: 18px; height: 18px; }
-    body:not(.page-welcome) .topbar,
+    body.page-game .topbar {
+      padding-right: 54px !important;
+    }
+    body:not(.page-welcome):not(.page-game) .topbar,
     body.page-solar header,
     body.page-galaxy-strike .head {
-      padding-right: 50px;
+      padding-right: 52px;
     }
   }
 </style>
