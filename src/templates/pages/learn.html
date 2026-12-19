@@ -1168,19 +1168,68 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     <section class="topic" id="spectrum-analyzer">
       <div class="eyebrow">12 · Proyek praktik data asli</div>
       <h2>Proyek: Stellar Spectrum Analyzer (Data Asli SDSS)</h2>
-      <p>Sekarang kita praktikkan langsung semua teori di atas memakai <strong>data bintang &amp; galaksi asli dari teleskop SDSS (Sloan Digital Sky Survey)</strong>! Cukup klik salah satu bintang di bawah: aplikasi akan mengunduh berkas asli dari server SDSS, menggambar "pelangi cahayanya", menebak suhunya dengan <strong>Hukum Wien</strong>, menandai "barcode" <strong>Garis Fraunhofer</strong>, lalu menghitung kecepatannya lewat <strong>Redshift</strong>.</p>
+      <p>Kamu bisa langsung membuka dan mengunduh <strong>data spektrum bintang &amp; galaksi asli dari teleskop SDSS (Sloan Digital Sky Survey DR17)</strong> lewat tautan resmi di bawah ini. Di halaman SDSS SkyServer kamu bisa langsung melihat grafik pelangi cahaya, garis Fraunhofer, suhu/kelas bintang, hingga nilai redshift-nya, atau mengunduh berkas <code>.fits</code> aslinya untuk diolah sendiri dengan Python.</p>
 
-      <div class="interactive-box" aria-label="Stellar Spectrum Analyzer SDSS">
-        <h3>Analyzer Spektrum Bintang Asli (Live SDSS DR17)</h3>
-        <div class="preset-row" id="sdss-presets">
-          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="557">Bintang A0 (Panas · Biru-Putih)</button>
-          <button type="button" class="preset-btn active" data-plate="3105" data-mjd="54825" data-fiber="640">Bintang G2 (Mirip Matahari)</button>
-          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="528">Bintang K5 (Oranye)</button>
-          <button type="button" class="preset-btn" data-plate="2109" data-mjd="53468" data-fiber="313">Bintang M2 (Katai Merah)</button>
-          <button type="button" class="preset-btn" data-plate="6110" data-mjd="56279" data-fiber="32">Galaksi Jauh (z ≈ 0,107)</button>
-        </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Bintang A0 (Panas · Biru-Putih)</h3>
+          <p>Bintang panas (~9.750 K) dengan garis serapan Hidrogen Balmer (Hα, Hβ, Hγ, Hδ) sangat kuat.</p>
+          <p class="meta">Plate 3105 · MJD 54825 · Fiber 557 · z = −0,00033</p>
+          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=557" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
+            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/104/spectra/lite/3105/spec-3105-54825-0557.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Bintang G2 (Mirip Matahari)</h3>
+          <p>Bintang kuning (~5.825 K) yang spektrum &amp; garis Fraunhofer-nya (Ca II, Mg b, Na D, Hα) sangat mirip Matahari.</p>
+          <p class="meta">Plate 3105 · MJD 54825 · Fiber 640 · z = −0,00007</p>
+          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=640" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
+            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/104/spectra/lite/3105/spec-3105-54825-0640.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Bintang K5 (Oranye)</h3>
+          <p>Bintang lebih dingin (~4.450 K) dengan puncak warna bergeser ke oranye–merah serta garis Natrium &amp; logam kuat.</p>
+          <p class="meta">Plate 3105 · MJD 54825 · Fiber 528 · z = −0,00003</p>
+          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=528" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
+            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/104/spectra/lite/3105/spec-3105-54825-0528.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Bintang M2 (Katai Merah)</h3>
+          <p>Bintang katai merah dingin (~2.950 K) dengan puncak spektrum condong ke inframerah dekat &amp; pita molekul TiO.</p>
+          <p class="meta">Plate 2109 · MJD 53468 · Fiber 313 · z = +0,00009</p>
+          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=2109&amp;mjd=53468&amp;fiber=313" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
+            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/2109/spec-2109-53468-0313.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Galaksi SDSS (Redshift z ≈ 0,107)</h3>
+          <p>Contoh nyata pergeseran merah kosmik (~30.493 km/s): seluruh garis spektrumnya bergeser ~10,7% ke arah merah.</p>
+          <p class="meta">Plate 6110 · MJD 56279 · Fiber 32 · z = +0,10746</p>
+          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=6110&amp;mjd=56279&amp;fiber=32" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
+            <a class="detail-link" href="https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/6110/spec-6110-56279-0032.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Portal Pencarian Resmi SDSS</h3>
+          <p>Mau cari bintang, galaksi, atau kuasar lain dari jutaan objek langit? Jelajahi langsung katalog &amp; peta langit resmi SDSS DR17.</p>
+          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/navi" target="_blank" rel="noopener noreferrer">Peta Langit Navigate ↗</a>
+            <a class="detail-link" href="https://skyserver.sdss.org/dr17/SearchTools/sql" target="_blank" rel="noopener noreferrer">SQL Search ↗</a>
+            <a class="detail-link" href="https://data.sdss.org/sas/dr17/" target="_blank" rel="noopener noreferrer">Arsip FITS SAS ↗</a>
+          </div>
+        </article>
+      </div>
 
-        <form class="inline-form" id="sdss-form">
+      <div class="interactive-box" aria-label="Buka langsung objek SDSS berdasarkan Plate, MJD, dan Fiber">
+        <h3>Buka Langsung Spektrum SDSS Lainnya (Plate · MJD · Fiber)</h3>
+        <form class="inline-form" id="sdss-link-form">
           <label>
             Plate
             <input id="sdss-plate" type="number" min="1" max="99999" value="3105" required>
@@ -1193,61 +1242,11 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
             Fiber ID
             <input id="sdss-fiber" type="number" min="1" max="2000" value="640" required>
           </label>
-          <button type="submit" id="sdss-load-btn" class="action-btn primary" style="align-self:flex-end">Ambil Data Asli SDSS</button>
+          <a id="sdss-direct-link" class="action-btn primary" style="align-self:flex-end;display:inline-block" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=640" target="_blank" rel="noopener noreferrer">Buka di SDSS SkyServer ↗</a>
         </form>
-
-        <div class="toggle-row">
-          <label><input type="checkbox" id="sdss-show-lines" checked> Garis Fraunhofer (Barcode)</label>
-          <label><input type="checkbox" id="sdss-shift-lines" checked> Ikuti geseran Redshift (1+z)</label>
-          <label><input type="checkbox" id="sdss-show-bb" checked> Kurva Suhu Blackbody</label>
-          <label><input type="checkbox" id="sdss-show-model"> Garis Model SDSS</label>
-        </div>
-
-        <p class="status-line" id="sdss-status" role="status">Memuat spektrum bintang asli dari SDSS DR17…</p>
-
-        <div class="canvas-wrap">
-          <canvas id="sdss-canvas" class="spec-canvas" aria-label="Grafik spektrum bintang asli dari SDSS DR17"></canvas>
-          <div class="spec-hover-bar" id="sdss-hover-info">
-            <span>Arahkan kursor ke grafik untuk membaca panjang gelombang (Å) &amp; kecerlangan</span>
-            <span id="sdss-links"></span>
-          </div>
-        </div>
-
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <span class="metric-label">Jenis Objek SDSS</span>
-            <span class="metric-value" id="sdss-m-class">—</span>
-            <span class="metric-sub" id="sdss-m-id">Plate / MJD / Fiber</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">Perkiraan Suhu Permukaan</span>
-            <span class="metric-value" id="sdss-m-temp">—</span>
-            <span class="metric-sub" id="sdss-m-hint">Estimasi kelas bintang</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">Puncak Warna (Hukum Wien)</span>
-            <span class="metric-value" id="sdss-m-wien">—</span>
-            <span class="metric-sub" id="sdss-m-peak">Puncak grafik optik</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">Redshift SDSS (z)</span>
-            <span class="metric-value" id="sdss-m-z">—</span>
-            <span class="metric-sub" id="sdss-m-zerr">Toleransi ±zErr</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">Kecepatan Gerak (Relativistik)</span>
-            <span class="metric-value" id="sdss-m-vel">—</span>
-            <span class="metric-sub" id="sdss-m-beta">β = v/c</span>
-          </div>
-          <div class="metric-card">
-            <span class="metric-label">Posisi di Langit &amp; Kejernihan</span>
-            <span class="metric-value" id="sdss-m-coord">—</span>
-            <span class="metric-sub" id="sdss-m-sn">Signal-to-Noise Median</span>
-          </div>
-        </div>
       </div>
 
-      <div class="note"><strong>Cara seru mencobanya:</strong> Klik <em>Bintang A0 (Panas)</em> lalu ganti ke <em>Bintang M2 (Katai Merah)</em>—lihat sendiri grafiknya langsung miring dari biru ke merah! Lalu klik <em>Galaksi Jauh (z ≈ 0,107)</em> dan coba matikan/nyalakan centang <em>Ikuti geseran Redshift</em> untuk melihat garis warna bergeser jauh ke kanan!</div>
+      <div class="note"><strong>Tips eksplorasi:</strong> Buka <em>Bintang A0</em> dan <em>Bintang M2</em> di tab sebelah-sebelahan pada SDSS SkyServer—kamu langsung bisa melihat sendiri puncak kurva spektrum bergeser dari biru ke merah sesuai <strong>Hukum Wien</strong>!</div>
 
       <details class="code-fold">
         <summary>Lihat kode Python untuk analisis FITS SDSS secara lokal</summary>
@@ -1670,294 +1669,35 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
       syncFromZ();
     }
 
-    // 3. Live SDSS DR17 Stellar Spectrum Analyzer
-    const sdssCanvas = document.getElementById("sdss-canvas");
-    const sdssForm = document.getElementById("sdss-form");
+    // 3. SDSS Direct SkyServer Link Builder (no server fetch needed)
     const sdssPlate = document.getElementById("sdss-plate");
     const sdssMjd = document.getElementById("sdss-mjd");
     const sdssFiber = document.getElementById("sdss-fiber");
-    const sdssLoadBtn = document.getElementById("sdss-load-btn");
-    const sdssStatus = document.getElementById("sdss-status");
-    const sdssHoverInfo = document.getElementById("sdss-hover-info");
-    const sdssLinks = document.getElementById("sdss-links");
-    const sdssShowLines = document.getElementById("sdss-show-lines");
-    const sdssShiftLines = document.getElementById("sdss-shift-lines");
-    const sdssShowBb = document.getElementById("sdss-show-bb");
-    const sdssShowModel = document.getElementById("sdss-show-model");
-    const sdssPresetBtns = Array.from(document.querySelectorAll("#sdss-presets [data-plate]"));
+    const sdssDirectLink = document.getElementById("sdss-direct-link");
+    const sdssLinkForm = document.getElementById("sdss-link-form");
 
-    let currentSdss = null;
-    let hoverWl = null;
+    function updateSdssDirectLink() {
+      if (!sdssPlate || !sdssMjd || !sdssFiber || !sdssDirectLink) return;
+      const p = encodeURIComponent(sdssPlate.value || "3105");
+      const m = encodeURIComponent(sdssMjd.value || "54825");
+      const f = encodeURIComponent(sdssFiber.value || "640");
+      sdssDirectLink.href = `https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=${p}&mjd=${m}&fiber=${f}`;
+    }
 
-    function drawSdssSpectrum() {
-      if (!sdssCanvas || !currentSdss) return;
-      const rect = sdssCanvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      const w = Math.max(320, Math.round(rect.width));
-      const h = Math.max(260, Math.round(rect.height));
-      sdssCanvas.width = Math.round(w * dpr);
-      sdssCanvas.height = Math.round(h * dpr);
-      const ctx = sdssCanvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const pad = { l: 54, r: 18, t: 28, b: 44 };
-      const plotW = w - pad.l - pad.r;
-      const plotH = h - pad.t - pad.b;
-
-      const pts = currentSdss.points;
-      const minWl = pts[0].wavelength;
-      const maxWl = pts[pts.length - 1].wavelength;
-      const fluxes = pts.map(p => p.flux).slice().sort((a, b) => a - b);
-      const p02 = fluxes[Math.floor(fluxes.length * 0.01)] ?? 0;
-      const p99 = fluxes[Math.min(fluxes.length - 1, Math.floor(fluxes.length * 0.99))] ?? 10;
-      const yMin = Math.min(0, p02 * 1.1);
-      const yMax = Math.max(yMin + 1, p99 * 1.18);
-
-      const xOf = wl => pad.l + ((wl - minWl) / (maxWl - minWl)) * plotW;
-      const yOf = fl => pad.t + plotH - ((fl - yMin) / (yMax - yMin)) * plotH;
-
-      ctx.fillStyle = "#070c18";
-      ctx.fillRect(0, 0, w, h);
-
-      const visA = Math.max(minWl, 3800);
-      const visB = Math.min(maxWl, 7500);
-      if (visB > visA) {
-        const x1 = xOf(visA), x2 = xOf(visB);
-        const grad = ctx.createLinearGradient(x1, 0, x2, 0);
-        for (let i = 0; i <= 12; i++) {
-          const wl = visA + (i / 12) * (visB - visA);
-          grad.addColorStop(i / 12, wavelengthToRgb(wl));
-        }
-        ctx.fillStyle = grad;
-        ctx.globalAlpha = 0.38;
-        ctx.fillRect(x1, pad.t + plotH - 3, x2 - x1, 3);
-        ctx.globalAlpha = 1;
-      }
-
-      ctx.strokeStyle = "rgba(130, 165, 215, 0.14)";
-      ctx.lineWidth = 1;
-      ctx.font = "11px Consolas, monospace";
-      ctx.fillStyle = "#8ba3c7";
-      ctx.textAlign = "center";
-      const firstTick = Math.ceil(minWl / 1000) * 1000;
-      for (let wl = firstTick; wl <= maxWl; wl += 1000) {
-        const x = xOf(wl);
-        ctx.beginPath();
-        ctx.moveTo(x, pad.t);
-        ctx.lineTo(x, pad.t + plotH);
-        ctx.stroke();
-        ctx.fillText(`${wl} Å`, x, h - 18);
-      }
-      ctx.textAlign = "right";
-      for (let i = 0; i <= 4; i++) {
-        const val = yMin + (i / 4) * (yMax - yMin);
-        const y = yOf(val);
-        ctx.beginPath();
-        ctx.moveTo(pad.l, y);
-        ctx.lineTo(pad.l + plotW, y);
-        ctx.stroke();
-        ctx.fillText(val.toFixed(1), pad.l - 6, y + 3);
-      }
-
-      const zShift = sdssShiftLines.checked ? (1 + currentSdss.metadata.z) : 1;
-      if (sdssShowLines.checked) {
-        ctx.save();
-        ctx.font = "10px Segoe UI, sans-serif";
-        ctx.textAlign = "center";
-        let lastLabelX = -999;
-        let rowToggle = 0;
-        for (const line of FRAUNHOFER) {
-          const wl = line.wl * zShift;
-          if (wl < minWl || wl > maxWl) continue;
-          const x = xOf(wl);
-          ctx.strokeStyle = line.color;
-          ctx.globalAlpha = 0.48;
-          ctx.setLineDash([3, 3]);
-          ctx.beginPath();
-          ctx.moveTo(x, pad.t + 16);
-          ctx.lineTo(x, pad.t + plotH - 5);
-          ctx.stroke();
-          ctx.globalAlpha = 0.95;
-          ctx.fillStyle = line.color;
-          const yOffset = (x - lastLabelX < 34) ? ((rowToggle++ % 2) * 12) : ((rowToggle = 0), 0);
-          ctx.fillText(line.label, x, pad.t + 10 + yOffset);
-          lastLabelX = x;
-        }
-        ctx.restore();
-      }
-
-      ctx.beginPath();
-      pts.forEach((p, idx) => {
-        const x = xOf(p.wavelength);
-        const y = Math.max(pad.t, Math.min(pad.t + plotH, yOf(p.flux)));
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+    if (sdssLinkForm && sdssDirectLink) {
+      [sdssPlate, sdssMjd, sdssFiber].forEach(el => {
+        if (el) el.addEventListener("input", updateSdssDirectLink);
       });
-      ctx.strokeStyle = "#52c4ff";
-      ctx.lineWidth = 1.35;
-      ctx.stroke();
-
-      if (sdssShowModel.checked) {
-        ctx.beginPath();
-        pts.forEach((p, idx) => {
-          const x = xOf(p.wavelength);
-          const y = Math.max(pad.t, Math.min(pad.t + plotH, yOf(p.model)));
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = "rgba(182, 146, 255, 0.85)";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      }
-
-      if (sdssShowBb.checked) {
-        const T = currentSdss.analysis.blackbodyTempK;
-        const rf = 1 + (Number.isFinite(currentSdss.metadata.z) ? currentSdss.metadata.z : 0);
-        let dot = 0, norm = 0;
-        const bbVals = pts.map(p => planckRel(p.wavelength / rf, T));
-        for (let i = 0; i < pts.length; i++) {
-          const refFlux = pts[i].model > 0 ? pts[i].model : Math.max(0, pts[i].flux);
-          dot += refFlux * bbVals[i];
-          norm += bbVals[i] * bbVals[i];
-        }
-        const scale = norm > 0 ? dot / norm : 0;
-        if (scale > 0) {
-          ctx.save();
-          ctx.setLineDash([6, 4]);
-          ctx.strokeStyle = "#ffb85c";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          pts.forEach((p, idx) => {
-            const x = xOf(p.wavelength);
-            const y = Math.max(pad.t, Math.min(pad.t + plotH, yOf(bbVals[idx] * scale)));
-            if (idx === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
-
-      if (hoverWl !== null && hoverWl >= minWl && hoverWl <= maxWl) {
-        const hx = xOf(hoverWl);
-        ctx.save();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(hx, pad.t);
-        ctx.lineTo(hx, pad.t + plotH);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      ctx.fillStyle = "#8ba3c7";
-      ctx.font = "11px Segoe UI, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("Panjang Gelombang Teramati (Ångström)", pad.l + plotW / 2, h - 4);
-      ctx.save();
-      ctx.translate(14, pad.t + plotH / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText("Fluks (10⁻¹⁷ erg/cm²/s/Å)", 0, 0);
-      ctx.restore();
-    }
-
-    async function loadSdssSpectrum(plate, mjd, fiberid) {
-      sdssLoadBtn.disabled = true;
-      sdssStatus.classList.remove("error");
-      sdssStatus.textContent = `Mengambil data FITS asli dari SDSS DR17 (Plate ${plate}, MJD ${mjd}, Fiber ${fiberid})…`;
-      try {
-        const res = await fetch(`/api/sdss/spectrum?plate=${encodeURIComponent(plate)}&mjd=${encodeURIComponent(mjd)}&fiberid=${encodeURIComponent(fiberid)}`);
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        currentSdss = data;
-        hoverWl = null;
-
-        const m = data.metadata;
-        const a = data.analysis;
-        document.getElementById("sdss-m-class").textContent = m.subclass ? `${m.specClass} · ${m.subclass}` : m.specClass;
-        document.getElementById("sdss-m-id").textContent = `Plate ${m.plate} · MJD ${m.mjd} · Fiber ${m.fiberid} (${m.survey.toUpperCase()})`;
-        const starMeta = starMetaFromTemp(a.blackbodyTempK);
-        document.getElementById("sdss-m-temp").innerHTML = `<span class="star-swatch" style="background:${starMeta.color};color:${starMeta.color}"></span>${fmtNum(a.blackbodyTempK)} K`;
-        document.getElementById("sdss-m-hint").textContent = a.spectralHint;
-        document.getElementById("sdss-m-wien").textContent = `${fmtNum(a.wienPeakAngstrom)} Å`;
-        document.getElementById("sdss-m-peak").textContent = `Puncak kontinu optik ≈ ${fmtNum(a.fluxPeakAngstrom)} Å`;
-        document.getElementById("sdss-m-z").textContent = `${m.z >= 0 ? "+" : ""}${fmtNum(m.z, 6)}`;
-        document.getElementById("sdss-m-zerr").textContent = `± ${fmtNum(m.zErr, 6)} · ${data.totalPixels} piksel asli`;
-        document.getElementById("sdss-m-vel").textContent = `${a.velocityRelKmS >= 0 ? "+" : ""}${fmtNum(a.velocityRelKmS, 1)} km/s`;
-        document.getElementById("sdss-m-beta").textContent = `β = ${a.betaRelativistic >= 0 ? "+" : ""}${fmtNum(a.betaRelativistic, 6)} c (klasik: ${fmtNum(a.velocityClassicKmS, 1)} km/s)`;
-        document.getElementById("sdss-m-coord").textContent = `RA ${m.ra.toFixed(3)}°, Dec ${m.dec >= 0 ? "+" : ""}${m.dec.toFixed(3)}°`;
-        document.getElementById("sdss-m-sn").textContent = `Median S/N = ${fmtNum(m.snMedian, 1)}`;
-
-        sdssLinks.innerHTML = `<a href="${data.skyServerUrl}" target="_blank" rel="noopener noreferrer">SkyServer ↗</a> · <a href="${data.fitsUrl}" target="_blank" rel="noopener noreferrer">Unduh FITS Asli ↗</a>`;
-        sdssStatus.textContent = `Data asli SDSS DR17 berhasil dimuat (${data.totalPixels} piksel, ${Math.round(data.wavelengthMin)}–${Math.round(data.wavelengthMax)} Å).`;
-        drawSdssSpectrum();
-      } catch (error) {
-        sdssStatus.classList.add("error");
-        sdssStatus.textContent = `Gagal mengambil data SDSS: ${error.message}`;
-      } finally {
-        sdssLoadBtn.disabled = false;
-      }
-    }
-
-    if (sdssCanvas && sdssForm) {
-      sdssForm.addEventListener("submit", event => {
+      sdssLinkForm.addEventListener("submit", event => {
         event.preventDefault();
-        sdssPresetBtns.forEach(b => b.classList.remove("active"));
-        loadSdssSpectrum(sdssPlate.value, sdssMjd.value, sdssFiber.value);
+        updateSdssDirectLink();
+        window.open(sdssDirectLink.href, "_blank", "noopener,noreferrer");
       });
-      sdssPresetBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          sdssPresetBtns.forEach(b => b.classList.toggle("active", b === btn));
-          sdssPlate.value = btn.dataset.plate;
-          sdssMjd.value = btn.dataset.mjd;
-          sdssFiber.value = btn.dataset.fiber;
-          loadSdssSpectrum(btn.dataset.plate, btn.dataset.mjd, btn.dataset.fiber);
-        });
-      });
-      [sdssShowLines, sdssShiftLines, sdssShowBb, sdssShowModel].forEach(el => {
-        el.addEventListener("change", drawSdssSpectrum);
-      });
-      sdssCanvas.addEventListener("mousemove", event => {
-        if (!currentSdss) return;
-        const rect = sdssCanvas.getBoundingClientRect();
-        const padL = 54, padR = 18;
-        const plotW = Math.max(1, rect.width - padL - padR);
-        const relX = Math.max(0, Math.min(1, (event.clientX - rect.left - padL) / plotW));
-        const pts = currentSdss.points;
-        const minWl = pts[0].wavelength;
-        const maxWl = pts[pts.length - 1].wavelength;
-        const wl = minWl + relX * (maxWl - minWl);
-        hoverWl = wl;
-        let nearest = pts[0], bestDist = Infinity;
-        for (const p of pts) {
-          const d = Math.abs(p.wavelength - wl);
-          if (d < bestDist) { bestDist = d; nearest = p; }
-        }
-        const zFactor = 1 + currentSdss.metadata.z;
-        const restWl = nearest.wavelength / zFactor;
-        const shiftFactor = sdssShiftLines.checked ? zFactor : 1;
-        let nearLine = null, nearLineDist = 55;
-        for (const line of FRAUNHOFER) {
-          const d = Math.abs(line.wl * shiftFactor - nearest.wavelength);
-          if (d < nearLineDist) { nearLineDist = d; nearLine = line; }
-        }
-        const infoSpan = sdssHoverInfo.firstElementChild;
-        if (infoSpan) {
-          infoSpan.textContent = `λ_obs: ${nearest.wavelength.toFixed(1)} Å | λ_rest: ${restWl.toFixed(1)} Å | Flux: ${nearest.flux.toFixed(2)}${nearLine ? ` | Dekat: ${nearLine.name}` : ""}`;
-        }
-        drawSdssSpectrum();
-      });
-      sdssCanvas.addEventListener("mouseleave", () => {
-        hoverWl = null;
-        drawSdssSpectrum();
-      });
-
-      loadSdssSpectrum(3105, 54825, 640);
+      updateSdssDirectLink();
     }
 
     window.addEventListener("resize", () => {
       if (bbSlider) drawBlackbody(Number(bbSlider.value));
-      if (currentSdss) drawSdssSpectrum();
     });
 
     // ===== 4. BERANDA-STYLE CARD MENU MODE (MODE KARTU RAPI) =====
@@ -1996,9 +1736,6 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
       requestAnimationFrame(() => {
         if (bbSlider && !document.getElementById("blackbody")?.hidden) {
           drawBlackbody(Number(bbSlider.value));
-        }
-        if (currentSdss && !document.getElementById("spectrum-analyzer")?.hidden) {
-          drawSdssSpectrum();
         }
       });
     }
