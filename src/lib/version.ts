@@ -4,5 +4,5 @@ const commitSha =
   process.env.VERCEL_DEPLOYMENT_ID ||
   "";
 
-export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.19-r2";
-export const APP_RELEASE_NOTE = "Halaman baru Universitas Astronomi Sedunia (/universities) + bahasa lebih ringan di Panduan Astronomi & SDSS Spectrum Analyzer!";
+export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.19-r3";
+export const APP_RELEASE_NOTE = "Panduan Astronomi kini punya Mode Kartu (Rapi) seperti di Beranda + halaman Universitas Astronomi Sedunia!";

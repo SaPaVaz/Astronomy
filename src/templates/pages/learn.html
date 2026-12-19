@@ -36,7 +36,7 @@
     a:hover { color: #c4e2ff; }
 
     .app {
-      width: min(840px, 100%);
+      width: min(980px, 100%);
       margin: 0 auto;
       padding: 24px 24px 96px;
     }
@@ -458,6 +458,177 @@
     }
     details.code-fold summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
 
+    /* Beranda-style Card Menu Mode (Mode Kartu Rapi) */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0 18px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .mode-switch {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .mode-pill {
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: 600 13px "Segoe UI", -apple-system, sans-serif;
+      cursor: pointer;
+      transition: background .16s, color .16s;
+    }
+    .mode-pill:hover { color: var(--text); }
+    .mode-pill.active {
+      background: linear-gradient(135deg, rgba(64, 128, 214, 0.45), rgba(30, 62, 118, 0.72));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(14, 34, 72, 0.45);
+    }
+    .mode-hint {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .learn-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 26px 0 12px;
+    }
+    .learn-menu-grid[hidden],
+    .toc[hidden],
+    .reader-bar[hidden],
+    .reader-pager[hidden],
+    section.topic[hidden] {
+      display: none !important;
+    }
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 172px;
+      padding: 22px 14px;
+      border: 1px solid #263957;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(21, 34, 59, .92), rgba(10, 17, 32, .92));
+      color: #edf4ff;
+      font: inherit;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .24);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      border-color: #70aee0;
+      background: linear-gradient(145deg, rgba(31, 52, 86, .96), rgba(14, 22, 43, .96));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .34), 0 0 22px rgba(104, 172, 240, .14);
+    }
+    .menu-card:focus-visible {
+      outline: 2px solid #89c8ff;
+      outline-offset: 3px;
+    }
+    .menu-card-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 13px;
+      place-items: center;
+      border: 1px solid #3a5476;
+      border-radius: 50%;
+      background: #0e1a2e;
+      font-size: 24px;
+      line-height: 1;
+    }
+    .menu-card-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .menu-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      line-height: 1.3;
+      color: #f2f7ff;
+    }
+    .menu-card-desc {
+      color: #9dadc7;
+      font-size: 12px;
+      line-height: 1.48;
+    }
+    .reader-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .reader-back-btn, .reader-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font: 600 13.5px "Segoe UI", -apple-system, sans-serif;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .reader-back-btn:hover, .reader-nav-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
+      color: var(--accent);
+    }
+    .reader-pos {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .reader-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 0 8px;
+      border-top: 1px solid var(--line);
+    }
+    .reader-pager-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .learn-menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .learn-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .menu-card { min-height: 148px; padding: 16px 10px; border-radius: 14px; }
+      .menu-card-icon { width: 44px; height: 44px; font-size: 20px; margin-bottom: 10px; }
+      .menu-card strong { font-size: 13.5px; }
+      .menu-card-desc { font-size: 11px; }
+    }
+
     footer {
       display: flex;
       flex-wrap: wrap;
@@ -503,10 +674,98 @@
     <div class="hero">
       <div class="eyebrow">Belajar membaca langit</div>
       <h1>Panduan Astronomi</h1>
-      <p>Ringkasan tenang dan terstruktur tentang koordinat langit, orbit planet, hukum fisika di baliknya, lubang hitam, radiasi benda hitam &amp; hukum Wien, spektroskopi atom &amp; garis Fraunhofer, efek Doppler relativistik, hingga proyek analisis spektrum bintang asli dari SDSS.</p>
+      <p>Pilih topik yang ingin kamu baca dari menu kartu yang rapi, atau aktifkan Mode Baca Semua untuk melihat seluruh 12 bab sekaligus.</p>
     </div>
 
-    <nav class="toc" aria-label="Daftar isi">
+    <div class="mode-bar" aria-label="Pilih mode tampilan panduan">
+      <div class="mode-switch" role="tablist" aria-label="Mode Panduan">
+        <button type="button" class="mode-pill active" id="mode-cards-btn" role="tab" aria-selected="true">✨ Mode Kartu (Rapi)</button>
+        <button type="button" class="mode-pill" id="mode-all-btn" role="tab" aria-selected="false">📜 Mode Baca Semua</button>
+      </div>
+      <span class="mode-hint" id="mode-hint">Klik kartu mana saja untuk membuka babnya secara fokus</span>
+    </div>
+
+    <section class="learn-menu-grid" id="learn-menu-grid" aria-label="Menu bab Panduan Astronomi">
+      <button type="button" class="menu-card" data-open-topic="koordinat">
+        <span class="menu-card-icon">🧭</span>
+        <span class="menu-card-num">Bab 01</span>
+        <strong>Koordinat Langit</strong>
+        <span class="menu-card-desc">Cara membaca posisi bintang lewat RA &amp; Dec</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="ekliptika">
+        <span class="menu-card-icon">☀️</span>
+        <span class="menu-card-num">Bab 02</span>
+        <strong>Lintasan Ekliptika</strong>
+        <span class="menu-card-desc">Jalur tahunan Matahari, musim, &amp; gerhana</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="kepler">
+        <span class="menu-card-icon">🪐</span>
+        <span class="menu-card-num">Bab 03</span>
+        <strong>Kepler &amp; Newton</strong>
+        <span class="menu-card-desc">Orbit elips planet &amp; hukum gravitasi</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="blackhole">
+        <span class="menu-card-icon">🕳️</span>
+        <span class="menu-card-num">Bab 04</span>
+        <strong>Lubang Hitam</strong>
+        <span class="menu-card-desc">Horizon peristiwa &amp; cara mendeteksinya</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="python">
+        <span class="menu-card-icon">🐍</span>
+        <span class="menu-card-num">Bab 05</span>
+        <strong>Python: Orbit Elips</strong>
+        <span class="menu-card-desc">Skrip singkat menggambar orbit Mars</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="arsip">
+        <span class="menu-card-icon">📡</span>
+        <span class="menu-card-num">Bab 06</span>
+        <strong>Arsip Data Teleskop</strong>
+        <span class="menu-card-desc">Data gratis Hubble, JWST, MAST &amp; Gaia</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="zodiak">
+        <span class="menu-card-icon">♈</span>
+        <span class="menu-card-num">Bab 07</span>
+        <strong>Zodiak &amp; Astronomi</strong>
+        <span class="menu-card-desc">13 rasi ekliptika vs astrologi kuno</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="ilmuwan">
+        <span class="menu-card-icon">👨‍🔬</span>
+        <span class="menu-card-num">Bab 08</span>
+        <strong>Ilmuwan Astronomi</strong>
+        <span class="menu-card-desc">Tokoh penting penemu rahasia langit</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="blackbody">
+        <span class="menu-card-icon">🔥</span>
+        <span class="menu-card-num">Bab 09</span>
+        <strong>Blackbody &amp; Wien</strong>
+        <span class="menu-card-desc">Tebak suhu bintang dari warna cahayanya</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="spektroskopi">
+        <span class="menu-card-icon">🌈</span>
+        <span class="menu-card-num">Bab 10</span>
+        <strong>Spektroskopi &amp; Fraunhofer</strong>
+        <span class="menu-card-desc">Baca "barcode" unsur kimia pada bintang</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="doppler">
+        <span class="menu-card-icon">🚨</span>
+        <span class="menu-card-num">Bab 11</span>
+        <strong>Doppler &amp; Redshift</strong>
+        <span class="menu-card-desc">Ukur kecepatan galaksi dari geseran warna</span>
+      </button>
+      <button type="button" class="menu-card" data-open-topic="spectrum-analyzer">
+        <span class="menu-card-icon">🔭</span>
+        <span class="menu-card-num">Bab 12 · Proyek</span>
+        <strong>SDSS Spectrum Analyzer</strong>
+        <span class="menu-card-desc">Analisis data bintang asli dari teleskop SDSS</span>
+      </button>
+    </section>
+
+    <div class="reader-bar" id="reader-bar" hidden>
+      <button type="button" class="reader-back-btn" id="reader-back-top">← Semua Bab Panduan</button>
+      <span class="reader-pos" id="reader-pos">Bab 01 / 12</span>
+    </div>
+
+    <nav class="toc" id="learn-toc" aria-label="Daftar isi" hidden>
       <a href="#koordinat">01. Koordinat</a>
       <a href="#ekliptika">02. Ekliptika</a>
       <a href="#kepler">03. Kepler &amp; Newton</a>
@@ -1050,6 +1309,14 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         <a href="https://www.youtube.com/results?search_query=NASA+ecliptic+plane+explained" target="_blank" rel="noopener noreferrer">YouTube: Ekliptika ↗</a>
       </div>
     </section>
+
+    <nav class="reader-pager" id="reader-pager" hidden aria-label="Navigasi antar bab">
+      <button type="button" class="reader-back-btn" id="reader-back-bottom">← Semua Bab</button>
+      <div class="reader-pager-nav">
+        <button type="button" class="reader-nav-btn" id="reader-prev" hidden>← Sebelumnya</button>
+        <button type="button" class="reader-nav-btn" id="reader-next" hidden>Berikutnya →</button>
+      </div>
+    </nav>
 
     <footer>
       <a href="/solar">← Kembali ke visualizer orbit</a>
@@ -1691,6 +1958,164 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
       if (bbSlider) drawBlackbody(Number(bbSlider.value));
       if (currentSdss) drawSdssSpectrum();
     });
+
+    // ===== 4. BERANDA-STYLE CARD MENU MODE (MODE KARTU RAPI) =====
+    const TOPIC_ORDER = [
+      { id: "koordinat", title: "01. Koordinat Langit" },
+      { id: "ekliptika", title: "02. Lintasan Ekliptika" },
+      { id: "kepler", title: "03. Kepler & Newton" },
+      { id: "blackhole", title: "04. Lubang Hitam" },
+      { id: "python", title: "05. Python: Orbit Elips" },
+      { id: "arsip", title: "06. Arsip Data Teleskop" },
+      { id: "zodiak", title: "07. Zodiak & Astronomi" },
+      { id: "ilmuwan", title: "08. Ilmuwan Astronomi" },
+      { id: "blackbody", title: "09. Blackbody & Wien" },
+      { id: "spektroskopi", title: "10. Spektroskopi & Fraunhofer" },
+      { id: "doppler", title: "11. Doppler & Redshift" },
+      { id: "spectrum-analyzer", title: "12. SDSS Spectrum Analyzer" }
+    ];
+    const topicIds = new Set(TOPIC_ORDER.map(t => t.id));
+    const chapterSections = TOPIC_ORDER.map(t => document.getElementById(t.id)).filter(Boolean);
+    const rujukanSection = document.getElementById("rujukan");
+    const menuGrid = document.getElementById("learn-menu-grid");
+    const learnToc = document.getElementById("learn-toc");
+    const readerBar = document.getElementById("reader-bar");
+    const readerPos = document.getElementById("reader-pos");
+    const readerPager = document.getElementById("reader-pager");
+    const readerPrev = document.getElementById("reader-prev");
+    const readerNext = document.getElementById("reader-next");
+    const modeCardsBtn = document.getElementById("mode-cards-btn");
+    const modeAllBtn = document.getElementById("mode-all-btn");
+    const modeHint = document.getElementById("mode-hint");
+
+    let viewMode = "cards"; // "cards" | "all"
+    let activeTopicId = null;
+
+    function redrawVisibleCanvases() {
+      requestAnimationFrame(() => {
+        if (bbSlider && !document.getElementById("blackbody")?.hidden) {
+          drawBlackbody(Number(bbSlider.value));
+        }
+        if (currentSdss && !document.getElementById("spectrum-analyzer")?.hidden) {
+          drawSdssSpectrum();
+        }
+      });
+    }
+
+    function applyLearnView(scrollToTop = false) {
+      const isAll = viewMode === "all";
+      modeCardsBtn.classList.toggle("active", !isAll);
+      modeCardsBtn.setAttribute("aria-selected", String(!isAll));
+      modeAllBtn.classList.toggle("active", isAll);
+      modeAllBtn.setAttribute("aria-selected", String(isAll));
+
+      if (isAll) {
+        menuGrid.hidden = true;
+        learnToc.hidden = false;
+        readerBar.hidden = true;
+        readerPager.hidden = true;
+        chapterSections.forEach(s => { s.hidden = false; });
+        if (rujukanSection) rujukanSection.hidden = false;
+        modeHint.textContent = "Menampilkan seluruh 12 bab secara berurutan";
+      } else if (activeTopicId && topicIds.has(activeTopicId)) {
+        const idx = TOPIC_ORDER.findIndex(t => t.id === activeTopicId);
+        menuGrid.hidden = true;
+        learnToc.hidden = true;
+        readerBar.hidden = false;
+        readerPager.hidden = false;
+        chapterSections.forEach(s => { s.hidden = s.id !== activeTopicId; });
+        if (rujukanSection) rujukanSection.hidden = true;
+        readerPos.textContent = `Bab ${String(idx + 1).padStart(2, "0")} / ${TOPIC_ORDER.length} · ${TOPIC_ORDER[idx].title.replace(/^\d+\.\s*/, "")}`;
+        modeHint.textContent = "Mode fokus 1 bab — klik Semua Bab untuk kembali ke menu kartu";
+
+        if (idx > 0) {
+          readerPrev.hidden = false;
+          readerPrev.dataset.target = TOPIC_ORDER[idx - 1].id;
+          readerPrev.textContent = `← ${TOPIC_ORDER[idx - 1].title}`;
+        } else {
+          readerPrev.hidden = true;
+        }
+        if (idx < TOPIC_ORDER.length - 1) {
+          readerNext.hidden = false;
+          readerNext.dataset.target = TOPIC_ORDER[idx + 1].id;
+          readerNext.textContent = `${TOPIC_ORDER[idx + 1].title} →`;
+        } else {
+          readerNext.hidden = true;
+        }
+      } else {
+        menuGrid.hidden = false;
+        learnToc.hidden = true;
+        readerBar.hidden = true;
+        readerPager.hidden = true;
+        chapterSections.forEach(s => { s.hidden = true; });
+        if (rujukanSection) rujukanSection.hidden = false;
+        modeHint.textContent = "Klik kartu mana saja untuk membuka babnya secara fokus";
+      }
+
+      redrawVisibleCanvases();
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function openTopic(id, updateHash = true) {
+      if (!topicIds.has(id)) return;
+      viewMode = "cards";
+      activeTopicId = id;
+      if (updateHash && window.location.hash !== `#${id}`) {
+        history.pushState(null, "", `#${id}`);
+      }
+      applyLearnView(true);
+    }
+
+    function backToCardMenu() {
+      viewMode = "cards";
+      activeTopicId = null;
+      if (window.location.hash) {
+        history.pushState(null, "", window.location.pathname + window.location.search);
+      }
+      applyLearnView(true);
+    }
+
+    document.querySelectorAll("[data-open-topic]").forEach(btn => {
+      btn.addEventListener("click", () => openTopic(btn.dataset.openTopic, true));
+    });
+    document.getElementById("reader-back-top").addEventListener("click", backToCardMenu);
+    document.getElementById("reader-back-bottom").addEventListener("click", backToCardMenu);
+    readerPrev.addEventListener("click", () => openTopic(readerPrev.dataset.target, true));
+    readerNext.addEventListener("click", () => openTopic(readerNext.dataset.target, true));
+
+    modeCardsBtn.addEventListener("click", () => {
+      viewMode = "cards";
+      activeTopicId = null;
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      applyLearnView(false);
+    });
+    modeAllBtn.addEventListener("click", () => {
+      viewMode = "all";
+      applyLearnView(false);
+    });
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace(/^#/, "");
+      if (topicIds.has(h)) {
+        viewMode = "cards";
+        activeTopicId = h;
+        applyLearnView(true);
+      } else if (!h && viewMode === "cards") {
+        activeTopicId = null;
+        applyLearnView(false);
+      }
+    });
+
+    // Respect initial hash (e.g. returning from /learn/formulas)
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (topicIds.has(initialHash)) {
+      activeTopicId = initialHash;
+    }
+    applyLearnView(false);
   })();
   </script>
 </body>
