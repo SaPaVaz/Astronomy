@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universitas Astronomi Sedunia · Astronomy Project</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080c17;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(138, 190, 255, 0.34);
+      --text: #eef3fc;
+      --muted: #b4c2d8;
+      --subtle: #7f92b0;
+      --accent: #7ec0ff;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 75% 40% at 20% 0, rgba(46, 86, 158, 0.24), transparent 68%),
+        radial-gradient(ellipse 60% 35% at 85% 20%, rgba(114, 72, 186, 0.16), transparent 70%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #c8e5ff; }
+
+    .app {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding: 24px 24px 96px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 750;
+      font-size: 14px;
+      letter-spacing: .12em;
+    }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .topnav a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .15s ease;
+    }
+    .topnav a:hover, .topnav .active { color: var(--text); }
+    .topnav .active { font-weight: 650; }
+
+    .hero {
+      padding: 38px 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(20px, 3vw, 24px);
+      font-weight: 650;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 650;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .hero p { max-width: 720px; }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-pill {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .stat-pill strong {
+      font-size: 20px;
+      color: var(--text);
+    }
+    .stat-pill span {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    /* Search & Filter Toolbar */
+    .controls {
+      margin: 20px 0 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px 150px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-row input,
+    .search-row select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #060a14;
+      color: var(--text);
+      font: 14px "Segoe UI", -apple-system, sans-serif;
+    }
+    .search-row input:focus,
+    .search-row select:focus {
+      outline: 2px solid rgba(126, 192, 255, 0.45);
+      outline-offset: 1px;
+    }
+
+    .region-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .region-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font: 500 13px "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .region-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+    .region-btn.active {
+      background: rgba(126, 192, 255, 0.16);
+      border-color: rgba(126, 192, 255, 0.52);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--subtle);
+    }
+
+    .reset-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent);
+      font: 600 12.5px "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+    .reset-btn:hover { border-color: var(--line-strong); }
+
+    /* University Cards Grid */
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .uni-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .uni-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      background: var(--surface-hover);
+    }
+
+    .uni-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .uni-country {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .uni-region-tag {
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    .uni-dept {
+      font-size: 13px;
+      color: #9dc5f2;
+      margin-bottom: 8px;
+    }
+
+    .uni-desc {
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .uni-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .degree-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .degree-tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(126, 192, 255, 0.1);
+      border: 1px solid rgba(126, 192, 255, 0.22);
+      color: #cfe6ff;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .uni-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .uni-link:hover { color: #d1e9ff; }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    /* Practical Guide Section */
+    .tips-section {
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .tip-card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .tip-card p { font-size: 14px; margin-bottom: 0; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .search-row { grid-template-columns: 1fr; }
+      .uni-grid, .tips-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .app { padding: 18px 16px 88px; }
+      .hero { padding: 26px 0 18px; }
+      .uni-card { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="/">ASTRONOMY PROJECT</a>
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="/">Beranda</a>
+        <a href="/solar">Visualizer</a>
+        <a href="/learn">Panduan</a>
+        <a href="/lessons">Pelajaran</a>
+        <a href="/books">Buku</a>
+        <a class="active" href="/universities" aria-current="page">Universitas</a>
+        <a href="/game">Cosmic Quest</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Direktori pendidikan astronomi global</div>
+      <h1>Universitas Astronomi di Seluruh Dunia</h1>
+      <p>Cari kampus yang membuka jurusan <strong>Astronomi</strong>, <strong>Astrofisika</strong>, atau <strong>Ilmu Antariksa</strong> di berbagai negara—mulai dari Indonesia &amp; Asia Tenggara, Asia, Eropa, Amerika, Oseania, hingga Afrika. Gunakan kotak pencarian atau pilih negara untuk membandingkan program dan observatoriumnya.</p>
+      <div class="stats-row">
+        <div class="stat-pill"><strong id="stat-unis">0</strong><span>Universitas</span></div>
+        <div class="stat-pill"><strong id="stat-countries">0</strong><span>Negara</span></div>
+        <div class="stat-pill"><strong id="stat-regions">7</strong><span>Wilayah Dunia</span></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter universitas astronomi">
+      <div class="search-row">
+        <input id="uni-search" type="search" placeholder="Cari kampus, negara, kota, atau observatorium…" aria-label="Cari universitas">
+        <select id="uni-country" aria-label="Filter berdasarkan negara">
+          <option value="all">Semua Negara</option>
+        </select>
+        <select id="uni-degree" aria-label="Filter berdasarkan jenjang">
+          <option value="all">Semua Jenjang</option>
+          <option value="S1">S1 (Sarjana)</option>
+          <option value="S2">S2 (Magister)</option>
+          <option value="S3">S3 (Doktor)</option>
+        </select>
+      </div>
+      <div class="region-tabs" id="region-tabs" role="tablist" aria-label="Filter wilayah">
+        <button type="button" class="region-btn active" data-region="all">Semua Wilayah</button>
+        <button type="button" class="region-btn" data-region="Indonesia & ASEAN">Indonesia &amp; ASEAN</button>
+        <button type="button" class="region-btn" data-region="Asia">Asia</button>
+        <button type="button" class="region-btn" data-region="Eropa">Eropa</button>
+        <button type="button" class="region-btn" data-region="Amerika Utara">Amerika Utara</button>
+        <button type="button" class="region-btn" data-region="Amerika Selatan">Amerika Selatan</button>
+        <button type="button" class="region-btn" data-region="Oseania">Oseania</button>
+        <button type="button" class="region-btn" data-region="Afrika">Afrika</button>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <span id="uni-count">Memuat daftar universitas…</span>
+      <button type="button" class="reset-btn" id="uni-reset" hidden>Reset filter</button>
+    </div>
+
+    <section class="uni-grid" id="uni-grid" aria-live="polite"></section>
+    <div class="empty-state" id="uni-empty" hidden>
+      <p>Belum ada kampus yang cocok dengan kata kunci atau filter tersebut. Coba hapus sebagian filter atau cari nama negara lain.</p>
+    </div>
+
+    <section class="tips-section">
+      <div class="eyebrow">Panduan singkat untuk pelajar</div>
+      <h2>Tips Masuk Jurusan Astronomi di Dalam &amp; Luar Negeri</h2>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <h3>1. Jalur di Indonesia</h3>
+          <p><strong>ITB (Bandung)</strong> punya satu-satunya program studi S1–S3 Astronomi penuh di Indonesia &amp; Asia Tenggara, lengkap dengan Observatorium Bosscha. Alternatif lainnya: ambil <strong>S1 Fisika</strong> (UI, UGM, ITS, dll.) lalu lanjut S2 Astrofisika.</p>
+        </article>
+        <article class="tip-card">
+          <h3>2. Jangan Bingung Nama Jurusannya</h3>
+          <p>Di banyak kampus top dunia (Eropa, Jepang, AS), astronomi sering masuk di bawah <em>Department of Physics &amp; Astronomy</em> atau <em>Astrophysics</em>. Bekal utamanya sama: matematika, fisika dasar, dan pemrograman Python.</p>
+        </article>
+        <article class="tip-card">
+          <h3>3. Peluang Beasiswa Internasional</h3>
+          <p>Untuk kuliah astronomi di luar negeri, kamu bisa membidik beasiswa seperti <strong>LPDP</strong>, <strong>MEXT</strong> (Jepang), <strong>DAAD</strong> (Jerman), <strong>Erasmus Mundus (AstroMundus)</strong> (Eropa), <strong>Australia Awards</strong>, atau <strong>Fulbright</strong> (AS).</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <a href="/">← Kembali ke Beranda</a>
+      <span>Data kampus &amp; tautan resmi dapat berubah; selalu cek situs resmi universitas untuk syarat pendaftaran terbaru.</span>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    const UNIVERSITIES = [
+      // === INDONESIA & ASEAN ===
+      { name: "Institut Teknologi Bandung (ITB)", country: "Indonesia", flag: "🇮🇩", city: "Bandung", region: "Indonesia & ASEAN", dept: "Prodi Astronomi (FMIPA ITB)", degrees: ["S1", "S2", "S3"], desc: "Satu-satunya jurusan S1 Astronomi di Indonesia & Asia Tenggara. Terhubung langsung dengan Observatorium Bosscha di Lembang dan Observatorium Nasional Timau.", url: "https://as.itb.ac.id/" },
+      { name: "Universitas Indonesia (UI)", country: "Indonesia", flag: "🇮🇩", city: "Depok", region: "Indonesia & ASEAN", dept: "Departemen Fisika · Peminatan Astrofisika & Kosmologi", degrees: ["S1", "S2", "S3"], desc: "Fokus riset teori astrofisika, relativitas, bintang kompak, dan kosmologi melalui kelompok riset Fisika Teoretik.", url: "https://physics.ui.ac.id/" },
+      { name: "Universitas Gadjah Mada (UGM)", country: "Indonesia", flag: "🇮🇩", city: "Yogyakarta", region: "Indonesia & ASEAN", dept: "Departemen Fisika · Riset Astrofisika & Kosmologi", degrees: ["S1", "S2", "S3"], desc: "Menyediakan mata kuliah & riset astrofisika teoretis, lubang hitam, dan kosmologi sebagai jalur kuat menuju studi astronomi lanjut.", url: "https://fisika.fmipa.ugm.ac.id/" },
+      { name: "Institut Teknologi Sumatera (ITERA)", country: "Indonesia", flag: "🇮🇩", city: "Lampung Selatan", region: "Indonesia & ASEAN", dept: "Prodi Sains Atmosfer & Keplanetan (SAP)", degrees: ["S1"], desc: "Mempelajari ilmu keplanetan, cuaca antariksa, serta mengelola Observatorium Astronomi ITERA Lampung (OAIL).", url: "https://sap.itera.ac.id/" },
+      { name: "National University of Singapore (NUS)", country: "Singapura", flag: "🇸🇬", city: "Singapura", region: "Indonesia & ASEAN", dept: "Department of Physics · Astrophysics Track", degrees: ["S1", "S2", "S3"], desc: "Kampus top Asia dengan jalur astrofisika, observatorium kampus, serta riset gravitasi, lubang hitam, dan kosmologi.", url: "https://www.physics.nus.edu.sg/" },
+      { name: "Nanyang Technological University (NTU)", country: "Singapura", flag: "🇸🇬", city: "Singapura", region: "Indonesia & ASEAN", dept: "School of Physical & Mathematical Sciences", degrees: ["S1", "S2", "S3"], desc: "Riset astrofisika teoretis, kosmologi, serta teknik satelit & instrumen luar angkasa.", url: "https://www.ntu.edu.sg/spms" },
+      { name: "Universiti Malaya (UM)", country: "Malaysia", flag: "🇲🇾", city: "Kuala Lumpur", region: "Indonesia & ASEAN", dept: "Department of Physics · Radio Astronomy & Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Pelopor riset astronomi radio, fisika Matahari, dan observasi bintang di Malaysia.", url: "https://physics.um.edu.my/" },
+      { name: "Chiang Mai University", country: "Thailand", flag: "🇹🇭", city: "Chiang Mai", region: "Indonesia & ASEAN", dept: "Department of Physics & Materials Science (Astronomy)", degrees: ["S1", "S2", "S3"], desc: "Bekerja sama erat dengan NARIT (National Astronomical Research Institute of Thailand) dan Observatorium Nasional Thai di Doi Inthanon.", url: "https://www.phys.science.cmu.ac.th/" },
+      { name: "University of the Philippines Diliman", country: "Filipina", flag: "🇵🇭", city: "Quezon City", region: "Indonesia & ASEAN", dept: "National Institute of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Riset astrofisika, kosmologi, serta kolaborasi pengamatan langit dan teknologi ruang angkasa Filipina.", url: "https://nip.upd.edu.ph/" },
+      { name: "Vietnam National University (USTH)", country: "Vietnam", flag: "🇻🇳", city: "Hanoi", region: "Indonesia & ASEAN", dept: "Department of Space and Applications", degrees: ["S1", "S2", "S3"], desc: "Program khusus sains antariksa, astrofisika, dan teknologi satelit bekerja sama dengan lembaga riset Prancis.", url: "https://usth.edu.vn/" },
+
+      // === ASIA ===
+      { name: "The University of Tokyo", country: "Jepang", flag: "🇯🇵", city: "Tokyo", region: "Asia", dept: "Department of Astronomy & Kavli IPMU", degrees: ["S1", "S2", "S3"], desc: "Salah satu pusat astronomi terkuat di Asia. Terhubung dengan Teleskop Subaru (Hawaii), ALMA, dan riset kosmologi kelas dunia di Kavli IPMU.", url: "https://www.astron.s.u-tokyo.ac.jp/en/" },
+      { name: "Kyoto University", country: "Jepang", flag: "🇯🇵", city: "Kyoto", region: "Asia", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Terkenal dengan Observatorium Okayama (Teleskop Seimei 3,8 m), riset suar bintang, supernova, dan eksoplanet.", url: "https://www.kusastro.kyoto-u.ac.jp/index-e.html" },
+      { name: "Tohoku University", country: "Jepang", flag: "🇯🇵", city: "Sendai", region: "Asia", dept: "Astronomical Institute", degrees: ["S1", "S2", "S3"], desc: "Kuat di bidang evolusi galaksi, kosmologi observasional, dan simulasi pembentukan struktur alam semesta.", url: "https://www.astr.tohoku.ac.jp/en/" },
+      { name: "Peking University", country: "Tiongkok", flag: "🇨🇳", city: "Beijing", region: "Asia", dept: "Department of Astronomy & KIAA", degrees: ["S1", "S2", "S3"], desc: "Memiliki Kavli Institute for Astronomy and Astrophysics (KIAA) dengan akses riset ke teleskop radio raksasa FAST (500 m).", url: "https://kiaa.pku.edu.cn/" },
+      { name: "Tsinghua University", country: "Tiongkok", flag: "🇨🇳", city: "Beijing", region: "Asia", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Riset intensif di bidang kosmologi, supernova, instrumen optik, dan astrofisika komputasi.", url: "https://astro.tsinghua.edu.cn/en/" },
+      { name: "University of Science and Technology of China (USTC)", country: "Tiongkok", flag: "🇨🇳", city: "Hefei", region: "Asia", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Kuat dalam riset lubang hitam supermasif, galaksi aktif, dan survei langit lebar.", url: "https://astro.ustc.edu.cn/" },
+      { name: "Seoul National University (SNU)", country: "Korea Selatan", flag: "🇰🇷", city: "Seoul", region: "Asia", dept: "Department of Physics and Astronomy", degrees: ["S1", "S2", "S3"], desc: "Pusat astronomi terkemuka di Korea Selatan dengan riset galaksi jauh, kosmologi, dan keterlibatan di proyek Giant Magellan Telescope (GMT).", url: "https://astro.snu.ac.kr/en/" },
+      { name: "Yonsei University", country: "Korea Selatan", flag: "🇰🇷", city: "Seoul", region: "Asia", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Fokus pada evolusi galaksi, gugus bintang, dan astronomi ultraviolet.", url: "https://astro.yonsei.ac.kr/" },
+      { name: "National Taiwan University (NTU)", country: "Taiwan", flag: "🇹🇼", city: "Taipei", region: "Asia", dept: "Institute of Astrophysics", degrees: ["S2", "S3"], desc: "Bermitra erat dengan ASIAA dalam proyek Event Horizon Telescope (foto black hole), ALMA, dan Subaru.", url: "https://web.phys.ntu.edu.tw/astrophysics/" },
+      { name: "The University of Hong Kong (HKU)", country: "Hong Kong", flag: "🇭🇰", city: "Hong Kong", region: "Asia", dept: "Department of Physics · Laboratory for Space Research", degrees: ["S1", "S2", "S3"], desc: "Riset astrofisika energi tinggi, nebula planeter, dan misi satelit ilmiah.", url: "https://www.physics.hku.hk/" },
+      { name: "Indian Institute of Science (IISc)", country: "India", flag: "🇮🇳", city: "Bengaluru", region: "Asia", dept: "Joint Astronomy Programme (JAP)", degrees: ["S2", "S3"], desc: "Program kolaborasi unggulan India bersama IIA, RRI, dan ISRO untuk astronomi observasional, radio, dan teoretis.", url: "https://physics.iisc.ac.in/~jap/" },
+      { name: "Tata Institute of Fundamental Research (TIFR)", country: "India", flag: "🇮🇳", city: "Mumbai / Pune", region: "Asia", dept: "Department of Astronomy & Astrophysics (NCRA)", degrees: ["S2", "S3"], desc: "Mengoperasikan Giant Metrewave Radio Telescope (GMRT), salah satu susunan teleskop radio terbesar di dunia.", url: "https://www.tifr.res.in/" },
+      { name: "Sharif University of Technology", country: "Iran", flag: "🇮🇷", city: "Teheran", region: "Asia", dept: "Department of Physics · Astronomy & Cosmology", degrees: ["S1", "S2", "S3"], desc: "Salah satu pusat astrofisika dan kosmologi teraktif di Timur Tengah, mendukung proyek Observatorium Nasional Iran.", url: "https://phys.sharif.edu/" },
+      { name: "King Abdulaziz University", country: "Arab Saudi", flag: "🇸🇦", city: "Jeddah", region: "Asia", dept: "Department of Astronomy and Space Sciences", degrees: ["S1", "S2", "S3"], desc: "Menawarkan jurusan khusus Astronomi & Ilmu Antariksa termasuk astronomi optik, kalender langit, dan astrofisika.", url: "https://sci.kau.edu.sa/" },
+      { name: "United Arab Emirates University (UAEU)", country: "Uni Emirat Arab", flag: "🇦🇪", city: "Al Ain", region: "Asia", dept: "National Space Science and Technology Center", degrees: ["S1", "S2", "S3"], desc: "Mendukung riset planet Mars (misi Hope Probe), ilmu keplanetan, dan sains antariksa.", url: "https://www.uaeu.ac.ae/" },
+      { name: "Tel Aviv University", country: "Israel", flag: "🇮🇱", city: "Tel Aviv", region: "Asia", dept: "Department of Astrophysics & Wise Observatory", degrees: ["S1", "S2", "S3"], desc: "Mengelola Observatorium Wise dengan riset eksoplanet, supernova, dan galaksi aktif.", url: "https://en-exact-sciences.tau.ac.il/physics" },
+      { name: "Al-Farabi Kazakh National University", country: "Kazakhstan", flag: "🇰🇿", city: "Almaty", region: "Asia", dept: "Faculty of Physics · Astronomy", degrees: ["S1", "S2", "S3"], desc: "Bekerja sama dengan Fesenkov Astrophysical Institute dan observatorium pegunungan tinggi Tien Shan.", url: "https://www.kaznu.kz/en/" },
+
+      // === AMERIKA UTARA ===
+      { name: "California Institute of Technology (Caltech)", country: "Amerika Serikat", flag: "🇺🇸", city: "Pasadena, CA", region: "Amerika Utara", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Rumah bagi NASA JPL, Observatorium Palomar, Keck, dan detektor gelombang gravitasi LIGO. Sangat prestisius untuk astrofisika.", url: "https://www.astro.caltech.edu/" },
+      { name: "Massachusetts Institute of Technology (MIT)", country: "Amerika Serikat", flag: "🇺🇸", city: "Cambridge, MA", region: "Amerika Utara", dept: "Kavli Institute for Astrophysics and Space Research", degrees: ["S1", "S2", "S3"], desc: "Memimpin misi pemburu eksoplanet NASA TESS, riset gelombang gravitasi LIGO, dan instrumen ruang angkasa.", url: "https://space.mit.edu/" },
+      { name: "Harvard University", country: "Amerika Serikat", flag: "🇺🇸", city: "Cambridge, MA", region: "Amerika Utara", dept: "Center for Astrophysics | Harvard & Smithsonian (CfA)", degrees: ["S1", "S2", "S3"], desc: "Salah satu institusi astronomi terbesar di dunia dengan fokus lubang hitam, eksoplanet, dan kosmologi.", url: "https://astronomy.fas.harvard.edu/" },
+      { name: "Princeton University", country: "Amerika Serikat", flag: "🇺🇸", city: "Princeton, NJ", region: "Amerika Utara", dept: "Department of Astrophysical Sciences", degrees: ["S1", "S2", "S3"], desc: "Salah satu pendiri survei langit SDSS (Sloan Digital Sky Survey), unggul di teori kosmologi dan fisika bintang.", url: "https://web.astro.princeton.edu/" },
+      { name: "University of California, Berkeley", country: "Amerika Serikat", flag: "🇺🇸", city: "Berkeley, CA", region: "Amerika Utara", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Akses langsung ke Observatorium Keck & Lick, terkenal dalam penemuan eksoplanet, supernova, dan astronomi radio.", url: "https://astro.berkeley.edu/" },
+      { name: "University of Arizona", country: "Amerika Serikat", flag: "🇺🇸", city: "Tucson, AZ", region: "Amerika Utara", dept: "Department of Astronomy & Steward Observatory", degrees: ["S1", "S2", "S3"], desc: "Pusat pembuatan cermin teleskop raksasa dunia (LBT, GMT) serta operasi instrumen teleskop ruang angkasa JWST.", url: "https://astro.arizona.edu/" },
+      { name: "University of Chicago", country: "Amerika Serikat", flag: "🇺🇸", city: "Chicago, IL", region: "Amerika Utara", dept: "Department of Astronomy & Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Unggul dalam kosmologi, radiasi CMB (South Pole Telescope), dan kolaborasi Fermilab.", url: "https://astro.uchicago.edu/" },
+      { name: "Cornell University", country: "Amerika Serikat", flag: "🇺🇸", city: "Ithaca, NY", region: "Amerika Utara", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Kampus tempat Carl Sagan mengajar; terkenal di bidang ilmu keplanetan, astrobiologi, dan misi rover Mars.", url: "https://astro.cornell.edu/" },
+      { name: "University of Toronto", country: "Kanada", flag: "🇨🇦", city: "Toronto", region: "Amerika Utara", dept: "David A. Dunlap Department of Astronomy & Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Pusat astronomi nomor satu di Kanada, terlibat dalam teleskop radio CHIME dan instrumen JWST.", url: "https://www.astro.utoronto.ca/" },
+      { name: "University of British Columbia (UBC)", country: "Kanada", flag: "🇨🇦", city: "Vancouver", region: "Amerika Utara", dept: "Department of Physics & Astronomy", degrees: ["S1", "S2", "S3"], desc: "Kuat di riset Fast Radio Bursts (CHIME), planet luar Tata Surya, dan kosmologi.", url: "https://phas.ubc.ca/" },
+      { name: "McGill University", country: "Kanada", flag: "🇨🇦", city: "Montreal", region: "Amerika Utara", dept: "Trottier Space Institute", degrees: ["S1", "S2", "S3"], desc: "Unggul dalam studi pulsar, bintang neutron, atmosfer eksoplanet, dan kosmologi radio.", url: "https://tsi.mcgill.ca/" },
+      { name: "Universidad Nacional Autónoma de México (UNAM)", country: "Meksiko", flag: "🇲🇽", city: "Mexico City", region: "Amerika Utara", dept: "Instituto de Astronomía (IA-UNAM)", degrees: ["S2", "S3"], desc: "Lembaga astronomi terbesar di Amerika Tengah, mengelola Observatorium Nasional San Pedro Mártir.", url: "https://www.astroscu.unam.mx/" },
+
+      // === EROPA ===
+      { name: "University of Cambridge", country: "Inggris", flag: "🇬🇧", city: "Cambridge", region: "Eropa", dept: "Institute of Astronomy (IoA)", degrees: ["S1", "S2", "S3"], desc: "Kampus bersejarah tempat Isaac Newton & Stephen Hawking. Sangat kuat di kosmologi, eksoplanet, dan lubang hitam.", url: "https://www.ast.cam.ac.uk/" },
+      { name: "University of Oxford", country: "Inggris", flag: "🇬🇧", city: "Oxford", region: "Eropa", dept: "Sub-department of Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Kuat di bidang instrumen teleskop ELT, galaksi, radio astronomi (SKA), dan Citizen Science (Galaxy Zoo).", url: "https://www.physics.ox.ac.uk/our-research/astrophysics" },
+      { name: "University College London (UCL)", country: "Inggris", flag: "🇬🇧", city: "London", region: "Eropa", dept: "Department of Physics and Astronomy", degrees: ["S1", "S2", "S3"], desc: "Memiliki observatorium sendiri dan Mullard Space Science Laboratory yang merancang instrumen misi ESA & NASA.", url: "https://www.ucl.ac.uk/physics-astronomy/" },
+      { name: "Durham University", country: "Inggris", flag: "🇬🇧", city: "Durham", region: "Eropa", dept: "Institute for Computational Cosmology (ICC)", degrees: ["S1", "S2", "S3"], desc: "Salah satu pusat simulasi superkomputer kosmologi dan materi gelap terbaik di dunia.", url: "https://www.durham.ac.uk/research/institutes-and-centres/computational-cosmology/" },
+      { name: "Leiden University", country: "Belanda", flag: "🇳🇱", city: "Leiden", region: "Eropa", dept: "Leiden Observatory (Sterrewacht Leiden)", degrees: ["S1", "S2", "S3"], desc: "Observatorium universitas tertua yang masih aktif di dunia (sejak 1633). Sangat kuat di astrokimia, galaksi, dan eksoplanet.", url: "https://www.universiteitleiden.nl/en/science/astronomy" },
+      { name: "University of Amsterdam (UvA)", country: "Belanda", flag: "🇳🇱", city: "Amsterdam", region: "Eropa", dept: "Anton Pannekoek Institute for Astronomy", degrees: ["S1", "S2", "S3"], desc: "Terkenal untuk riset lubang hitam, bintang neutron, astrofisika sinar-X, dan gelombang gravitasi.", url: "https://api.uva.nl/" },
+      { name: "ETH Zurich", country: "Swiss", flag: "🇨🇭", city: "Zurich", region: "Eropa", dept: "Institute for Particle Physics and Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Kampus sains terkemuka Eropa (almamater Einstein) dengan riset eksoplanet, kosmologi, dan pembentukan planet.", url: "https://ipa.phys.ethz.ch/" },
+      { name: "University of Geneva", country: "Swiss", flag: "🇨🇭", city: "Jenewa", region: "Eropa", dept: "Department of Astronomy (Geneva Observatory)", degrees: ["S2", "S3"], desc: "Tempat penemuan eksoplanet pertama di sekitar bintang mirip Matahari (51 Pegasi b, Nobel Fisika 2019).", url: "https://www.unige.ch/sciences/astro/en/" },
+      { name: "LMU Munich (Ludwig-Maximilians-Universität)", country: "Jerman", flag: "🇩🇪", city: "München", region: "Eropa", dept: "University Observatory Munich (USM)", degrees: ["S1", "S2", "S3"], desc: "Terletak di pusat ekosistem astronomi Jerman dekat markas ESO dan Max Planck Institute for Astrophysics (MPA/MPE).", url: "https://www.usm.uni-muenchen.de/" },
+      { name: "Heidelberg University", country: "Jerman", flag: "🇩🇪", city: "Heidelberg", region: "Eropa", dept: "Center for Astronomy (ZAH)", degrees: ["S1", "S2", "S3"], desc: "Bermitra erat dengan Max Planck Institute for Astronomy (MPIA); sangat kuat di pembentukan bintang dan data misi Gaia.", url: "https://www.zah.uni-heidelberg.de/" },
+      { name: "University of Bonn", country: "Jerman", flag: "🇩🇪", city: "Bonn", region: "Eropa", dept: "Argelander-Institut für Astronomie (AIfA)", degrees: ["S1", "S2", "S3"], desc: "Bekerja sama dengan Max Planck Institute for Radio Astronomy dan teleskop radio raksasa Effelsberg (100 m).", url: "https://astro.uni-bonn.de/" },
+      { name: "Sorbonne University", country: "Prancis", flag: "🇫🇷", city: "Paris", region: "Eropa", dept: "Institut d'Astrophysique de Paris (IAP)", degrees: ["S1", "S2", "S3"], desc: "Salah satu pusat kosmologi, eksoplanet, dan astrofisika teoretis terbesar di Prancis bersama Observatoire de Paris.", url: "https://www.iap.fr/" },
+      { name: "Université Paris-Saclay", country: "Prancis", flag: "🇫🇷", city: "Orsay / Paris", region: "Eropa", dept: "Institut d'Astrophysique Spatiale (IAS)", degrees: ["S1", "S2", "S3"], desc: "Fokus pada misi antariksa Eropa (Euclid, Planck, JWST), fisika Matahari, dan kosmologi.", url: "https://www.ias.universite-paris-saclay.fr/en" },
+      { name: "University of Bologna", country: "Italia", flag: "🇮🇹", city: "Bologna", region: "Eropa", dept: "Department of Physics and Astronomy (DIFA)", degrees: ["S1", "S2", "S3"], desc: "Bekerja sama erat dengan INAF Bologna untuk astronomi radio, gugus galaksi, dan misi antariksa Euclid.", url: "https://physics-astronomy.unibo.it/en" },
+      { name: "University of Padua", country: "Italia", flag: "🇮🇹", city: "Padova", region: "Eropa", dept: "Department of Physics and Astronomy Galileo Galilei", degrees: ["S1", "S2", "S3"], desc: "Tempat Galileo mengajar selama 18 tahun! Memiliki program S1–S3 Astronomi & Astrofisika berbahasa Inggris.", url: "https://www.dfa.unipd.it/en/" },
+      { name: "Universidad de La Laguna", country: "Spanyol", flag: "🇪🇸", city: "Tenerife (Kepulauan Canary)", region: "Eropa", dept: "Instituto de Astrofísica de Canarias (IAC)", degrees: ["S1", "S2", "S3"], desc: "Akses langsung ke langit terbaik Eropa di Observatorium Teide & Roque de los Muchachos (Gran Telescopio Canarias 10,4 m).", url: "https://www.iac.es/en" },
+      { name: "Uppsala University", country: "Swedia", flag: "🇸🇪", city: "Uppsala", region: "Eropa", dept: "Department of Physics and Astronomy", degrees: ["S1", "S2", "S3"], desc: "Terkenal dalam spektroskopi bintang, fisika atmosfer bintang, dan instrumen teleskop ESO ELT.", url: "https://www.physics.uu.se/" },
+      { name: "University of Copenhagen", country: "Denmark", flag: "🇩🇰", city: "Kopenhagen", region: "Eropa", dept: "Niels Bohr Institute · Cosmic Dawn Center (DAWN)", degrees: ["S1", "S2", "S3"], desc: "Pusat riset galaksi paling awal di alam semesta menggunakan teleskop JWST dan Hubble.", url: "https://nbi.ku.dk/english/" },
+      { name: "University of Helsinki", country: "Finlandia", flag: "🇫🇮", city: "Helsinki", region: "Eropa", dept: "Department of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Riset simulasi galaksi, fisika Matahari, planetesimal, dan kosmologi.", url: "https://www.helsinki.fi/en/faculty-of-science" },
+      { name: "University of Oslo", country: "Norwegia", flag: "🇳🇴", city: "Oslo", region: "Eropa", dept: "Institute of Theoretical Astrophysics (ITA)", degrees: ["S1", "S2", "S3"], desc: "Salah satu pusat riset fisika Matahari (Rosseland Centre) dan radiasi latar kosmik (CMB) terkemuka.", url: "https://www.mn.uio.no/astro/english/" },
+      { name: "University of Vienna", country: "Austria", flag: "🇦🇹", city: "Wina", region: "Eropa", dept: "Department of Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Salah satu koordinator program beasiswa S2 internasional Erasmus Mundus AstroMundus.", url: "https://astro.univie.ac.at/en/" },
+      { name: "KU Leuven", country: "Belgia", flag: "🇧🇪", city: "Leuven", region: "Eropa", dept: "Institute of Astronomy", degrees: ["S2", "S3"], desc: "Pemimpin dunia dalam asteroseismologi (mempelajari getaran bagian dalam bintang) dan evolusi bintang.", url: "https://fys.kuleuven.be/ster" },
+      { name: "University of Warsaw", country: "Polandia", flag: "🇵🇱", city: "Warsawa", region: "Eropa", dept: "Astronomical Observatory", degrees: ["S1", "S2", "S3"], desc: "Terkenal dengan survei langit OGLE yang menemukan ribuan eksoplanet lewat pelensaan mikro gravitasi.", url: "https://www.astrouw.edu.pl/" },
+      { name: "Charles University", country: "Ceko", flag: "🇨🇿", city: "Praha", region: "Eropa", dept: "Astronomical Institute", degrees: ["S1", "S2", "S3"], desc: "Kuat di dinamika tata surya, asteroid, bintang panas, dan relativitas lubang hitam.", url: "https://astro.mff.cuni.cz/en/" },
+      { name: "University of Porto / Lisbon (IA)", country: "Portugal", flag: "🇵🇹", city: "Porto & Lisbon", region: "Eropa", dept: "Instituto de Astrofísica e Ciências do Espaço (IA)", degrees: ["S1", "S2", "S3"], desc: "Lembaga astrofisika terbesar Portugal, kontributor utama instrumen pemburu eksoplanet ESPRESSO di ESO VLT.", url: "https://www.iastro.pt/" },
+      { name: "National and Kapodistrian University of Athens", country: "Yunani", flag: "🇬🇷", city: "Athena", region: "Eropa", dept: "Section of Astrophysics, Astronomy and Mechanics", degrees: ["S1", "S2", "S3"], desc: "Riset astrofisika energi tinggi, fisika plasma antariksa, dan astronomi observasional.", url: "https://en.phys.uoa.gr/" },
+      { name: "Lomonosov Moscow State University", country: "Rusia", flag: "🇷🇺", city: "Moskow", region: "Eropa", dept: "Sternberg Astronomical Institute (SAI)", degrees: ["S1", "S2", "S3"], desc: "Salah satu institusi astronomi terbesar di Eurasia dengan katalog bintang variabel dan observatorium Kaukasus.", url: "https://www.sai.msu.ru/" },
+      { name: "Middle East Technical University (METU)", country: "Turki", flag: "🇹🇷", city: "Ankara", region: "Eropa", dept: "Department of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Kuat di astrofisika sinar-X, pulsar, dan dukungan pengamatan di Observatorium Nasional Turki (TUG).", url: "https://phys.metu.edu.tr/" },
+      { name: "Trinity College Dublin", country: "Irlandia", flag: "🇮🇪", city: "Dublin", region: "Eropa", dept: "School of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Aktif di fisika Matahari, astronomi radio LOFAR Irlandia, dan studi supernova.", url: "https://www.tcd.ie/physics/research/groups/astrophysics/" },
+
+      // === AMERIKA SELATAN ===
+      { name: "Pontificia Universidad Católica de Chile (PUC)", country: "Cile", flag: "🇨🇱", city: "Santiago", region: "Amerika Selatan", dept: "Instituto de Astrofísica", degrees: ["S1", "S2", "S3"], desc: "Cile adalah 'ibu kota teleskop dunia'—mahasiswa di sini punya akses istimewa ke observatorium raksasa ALMA, VLT, Rubin, dan ELT!", url: "https://astro.uc.cl/en/" },
+      { name: "Universidad de Chile", country: "Cile", flag: "🇨🇱", city: "Santiago", region: "Amerika Selatan", dept: "Departamento de Astronomía (DAS)", degrees: ["S1", "S2", "S3"], desc: "Pelopor astronomi di Amerika Selatan di Cerro Calán dengan jatah waktu pengamatan di seluruh observatorium internasional di Cile.", url: "https://www.das.uchile.cl/" },
+      { name: "Universidade de São Paulo (USP)", country: "Brasil", flag: "🇧🇷", city: "São Paulo", region: "Amerika Selatan", dept: "Instituto de Astronomia, Geofísica e Ciências Atmosféricas (IAG)", degrees: ["S1", "S2", "S3"], desc: "Pusat astronomi terbesar di Brasil dengan program S1 Astronomi penuh dan keterlibatan di teleskop SOAR & GMT.", url: "https://www.iag.usp.br/en" },
+      { name: "Universidad Nacional de La Plata (UNLP)", country: "Argentina", flag: "🇦🇷", city: "La Plata", region: "Amerika Selatan", dept: "Facultad de Ciencias Astronómicas y Geofísicas", degrees: ["S1", "S2", "S3"], desc: "Salah satu fakultas astronomi paling bersejarah di Amerika Latin, bermitra dengan proyek Gemini & Pierre Auger.", url: "https://www.fcaglp.unlp.edu.ar/" },
+      { name: "Universidad de los Andes", country: "Kolombia", flag: "🇨🇴", city: "Bogotá", region: "Amerika Selatan", dept: "Departamento de Física · Astrofísica", degrees: ["S1", "S2", "S3"], desc: "Fokus pada kosmologi, simulasi galaksi, dan observatorium kampus.", url: "https://fisica.uniandes.edu.co/" },
+
+      // === OSEANIA ===
+      { name: "Australian National University (ANU)", country: "Australia", flag: "🇦🇺", city: "Canberra", region: "Oseania", dept: "Research School of Astronomy and Astrophysics (Mount Stromlo)", degrees: ["S1", "S2", "S3"], desc: "Pusat astronomi terbaik di belahan bumi selatan! Mengelola Mount Stromlo & Siding Spring Observatory serta proyek GMT.", url: "https://rsaa.anu.edu.au/" },
+      { name: "University of Sydney", country: "Australia", flag: "🇦🇺", city: "Sydney", region: "Oseania", dept: "Sydney Institute for Astronomy (SIfA)", degrees: ["S1", "S2", "S3"], desc: "Unggul dalam survei galaksi, interferometri bintang, dan astronomi radio ASKAP/SKA.", url: "https://www.sydney.edu.au/science/our-research/research-centres/sydney-institute-for-astronomy.html" },
+      { name: "Swinburne University of Technology", country: "Australia", flag: "🇦🇺", city: "Melbourne", region: "Oseania", dept: "Centre for Astrophysics and Supercomputing (CAS)", degrees: ["S2", "S3"], desc: "Terkenal dengan program S2 Astronomi Online kelas dunia dan riset gelombang gravitasi & pulsar.", url: "https://astronomy.swin.edu.au/" },
+      { name: "University of Canterbury", country: "Selandia Baru", flag: "🇳🇿", city: "Christchurch", region: "Oseania", dept: "School of Physical and Chemical Sciences (Astronomy)", degrees: ["S1", "S2", "S3"], desc: "Mengelola Mount John Observatory di Aoraki Mackenzie International Dark Sky Reserve untuk riset eksoplanet & bintang variabel.", url: "https://www.canterbury.ac.nz/" },
+
+      // === AFRIKA ===
+      { name: "University of Cape Town (UCT)", country: "Afrika Selatan", flag: "🇿🇦", city: "Cape Town", region: "Afrika", dept: "Department of Astronomy", degrees: ["S1", "S2", "S3"], desc: "Pusat astronomi terdepan di Afrika; terhubung erat dengan teleskop optik raksasa SALT dan teleskop radio MeerKAT / SKA.", url: "https://science.uct.ac.za/department-astronomy" },
+      { name: "Stellenbosch University", country: "Afrika Selatan", flag: "🇿🇦", city: "Stellenbosch", region: "Afrika", dept: "Department of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Riset radio astronomi (SKA/MeerKAT), astrofisika komputasi, dan sains data antariksa.", url: "https://www.sun.ac.za/english/faculty/science/physics" },
+      { name: "Cairo University", country: "Mesir", flag: "🇪🇬", city: "Kairo", region: "Afrika", dept: "Department of Astronomy, Space Science and Meteorology", degrees: ["S1", "S2", "S3"], desc: "Salah satu departemen astronomi tertua di Afrika & dunia Arab, bekerja sama dengan Observatorium Kottamia.", url: "https://sci.cu.edu.eg/" },
+      { name: "Cadi Ayyad University", country: "Maroko", flag: "🇲🇦", city: "Marrakesh", region: "Afrika", dept: "Oukaïmeden Observatory", degrees: ["S2", "S3"], desc: "Mengelola Observatorium Oukaïmeden di Pegunungan Atlas, mitra teleskop pemburu eksoplanet TRAPPIST-North.", url: "https://www.uca.ma/" },
+      { name: "University of Nigeria, Nsukka", country: "Nigeria", flag: "🇳🇬", city: "Nsukka", region: "Afrika", dept: "Department of Physics and Astronomy", degrees: ["S1", "S2", "S3"], desc: "Salah satu pelopor pendidikan astronomi dan radio astronomi di Afrika Barat.", url: "https://www.unn.edu.ng/" },
+      { name: "Addis Ababa University", country: "Etiopia", flag: "🇪🇹", city: "Addis Ababa", region: "Afrika", dept: "Entoto Observatory and Research Center", degrees: ["S2", "S3"], desc: "Pusat pendidikan astronomi Afrika Timur dengan observatorium pegunungan tinggi Entoto (~3.200 m).", url: "https://www.aau.edu.et/" },
+      { name: "University of Nairobi", country: "Kenya", flag: "🇰🇪", city: "Nairobi", region: "Afrika", dept: "Department of Physics · Astronomy & Space Science", degrees: ["S1", "S2", "S3"], desc: "Aktif mengembangkan program astronomi dan kesiapan jaringan teleskop radio Afrika (AVN/SKA).", url: "https://physics.uonbi.ac.ke/" }
+    ];
+
+    const grid = document.getElementById("uni-grid");
+    const emptyEl = document.getElementById("uni-empty");
+    const countEl = document.getElementById("uni-count");
+    const resetBtn = document.getElementById("uni-reset");
+    const searchInput = document.getElementById("uni-search");
+    const countrySelect = document.getElementById("uni-country");
+    const degreeSelect = document.getElementById("uni-degree");
+    const regionBtns = Array.from(document.querySelectorAll("#region-tabs .region-btn"));
+
+    const allCountries = Array.from(new Set(UNIVERSITIES.map(u => u.country))).sort((a, b) => a.localeCompare(b, "id"));
+    document.getElementById("stat-unis").textContent = String(UNIVERSITIES.length);
+    document.getElementById("stat-countries").textContent = String(allCountries.length);
+
+    let activeRegion = "all";
+
+    function populateCountries() {
+      const prev = countrySelect.value;
+      const scoped = activeRegion === "all"
+        ? UNIVERSITIES
+        : UNIVERSITIES.filter(u => u.region === activeRegion);
+      const counts = new Map();
+      for (const u of scoped) {
+        counts.set(u.country, (counts.get(u.country) || 0) + 1);
+      }
+      const list = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, "id"));
+      countrySelect.replaceChildren();
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = `Semua Negara (${list.length})`;
+      countrySelect.appendChild(allOpt);
+      for (const c of list) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = `${c} (${counts.get(c)})`;
+        countrySelect.appendChild(opt);
+      }
+      countrySelect.value = list.includes(prev) ? prev : "all";
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const selectedCountry = countrySelect.value;
+      const selectedDegree = degreeSelect.value;
+
+      const filtered = UNIVERSITIES.filter(u => {
+        if (activeRegion !== "all" && u.region !== activeRegion) return false;
+        if (selectedCountry !== "all" && u.country !== selectedCountry) return false;
+        if (selectedDegree !== "all" && !u.degrees.includes(selectedDegree)) return false;
+        if (q) {
+          const hay = `${u.name} ${u.country} ${u.city} ${u.region} ${u.dept} ${u.desc}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const uniqueCountries = new Set(filtered.map(u => u.country)).size;
+      countEl.textContent = `Menampilkan ${filtered.length} dari ${UNIVERSITIES.length} universitas (${uniqueCountries} negara)`;
+      resetBtn.hidden = !(q || activeRegion !== "all" || selectedCountry !== "all" || selectedDegree !== "all");
+
+      grid.replaceChildren();
+      emptyEl.hidden = filtered.length > 0;
+
+      for (const u of filtered) {
+        const card = document.createElement("article");
+        card.className = "uni-card";
+
+        const top = document.createElement("div");
+        top.className = "uni-top";
+        const country = document.createElement("span");
+        country.className = "uni-country";
+        country.textContent = `${u.flag} ${u.country} · ${u.city}`;
+        const reg = document.createElement("span");
+        reg.className = "uni-region-tag";
+        reg.textContent = u.region;
+        top.append(country, reg);
+
+        const title = document.createElement("h3");
+        title.textContent = u.name;
+
+        const dept = document.createElement("div");
+        dept.className = "uni-dept";
+        dept.textContent = u.dept;
+
+        const desc = document.createElement("p");
+        desc.className = "uni-desc";
+        desc.textContent = u.desc;
+
+        const footer = document.createElement("div");
+        footer.className = "uni-footer";
+        const degs = document.createElement("div");
+        degs.className = "degree-list";
+        for (const d of u.degrees) {
+          const tag = document.createElement("span");
+          tag.className = "degree-tag";
+          tag.textContent = d;
+          degs.appendChild(tag);
+        }
+        const link = document.createElement("a");
+        link.className = "uni-link";
+        link.href = u.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Website Resmi ↗";
+        footer.append(degs, link);
+
+        card.append(top, title, dept, desc, footer);
+        grid.appendChild(card);
+      }
+    }
+
+    regionBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeRegion = btn.dataset.region;
+        regionBtns.forEach(b => b.classList.toggle("active", b === btn));
+        populateCountries();
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    countrySelect.addEventListener("change", render);
+    degreeSelect.addEventListener("change", render);
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      activeRegion = "all";
+      degreeSelect.value = "all";
+      regionBtns.forEach(b => b.classList.toggle("active", b.dataset.region === "all"));
+      populateCountries();
+      countrySelect.value = "all";
+      render();
+    });
+
+    populateCountries();
+    render();
+  })();
+  </script>
+</body>
+</html>

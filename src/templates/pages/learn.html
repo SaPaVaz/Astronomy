@@ -494,6 +494,7 @@
         <a class="active" href="/learn" aria-current="page">Panduan</a>
         <a href="/lessons">Pelajaran</a>
         <a href="/books">Buku</a>
+        <a href="/universities">Universitas</a>
         <a href="/game">Cosmic Quest</a>
         <a href="/satellite">Rakit Satelit</a>
       </nav>
@@ -727,44 +728,44 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     </section>
 
     <section class="topic" id="blackbody">
-      <div class="eyebrow">09 · Termodinamika radiasi bintang</div>
-      <h2>Blackbody Radiation &amp; Hukum Pergeseran Wien</h2>
-      <p><strong>Benda hitam (blackbody)</strong> adalah pemancar dan penyerap radiasi ideal dalam kesetimbangan termal. Fotosfer bintang—seperti permukaan Matahari—sangat mendekati perilaku benda hitam, sehingga bentuk spektrum kontinu dan warna bintang ditentukan langsung oleh <strong>suhu efektif (T)</strong> permukaannya.</p>
+      <div class="eyebrow">09 · Warna &amp; suhu bintang</div>
+      <h2>Blackbody Radiation &amp; Hukum Wien</h2>
+      <p>Pernah lihat besi yang dipanaskan? Mula-mula warnanya <strong>merah redup</strong>, makin panas jadi <strong>oranye–kuning</strong>, lalu <strong>putih kebiruan</strong> saat super panas. Bintang bekerja dengan cara yang sama! Benda panas yang memancarkan cahaya murni karena suhunya disebut <strong>benda hitam (blackbody)</strong>—dan warnanya langsung membocorkan seberapa panas bintang itu.</p>
       <div class="grid">
         <article class="card">
           <h3>Hukum Radiasi Planck</h3>
-          <p>Menjelaskan intensitas cahaya benda hitam pada setiap panjang gelombang untuk suhu permukaan <em>T</em>.</p>
+          <p>Kurva yang menggambarkan warna cahaya mana saja yang paling terang dipancarkan oleh sebuah bintang sesuai suhunya.</p>
           <code class="formula">B(λ, T) = (2hc²/λ⁵) / [exp(hc/λk_BT) − 1]</code>
           <a class="detail-link" href="/learn/formulas?from=blackbody#planck">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="card">
           <h3>Hukum Pergeseran Wien</h3>
-          <p>Panjang gelombang puncak pancaran berbanding terbalik dengan suhu: makin panas makin biru, makin dingin makin merah.</p>
+          <p>Aturan simpel: <strong>makin panas bintang, cahayanya makin condong ke biru</strong>; makin dingin, makin condong ke merah.</p>
           <code class="formula">λ_max = b / T</code>
           <a class="detail-link" href="/learn/formulas?from=blackbody#wien">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="card">
           <h3>Hukum Stefan–Boltzmann</h3>
-          <p>Energi radiasi per satuan luas permukaan melonjak drastis sebagai pangkat empat suhu bintang.</p>
+          <p>Bintang yang suhunya 2× lebih panas bukan cuma 2× lebih terang, melainkan <strong>16× lebih terang</strong> per luas permukaannya!</p>
           <code class="formula">F = σ T⁴   ·   L = 4π R² σ T⁴</code>
           <a class="detail-link" href="/learn/formulas?from=blackbody#stefan-boltzmann">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="card">
-          <h3>Warna &amp; Kelas Spektrum Bintang</h3>
-          <p>Urutan suhu terpanas ke terdingin adalah <strong>O – B – A – F – G – K – M</strong>. Bintang O/B (&gt;10.000 K) biru-putih, kelas G (~5.800 K, seperti Matahari) putih-kuning, dan kelas M (~3.000 K) merah.</p>
+          <h3>Urutan Warna Bintang (O–B–A–F–G–K–M)</h3>
+          <p>Astronom mengelompokkan bintang dari terpanas ke terdingin: <strong>O &amp; B</strong> (biru super panas, &gt;10.000 K), <strong>A &amp; F</strong> (putih), <strong>G</strong> (kuning seperti Matahari, ~5.800 K), <strong>K</strong> (oranye), dan <strong>M</strong> (merah lebih dingin, ~3.000 K).</p>
         </article>
       </div>
 
       <div class="interactive-box" aria-label="Simulator Blackbody Radiation dan Hukum Wien">
-        <h3>Simulator Interaktif Kurva Planck &amp; Hukum Wien</h3>
+        <h3>Coba Geser Suhu Bintang (Kurva Planck &amp; Hukum Wien)</h3>
         <div class="preset-row">
-          <button type="button" class="preset-btn" data-bb-temp="3500">Betelgeuse · 3.500 K (M)</button>
-          <button type="button" class="preset-btn active" data-bb-temp="5778">Matahari · 5.778 K (G2)</button>
-          <button type="button" class="preset-btn" data-bb-temp="9940">Sirius · 9.940 K (A1)</button>
-          <button type="button" class="preset-btn" data-bb-temp="12100">Rigel · 12.100 K (B8)</button>
+          <button type="button" class="preset-btn" data-bb-temp="3500">Betelgeuse · 3.500 K (Merah)</button>
+          <button type="button" class="preset-btn active" data-bb-temp="5778">Matahari · 5.778 K (Kuning)</button>
+          <button type="button" class="preset-btn" data-bb-temp="9940">Sirius · 9.940 K (Putih-Biru)</button>
+          <button type="button" class="preset-btn" data-bb-temp="12100">Rigel · 12.100 K (Biru Panas)</button>
         </div>
         <div class="control-row">
-          <label for="bb-temp-slider"><strong>Suhu efektif (T):</strong></label>
+          <label for="bb-temp-slider"><strong>Suhu bintang (T):</strong></label>
           <input id="bb-temp-slider" type="range" min="2500" max="20000" step="50" value="5778">
           <output id="bb-temp-out" for="bb-temp-slider">5.778 K</output>
         </div>
@@ -773,38 +774,38 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         </div>
         <div class="metrics-grid">
           <div class="metric-card">
-            <span class="metric-label">Puncak Hukum Wien (λ_max)</span>
+            <span class="metric-label">Puncak Warna (Hukum Wien)</span>
             <span class="metric-value" id="bb-wien-val">5.015 Å (501,5 nm)</span>
             <span class="metric-sub" id="bb-band-val">Cahaya tampak (hijau-biru)</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Perkiraan Warna &amp; Kelas</span>
+            <span class="metric-label">Warna &amp; Kelas Bintang</span>
             <span class="metric-value" id="bb-class-val"><span class="star-swatch" style="background:#ffefc7;color:#ffefc7"></span>Kelas G · Kuning-putih</span>
-            <span class="metric-sub">Berdasarkan suhu permukaan T</span>
+            <span class="metric-sub">Otomatis dari suhu T</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Fluks Relatif (T / T☉)⁴</span>
+            <span class="metric-label">Kecerlangan vs Matahari</span>
             <span class="metric-value" id="bb-flux-val">1,00× fluks Matahari</span>
-            <span class="metric-sub">Hukum Stefan–Boltzmann</span>
+            <span class="metric-sub">Perbandingan (T / T☉)⁴</span>
           </div>
         </div>
       </div>
 
-      <div class="note"><strong>Contoh hitung:</strong> Matahari memiliki suhu efektif ~5.778 K, sehingga <code>λ_max = 2,8978 × 10⁷ / 5.778 ≈ 5.015 Å</code> (501,5 nm, tepat di rentang cahaya tampak). Pada Betelgeuse (~3.500 K), puncaknya bergeser ke ~8.280 Å (inframerah dekat) sehingga tampak kemerahan.</div>
+      <div class="note"><strong>Intinya:</strong> Cukup lihat warna dominan bintang, kita langsung tahu suhunya tanpa perlu terbang ke sana! Matahari (~5.778 K) puncaknya tepat di tengah cahaya tampak (~5.015 Å), sedangkan Betelgeuse (~3.500 K) puncaknya bergeser ke merah/inframerah.</div>
     </section>
 
     <section class="topic" id="spektroskopi">
-      <div class="eyebrow">10 · Sidik jari cahaya bintang</div>
+      <div class="eyebrow">10 · Barcode cahaya bintang</div>
       <h2>Spektroskopi Atom &amp; Garis Fraunhofer</h2>
-      <p>Saat cahaya bintang diuraikan oleh prisma atau kisi difraksi, muncul ratusan garis gelap tipis di atas spektrum kontinu. Pada 1814, <strong>Joseph von Fraunhofer</strong> memetakan lebih dari 570 garis gelap pada Matahari—kini disebut <strong>Garis Fraunhofer</strong>—yang mengungkap komposisi kimia, suhu, dan gravitasi atmosfer bintang.</p>
+      <p>Bayangkan <strong>barcode di bungkus makanan supermarket</strong>: tiap produk punya pola garis hitam yang berbeda. Cahaya bintang juga begitu! Saat cahaya bintang dipecah jadi pelangi, muncul garis-garis gelap tipis bernama <strong>Garis Fraunhofer</strong>—itulah "barcode" yang memberi tahu bahan kimia apa saja yang ada di atmosfer bintang.</p>
       <div class="grid">
         <article class="card">
-          <h3>Tiga Hukum Kirchhoff</h3>
-          <p><strong>1. Kontinu:</strong> gas rapat/benda padat panas memancarkan pelangi utuh.<br><strong>2. Emisi:</strong> gas panas renggang memancarkan garis terang khas unsur.<br><strong>3. Absorpsi:</strong> cahaya kontinu melewati gas lebih dingin (atmosfer bintang) kehilangan foton pada panjang gelombang serapan atomnya.</p>
+          <h3>3 Jenis Pelangi Cahaya (Hukum Kirchhoff)</h3>
+          <p><strong>1. Pelangi penuh (Kontinu):</strong> dari inti bintang yang panas &amp; padat.<br><strong>2. Garis terang (Emisi):</strong> dari awan gas panas yang berpijar.<br><strong>3. Garis gelap (Absorpsi):</strong> saat pelangi bintang melewati gas atmosfer yang lebih dingin, gas itu "menyerap" warna tertentu—jadilah Garis Fraunhofer!</p>
         </article>
         <article class="card">
-          <h3>Transisi Elektron &amp; Deret Balmer</h3>
-          <p>Elektron hanya menyerap foton yang energinya tepat sama dengan selisih tingkat energi atom, membentuk garis serapan tajam.</p>
+          <h3>Kenapa Muncul Garis Gelap?</h3>
+          <p>Elektron di dalam atom cuma mau "menangkap" cahaya dengan warna/energi yang pas sekali untuk melompat ke tingkat lebih tinggi. Warna yang ditangkap itu hilang dari pelangi dan tampak sebagai garis hitam.</p>
           <code class="formula">1 / λ = R_H (1 / n₁² − 1 / n₂²)</code>
           <a class="detail-link" href="/learn/formulas?from=spektroskopi#rydberg">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
@@ -814,116 +815,112 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         <table class="spec-table">
           <thead>
             <tr>
-              <th>Notasi</th>
-              <th>Unsur / Ion</th>
-              <th>λ₀ (Å)</th>
-              <th>Peran dalam Analisis Bintang</th>
+              <th>Nama Garis</th>
+              <th>Unsur Kimia</th>
+              <th>Posisi (Å)</th>
+              <th>Gampangnya Bisa Dipakai Buat Apa?</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>K</strong></td><td>Ca II (Kalsium terionisasi)</td><td><span class="wl-dot" style="background:#7a4bff;color:#7a4bff"></span>3933,7</td><td>Sangat kuat pada bintang tipe F, G, dan K (termasuk Matahari)</td></tr>
-            <tr><td><strong>H</strong></td><td>Ca II + Hε</td><td><span class="wl-dot" style="background:#8052ff;color:#8052ff"></span>3968,5</td><td>Pasangan garis K; sensitif terhadap suhu &amp; aktivitas kromosfer</td></tr>
-            <tr><td><strong>h</strong></td><td>Hδ (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#6f6bff;color:#6f6bff"></span>4101,7</td><td>Transisi n = 2 ↔ 6; memuncak pada bintang panas kelas A</td></tr>
-            <tr><td><strong>G</strong></td><td>CH (Pita molekul)</td><td><span class="wl-dot" style="background:#4f86ff;color:#4f86ff"></span>4308,0</td><td>Ciri khas bintang dingin kelas G dan K</td></tr>
-            <tr><td><strong>f</strong></td><td>Hγ (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#4494ff;color:#4494ff"></span>4340,5</td><td>Transisi n = 2 ↔ 5; penunjuk suhu &amp; gravitasi kelas A–F</td></tr>
-            <tr><td><strong>F</strong></td><td>Hβ (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#1fd1ff;color:#1fd1ff"></span>4861,3</td><td>Transisi n = 2 ↔ 4; garis Balmer paling jelas di area cyan</td></tr>
-            <tr><td><strong>b</strong></td><td>Mg I (Triplet Magnesium)</td><td><span class="wl-dot" style="background:#38e57d;color:#38e57d"></span>5175,4</td><td>Penanda logam kuat pada bintang kelas G dan K</td></tr>
-            <tr><td><strong>E</strong></td><td>Fe I (Besi netral)</td><td><span class="wl-dot" style="background:#59eb64;color:#59eb64"></span>5270,0</td><td>Membantu mengukur metalisitas ([Fe/H]) bintang</td></tr>
-            <tr><td><strong>D₁ / D₂</strong></td><td>Na I (Doublet Natrium)</td><td><span class="wl-dot" style="background:#ffd447;color:#ffd447"></span>5892,9</td><td>Kuat pada bintang dingin K &amp; M serta medium antarbintang</td></tr>
-            <tr><td><strong>C</strong></td><td>Hα (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#ff4b4b;color:#ff4b4b"></span>6562,8</td><td>Transisi n = 2 ↔ 3; garis utama pengukur redshift &amp; aktivitas bintang</td></tr>
+            <tr><td><strong>K &amp; H</strong></td><td>Kalsium (Ca II)</td><td><span class="wl-dot" style="background:#7a4bff;color:#7a4bff"></span>3933,7 &amp; 3968,5</td><td>Sangat jelas di bintang mirip Matahari (kelas F, G, K)</td></tr>
+            <tr><td><strong>Hδ, Hγ, Hβ</strong></td><td>Hidrogen (Balmer)</td><td><span class="wl-dot" style="background:#1fd1ff;color:#1fd1ff"></span>4102 · 4340 · 4861</td><td>Sangat tebal di bintang putih-biru panas (kelas A seperti Sirius)</td></tr>
+            <tr><td><strong>G</strong></td><td>Molekul CH</td><td><span class="wl-dot" style="background:#4f86ff;color:#4f86ff"></span>4308,0</td><td>Ciri khas bintang kuning &amp; oranye (seperti Matahari)</td></tr>
+            <tr><td><strong>b &amp; E</strong></td><td>Magnesium &amp; Besi</td><td><span class="wl-dot" style="background:#38e57d;color:#38e57d"></span>5175,4 &amp; 5270,0</td><td>Menunjukkan seberapa banyak logam di bintang tersebut</td></tr>
+            <tr><td><strong>D₁ / D₂</strong></td><td>Natrium (Na I)</td><td><span class="wl-dot" style="background:#ffd447;color:#ffd447"></span>5892,9</td><td>Warna kuning khas natrium (seperti lampu jalan kuning), kuat di bintang dingin</td></tr>
+            <tr><td><strong>C (Hα)</strong></td><td>Hidrogen Merah</td><td><span class="wl-dot" style="background:#ff4b4b;color:#ff4b4b"></span>6562,8</td><td>Garis paling terkenal untuk cek gerak bintang (redshift) dan gas nebula merah</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="note"><strong>Kenapa garis Balmer paling kuat di bintang kelas A (~9.500 K)?</strong> Di bintang terlalu dingin (M), hampir semua elektron hidrogen berada di tingkat dasar <code>n = 1</code>. Di bintang terlalu panas (O), hidrogen sudah terionisasi sempurna sehingga tidak ada elektron terikat untuk menyerap foton Balmer.</div>
+      <div class="note"><strong>Fakta seru:</strong> Helium bahkan ditemukan pertama kali di spektrum Matahari (tahun 1868) lewat metode "barcode cahaya" ini, hampir 30 tahun sebelum manusia menemukannya di Bumi!</div>
     </section>
 
     <section class="topic" id="doppler">
-      <div class="eyebrow">11 · Gerak radial &amp; kosmologi</div>
+      <div class="eyebrow">11 · Seperti sirine ambulans di luar angkasa</div>
       <h2>Efek Doppler Relativistik &amp; Redshift</h2>
-      <p>Jika sumber cahaya bergerak terhadap pengamat atau ruang kosmos memuai, seluruh garis Fraunhofer ikut bergeser. Pergeseran ke panjang gelombang lebih panjang disebut <strong>redshift (z &gt; 0)</strong>, sedangkan ke lebih pendek disebut <strong>blueshift (z &lt; 0)</strong>.</p>
+      <p>Ingat bunyi <strong>sirine ambulans</strong>? Saat mendekat suaranya terdengar tinggi/melengking, saat menjauh langsung turun jadi rendah. Cahaya bintang mengalami hal yang persis sama! Bedanya bukan nada suara yang berubah, melainkan <strong>posisi garis warnanya</strong>.</p>
       <div class="grid">
         <article class="card">
-          <h3>Definisi Redshift (z)</h3>
-          <p>Mengukur pergeseran panjang gelombang garis spektrum teramati dibandingkan panjang gelombang laboratoriumnya.</p>
+          <h3>Apa itu Redshift (z) &amp; Blueshift?</h3>
+          <p><strong>Redshift (z &gt; 0):</strong> bintang/galaksi menjauh, garis warnanya bergeser ke arah <strong>merah</strong>.<br><strong>Blueshift (z &lt; 0):</strong> objek mendekat, garis warnanya bergeser ke arah <strong>biru</strong>.</p>
           <code class="formula">z = (λ_obs − λ₀) / λ₀</code>
           <a class="detail-link" href="/learn/formulas?from=doppler#redshift">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="card">
-          <h3>Efek Doppler Relativistik</h3>
-          <p>Memasukkan dilatasi waktu relativitas khusus sehingga kecepatan sumber tidak pernah melampaui kecepatan cahaya <em>c</em>.</p>
+          <h3>Kenapa Harus "Relativistik"?</h3>
+          <p>Kalau objek cuma bergerak pelan, hitung biasa (<code>v ≈ c × z</code>) sudah cukup. Tapi untuk galaksi/kuasar super ngebut mendekati kecepatan cahaya, kita pakai rumus Einstein supaya hasilnya tidak pernah "menembus" kecepatan cahaya.</p>
           <code class="formula">1 + z = √[(1 + β) / (1 − β)]</code>
           <a class="detail-link" href="/learn/formulas?from=doppler#doppler-rel">Pencet aku untuk penjelasan lebih detail →</a>
         </article>
         <article class="card">
-          <h3>Tiga Jenis Redshift</h3>
-          <p><strong>1. Doppler:</strong> gerak radial bintang/galaksi lokal.<br><strong>2. Kosmologis:</strong> pemuaian ruang alam semesta meregangkan panjang gelombang galaksi jauh.<br><strong>3. Gravitasi:</strong> foton kehilangan energi saat lolos dari medan gravitasi ekstrem (katai putih / black hole).</p>
+          <h3>3 Alasan Cahaya Bisa Redshift</h3>
+          <p><strong>1. Gerak biasa (Doppler):</strong> bintang/galaksi memang bergerak menjauh.<br><strong>2. Ruang mengembang (Kosmologis):</strong> alam semesta memuai sehingga cahaya yang lewat ikut "melar" jadi lebih merah.<br><strong>3. Gravitasi super kuat:</strong> cahaya "kelelahan" saat keluar dari dekat black hole.</p>
         </article>
         <article class="card">
-          <h3>Klasik vs Relativistik</h3>
-          <p>Untuk <code>z &lt; 0,01</code>, rumus klasik <code>v ≈ cz</code> sangat akurat. Namun pada <code>z = 1,5</code>, rumus klasik keliru memberi <code>1,5c</code> (&gt; kecepatan cahaya), sedangkan rumus relativistik memberi <code>0,724c</code>.</p>
+          <h3>Contoh Nyata di Langit</h3>
+          <p>Galaksi <strong>Andromeda</strong> sedang bergerak mendekati Bima Sakti sehingga mengalami <strong>blueshift</strong> (<code>z ≈ −0,001</code>). Sebaliknya, hampir semua galaksi jauh mengalami <strong>redshift</strong> karena alam semesta terus mengembang.</p>
         </article>
       </div>
 
       <div class="interactive-box" aria-label="Kalkulator Efek Doppler Relativistik dan Redshift">
-        <h3>Kalkulator Interaktif Doppler Relativistik &amp; Redshift</h3>
+        <h3>Kalkulator Cepat Redshift &amp; Kecepatan Bintang/Galaksi</h3>
         <div class="inline-form">
           <label>
-            Garis referensi (λ₀)
+            Pilih garis warna acuan (λ₀)
             <select id="dop-line">
-              <option value="6562.80">Hα (6562,8 Å)</option>
-              <option value="4861.33">Hβ (4861,3 Å)</option>
-              <option value="5892.90">Na I D (5892,9 Å)</option>
-              <option value="3933.66">Ca II K (3933,7 Å)</option>
+              <option value="6562.80">Hα (6562,8 Å · Merah)</option>
+              <option value="4861.33">Hβ (4861,3 Å · Biru-Cyan)</option>
+              <option value="5892.90">Na I D (5892,9 Å · Kuning)</option>
+              <option value="3933.66">Ca II K (3933,7 Å · Ungu)</option>
             </select>
           </label>
           <label>
-            λ teramati (Å)
+            Posisi yang terlihat di teleskop (Å)
             <input id="dop-obs" type="number" step="0.1" value="7268.0">
           </label>
           <label>
-            atau langsung Redshift (z)
+            atau langsung ketik nilai z
             <input id="dop-z" type="number" step="0.0001" value="0.107455">
           </label>
         </div>
         <div class="preset-row">
-          <button type="button" class="preset-btn" data-dop-z="-0.001001">Andromeda (z = −0,001)</button>
-          <button type="button" class="preset-btn active" data-dop-z="0.107455">Galaksi SDSS (z = 0,1075)</button>
-          <button type="button" class="preset-btn" data-dop-z="0.1583">Kuasar 3C 273 (z = 0,1583)</button>
-          <button type="button" class="preset-btn" data-dop-z="1.5">Kuasar Jauh (z = 1,50)</button>
+          <button type="button" class="preset-btn" data-dop-z="-0.001001">Andromeda (Mendekat)</button>
+          <button type="button" class="preset-btn active" data-dop-z="0.107455">Galaksi SDSS (z = 0,107)</button>
+          <button type="button" class="preset-btn" data-dop-z="0.1583">Kuasar 3C 273 (z = 0,158)</button>
+          <button type="button" class="preset-btn" data-dop-z="1.5">Kuasar Sangat Jauh (z = 1,5)</button>
         </div>
         <div class="metrics-grid">
           <div class="metric-card">
-            <span class="metric-label">Redshift (z) &amp; Arah</span>
+            <span class="metric-label">Redshift (z) &amp; Arah Gerak</span>
             <span class="metric-value" id="dop-z-out">+0,107455</span>
             <span class="metric-sub" id="dop-dir-out">Redshift · menjauh</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Kecepatan Relativistik (β = v/c)</span>
+            <span class="metric-label">Kecepatan Akurat (Relativistik)</span>
             <span class="metric-value" id="dop-vrel-out">30.525 km/s</span>
             <span class="metric-sub" id="dop-beta-out">β = 0,101821 c</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Perbandingan Klasik (v = c·z)</span>
+            <span class="metric-label">Hitungan Kasar (v = c × z)</span>
             <span class="metric-value" id="dop-vcls-out">32.214 km/s</span>
-            <span class="metric-sub" id="dop-diff-out">Selisih klasik vs relativistik</span>
+            <span class="metric-sub" id="dop-diff-out">Selisih hitungan biasa vs Einstein</span>
           </div>
         </div>
       </div>
     </section>
 
     <section class="topic" id="spectrum-analyzer">
-      <div class="eyebrow">12 · Proyek astrofisika data asli</div>
-      <h2>Proyek: Stellar Spectrum Analyzer (SDSS DR17)</h2>
-      <p>Proyek ini mengambil <strong>data spektrum bintang dan galaksi asli secara langsung dari Sloan Digital Sky Survey (SDSS DR17)</strong>. Server mengambil metadata dari <em>SDSS SkyServer SQL API</em>, lalu mengunduh &amp; mem-parsing file biner <code>spec-PLATE-MJD-FIBER.fits</code> langsung dari <em>SDSS Science Archive Server (data.sdss.org)</em>.</p>
+      <div class="eyebrow">12 · Proyek praktik data asli</div>
+      <h2>Proyek: Stellar Spectrum Analyzer (Data Asli SDSS)</h2>
+      <p>Sekarang kita praktikkan langsung semua teori di atas memakai <strong>data bintang &amp; galaksi asli dari teleskop SDSS (Sloan Digital Sky Survey)</strong>! Cukup klik salah satu bintang di bawah: aplikasi akan mengunduh berkas asli dari server SDSS, menggambar "pelangi cahayanya", menebak suhunya dengan <strong>Hukum Wien</strong>, menandai "barcode" <strong>Garis Fraunhofer</strong>, lalu menghitung kecepatannya lewat <strong>Redshift</strong>.</p>
 
       <div class="interactive-box" aria-label="Stellar Spectrum Analyzer SDSS">
         <h3>Analyzer Spektrum Bintang Asli (Live SDSS DR17)</h3>
         <div class="preset-row" id="sdss-presets">
-          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="557">Bintang A0 Panas</button>
+          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="557">Bintang A0 (Panas · Biru-Putih)</button>
           <button type="button" class="preset-btn active" data-plate="3105" data-mjd="54825" data-fiber="640">Bintang G2 (Mirip Matahari)</button>
-          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="528">Bintang K5 Oranye</button>
-          <button type="button" class="preset-btn" data-plate="2109" data-mjd="53468" data-fiber="313">Bintang M2 Katai Merah</button>
-          <button type="button" class="preset-btn" data-plate="6110" data-mjd="56279" data-fiber="32">Galaksi SDSS (z ≈ 0,107)</button>
+          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="528">Bintang K5 (Oranye)</button>
+          <button type="button" class="preset-btn" data-plate="2109" data-mjd="53468" data-fiber="313">Bintang M2 (Katai Merah)</button>
+          <button type="button" class="preset-btn" data-plate="6110" data-mjd="56279" data-fiber="32">Galaksi Jauh (z ≈ 0,107)</button>
         </div>
 
         <form class="inline-form" id="sdss-form">
@@ -943,10 +940,10 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         </form>
 
         <div class="toggle-row">
-          <label><input type="checkbox" id="sdss-show-lines" checked> Garis Fraunhofer</label>
-          <label><input type="checkbox" id="sdss-shift-lines" checked> Geser ke (1+z)λ₀</label>
-          <label><input type="checkbox" id="sdss-show-bb" checked> Kurva Blackbody Fit (Planck)</label>
-          <label><input type="checkbox" id="sdss-show-model"> Model Template SDSS</label>
+          <label><input type="checkbox" id="sdss-show-lines" checked> Garis Fraunhofer (Barcode)</label>
+          <label><input type="checkbox" id="sdss-shift-lines" checked> Ikuti geseran Redshift (1+z)</label>
+          <label><input type="checkbox" id="sdss-show-bb" checked> Kurva Suhu Blackbody</label>
+          <label><input type="checkbox" id="sdss-show-model"> Garis Model SDSS</label>
         </div>
 
         <p class="status-line" id="sdss-status" role="status">Memuat spektrum bintang asli dari SDSS DR17…</p>
@@ -954,46 +951,46 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         <div class="canvas-wrap">
           <canvas id="sdss-canvas" class="spec-canvas" aria-label="Grafik spektrum bintang asli dari SDSS DR17"></canvas>
           <div class="spec-hover-bar" id="sdss-hover-info">
-            <span>Arahkan kursor ke grafik untuk membaca panjang gelombang (Å) &amp; fluks</span>
+            <span>Arahkan kursor ke grafik untuk membaca panjang gelombang (Å) &amp; kecerlangan</span>
             <span id="sdss-links"></span>
           </div>
         </div>
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <span class="metric-label">Klasifikasi SDSS</span>
+            <span class="metric-label">Jenis Objek SDSS</span>
             <span class="metric-value" id="sdss-m-class">—</span>
             <span class="metric-sub" id="sdss-m-id">Plate / MJD / Fiber</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Suhu Blackbody Fit (T_BB)</span>
+            <span class="metric-label">Perkiraan Suhu Permukaan</span>
             <span class="metric-value" id="sdss-m-temp">—</span>
-            <span class="metric-sub" id="sdss-m-hint">Estimasi kelas spektrum</span>
+            <span class="metric-sub" id="sdss-m-hint">Estimasi kelas bintang</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Puncak Wien (λ_max = b/T)</span>
+            <span class="metric-label">Puncak Warna (Hukum Wien)</span>
             <span class="metric-value" id="sdss-m-wien">—</span>
-            <span class="metric-sub" id="sdss-m-peak">Puncak fluks optik</span>
+            <span class="metric-sub" id="sdss-m-peak">Puncak grafik optik</span>
           </div>
           <div class="metric-card">
             <span class="metric-label">Redshift SDSS (z)</span>
             <span class="metric-value" id="sdss-m-z">—</span>
-            <span class="metric-sub" id="sdss-m-zerr">Ketidakpastian ±zErr</span>
+            <span class="metric-sub" id="sdss-m-zerr">Toleransi ±zErr</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Kecepatan Doppler Relativistik</span>
+            <span class="metric-label">Kecepatan Gerak (Relativistik)</span>
             <span class="metric-value" id="sdss-m-vel">—</span>
             <span class="metric-sub" id="sdss-m-beta">β = v/c</span>
           </div>
           <div class="metric-card">
-            <span class="metric-label">Koordinat Langit &amp; S/N</span>
+            <span class="metric-label">Posisi di Langit &amp; Kejernihan</span>
             <span class="metric-value" id="sdss-m-coord">—</span>
             <span class="metric-sub" id="sdss-m-sn">Signal-to-Noise Median</span>
           </div>
         </div>
       </div>
 
-      <div class="note"><strong>Eksperimen cepat:</strong> Bandingkan <em>Bintang A0 Panas</em> (~9.750 K, puncak ke biru &amp; garis Balmer dalam) dengan <em>Bintang M2 Katai Merah</em> (~2.950 K, puncak ke merah). Lalu klik <em>Galaksi SDSS (z ≈ 0,107)</em> dan coba centang/hapus centang <em>Geser ke (1+z)λ₀</em> untuk menyaksikan pergeseran garis Fraunhofer akibat redshift!</div>
+      <div class="note"><strong>Cara seru mencobanya:</strong> Klik <em>Bintang A0 (Panas)</em> lalu ganti ke <em>Bintang M2 (Katai Merah)</em>—lihat sendiri grafiknya langsung miring dari biru ke merah! Lalu klik <em>Galaksi Jauh (z ≈ 0,107)</em> dan coba matikan/nyalakan centang <em>Ikuti geseran Redshift</em> untuk melihat garis warna bergeser jauh ke kanan!</div>
 
       <details class="code-fold">
         <summary>Lihat kode Python untuk analisis FITS SDSS secara lokal</summary>

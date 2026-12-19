@@ -12,6 +12,7 @@ export type PageName =
   | "formulas"
   | "lessons"
   | "books"
+  | "universities"
   | "game"
   | "streak"
   | "galaxy-strike"
@@ -995,6 +996,7 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
               .replace("Contoh: Melanggar aturan…", "Example: Rule violation…")
               .replace("Cari bab atau topik…", "Search chapters or topics…")
               .replace("Cari judul atau penulis buku…", "Search book title or author…")
+              .replace("Cari kampus, negara, kota, atau observatorium…", "Search university, country, city, or observatory…")
           : origPh;
         if (inp.getAttribute("placeholder") !== nextPh) {
           inp.setAttribute("placeholder", nextPh);

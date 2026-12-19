@@ -259,7 +259,7 @@
       border-color: #70aee0;
       background: linear-gradient(145deg, rgba(31, 52, 86, .96), rgba(14, 22, 43, .96));
     }
-    .project-icon {
+    .project .project-icon {
       display: grid;
       width: 52px;
       height: 52px;
@@ -269,13 +269,15 @@
       border-radius: 50%;
       background: #0e1a2e;
       font-size: 24px;
+      line-height: 1;
+      color: #edf4ff;
     }
     .project strong {
       display: block;
       margin-bottom: 7px;
       font-size: 16px;
     }
-    .project span {
+    .project > span:not(.project-icon) {
       color: #9dadc7;
       font-size: 12px;
       line-height: 1.5;
@@ -360,9 +362,9 @@
       .subtitle { margin: 10px auto 20px; font-size: 14px; line-height: 1.55; }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .project { min-height: 118px; padding: 14px 8px; border-radius: 12px; }
-      .project-icon { width: 42px; height: 42px; margin-bottom: 8px; font-size: 20px; }
+      .project .project-icon { width: 42px; height: 42px; margin-bottom: 8px; font-size: 20px; }
       .project strong { font-size: 13px; margin-bottom: 4px; }
-      .project span { font-size: 10px; }
+      .project > span:not(.project-icon) { font-size: 10px; }
       .zodiac-ring, .satellite { display: none; }
       .planet-earth { right: 3%; top: 12%; width: 38px; height: 38px; }
       .planet-mercury { left: 3%; top: 14%; }
@@ -438,6 +440,7 @@
         <a class="project" href="/learn"><span class="project-icon">📘</span><strong>Panduan Astronomi</strong><span>Baca penjelasan dan contoh astronomi</span></a>
         <a class="project" href="/lessons"><span class="project-icon">🔭</span><strong>Pelajaran Astronomi</strong><span>Jelajahi 12 tema utama astronomi</span></a>
         <a class="project" href="/books"><span class="project-icon">📚</span><strong>Perpustakaan Buku</strong><span>Ruangan Khusus: Quantum &amp; The Cosmos + 8 buku astronomi</span></a>
+        <a class="project" href="/universities"><span class="project-icon">🎓</span><strong>Universitas Astronomi</strong><span>Jelajahi kampus astronomi di seluruh dunia</span></a>
         <a class="project" href="/satellite"><span class="project-icon">🛰️</span><strong>Rakit Satelit</strong><span>Susun komponen dalam misi interaktif</span></a>
       </div>
       <div class="download-cta-wrap" id="welcome-download-wrap">

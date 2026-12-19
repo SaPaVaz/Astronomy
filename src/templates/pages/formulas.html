@@ -513,141 +513,141 @@
     <section class="detail-topic" id="planck" data-back="/learn#blackbody">
       <div class="eyebrow">Radiasi benda hitam · Max Planck</div>
       <h1>Hukum Radiasi Planck</h1>
-      <p>Menjelaskan berapa banyak energi cahaya yang dipancarkan benda hitam ideal (seperti fotosfer bintang) pada setiap panjang gelombang λ dan suhu permukaan T.</p>
+      <p>Rumus ini menggambar bentuk "gunung cahaya" sebuah bintang: warna mana yang paling terang dan warna mana yang redup, cukup dari suhu permukaannya saja.</p>
       <code class="formula">B(λ, T) = (2hc² / λ⁵) · 1 / [exp(hc / (λ k_B T)) − 1]</code>
       <dl class="def-list">
         <div class="def-row">
           <dt>B(λ, T)</dt>
-          <dd><strong>Radiansi spektral:</strong> intensitas energi radiasi per satuan luas, sudut ruang, dan panjang gelombang (W·m⁻³·sr⁻¹).</dd>
+          <dd><strong>Seberapa terang cahaya</strong> yang dipancarkan bintang pada warna/panjang gelombang tertentu.</dd>
         </div>
         <div class="def-row">
           <dt>h</dt>
-          <dd><strong>Konstanta Planck:</strong> 6,626 × 10⁻³⁴ J·s. Menunjukkan bahwa energi cahaya dipancarkan dalam paket-paket kecil (kuanta/foton).</dd>
+          <dd><strong>Konstanta Planck (6,626 × 10⁻³⁴ J·s):</strong> angka kecil yang menunjukkan cahaya keluar berupa paket-paket energi (foton), bukan aliran terus-menerus.</dd>
         </div>
         <div class="def-row">
           <dt>c</dt>
-          <dd><strong>Kecepatan cahaya di ruang hampa:</strong> 2,998 × 10⁸ m/s.</dd>
+          <dd><strong>Kecepatan cahaya:</strong> sekitar 300.000 km per detik (2,998 × 10⁸ m/s).</dd>
         </div>
         <div class="def-row">
           <dt>λ</dt>
-          <dd><strong>Panjang gelombang cahaya:</strong> dinyatakan dalam meter (1 Ångström = 10⁻¹⁰ m; 1 nm = 10⁻⁹ m).</dd>
+          <dd><strong>Panjang gelombang (warna cahaya):</strong> makin kecil makin ke arah biru/ungu, makin besar makin ke arah merah (1 Å = 10⁻¹⁰ meter).</dd>
         </div>
         <div class="def-row">
           <dt>k_B dan T</dt>
-          <dd><strong>Konstanta Boltzmann</strong> (1,381 × 10⁻²³ J/K) dan <strong>suhu mutlak permukaan</strong> dalam Kelvin (K).</dd>
+          <dd><strong>Angka Boltzmann</strong> (1,381 × 10⁻²³ J/K) dan <strong>suhu bintang (T)</strong> dalam satuan Kelvin.</dd>
         </div>
       </dl>
-      <div class="note"><strong>Mengapa penting?</strong> Fisika klasik (Rayleigh–Jeans) memprediksi energi tak terhingga di ultraviolet ("bencana ultraviolet"). Faktor eksponensial <code>exp(hc/λk_BT) − 1</code> dari Planck menyelesaikan paradoks ini sekaligus melahirkan fisika kuantum.</div>
+      <div class="note"><strong>Kenapa terkenal?</strong> Rumus inilah yang dulu menyelamatkan fisika dari kebuntuan dan melahirkan ilmu fisika kuantum!</div>
     </section>
 
     <section class="detail-topic" id="wien" data-back="/learn#blackbody">
-      <div class="eyebrow">Suhu dan warna bintang · Wilhelm Wien</div>
+      <div class="eyebrow">Suhu &amp; warna bintang · Wilhelm Wien</div>
       <h1>Hukum Pergeseran Wien</h1>
-      <p>Panjang gelombang tempat spektrum benda hitam mencapai puncak intensitas tertingginya berbanding terbalik dengan suhu permukaan bintang.</p>
+      <p>Rumus paling praktis buat menebak suhu bintang cuma dari warna puncaknya: makin panas bintang, panjang gelombang puncaknya makin pendek (bergeser ke biru).</p>
       <code class="formula">λ_max = b / T</code>
       <dl class="def-list">
         <div class="def-row">
           <dt>λ_max</dt>
-          <dd><strong>Panjang gelombang puncak radiasi:</strong> dalam meter (m) atau Ångström (Å). Makin panas bintang, makin kecil λ_max (bergeser ke biru/UV).</dd>
+          <dd><strong>Warna paling terang (puncak kurva):</strong> kalau hasilnya kecil (&lt;4.500 Å) bintang tampak biru; kalau besar (&gt;6.500 Å) bintang tampak merah.</dd>
         </div>
         <div class="def-row">
           <dt>b</dt>
-          <dd><strong>Konstanta pergeseran Wien:</strong> 2,8978 × 10⁻³ m·K, atau 2,8978 × 10⁷ Å·K jika λ_max memakai Ångström.</dd>
+          <dd><strong>Angka tetap Wien:</strong> 2,8978 × 10⁷ Å·K (cukup bagi angka ini dengan suhu T untuk dapat puncak dalam Ångström).</dd>
         </div>
         <div class="def-row">
           <dt>T</dt>
-          <dd><strong>Suhu efektif fotosfer bintang (Kelvin):</strong> dapat langsung diperkirakan begitu puncak kontinu spektrum diketahui (T = b / λ_max).</dd>
+          <dd><strong>Suhu permukaan bintang (Kelvin):</strong> kalau dibalik, <code>T = b / λ_max</code> bisa langsung menghitung suhu bintang dari fotonya!</dd>
         </div>
       </dl>
-      <div class="note"><strong>Contoh cepat:</strong> Matahari (T ≈ 5.778 K) → λ_max ≈ 5.015 Å (cahaya tampak). Sirius (T ≈ 9.940 K) → λ_max ≈ 2.915 Å (UV, tampak putih-biru). Betelgeuse (T ≈ 3.500 K) → λ_max ≈ 8.280 Å (inframerah dekat, tampak merah).</div>
+      <div class="note"><strong>Contoh gampang:</strong> Matahari (~5.778 K) → puncak ~5.015 Å (tengah pelangi). Sirius (~9.940 K) → puncak ~2.915 Å (putih kebiruan). Betelgeuse (~3.500 K) → puncak ~8.280 Å (kemerahan).</div>
     </section>
 
     <section class="detail-topic" id="stefan-boltzmann" data-back="/learn#blackbody">
-      <div class="eyebrow">Fluks &amp; luminositas bintang</div>
+      <div class="eyebrow">Kecerlangan bintang</div>
       <h1>Hukum Stefan–Boltzmann</h1>
-      <p>Menyatakan total energi radiasi yang dipancarkan setiap meter persegi permukaan benda hitam per detik meningkat amat cepat sebagai pangkat empat suhunya.</p>
+      <p>Menunjukkan betapa cepatnya energi cahaya bintang melonjak saat suhunya naik: naik sedikit saja suhunya, cahayanya langsung jauh lebih menyilaukan.</p>
       <code class="formula">F = σ T⁴   ·   L = 4π R² σ T⁴</code>
       <dl class="def-list">
         <div class="def-row">
           <dt>F</dt>
-          <dd><strong>Fluks radiasi permukaan (W/m²):</strong> jika suhu naik 2× lipat, energi per satuan luas melonjak 2⁴ = 16× lipat.</dd>
+          <dd><strong>Energi cahaya tiap 1 m² permukaan bintang:</strong> karena pangkat 4, suhu 2× lebih panas artinya 2×2×2×2 = <strong>16× lebih terang</strong>!</dd>
         </div>
         <div class="def-row">
           <dt>σ</dt>
-          <dd><strong>Konstanta Stefan–Boltzmann:</strong> 5,670 × 10⁻⁸ W·m⁻²·K⁻⁴.</dd>
+          <dd><strong>Konstanta Stefan–Boltzmann:</strong> angka tetap alam sebesar 5,67 × 10⁻⁸ W·m⁻²·K⁻⁴.</dd>
         </div>
         <div class="def-row">
           <dt>L dan R</dt>
-          <dd><strong>Luminositas total (Watt)</strong> dan <strong>radius bintang (meter)</strong>. Luas permukaan bola bintang adalah 4πR², sehingga bintang raksasa merah bisa amat terang meski suhunya rendah karena R-nya sangat besar.</dd>
+          <dd><strong>Luminositas (total cahaya bintang)</strong> dan <strong>jari-jari bintang (R)</strong>. Bintang raksasa merah bisa sangat terang meski lebih dingin karena ukurannya (R) raksasa.</dd>
         </div>
       </dl>
-      <div class="note"><strong>Perbandingan cepat ke Matahari:</strong> Fluks relatif bintang terhadap Matahari cukup dihitung dengan <code>(T / 5778)⁴</code>.</div>
+      <div class="note"><strong>Trik cepat:</strong> Mau tahu berapa kali lebih terang dibanding Matahari? Hitung saja <code>(T ÷ 5778)⁴</code>!</div>
     </section>
 
     <section class="detail-topic" id="rydberg" data-back="/learn#spektroskopi">
-      <div class="eyebrow">Spektroskopi atom · Deret Balmer</div>
-      <h1>Transisi Elektron &amp; Persamaan Rydberg</h1>
-      <p>Elektron dalam atom hanya dapat berpindah antar-tingkat energi diskret dengan menyerap atau memancarkan foton yang energinya persis sama dengan selisih kedua tingkat tersebut.</p>
+      <div class="eyebrow">Barcode atom · Deret Balmer</div>
+      <h1>Lompatan Elektron &amp; Rumus Rydberg</h1>
+      <p>Atom itu seperti tangga: elektron cuma boleh berdiri di anak tangga tertentu. Saat menangkap cahaya yang pas, elektron naik tangga dan menyisakan "garis gelap" di pelangi bintang.</p>
       <code class="formula">ΔE = hc / λ   ·   1 / λ = R_H (1 / n₁² − 1 / n₂²)</code>
       <dl class="def-list">
         <div class="def-row">
           <dt>ΔE</dt>
-          <dd><strong>Selisih energi antar-level atom (Joule atau eV):</strong> foton hanya diserap bila hc/λ tepat sama dengan ΔE, membentuk garis gelap Fraunhofer yang tajam.</dd>
+          <dd><strong>Besar energi lompatan elektron:</strong> hanya warna cahaya yang energinya persis cocok dengan ΔE yang bakal diserap atom.</dd>
         </div>
         <div class="def-row">
           <dt>R_H</dt>
-          <dd><strong>Konstanta Rydberg hidrogen:</strong> sekitar 1,097 × 10⁷ m⁻¹.</dd>
+          <dd><strong>Konstanta Rydberg untuk Hidrogen:</strong> angka tetap sekitar 1,097 × 10⁷ m⁻¹.</dd>
         </div>
         <div class="def-row">
           <dt>n₁, n₂</dt>
-          <dd><strong>Bilangan kuantum utama (n₂ &gt; n₁):</strong> untuk Deret Balmer (cahaya tampak), n₁ = 2 dan n₂ = 3 (Hα 6562,8 Å), 4 (Hβ 4861,3 Å), 5 (Hγ 4340,5 Å), 6 (Hδ 4101,7 Å).</dd>
+          <dd><strong>Nomor "anak tangga" elektron:</strong> untuk garis hidrogen yang kelihatan mata (Deret Balmer), n₁ = 2 dan n₂ = 3 (Hα merah), 4 (Hβ biru-cyan), 5 (Hγ biru), 6 (Hδ ungu).</dd>
         </div>
       </dl>
-      <div class="note"><strong>Sidik jari unsur:</strong> Setiap atom dan ion (Ca II, Na I, Mg I, Fe I, H) memiliki susunan tingkat energi unik, sehingga pola garis absorpsinya menjadi sidik jari kimia atmosfer bintang.</div>
+      <div class="note"><strong>Kenapa disebut barcode?</strong> Karena setiap unsur (Hidrogen, Kalsium, Natrium, Besi) punya jarak "anak tangga" berbeda-beda, jadi pola garis gelapnya tidak pernah tertukar!</div>
     </section>
 
     <section class="detail-topic" id="redshift" data-back="/learn#doppler">
-      <div class="eyebrow">Pergeseran panjang gelombang</div>
+      <div class="eyebrow">Pergeseran warna cahaya</div>
       <h1>Rumus Redshift (z)</h1>
-      <p>Redshift mengukur fraksi peregangan panjang gelombang cahaya dari garis spektrum yang diamati dibandingkan posisi laboratoriumnya.</p>
+      <p>Angka <strong>z</strong> cuma memberi tahu seberapa jauh "barcode" warna bintang bergeser dibandingkan posisi normalnya di Bumi.</p>
       <code class="formula">z = (λ_obs − λ₀) / λ₀   ⇒   λ_obs = (1 + z) λ₀</code>
       <dl class="def-list">
         <div class="def-row">
           <dt>z</dt>
-          <dd><strong>Nilai redshift (tanpa satuan):</strong> z &gt; 0 berarti bergeser ke merah (redshift); z &lt; 0 berarti bergeser ke biru (blueshift).</dd>
+          <dd><strong>Nilai pergeseran:</strong> kalau positif (+) artinya bergeser ke merah (menjauh); kalau negatif (−) artinya bergeser ke biru (mendekat).</dd>
         </div>
         <div class="def-row">
           <dt>λ_obs</dt>
-          <dd><strong>Panjang gelombang teramati</strong> di teleskop/spektrograf (misalnya dari data SDSS).</dd>
+          <dd><strong>Posisi garis yang tertangkap teleskop</strong> (misalnya dari data SDSS).</dd>
         </div>
         <div class="def-row">
           <dt>λ₀</dt>
-          <dd><strong>Panjang gelombang diam (rest-frame)</strong> yang diukur di laboratorium (contoh: Hα = 6562,8 Å).</dd>
+          <dd><strong>Posisi asli garis di laboratorium Bumi</strong> (contoh: garis merah Hα aslinya di 6562,8 Å).</dd>
         </div>
       </dl>
-      <div class="note"><strong>Contoh galaksi SDSS (z = 0,1075):</strong> Garis Hα laboratorium 6562,8 Å bergeser menjadi <code>(1 + 0,1075) × 6562,8 ≈ 7268 Å</code>.</div>
+      <div class="note"><strong>Contoh gampang:</strong> Pada galaksi dengan <code>z = 0,1075</code>, garis Hα yang aslinya 6562,8 Å bergeser ~10,75% ke kanan menjadi ~7268 Å!</div>
     </section>
 
     <section class="detail-topic" id="doppler-rel" data-back="/learn#doppler">
-      <div class="eyebrow">Relativitas Khusus · Kecepatan radial</div>
+      <div class="eyebrow">Rumus Einstein · Kecepatan gerak</div>
       <h1>Efek Doppler Relativistik</h1>
-      <p>Ketika benda bergerak sangat cepat (mendekati kecepatan cahaya c), dilatasi waktu relativitas khusus harus ikut dihitung agar hasil kecepatan tidak pernah melampaui c.</p>
+      <p>Ini rumus versi akurat dari Einstein untuk mengubah nilai redshift (z) menjadi kecepatan gerak—khususnya untuk galaksi atau kuasar yang melaju amat kencang.</p>
       <code class="formula">1 + z = √[(1 + β) / (1 − β)]   ·   β = [(1 + z)² − 1] / [(1 + z)² + 1]</code>
       <dl class="def-list">
         <div class="def-row">
           <dt>β = v / c</dt>
-          <dd><strong>Rasio kecepatan radial terhadap kecepatan cahaya:</strong> nilainya selalu berada di antara −1 dan +1 (−c &lt; v &lt; +c).</dd>
+          <dd><strong>Persentase terhadap kecepatan cahaya:</strong> misalnya β = 0,10 artinya melaju 10% dari kecepatan cahaya. Nilainya tidak akan pernah lewat dari 1 (100% c).</dd>
         </div>
         <div class="def-row">
-          <dt>v = β · c</dt>
-          <dd><strong>Kecepatan radial relativistik (km/s):</strong> c ≈ 299.792,458 km/s. Positif berarti menjauh, negatif berarti mendekat.</dd>
+          <dt>v = β × c</dt>
+          <dd><strong>Kecepatan gerak (km/s):</strong> tinggal kalikan β dengan kecepatan cahaya (~299.792 km/s).</dd>
         </div>
         <div class="def-row">
-          <dt>v ≈ c · z</dt>
-          <dd><strong>Pendekatan klasik:</strong> hanya akurat saat z sangat kecil (|z| ≪ 1). Pada z = 1,5, rumus klasik keliru memberi 1,5c, sedangkan rumus relativistik memberi β ≈ 0,724c.</dd>
+          <dt>Bedanya dengan v = c×z</dt>
+          <dd>Rumus biasa <code>c × z</code> aman untuk bintang pelan, tapi kalau <code>z = 1,5</code> rumus biasa salah bilang 1,5× kecepatan cahaya (mustahil!). Rumus Einstein memberi jawaban benar: <strong>72,4% kecepatan cahaya</strong>.</dd>
         </div>
       </dl>
-      <div class="note"><strong>Catatan kosmologi:</strong> Untuk galaksi amat jauh (z besar), redshift utamanya disebabkan oleh pemuaian ruang-waktu (<code>1 + z = a_sekarang / a_emisi</code>), bukan sekadar gerak melintasi ruang statis.</div>
+      <div class="note"><strong>Catatan kosmologi:</strong> Untuk galaksi yang sangat jauh, pergeseran merah utamanya terjadi karena ruang alam semesta sendiri ikut memuai saat cahaya sedang dalam perjalanan ke Bumi.</div>
     </section>
 
     <section class="detail-topic" id="simbol" data-back="/learn#kepler">

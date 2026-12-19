@@ -4,5 +4,5 @@ const commitSha =
   process.env.VERCEL_DEPLOYMENT_ID ||
   "";
 
-export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.19-r1";
-export const APP_RELEASE_NOTE = "Panduan Astronomi: tambah Blackbody & Hukum Wien, Spektroskopi & Garis Fraunhofer, Doppler Relativistik & Redshift, serta Proyek Stellar Spectrum Analyzer (data asli SDSS DR17)!";
+export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.19-r2";
+export const APP_RELEASE_NOTE = "Halaman baru Universitas Astronomi Sedunia (/universities) + bahasa lebih ringan di Panduan Astronomi & SDSS Spectrum Analyzer!";
