@@ -313,19 +313,18 @@
     .spec-table tr:last-child td { border-bottom: 0; }
     .wl-dot {
       display: inline-block;
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       margin-right: 7px;
       vertical-align: middle;
-      box-shadow: 0 0 8px currentColor;
     }
     .interactive-box {
       margin: 22px 0;
       padding: 22px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
-      background: var(--surface);
+      background: #0a1020;
     }
     .interactive-box h3 { margin: 0 0 12px; font-size: 16.5px; }
     .control-row, .preset-row, .toggle-row, .inline-form {
@@ -392,10 +391,10 @@
     .canvas-wrap {
       position: relative;
       margin: 14px 0;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       overflow: hidden;
-      background: #050912;
+      background: #070c18;
     }
     .spec-canvas { display: block; width: 100%; height: 255px; }
     #sdss-canvas { height: 330px; cursor: crosshair; }
@@ -405,8 +404,8 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 12px;
-      border-top: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: #070c18;
       color: var(--subtle);
       font: 12px Consolas, "Courier New", monospace;
     }
@@ -418,9 +417,9 @@
     }
     .metric-card {
       padding: 12px 14px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 11px;
-      background: rgba(255, 255, 255, 0.022);
+      background: #070c18;
     }
     .metric-label {
       display: block;
@@ -440,12 +439,11 @@
     .metric-sub { display: block; color: var(--subtle); font-size: 11.5px; margin-top: 3px; }
     .star-swatch {
       display: inline-block;
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       vertical-align: middle;
       margin-right: 6px;
-      box-shadow: 0 0 10px currentColor;
     }
     .status-line { min-height: 20px; margin: 8px 0; font-size: 13px; color: var(--accent); }
     .status-line.error { color: #ff9c9c; }
@@ -527,10 +525,10 @@
       transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
     }
     .menu-card:hover {
-      transform: translateY(-5px);
-      border-color: #70aee0;
-      background: linear-gradient(145deg, rgba(31, 52, 86, .96), rgba(14, 22, 43, .96));
-      box-shadow: 0 18px 42px rgba(0, 0, 0, .34), 0 0 22px rgba(104, 172, 240, .14);
+      transform: translateY(-4px);
+      border-color: #5b87b8;
+      background: linear-gradient(145deg, rgba(28, 45, 76, .95), rgba(13, 21, 39, .95));
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .32);
     }
     .menu-card:focus-visible {
       outline: 2px solid #89c8ff;
@@ -538,14 +536,14 @@
     }
     .menu-card-icon {
       display: grid;
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       margin: 0 auto 13px;
       place-items: center;
       border: 1px solid #3a5476;
       border-radius: 50%;
       background: #0e1a2e;
-      font-size: 24px;
+      font-size: 14px;
       line-height: 1;
     }
     .menu-card-num {
@@ -624,7 +622,7 @@
     @media (max-width: 680px) {
       .learn-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .menu-card { min-height: 148px; padding: 16px 10px; border-radius: 14px; }
-      .menu-card-icon { width: 44px; height: 44px; font-size: 20px; margin-bottom: 10px; }
+      .menu-card-icon { width: 40px; height: 40px; font-size: 13px; margin-bottom: 10px; }
       .menu-card strong { font-size: 13.5px; }
       .menu-card-desc { font-size: 11px; }
     }
@@ -1483,7 +1481,7 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
       const minWl = 1000, maxWl = 16000;
       const xOf = wl => pad.l + ((wl - minWl) / (maxWl - minWl)) * plotW;
 
-      ctx.fillStyle = "#050912";
+      ctx.fillStyle = "#070c18";
       ctx.fillRect(0, 0, w, h);
 
       const visStart = xOf(3800), visEnd = xOf(7500);
@@ -1492,17 +1490,17 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         gradVis.addColorStop(idx / (arr.length - 1), wavelengthToRgb(wl));
       });
       ctx.save();
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = 0.06;
       ctx.fillStyle = gradVis;
       ctx.fillRect(visStart, pad.t, visEnd - visStart, plotH);
-      ctx.globalAlpha = 0.85;
-      ctx.fillRect(visStart, pad.t + plotH - 5, visEnd - visStart, 5);
+      ctx.globalAlpha = 0.36;
+      ctx.fillRect(visStart, pad.t + plotH - 3, visEnd - visStart, 3);
       ctx.restore();
 
-      ctx.strokeStyle = "rgba(130, 165, 215, 0.14)";
+      ctx.strokeStyle = "rgba(130, 165, 215, 0.1)";
       ctx.lineWidth = 1;
       ctx.font = "11px Consolas, monospace";
-      ctx.fillStyle = "#8ba3c7";
+      ctx.fillStyle = "#7c93b6";
       ctx.textAlign = "center";
       for (let wl = 2000; wl <= 16000; wl += 2000) {
         const x = xOf(wl);
@@ -1512,7 +1510,7 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         ctx.stroke();
         ctx.fillText(`${wl / 1000}k Å`, x, h - 12);
       }
-      ctx.fillStyle = "#7d95b8";
+      ctx.fillStyle = "#758cad";
       ctx.fillText("UV", xOf(2400), pad.t + 14);
       ctx.fillText("Tampak", xOf(5650), pad.t + 14);
       ctx.fillText("Inframerah (IR)", xOf(11500), pad.t + 14);
@@ -1537,13 +1535,16 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         else ctx.lineTo(x, y);
       });
       ctx.strokeStyle = meta.color;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
 
       ctx.lineTo(xOf(maxWl), pad.t + plotH);
       ctx.lineTo(xOf(minWl), pad.t + plotH);
       ctx.closePath();
-      ctx.fillStyle = "rgba(126, 192, 255, 0.1)";
+      const curveGrad = ctx.createLinearGradient(0, pad.t, 0, pad.t + plotH);
+      curveGrad.addColorStop(0, "rgba(126, 192, 255, 0.14)");
+      curveGrad.addColorStop(1, "rgba(7, 12, 24, 0.0)");
+      ctx.fillStyle = curveGrad;
       ctx.fill();
 
       const wienWl = WIEN_B / tempK;
@@ -1551,14 +1552,14 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         const px = xOf(wienWl);
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "#ffd166";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(255, 209, 102, 0.65)";
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(px, pad.t);
         ctx.lineTo(px, pad.t + plotH);
         ctx.stroke();
         ctx.restore();
-        ctx.fillStyle = "#ffd166";
+        ctx.fillStyle = "#e6c373";
         ctx.textAlign = px > w - 110 ? "right" : "left";
         ctx.fillText(`λ_max ≈ ${Math.round(wienWl)} Å`, px + (px > w - 110 ? -6 : 6), pad.t + 28);
       }
@@ -1715,7 +1716,7 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
       const xOf = wl => pad.l + ((wl - minWl) / (maxWl - minWl)) * plotW;
       const yOf = fl => pad.t + plotH - ((fl - yMin) / (yMax - yMin)) * plotH;
 
-      ctx.fillStyle = "#050912";
+      ctx.fillStyle = "#070c18";
       ctx.fillRect(0, 0, w, h);
 
       const visA = Math.max(minWl, 3800);
@@ -1728,8 +1729,8 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
           grad.addColorStop(i / 12, wavelengthToRgb(wl));
         }
         ctx.fillStyle = grad;
-        ctx.globalAlpha = 0.85;
-        ctx.fillRect(x1, pad.t + plotH - 5, x2 - x1, 5);
+        ctx.globalAlpha = 0.38;
+        ctx.fillRect(x1, pad.t + plotH - 3, x2 - x1, 3);
         ctx.globalAlpha = 1;
       }
 

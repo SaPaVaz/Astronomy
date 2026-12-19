@@ -403,7 +403,7 @@
 
     <section class="controls" aria-label="Filter universitas astronomi">
       <div class="search-row">
-        <input id="uni-search" type="search" placeholder="Cari kampus, negara, kota, atau observatorium…" aria-label="Cari universitas">
+        <input id="uni-search" type="search" placeholder="Cari negara (mis. Russia, Jepang, USA) atau nama kampus…" aria-label="Cari universitas atau negara">
         <select id="uni-country" aria-label="Filter berdasarkan negara">
           <option value="all">Semua Negara</option>
         </select>
@@ -537,6 +537,8 @@
       { name: "University of Porto / Lisbon (IA)", country: "Portugal", flag: "🇵🇹", city: "Porto & Lisbon", region: "Eropa", dept: "Instituto de Astrofísica e Ciências do Espaço (IA)", degrees: ["S1", "S2", "S3"], desc: "Lembaga astrofisika terbesar Portugal, kontributor utama instrumen pemburu eksoplanet ESPRESSO di ESO VLT.", url: "https://www.iastro.pt/" },
       { name: "National and Kapodistrian University of Athens", country: "Yunani", flag: "🇬🇷", city: "Athena", region: "Eropa", dept: "Section of Astrophysics, Astronomy and Mechanics", degrees: ["S1", "S2", "S3"], desc: "Riset astrofisika energi tinggi, fisika plasma antariksa, dan astronomi observasional.", url: "https://en.phys.uoa.gr/" },
       { name: "Lomonosov Moscow State University", country: "Rusia", flag: "🇷🇺", city: "Moskow", region: "Eropa", dept: "Sternberg Astronomical Institute (SAI)", degrees: ["S1", "S2", "S3"], desc: "Salah satu institusi astronomi terbesar di Eurasia dengan katalog bintang variabel dan observatorium Kaukasus.", url: "https://www.sai.msu.ru/" },
+      { name: "Saint Petersburg State University (SPbU)", country: "Rusia", flag: "🇷🇺", city: "Saint Petersburg", region: "Eropa", dept: "Sobolev Astronomical Institute", degrees: ["S1", "S2", "S3"], desc: "Pusat klasik astrofisika teoretis, mekanika benda langit, dinamika galaksi, dan pengamatan di Observatorium Pulkovo.", url: "https://astro.spbu.ru/en/" },
+      { name: "Kazan Federal University (KFU)", country: "Rusia", flag: "🇷🇺", city: "Kazan", region: "Eropa", dept: "Department of Astronomy and Space Geodesy", degrees: ["S1", "S2", "S3"], desc: "Memiliki Observatorium Engelhardt (warisan dunia UNESCO) serta terlibat dalam misi teleskop sinar-X Spektr-RG.", url: "https://kpfu.ru/eng" },
       { name: "Middle East Technical University (METU)", country: "Turki", flag: "🇹🇷", city: "Ankara", region: "Eropa", dept: "Department of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Kuat di astrofisika sinar-X, pulsar, dan dukungan pengamatan di Observatorium Nasional Turki (TUG).", url: "https://phys.metu.edu.tr/" },
       { name: "Trinity College Dublin", country: "Irlandia", flag: "🇮🇪", city: "Dublin", region: "Eropa", dept: "School of Physics · Astrophysics", degrees: ["S1", "S2", "S3"], desc: "Aktif di fisika Matahari, astronomi radio LOFAR Irlandia, dan studi supernova.", url: "https://www.tcd.ie/physics/research/groups/astrophysics/" },
 
@@ -562,6 +564,61 @@
       { name: "Addis Ababa University", country: "Etiopia", flag: "🇪🇹", city: "Addis Ababa", region: "Afrika", dept: "Entoto Observatory and Research Center", degrees: ["S2", "S3"], desc: "Pusat pendidikan astronomi Afrika Timur dengan observatorium pegunungan tinggi Entoto (~3.200 m).", url: "https://www.aau.edu.et/" },
       { name: "University of Nairobi", country: "Kenya", flag: "🇰🇪", city: "Nairobi", region: "Afrika", dept: "Department of Physics · Astronomy & Space Science", degrees: ["S1", "S2", "S3"], desc: "Aktif mengembangkan program astronomi dan kesiapan jaringan teleskop radio Afrika (AVN/SKA).", url: "https://physics.uonbi.ac.ke/" }
     ];
+
+    const COUNTRY_ALIASES = {
+      "Indonesia": "indonesia id indo ri",
+      "Singapura": "singapore singapura sg",
+      "Malaysia": "malaysia my",
+      "Thailand": "thailand thai th",
+      "Filipina": "philippines filipina ph",
+      "Vietnam": "vietnam vn",
+      "Jepang": "japan jepang jp nihon nippon",
+      "Tiongkok": "china tiongkok cina cn prc",
+      "Korea Selatan": "south korea korea selatan kr",
+      "Taiwan": "taiwan tw",
+      "Hong Kong": "hong kong hk",
+      "India": "india in",
+      "Iran": "iran ir",
+      "Arab Saudi": "saudi arabia arab saudi ksa sa",
+      "Uni Emirat Arab": "united arab emirates uae uni emirat arab dubai",
+      "Israel": "israel il",
+      "Kazakhstan": "kazakhstan kz",
+      "Amerika Serikat": "united states usa us america amerika serikat",
+      "Kanada": "canada kanada ca",
+      "Meksiko": "mexico meksiko mx",
+      "Inggris": "united kingdom uk england britain inggris britania",
+      "Belanda": "netherlands holland belanda nl dutch",
+      "Swiss": "switzerland swiss ch",
+      "Jerman": "germany jerman de deutschland",
+      "Prancis": "france prancis perancis fr",
+      "Italia": "italy italia it",
+      "Spanyol": "spain spanyol es",
+      "Swedia": "sweden swedia se",
+      "Denmark": "denmark dk",
+      "Finlandia": "finland finlandia fi",
+      "Norwegia": "norway norwegia no",
+      "Austria": "austria at",
+      "Belgia": "belgium belgia be",
+      "Polandia": "poland polandia pl",
+      "Ceko": "czech czechia czech republic ceko cz",
+      "Portugal": "portugal pt",
+      "Yunani": "greece yunani gr",
+      "Rusia": "russia russian federation rusia ru moscow moskow",
+      "Turki": "turkey turkiye turki tr",
+      "Irlandia": "ireland irlandia ie",
+      "Cile": "chile cile cl",
+      "Brasil": "brazil brasil br",
+      "Argentina": "argentina ar",
+      "Kolombia": "colombia kolombia co",
+      "Australia": "australia aus au",
+      "Selandia Baru": "new zealand selandia baru nz",
+      "Afrika Selatan": "south africa afrika selatan za",
+      "Mesir": "egypt mesir eg",
+      "Maroko": "morocco maroko ma",
+      "Nigeria": "nigeria ng",
+      "Etiopia": "ethiopia etiopia et",
+      "Kenya": "kenya ke"
+    };
 
     const grid = document.getElementById("uni-grid");
     const emptyEl = document.getElementById("uni-empty");
@@ -612,7 +669,8 @@
         if (selectedCountry !== "all" && u.country !== selectedCountry) return false;
         if (selectedDegree !== "all" && !u.degrees.includes(selectedDegree)) return false;
         if (q) {
-          const hay = `${u.name} ${u.country} ${u.city} ${u.region} ${u.dept} ${u.desc}`.toLowerCase();
+          const alias = COUNTRY_ALIASES[u.country] || "";
+          const hay = `${u.name} ${u.country} ${alias} ${u.city} ${u.region} ${u.dept} ${u.desc}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
