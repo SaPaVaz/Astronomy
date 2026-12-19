@@ -1070,12 +1070,32 @@ const GLOBAL_HOME_BUTTON = `
     height: 20px;
     display: block;
   }
-  @media (max-width: 1200px) {
-    body:not(.page-welcome) .topbar { padding-right: 52px; }
+  html[data-theme="light"] #global-home-btn {
+    border-color: #b1bfd0;
+    background: rgba(237, 243, 250, 0.94);
+    color: #1b2940;
+    box-shadow: 0 6px 18px rgba(45, 70, 105, 0.16);
+  }
+  html[data-theme="light"] #global-home-btn:hover {
+    background: #dde9f5;
+    border-color: #6b97bd;
+    color: #0f1b2e;
+  }
+  @media (max-width: 1620px) {
+    body:not(.page-welcome) .topbar,
+    body.page-solar header,
+    body.page-galaxy-strike .head {
+      padding-right: 60px;
+    }
   }
   @media (max-width: 600px) {
     #global-home-btn { top: 10px; right: 10px; width: 38px; height: 38px; }
     #global-home-btn svg { width: 18px; height: 18px; }
+    body:not(.page-welcome) .topbar,
+    body.page-solar header,
+    body.page-galaxy-strike .head {
+      padding-right: 50px;
+    }
   }
 </style>
 <a id="global-home-btn" href="/" aria-label="Kembali ke Beranda" title="Kembali ke Beranda">
