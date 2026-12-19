@@ -1124,7 +1124,7 @@
           <div class="room-tab-body">
             <div class="room-tab-title">
               <span>Ruang Buku Astronomi</span>
-              <span class="room-count" id="count-astronomy">8 Buku Astronomi</span>
+              <span class="room-count" id="count-astronomy">20 Buku Astronomi</span>
             </div>
             <div class="room-tab-desc">Rak buku astronomi lengkap: kosmologi, lubang hitam, astrofisika modern, Tata Surya, hingga panduan teleskop.</div>
           </div>
@@ -4577,6 +4577,752 @@
           ]
         }
       ];
+
+      const EXTRA_ASTRONOMY_BOOKS = [
+        // ---- KOSMOLOGI & SEMESTA (4 buku tambahan) ----
+        {
+          id: "first-three-minutes",
+          room: "astronomy",
+          category: "kosmologi",
+          badge: "Kosmologi · Pemenang Nobel Fisika",
+          badgeClass: "",
+          title: "The First Three Minutes: A Modern View of the Origin of the Universe",
+          shortTitle: "The First Three Minutes",
+          author: "Steven Weinberg (1977)",
+          description: "Rekonstruksi detik demi detik tiga menit pertama setelah Big Bang: sup kuark dan foton, lahirnya proton-neutron, hingga terbentuknya inti hidrogen dan helium pertama di semesta.",
+          coverCfg: { id: "ast-ftm", topLabel: "STEVEN WEINBERG", mainLine1: "THE FIRST", mainLine2: "THREE MINUTES", subLabel: "3 Menit Pertama Big Bang", c1: "#14274c", c2: "#080d1e", accent: "#7ec0ff", motif: "sun-moon" },
+          chapters: [
+            {
+              id: "ftm-1", num: "01", era: "0,01 Detik · Sup Partikel",
+              title: "Semesta di Suhu 100 Miliar Kelvin",
+              lead: "Pada seperseratus detik pertama, alam semesta begitu panas dan padat sehingga tidak ada atom—yang ada hanyalah lautan cahaya (foton), elektron, positron, dan neutrino yang terus saling bertukar wujud.",
+              sections: [
+                { heading: "Kesetimbangan Termal Awal", paragraphs: [
+                  "Weinberg membawa pembaca seperti menonton film bingkai demi bingkai dari awal kosmos. Pada t = 0,01 detik dan suhu ~10¹¹ K, foton berenergi tinggi terus menciptakan pasangan elektron-positron (γ + γ ⇄ e⁻ + e⁺), sementara proton dan neutron masih bisa saling berubah satu sama lain lewat interaksi lemah.",
+                  "Seiring ruang mengembang, suhu turun cepat dan keseimbangan bergeser sehingga neutron yang sedikit lebih berat menjadi lebih jarang daripada proton."
+                ]}
+              ],
+              formula: { expr: "T(t) ≈ 10¹⁰ K / √t(detik)", explain: "Pada era dominasi radiasi awal, suhu semesta berbanding terbalik dengan akar waktu sejak Big Bang." },
+              highlight: { title: "Kenapa Materi Menang atas Antimateri?", text: "Hanya ada sedikit sekali kelebihan materi (sekitar 1 partikel ekstra per 1 miliar pasangan materi-antimateri) yang selamat dari pemusnahan—sisa kecil itulah seluruh bintang dan galaksi hari ini!" },
+              takeaways: ["Pada 0,01 detik awal, semesta berupa plasma radiasi dan partikel elementer di 10¹¹ K.", "Ekspansi mendinginkan semesta sebanding dengan 1/√t.", "Sedikit asimetri materi-antimateri menyelamatkan keberadaan bintang dan planet."]
+            },
+            {
+              id: "ftm-2", num: "02", era: "3 Menit · Nukleosintesis",
+              title: "Terbentuknya Helium & Deuterium Pertama",
+              lead: "Sekitar menit ketiga, suhu turun di bawah ~900 juta Kelvin sehingga proton dan neutron akhirnya bisa menempel stabil membentuk inti deuterium lalu helium-4.",
+              sections: [
+                { heading: "Resep Kosmis 75% Hidrogen & 25% Helium", paragraphs: [
+                  "Sebelum 3 menit, foton masih terlalu ganas sehingga inti deuterium langsung pecah begitu terbentuk ('bottleneck deuterium'). Begitu cukup dingin, hampir seluruh neutron yang tersisa (rasio n:p ≈ 1:7) langsung terkunci ke dalam inti Helium-4.",
+                  "Perhitungan Big Bang Nucleosynthesis (BBN) memprediksi semesta awal tersusun dari ~75% Hidrogen dan ~25% Helium berdasarkan massa—cocok persis dengan pengukuran awan gas purba di teleskop modern!"
+                ]}
+              ],
+              formula: { expr: "Y_p (fraksi massa He-4) ≈ 2(n/p) / (1 + n/p) ≈ 0,25", explain: "Dengan rasio neutron:proton ≈ 1:7, seperempat massa materi biasa di semesta langsung menjadi Helium dalam 3 menit!" },
+              highlight: { title: "Belum Ada Karbon atau Besi", text: "Semesta muda berhenti di Helium dan sedikit Litium; unsur pembentuk kehidupan seperti Karbon, Oksigen, dan Besi baru dibuat jutaan tahun kemudian di dalam bintang!" },
+              takeaways: ["Nukleosintesis Big Bang terjadi sekitar t ≈ 3 menit saat suhu ~10⁹ K.", "Prediksi 75% H dan 25% He menjadi salah satu pilar bukti terkuat teori Big Bang.", "Unsur berat baru lahir kemudian di interior bintang dan supernova."]
+            },
+            {
+              id: "ftm-3", num: "03", era: "380.000 Tahun · Gema Kosmik",
+              title: "Rekombinasi & Lahirnya Radiasi Latar CMB",
+              lead: "Setelah 3 menit pertama yang dramatis, semesta terus mendingin tenang selama 380.000 tahun hingga elektron akhirnya bergabung dengan inti atom membentuk gas netral.",
+              sections: [
+                { heading: "Ketika Alam Semesta Menjadi Transparan", paragraphs: [
+                  "Begitu suhu turun ke ~3.000 K, elektron terikat ke proton membentuk atom hidrogen netral (rekombinasi). Foton yang sebelumnya terjebak kabut plasma mendadak bebas melesat lurus ke segala penjuru ruang.",
+                  "Foton purba inilah yang setelah meregang ~1.100 kali oleh pengembangan ruang, kita tangkap hari ini sebagai Cosmic Microwave Background (CMB) di suhu 2,725 K."
+                ]}
+              ],
+              formula: { expr: "z_CMB ≈ 1.100   |   T_sekarang = T_awal / (1 + z) ≈ 2,725 K", explain: "Cahaya jingga-merah dari semesta berumur 380.000 tahun kini bergeser jauh ke gelombang mikro." },
+              highlight: { title: "Kutipan Terkenal Weinberg", text: "Upaya memahami alam semesta adalah salah satu dari sedikit hal yang mengangkat hidup manusia sedikit di atas sekadar drama biasa." },
+              takeaways: ["Rekombinasi terjadi pada usia ~380.000 tahun saat suhu ~3.000 K.", "CMB adalah 'foto bayi' tertua alam semesta yang bisa diamati lewat cahaya.", "Pengukuran presisi CMB mengonfirmasi gambaran fisika 3 menit pertama Weinberg."]
+            }
+          ],
+          quiz: [
+            { q: "Unsur kimia apa yang terbentuk sekitar ~25% dari massa materi biasa dalam 3 menit pertama setelah Big Bang?", options: ["Besi", "Helium-4", "Oksigen", "Emas"], answer: 1, explain: "Big Bang Nucleosynthesis menghasilkan ~75% Hidrogen dan ~25% Helium-4 berdasarkan massa." },
+            { q: "Pada usia berapa alam semesta menjadi transparan dan melepaskan cahaya CMB?", options: ["3 detik", "3 menit", "380.000 tahun", "4,6 miliar tahun"], answer: 2, explain: "Pada ~380.000 tahun (T ≈ 3.000 K), atom netral terbentuk sehingga foton bebas merambat sebagai CMB." },
+            { q: "Apa yang terjadi pada suhu alam semesta seiring ruang mengembang?", options: ["Semakin panas tanpa batas", "Semakin dingin sebanding 1/√t pada era awal", "Selalu tetap 100 K", "Langsung menjadi nol absolut"], answer: 1, explain: "Ekspansi ruang meregangkan panjang gelombang radiasi sehingga menurunkan suhu alam semesta." }
+          ]
+        },
+        {
+          id: "end-of-everything",
+          room: "astronomy",
+          category: "kosmologi",
+          badge: "Kosmologi · Masa Depan Semesta",
+          badgeClass: "purple",
+          title: "The End of Everything (Astrophysically Speaking)",
+          shortTitle: "The End of Everything",
+          author: "Katie Mack (2020)",
+          description: "Eksplorasi sains yang seru sekaligus menegangkan tentang lima cara alam semesta dapat berakhir menurut astrofisika modern: Big Crunch, Heat Death, Big Rip, Vacuum Decay, dan Bounce.",
+          coverCfg: { id: "ast-eoe", topLabel: "KATIE MACK", mainLine1: "THE END OF", mainLine2: "EVERYTHING", subLabel: "5 Skenario Akhir Alam Semesta", c1: "#291645", c2: "#080b1c", accent: "#c29eff", motif: "blackhole" },
+          chapters: [
+            {
+              id: "eoe-1", num: "01", era: "Skenario 1 & 2 · Gravitasi vs Entropi",
+              title: "Big Crunch vs Kematian Termal (Heat Death)",
+              lead: "Apakah gravitasi suatu hari akan menarik seluruh galaksi kembali runtuh, ataukah semesta akan terus memuai hingga dingin dan gelap selamanya?",
+              sections: [
+                { heading: "Runtuh Kembali vs Membeku Pelan", paragraphs: [
+                  "Dalam skenario Big Crunch, jika kepadatan materi cukup besar untuk mengalahkan energi gelap, pengembangan berhenti lalu berbalik—galaksi bertabrakan dan seluruh semesta runtuh kembali menjadi titik super panas.",
+                  "Namun data energi gelap saat ini lebih mengarah ke Heat Death (Big Freeze): semesta memuai terus-menerus, bintang baru berhenti lahir, bintang tua padam, lubang hitam menguap lewat radiasi Hawking, hingga tercapai entropi maksimum di mana tidak ada lagi energi bebas untuk kehidupan."
+                ]}
+              ],
+              formula: { expr: "ΔS_semesta ≥ 0   (Hukum II Termodinamika)", explain: "Entropi total selalu meningkat hingga seluruh gradien suhu dan energi habis pada Heat Death." },
+              highlight: { title: "Skala Waktu Triliunan Tahun", text: "Tenang saja—bintang-bintang katai merah masih akan bersinar hingga 10 triliun tahun ke depan, ribuan kali lebih lama dari usia semesta sekarang!" },
+              takeaways: ["Big Crunch terjadi jika ekspansi berbalik menjadi keruntuhan total.", "Heat Death adalah skenario paling mungkin berdasarkan data ΛCDM saat ini.", "Pada Heat Death, semesta mencapai keseimbangan termal dingin dengan entropi maksimum."]
+            },
+            {
+              id: "eoe-2", num: "02", era: "Skenario 3 · Energi Gelap Ekstrem",
+              title: "Big Rip: Saat Ruang Merobek Galaksi & Atom",
+              lead: "Bagaimana jika kekuatan energi gelap (phantom dark energy, w < −1) bukan sekadar konstan, melainkan makin ganas seiring waktu?",
+              sections: [
+                { heading: "Robekan dari Skala Besar ke Skala Atom", paragraphs: [
+                  "Jika kepadatan energi gelap terus meningkat, percepatan pemuaian ruang menjadi tak terkendali. Pertama gugus galaksi tercerai-berai, lalu bintang terlepas dari galaksi, kemudian planet terlempar dari orbitnya.",
+                  "Di detik-detik terakhir sebelum waktu berakhir, pemuaian ruang di dalam ruang antar-atom mengalahkan gaya elektromagnetik dan nuklir—merobek planet, molekul, hingga atom itu sendiri!"
+                ]}
+              ],
+              formula: { expr: "w = P / (ρc²) < −1   (Phantom Dark Energy)", explain: "Jika parameter persamaan keadaan w tepat −1 (konstanta kosmologis), Big Rip tidak terjadi." },
+              highlight: { title: "Hasil Pengamatan Terkini", text: "Pengukuran Planck, supernova, dan DESI menunjukkan nilai w berada sangat dekat dengan −1, sehingga Big Rip tidak menjadi skenario utama—namun masih terus diuji." },
+              takeaways: ["Big Rip hanya terjadi jika energi gelap bertipe phantom (w < −1).", "Pemuaian tak terkendali akan mencerai-beraikan galaksi, planet, hingga atom.", "Pengamatan presisi terus mengukur nilai w untuk membedakan Heat Death dari Big Rip."]
+            },
+            {
+              id: "eoe-3", num: "03", era: "Skenario 4 & 5 · Fisika Kuantum",
+              title: "Vacuum Decay & Alam Semesta Memantul (Bounce)",
+              lead: "Dua kemungkinan paling liar datang dari fisika partikel kuantum dan gravitasi kuantum: gelembung vakum sejati dan siklus kosmos berulang.",
+              sections: [
+                { heading: "Gelembung Higgs & Siklus Kosmik", paragraphs: [
+                  "Berdasarkan pengukuran massa boson Higgs dan kuark top, ruang hampa kita mungkin berada dalam keadaan 'vakum palsu' (metastabil). Lewat terowongan kuantum, suatu titik bisa jatuh ke energi vakum sejati dan memicu gelembung yang memuai secepat cahaya, mengubah seluruh hukum fisika di dalamnya—disebut Vacuum Decay!",
+                  "Sebaliknya, model Bounce (ekpyrotic / loop quantum cosmology) menawarkan harapan puitis: akhir satu semesta justru memantul menjadi Big Bang bagi semesta berikutnya."
+                ]}
+              ],
+              formula: { expr: "V(φ_palsu) > V(φ_sejati)   →   Terowongan Kuantum", explain: "Peluang Vacuum Decay sangat amat kecil sehingga umur stabilitasnya jauh melampaui 10¹⁰⁰ tahun." },
+              highlight: { title: "Kenapa Mempelajari Akhir Semesta?", text: "Menurut Katie Mack, meneliti nasib akhir kosmos justru membantu kita memahami hukum fisika terdalam tentang energi gelap, medan Higgs, dan sifat ruang-waktu hari ini." },
+              takeaways: ["Vacuum Decay muncul dari potensi metastabilitas medan Higgs di fisika partikel.", "Model Bounce membayangkan semesta berulang lewat siklus kontraksi dan ekspansi.", "Mempelajari akhir kosmos menguji teori terdalam fisika modern."]
+            }
+          ],
+          quiz: [
+            { q: "Skenario akhir alam semesta manakah yang paling sesuai dengan model standar ΛCDM (w = −1) saat ini?", options: ["Big Crunch dalam 100 tahun", "Heat Death / Big Freeze", "Big Rip", "Tabrakan Bulan"], answer: 1, explain: "Dengan energi gelap konstan (w = −1), ekspansi terus berlanjut menuju pendinginan dan entropi maksimum (Heat Death)." },
+            { q: "Syarat apa pada parameter energi gelap (w) yang dapat memicu skenario Big Rip?", options: ["w = 0", "w > +1", "w < −1 (phantom dark energy)", "w = +1/3"], answer: 2, explain: "Big Rip memerlukan kepadatan energi gelap yang terus meningkat (w < −1)." },
+            { q: "Skenario Vacuum Decay berkaitan erat dengan stabilitas medan partikel fundamental apa?", options: ["Medan Higgs", "Medan magnet Bumi", "Gelombang suara", "Gravitasi Bulan"], answer: 0, explain: "Vacuum Decay terkait kemungkinan medan Higgs berada pada kondisi vakum palsu (metastabil)." }
+          ]
+        },
+        {
+          id: "fabric-of-the-cosmos",
+          room: "astronomy",
+          category: "kosmologi",
+          badge: "Kosmologi · Ruang & Waktu",
+          badgeClass: "purple",
+          title: "The Fabric of the Cosmos: Space, Time, and the Texture of Reality",
+          shortTitle: "The Fabric of the Cosmos",
+          author: "Brian Greene (2004)",
+          description: "Penyelidikan mendalam tentang hakikat ruang dan waktu: apakah ruang benar-benar kosong, mengapa waktu hanya mengalir maju (panah waktu), serta bagaimana inflasi kosmik membentuk semesta.",
+          coverCfg: { id: "ast-foc", topLabel: "BRIAN GREENE", mainLine1: "THE FABRIC OF", mainLine2: "THE COSMOS", subLabel: "Hakikat Ruang, Waktu & Realitas", c1: "#1c2252", c2: "#080d22", accent: "#9cb8ff", motif: "orbit" },
+          chapters: [
+            {
+              id: "foc-1", num: "01", era: "Ruang & Gerak · Newton ke Einstein",
+              title: "Apakah Ruang Itu 'Sesuatu' atau Sekadar Kosong?",
+              lead: "Dari eksperimen ember air berputar Newton hingga kelengkungan ruang-waktu Einstein, fisika mengungkap bahwa ruang hampa ternyata penuh struktur dan dinamika!",
+              sections: [
+                { heading: "Ruang-Waktu sebagai Kain Elastis", paragraphs: [
+                  "Newton membayangkan ruang sebagai panggung kaku yang tak berubah. Einstein meruntuhkan pandangan itu: ruang dan waktu terjalin menjadi satu kain dinamis yang melengkung oleh massa, bergelombang saat lubang hitam bertabrakan, dan mengembang membawa galaksi.",
+                  "Bahkan di tingkat kuantum, ruang 'kosong' dipenuhi medan kuantum (seperti medan Higgs) dan fluktuasi vakum yang terus bergejolak!"
+                ]}
+              ],
+              formula: { expr: "ds² = −c²dt² + dx² + dy² + dz²   (Interval Ruang-Waktu)", explain: "Pengamat berbeda bisa berbeda pendapat soal jarak dan selang waktu, namun interval ruang-waktu tetap invarian." },
+              highlight: { title: "Irisan Roti Waktu", text: "Dalam relativitas khusus, kejadian yang 'sekarang' bagimu bisa sudah lewat atau belum terjadi bagi pengamat yang bergerak jauh di galaksi lain." },
+              takeaways: ["Ruang bukan kekosongan pasif, melainkan entitas dinamis yang dapat melengkung dan memuai.", "Ruang dan waktu menyatu dalam geometri ruang-waktu empat dimensi.", "Di skala kuantum, vakum dipenuhi medan fundamental dan fluktuasi energi."]
+            },
+            {
+              id: "foc-2", num: "02", era: "Termodinamika · Panah Waktu",
+              title: "Mengapa Waktu Hanya Mengalir ke Masa Depan?",
+              lead: "Hampir semua persamaan dasar fisika (Newton, Maxwell, Schrödinger) bekerja sama baiknya maju maupun mundur dalam waktu—lalu kenapa telur pecah tidak pernah utuh kembali?",
+              sections: [
+                { heading: "Entropi Rendah di Awal Big Bang", paragraphs: [
+                  "Jawabannya terletak pada entropi (ukuran ketidakteraturan). Ada jauh lebih banyak cara menyusun pecahan telur yang berantakan daripada telur utuh, sehingga sistem secara statistik selalu bergerak menuju entropi lebih tinggi.",
+                  "Tetapi Brian Greene menekankan teka-teki lebih dalam: panah waktu hanya ada karena alam semesta memulai eksistensinya pada Big Bang dalam keadaan entropi yang luar biasa rendah dan teratur!"
+                ]}
+              ],
+              formula: { expr: "S = k_B ln(W)   (Rumus Entropi Boltzmann)", explain: "Entropi S sebanding dengan logaritma jumlah konfigurasi mikroskopis W yang menghasilkan wujud makro yang sama." },
+              highlight: { title: "Misteri Big Bang", text: "Memahami mengapa semesta awal memiliki entropi amat rendah adalah salah satu petunjuk terbesar bagi teori gravitasi kuantum." },
+              takeaways: ["Hukum fisika mikroskopis hampir sepenuhnya simetris terhadap arah waktu.", "Panah waktu muncul dari kecenderungan statistik menuju entropi lebih tinggi.", "Akar panah waktu kita berasal dari kondisi entropi super rendah saat Big Bang."]
+            },
+            {
+              id: "foc-3", num: "03", era: "Kosmologi Kuantum · Inflasi & Holografi",
+              title: "Inflasi Kosmik & Prinsip Holografik",
+              lead: "Bagaimana fluktuasi mikroskopis di dunia kuantum diperbesar menjadi benih galaksi raksasa—dan mungkinkah semesta 3D kita adalah 'hologram' dari informasi di permukaannya?",
+              sections: [
+                { heading: "Dari Kuantum ke Galaksi", paragraphs: [
+                  "Dalam sekejap inflasi kosmik (~10⁻³⁶ detik), ruang memuai secara eksponensial jutaan triliun kali, meregangkan riak-riak kecil ketidakpastian kuantum menjadi variasi kerapatan yang kelak tumbuh oleh gravitasi menjadi gugus galaksi!",
+                  "Di ujung buku, Greene memperkenalkan Prinsip Holografik dari studi entropi lubang hitam: seluruh informasi fisika dalam suatu volume ruang 3D ternyata dapat dikodekan sepenuhnya pada batas permukaan 2D-nya."
+                ]}
+              ],
+              formula: { expr: "S_BH = (k_B c³ A) / (4 G ħ)   (Entropi Bekenstein–Hawking)", explain: "Entropi lubang hitam sebanding dengan LUAS permukaan horizon A, bukan volumenya—cikal bakal Prinsip Holografik!" },
+              highlight: { title: "Jejak Kuantum di Langit", text: "Pola bintik panas-dingin pada peta CMB di langit sebenarnya adalah pembesaran langsung dari fluktuasi kuantum di awal semesta!" },
+              takeaways: ["Inflasi kosmik memperbesar fluktuasi kuantum menjadi benih struktur galaksi.", "Entropi lubang hitam sebanding dengan luas permukaan horizon peristiwanya.", "Prinsip Holografik membuka jembatan baru antara gravitasi dan teori informasi kuantum."]
+            }
+          ],
+          quiz: [
+            { q: "Besaran fisika apa yang menjelaskan mengapa telur pecah tidak kembali utuh (panah waktu)?", options: ["Momentum sudut", "Entropi (meningkat sesuai Hukum II Termodinamika)", "Muatan listrik", "Frekuensi cahaya"], answer: 1, explain: "Arah panah waktu ditentukan oleh peningkatan entropi dari kondisi awal semesta yang sangat teratur." },
+            { q: "Menurut rumus Bekenstein–Hawking, entropi sebuah lubang hitam sebanding dengan...", options: ["Massanya saja", "Luas permukaan horizon peristiwanya (A)", "Kecepatan rotasi Bumi", "Jumlah planet di sekitarnya"], answer: 1, explain: "Entropi lubang hitam proporsional terhadap luas permukaan horizon peristiwa, yang mengilhami Prinsip Holografik." },
+            { q: "Apa yang diperbesar oleh Inflasi Kosmik hingga menjadi benih terbentuknya galaksi-galaksi?", options: ["Fluktuasi kuantum mikroskopis di awal semesta", "Debu dari Komet Halley", "Gelombang laut", "Cincin Saturnus"], answer: 0, explain: "Ekspansi eksponensial inflasi meregangkan fluktuasi kuantum menjadi variasi kepadatan skala kosmik." }
+          ]
+        },
+        {
+          id: "origins-tyson",
+          room: "astronomy",
+          category: "kosmologi",
+          badge: "Kosmologi & Astrobiologi",
+          badgeClass: "teal",
+          title: "Origins: Fourteen Billion Years of Cosmic Evolution",
+          shortTitle: "Origins: 14 Miliar Tahun Semesta",
+          author: "Neil deGrasse Tyson & Donald Goldsmith (2004)",
+          description: "Kisah lengkap evolusi 14 miliar tahun dari kelahiran ruang-waktu, terbentuknya galaksi, bintang dan planet, hingga kemunculan kehidupan serta pencarian alien di alam semesta.",
+          coverCfg: { id: "ast-ori", topLabel: "TYSON & GOLDSMITH", mainLine1: "ORIGINS", mainLine2: "14 MILIAR TAHUN", subLabel: "Evolusi Kosmos & Astrobiologi", c1: "#13354a", c2: "#081022", accent: "#6de0b8", motif: "stars" },
+          chapters: [
+            {
+              id: "ori-1", num: "01", era: "13,8–1 Miliar Tahun Lalu",
+              title: "Dari Kegelapan Kosmik ke Galaksi Pertama",
+              lead: "Setelah cahaya CMB dilepaskan, semesta memasuki 'Zaman Kegelapan Kosmik' selama ratusan juta tahun sebelum bintang-bintang pertama akhirnya menyala!",
+              sections: [
+                { heading: "Bintang Populasi III & Reionisasi", paragraphs: [
+                  "Bintang generasi pertama (Populasi III) lahir murni dari hidrogen dan helium—tanpa unsur berat—sehingga ukurannya sangat masif (ratusan massa Matahari), bersinar biru amat terang, lalu meledak cepat sebagai supernova dalam beberapa juta tahun saja.",
+                  "Ledakan mereka menabur karbon, oksigen, silikon, dan besi pertama ke ruang antarbintang, sekaligus memicu cahaya ultraviolet yang mengionisasi kembali gas antargalaksi."
+                ]}
+              ],
+              formula: { expr: "H & He → Bintang Generasi I → Supernova → Unsur Planet & Kehidupan", explain: "Tanpa generasi bintang awal yang meledak, tidak akan pernah ada batuan planet maupun DNA." },
+              highlight: { title: "Unsur Tubuh Manusia", text: "Empat unsur paling melimpah secara kimiawi di alam semesta (H, O, C, N—selain gas mulia He) adalah tepat 4 unsur utama penyusun kehidupan di Bumi!" },
+              takeaways: ["Bintang pertama (Populasi III) sangat masif dan berumur pendek.", "Ledakan supernova menyemai unsur berat yang dibutuhkan untuk membentuk planet berbatu.", "Komposisi kimia tubuh manusia mencerminkan kelimpahan unsur utama kosmos."]
+            },
+            {
+              id: "ori-2", num: "02", era: "4,6 Miliar Tahun Lalu · Kelahiran Bumi",
+              title: "Piringan Protoplanet & Tumbukan Lahirnya Bulan",
+              lead: "Tata Surya kita lahir dari awan gas berputar yang memipih menjadi piringan, lalu gumpalan debu saling menempel membentuk planet-planet.",
+              sections: [
+                { heading: "Garis Es (Frost Line) & Kelahiran Bulan", paragraphs: [
+                  "Dekat Matahari yang panas hanya batuan dan logam yang bisa memadat (membentuk Merkurius–Mars), sedangkan di luar 'garis es' uap air & metana membeku menjadi es melimpah sehingga planet raksasa (Jupiter–Neptunus) bisa tumbuh sangat besar.",
+                  "Bumi muda sempat ditabrak objek seukuran Mars (Theia) sekitar 4,5 miliar tahun lalu—lontaran puing batuan dari tabrakan dahsyat itu menyatu di orbit membentuk Bulan yang menstabilkan kemiringan poros Bumi!"
+                ]}
+              ],
+              formula: { expr: "r < Frost Line → Planet Berbatu · r > Frost Line → Raksasa Gas/Es", explain: "Suhu piringan protoplanet menentukan komposisi planet yang terbentuk." },
+              highlight: { title: "Peran Bulan bagi Kehidupan", text: "Tanpa Bulan yang relatif besar, kemiringan poros Bumi akan bergoyang liar hingga 45°+, memicu perubahan iklim ekstrem yang menyulitkan evolusi kehidupan kompleks." },
+              takeaways: ["Garis es memisahkan zona pembentukan planet berbatu dan planet raksasa.", "Bulan terbentuk dari puing tabrakan raksasa antara Bumi purba dan Theia.", "Bulan membantu menstabilkan kemiringan sumbu rotasi dan iklim Bumi."]
+            },
+            {
+              id: "ori-3", num: "03", era: "Astrobiologi · Kehidupan di Luar Bumi",
+              title: "Zona Layak Huni, Ekstremofil & Pencarian Kehidupan",
+              lead: "Apakah kita sendirian di antara ratusan miliar galaksi? Astrobiologi mencari petunjuk di tempat-tempat paling ekstrem di Bumi dan Tata Surya!",
+              sections: [
+                { heading: "Di Mana Mencari Kehidupan?", paragraphs: [
+                  "Zona Layak Huni (Habitable Zone / Goldilocks Zone) adalah jarak dari bintang di mana air bisa tetap cair di permukaan planet. Namun penemuan mikroba ekstremofil di dasar laut vulkanik membuktikan kehidupan tidak selalu butuh sinar Matahari!",
+                  "Karena itu, selain planet mirip Bumi, astronom kini mengincar samudra cair bawah es di bulan Europa (Jupiter) dan Enceladus (Saturnus) sebagai kandidat terkuat kehidupan mikroba di Tata Surya."
+                ]}
+              ],
+              formula: { expr: "N = R* · f_p · n_e · f_l · f_i · f_c · L   (Persamaan Drake)", explain: "Kerangka perkiraan jumlah peradaban komunikatif di Galaksi Bima Sakti." },
+              highlight: { title: "Biosignature di Atmosfer", text: "Teleskop James Webb kini mulai menganalisis spektrum cahaya bintang yang menembus atmosfer eksoplanet untuk mencari tanda gas kehidupan seperti oksigen, metana, dan uap air." },
+              takeaways: ["Zona Layak Huni memungkinkan keberadaan air cair di permukaan planet.", "Mikroba ekstremofil memperluas kandidat hunian ke bulan bersamudra es seperti Europa & Enceladus.", "Spektroskopi atmosfer eksoplanet mencari jejak kimia kehidupan (biosignature)."]
+            }
+          ],
+          quiz: [
+            { q: "Mengapa planet luar (Jupiter–Neptunus) bisa tumbuh jauh lebih besar daripada planet dalam?", options: ["Karena berada di luar garis es sehingga es & gas melimpah", "Karena lebih dekat ke Matahari", "Karena tidak punya gravitasi", "Karena terbuat dari emas"], answer: 0, explain: "Di luar garis es (frost line), es melimpah membentuk inti besar yang sanggup menarik gas hidrogen dan helium masif." },
+            { q: "Dua bulan bersamudra cair bawah es yang menjadi target utama pencarian kehidupan mikroba di Tata Surya adalah...", options: ["Phobos dan Deimos", "Europa (Jupiter) dan Enceladus (Saturnus)", "Bulan Bumi dan Io", "Triton dan Charon"], answer: 1, explain: "Europa dan Enceladus memiliki lautan air cair di bawah kerak es yang dihangatkan oleh gaya pasang surut." },
+            { q: "Bagaimana Bulan kita diyakini terbentuk sekitar 4,5 miliar tahun lalu?", options: ["Ditangkap dari Galaksi Andromeda", "Dari puing tabrakan raksasa Bumi muda dengan protoplanet Theia", "Tumbuh dari awan hujan Bumi", "Terlepas dari cincin Saturnus"], answer: 1, explain: "Hipotesis Tumbukan Raksasa (Giant Impact) menjelaskan komposisi batuan Bulan dan sistem Bumi–Bulan." }
+          ]
+        },
+
+        // ---- LUBANG HITAM & ASTROFISIKA (4 buku tambahan) ----
+        {
+          id: "death-by-black-hole",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Astrofisika · Populer & Jenaka",
+          badgeClass: "purple",
+          title: "Death by Black Hole: And Other Cosmic Quandaries",
+          shortTitle: "Death by Black Hole",
+          author: "Neil deGrasse Tyson (2007)",
+          description: "Kumpulan esai astrofisika yang jenaka dan penuh wawasan: apa yang benar-benar terjadi jika seseorang jatuh ke lubang hitam (spaghetifikasi), cahaya tak kasat mata, hingga ancaman asteroid.",
+          coverCfg: { id: "ast-dbh", topLabel: "NEIL DEGRASSE TYSON", mainLine1: "DEATH BY", mainLine2: "BLACK HOLE", subLabel: "Spaghetifikasi & Misteri Kosmik", c1: "#301742", c2: "#070b1a", accent: "#d49eff", motif: "blackhole" },
+          chapters: [
+            {
+              id: "dbh-1", num: "01", era: "Fisika Ekstrem · Gaya Pasang Surut",
+              title: "Spaghetifikasi: Jatuh Kaki Duluan ke Lubang Hitam",
+              lead: "Salah satu kematian paling spektakuler secara fisika di alam semesta adalah tertarik masuk ke lubang hitam bermassa bintang—tubuhmu akan mulur memanjang seperti mi spageti!",
+              sections: [
+                { heading: "Gradien Gravitasi yang Mematikan", paragraphs: [
+                  "Penyebab spaghetifikasi bukan sekadar kuatnya gravitasi, melainkan PERBEDAAN gaya gravitasi antara kaki (yang lebih dekat ke pusat lubang hitam) dan kepala (yang lebih jauh)—disebut gaya pasang surut (tidal force).",
+                  "Menariknya, pada lubang hitam bermassa bintang (10 M☉), kamu sudah terspaghetifikasi jauh sebelum mencapai horizon peristiwa. Sebaliknya, pada lubang hitam supermasif (jutaan M☉), gradien gaya pasang surut di horizon justru sangat lembut sehingga kamu bisa melintasi horizon tanpa langsung terasa sakit—sebelum akhirnya hancur di dekat singularitas!"
+                ]}
+              ],
+              formula: { expr: "a_tidal ≈ (2 G M / r³) · Δr", explain: "Gaya pasang surut melemah dengan pangkat tiga jarak (1/r³); di horizon (r_s ∝ M), a_tidal ∝ 1/M²—makin masif lubang hitam, makin lembut horizonnya!" },
+              highlight: { title: "Bintang yang Dimakan Lubang Hitam", text: "Astronom benar-benar menyaksikan bintang sungguhan mengalami spaghetifikasi (Tidal Disruption Event / TDE) saat melintas terlalu dekat dengan lubang hitam supermasif!" },
+              takeaways: ["Spaghetifikasi disebabkan oleh gradien gaya pasang surut (∝ M/r³).", "Lubang hitam kecil punya gaya pasang surut jauh lebih brutal di horizonnya dibanding lubang hitam supermasif.", "Tidal Disruption Event adalah bukti nyata bintang yang terspaghetifikasi di alam semesta."]
+            },
+            {
+              id: "dbh-2", num: "02", era: "Spektrum Elektromagnetik",
+              title: "Alam Semesta di Luar Kemampuan Mata Manusia",
+              lead: "Mata kita hanya melihat potongan sangat tipis dari spektrum elektromagnetik (cahaya tampak)—padahal drama terbesar kosmos berlangsung di sinar-X, inframerah, dan radio!",
+              sections: [
+                { heading: "Membuka Jendela Gelombang Baru", paragraphs: [
+                  "Tyson menjelaskan bahwa selama ribuan tahun manusia 'buta' terhadap 99% informasi langit. Begitu teleskop radio, inframerah (JWST), ultraviolet, sinar-X (Chandra), dan sinar gamma (Fermi) hadir, alam semesta mendadak hidup dengan pulsar, jet kuasar, dan pembibitan bintang di balik debu pekat.",
+                  "Atmosfer Bumi melindungi kehidupan dengan memblokir sinar-X dan gamma—itulah sebabnya teleskop energi tinggi harus ditempatkan di luar angkasa."
+                ]}
+              ],
+              formula: { expr: "Radio → Gel. Mikro → Inframerah → Tampak → UV → Sinar-X → Gamma", explain: "Urutan spektrum elektromagnetik dari energi foton terendah (panjang gelombang terpanjang) ke tertinggi." },
+              highlight: { title: "Kenapa Langit Malam Gelap?", text: "Tyson juga membahas Paradoks Olbers: langit malam gelap karena alam semesta berusia terbatas (~13,8 miliar tahun) dan mengembang sehingga cahaya galaksi terjauh belum sampai atau tergeser ke inframerah." },
+              takeaways: ["Cahaya tampak hanyalah bagian sangat kecil dari spektrum elektromagnetik.", "Inframerah menembus awan debu, sedangkan sinar-X menyingkap gas super panas dekat lubang hitam.", "Paradoks Olbers terjawab oleh usia terbatas dan ekspansi alam semesta."]
+            },
+            {
+              id: "dbh-3", num: "03", era: "Pertahanan Planet",
+              title: "Asteroid Pembunuh & Cara Menyelamatkan Bumi",
+              lead: "66 juta tahun lalu, asteroid berdiameter ~10 km mengakhiri era dinosaurus—bagaimana astronom modern memantau dan mencegah tumbukan berikutnya?",
+              sections: [
+                { heading: "Energi Kinetik Tumbukan & Misi DART", paragraphs: [
+                  "Sebuah batu angkasa melesat puluhan kilometer per detik membawa energi kinetik (½mv²) setara jutaan bom atom. Namun kuncinya bukan meledakkan asteroid menjadi kepingan hujan meteor, melainkan menggeser lintasannya sedikit saja bertahun-tahun sebelumnya!",
+                  "Pada 2022, misi NASA DART berhasil menabrak asteroid Dimorphos dan mengubah periode orbitnya—membuktikan untuk pertama kalinya umat manusia mampu membelokkan asteroid!"
+                ]}
+              ],
+              formula: { expr: "E_k = ½ m v²   (Kecepatan tinggi melipatgandakan energi tumbukan)", explain: "Menggeser kecepatan asteroid hanya beberapa milimeter/detik bertahun-tahun sebelumnya cukup membuatnya meleset dari Bumi." },
+              highlight: { title: "Kawah Chicxulub", text: "Sisa tumbukan asteroid 66 juta tahun lalu masih tersimpan di Semenanjung Yucatán, Meksiko, dengan diameter kawah sekitar 180 km." },
+              takeaways: ["Gaya tumbukan asteroid terutama berasal dari kecepatan relatifnya yang sangat tinggi.", "Membelokkan orbit asteroid jauh lebih efektif daripada meledakkannya.", "Misi NASA DART (2022) sukses membuktikan teknik penumbuk kinetik (kinetic impactor)."]
+            }
+          ],
+          quiz: [
+            { q: "Di horizon peristiwa lubang hitam manakah gaya pasang surut (spaghetifikasi) justru LEBIH LEMBUT?", options: ["Lubang hitam bermassa bintang kecil (5 M☉)", "Lubang hitam supermasif (jutaan–miliaran M☉)", "Sama persis di semua lubang hitam", "Tidak ada gaya pasang surut di lubang hitam"], answer: 1, explain: "Gaya pasang surut di horizon berbanding terbalik dengan kuadrat massa (∝ 1/M²), sehingga horizon lubang hitam supermasif jauh lebih lembut." },
+            { q: "Mengapa teleskop sinar-X seperti Chandra harus diletakkan di luar angkasa?", options: ["Agar lebih dekat ke Bulan", "Karena atmosfer Bumi menyerap/memblokir sinar-X dari luar angkasa", "Karena lensanya terlalu dingin di Bumi", "Supaya tidak terkena polusi suara"], answer: 1, explain: "Atmosfer Bumi bersifat buram (opaque) terhadap sinar-X dan sinar gamma." },
+            { q: "Apa prestasi bersejarah misi NASA DART pada tahun 2022?", options: ["Mendaratkan manusia di Mars", "Berhasil mengubah orbit asteroid Dimorphos lewat tumbukan terkendali", "Menemukan planet ke-9", "Memotret permukaan Matahari dari jarak 1 km"], answer: 1, explain: "DART menguji pertahanan planet dengan menabrak Dimorphos dan berhasil memperpendek periode orbitnya." }
+          ]
+        },
+        {
+          id: "science-of-interstellar",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Astrofisika · Film & Sains Nyata",
+          badgeClass: "gold",
+          title: "The Science of Interstellar",
+          shortTitle: "The Science of Interstellar",
+          author: "Kip S. Thorne (2014)",
+          description: "Fisikawan peraih Nobel Kip Thorne membedah sains nyata di balik film Interstellar: lubang hitam berotasi cepat Gargantua, dilatasi waktu ekstrem 1 jam = 7 tahun di Planet Miller, dan lubang cacing.",
+          coverCfg: { id: "ast-int", topLabel: "KIP S. THORNE", mainLine1: "THE SCIENCE OF", mainLine2: "INTERSTELLAR", subLabel: "Gargantua, Dilatasi Waktu & Wormhole", c1: "#3d2914", c2: "#080b19", accent: "#f6c86e", motif: "blackhole" },
+          chapters: [
+            {
+              id: "int-1", num: "01", era: "Relativitas Kerr · Gargantua",
+              title: "Visualisasi Nyata Lubang Hitam Gargantua",
+              lead: "Untuk menghasilkan tampilan Gargantua di layar bioskop, Kip Thorne menulis persamaan pelensaan gravitasi Relativitas Umum yang dijalankan oleh tim efek visual—dan hasilnya melahirkan makalah ilmiah baru!",
+              sections: [
+                { heading: "Kenapa Cakram Akresi Melengkung ke Atas & Bawah?", paragraphs: [
+                  "Cakram gas panas di sekeliling Gargantua sebenarnya datar seperti cincin Saturnus. Namun gravitasi ekstrem membengkokkan sinar cahaya dari bagian belakang cakram melingkari sisi atas dan sisi bawah bayangan lubang hitam, sehingga kita melihat 'halo' cahaya melengkung di atas dan bawah!",
+                  "Pelensaan gravitasi inilah yang kelak terlihat kemiripannya pada citra asli Event Horizon Telescope (M87* dan Sgr A*)."
+                ]}
+              ],
+              formula: { expr: "a* = Jc / (GM²) ≈ 0,99999999999998   (Spin Ekstrem Gargantua)", explain: "Agar Planet Miller stabil sedekat itu dengan horizon, Gargantua harus berotasi nyaris pada batas kecepatan maksimum metrik Kerr!" },
+              highlight: { title: "Sains Membantu Sinema & Sebaliknya", text: "Simulasi komputer Gargantua memicu penemuan detail baru tentang cara cahaya berputar berkali-kali di sekitar lubang hitam berotasi cepat." },
+              takeaways: ["Lengkung cahaya atas-bawah Gargantua adalah efek nyata pelensaan gravitasi dari cakram datar.", "Gargantua harus berupa lubang hitam supermasif (~100 juta M☉) dengan rotasi nyaris maksimum.", "Simulasi grafis Interstellar dibangun langsung dari persamaan Relativitas Umum."]
+            },
+            {
+              id: "int-2", num: "02", era: "Dilatasi Waktu · Planet Miller",
+              title: "1 Jam di Planet Miller = 7 Tahun di Bumi",
+              lead: "Mungkinkah jam di permukaan sebuah planet berdetak 60.000 kali lebih lambat daripada jam di luar orbit lubang hitam? Secara teori Relativitas Umum: YA!",
+              sections: [
+                { heading: "Dilatasi Waktu Gravitasi & Ombak Raksasa", paragraphs: [
+                  "Menurut Relativitas Umum, semakin dalam kamu berada di sumur gravitasi, semakin lambat waktu berjalan. Untuk mencapai faktor dilatasi ~61.000× (1 jam = 7 tahun), Planet Miller harus mengorbit tepat di bibir horizon lubang hitam supermasif yang berotasi ekstrem.",
+                  "Selain waktu melambat drastis, gaya pasang surut Gargantua menarik samudra dangkal Planet Miller membentuk ombak pasang raksasa setinggi gunung yang terus mengayun seiring goyangan planet."
+                ]}
+              ],
+              formula: { expr: "Δt_jauh = Δt_dekat / √(1 − r_s / r)   (Kasus Schwarzschild)", explain: "Pada lubang hitam berotasi cepat (Kerr), orbit stabil ISCO dapat jauh lebih dekat ke horizon sehingga dilatasi waktu sangat ekstrem." },
+              highlight: { title: "Efek Nyata di GPS Harianmu", text: "Dilatasi waktu gravitasi bukan cuma fiksi ilmiah: jam di satelit GPS berdetak ~45 mikrodetik/hari lebih cepat daripada jam di Bumi, dan wajib dikoreksi agar Google Maps tidak meleset belasan kilometer!" },
+              takeaways: ["Gravitasi kuat memperlambat laju jalannya waktu (dilatasi waktu gravitasi).", "Faktor 1 jam = 7 tahun memerlukan lubang hitam supermasif dengan spin nyaris maksimum.", "Dilatasi waktu gravitasi nyata dipakai setiap hari untuk kalibrasi satelit GPS."]
+            },
+            {
+              id: "int-3", num: "03", era: "Spekulasi Fisika · Wormhole & Dimensi 5",
+              title: "Lubang Cacing (Wormhole) & Batas Antara Fakta dan Spekulasi",
+              lead: "Kip Thorne membagi isi buku ini secara jujur menjadi 3 kategori: fakta ilmiah mapan, tebakan ilmiah terdidik, dan spekulasi murni.",
+              sections: [
+                { heading: "Kenapa Wormhole Berbentuk Bola 3D, Bukan Lingkaran 2D?", paragraphs: [
+                  "Di film, lubang cacing dekat Saturnus digambarkan sebagai bola kristal 3D yang memantulkan galaksi tujuan di seluruh permukaannya—bukan lubang datar di kertas! Ini representasi 3D yang akurat dari jalan pintas ruang-waktu.",
+                  "Namun Thorne menegaskan: walau persamaan Einstein mengizinkan solusi wormhole, menjaganya agar tidak runtuh seketika membutuhkan 'materi eksotis' berenergi negatif yang belum tentu bisa dibuat dalam jumlah besar di alam semesta."
+                ]}
+              ],
+              formula: { expr: "Kondisi Energi Negatif (ρc² + P < 0) dibutuhkan untuk menstabilkan Wormhole", explain: "Tanpa materi eksotis, tenggorokan lubang cacing akan menjepit menutup lebih cepat dari cahaya yang melewatinya." },
+              highlight: { title: "Kejujuran Ilmiah", text: "Kip Thorne selalu memberi label jelas di tiap bab mana yang sudah terbukti eksperimen, mana yang masih hipotesis, dan mana yang murni fiksi kreatif film." },
+              takeaways: ["Mulut lubang cacing dalam ruang 3D berbentuk bola, bukan lingkaran datar.", "Menstabilkan wormhole memerlukan materi eksotis berenergi negatif yang masih spekulatif.", "Membedakan sains mapan dan spekulasi adalah sikap utama seorang ilmuwan."]
+            }
+          ],
+          quiz: [
+            { q: "Mengapa cakram akresi datar di sekitar Gargantua terlihat melengkung di atas dan di bawah lubang hitam?", options: ["Karena cakramnya berbentuk bola", "Karena pelensaan gravitasi membengkokkan cahaya dari sisi belakang cakram", "Karena pantulan awan Bumi", "Karena kamera berputar"], answer: 1, explain: "Gravitasi ekstrem membengkokkan cahaya dari belakang lubang hitam melingkari bagian atas dan bawahnya." },
+            { q: "Fenomena Relativitas Umum apa yang membuat 1 jam di Planet Miller setara 7 tahun di Bumi?", options: ["Efek Fotolistrik", "Dilatasi waktu gravitasi", "Resonansi magnetik", "Difraksi cahaya"], answer: 1, explain: "Di medan gravitasi yang sangat dalam dekat Gargantua, waktu berjalan jauh lebih lambat dibanding pengamat jauh." },
+            { q: "Apa bentuk geometris mulut lubang cacing (wormhole) jika dilihat dalam ruang 3 dimensi?", options: ["Segitiga datar", "Bola 3D", "Garis lurus", "Kubus tajam"], answer: 1, explain: "Lingkaran 2D pada ilustrasi kertas datar berpadanan dengan bola 3D di ruang nyata kita." }
+          ]
+        },
+        {
+          id: "gravitational-waves-blues",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Astrofisika · Gelombang Gravitasi",
+          badgeClass: "purple",
+          title: "Black Hole Blues and Other Songs from Outer Space",
+          shortTitle: "Black Hole Blues (LIGO)",
+          author: "Janna Levin (2016)",
+          description: "Kisah nyata 50 tahun perjuangan para fisikawan membangun detektor laser raksasa LIGO hingga momen bersejarah 14 September 2015 saat manusia pertama kali 'mendengar' tabrakan dua lubang hitam!",
+          coverCfg: { id: "ast-bhb", topLabel: "JANNA LEVIN", mainLine1: "BLACK HOLE", mainLine2: "BLUES", subLabel: "Kisah Nyata Penemuan LIGO", c1: "#18244d", c2: "#070b1a", accent: "#88c2ff", motif: "blackhole" },
+          chapters: [
+            {
+              id: "bhb-1", num: "01", era: "1916–1970-an · Ide Gila Laser",
+              title: "Riak Ruang-Waktu yang Mustahil Terukur?",
+              lead: "Einstein memprediksi gelombang gravitasi pada 1916, tetapi ia sendiri menduga getarannya terlalu lemah untuk pernah bisa dideteksi oleh teknologi manusia!",
+              sections: [
+                { heading: "Tantangan Mengukur 1/10.000 Lebar Proton", paragraphs: [
+                  "Gelombang gravitasi adalah riak pada kain ruang-waktu sendiri yang merambat secepat cahaya. Saat melewati Bumi, gelombang itu meregangkan ruang ke satu arah dan memampatkannya ke arah tegak lurus.",
+                  "Rainer Weiss, Kip Thorne, dan Barry Barish merancang interferometer laser berbentuk huruf L sepanjang 4 kilometer (LIGO) yang sanggup mendeteksi perubahan jarak lebih kecil dari seperseribu diameter sebuah proton!"
+                ]}
+              ],
+              formula: { expr: "h = ΔL / L ≈ 10⁻²¹   (Regangan Ruang-Waktu LIGO)", explain: "Pada lengan L = 4 km, regangan 10⁻²¹ setara pergeseran cermin hanya ~4 × 10⁻¹⁸ meter!" },
+              highlight: { title: "Bukan Gelombang Cahaya", text: "Gelombang gravitasi tidak terhalang debu atau materi apa pun—ia memberi umat manusia 'telinga' baru untuk mendengar alam semesta yang gelap!" },
+              takeaways: ["Gelombang gravitasi adalah riak ruang-waktu yang merambat dengan kecepatan cahaya.", "LIGO menggunakan interferometer laser sepanjang 4 km dengan presisi ΔL/L ~ 10⁻²¹.", "Dua detektor terpisah ribuan km (Hanford & Livingston) dipakai untuk memastikan sinyal bukan getaran lokal."]
+            },
+            {
+              id: "bhb-2", num: "02", era: "14 September 2015 · GW150914",
+              title: "Suara 'Chirp' dari 1,3 Miliar Tahun Lalu",
+              lead: "Baru saja detektor Advanced LIGO dinyalakan untuk uji coba, sebuah sinyal mulus sempurna melesat melintasi kedua detektor dengan selisih waktu 7 milidetik!",
+              sections: [
+                { heading: "Tiga Massa Matahari Berubah Jadi Riak Ruang", paragraphs: [
+                  "Sinyal GW150914 berasal dari dua lubang hitam bermassa ~36 M☉ dan ~29 M☉ yang saling berpilin ratusan kali per detik lalu bergabung menjadi satu lubang hitam bermassa ~62 M☉ pada jarak 1,3 miliar tahun cahaya.",
+                  "Ke mana hilangnya 3 massa Matahari yang tersisa (36 + 29 − 62 = 3)? Seluruhnya dikonversi seketika (E = mc²) menjadi gelombang gravitasi—dalam sepersekian detik lebih terang daripada seluruh bintang di alam semesta teramati digabungkan!"
+                ]}
+              ],
+              formula: { expr: "36 M☉ + 29 M☉ → 62 M☉ + 3 M☉c² (Gelombang Gravitasi)", explain: "Frekuensi sinyal naik tajam seperti kicauan burung ('chirp') tepat saat kedua lubang hitam bergabung." },
+              highlight: { title: "Hadiah Nobel Fisika 2017", text: "Penemuan GW150914 mengantarkan Rainer Weiss, Barry Barish, dan Kip Thorne meraih Hadiah Nobel Fisika 2017." },
+              takeaways: ["GW150914 (2015) adalah deteksi langsung pertama gelombang gravitasi dan pasangan lubang hitam.", "Tiga massa Matahari berubah total menjadi energi riak ruang-waktu.", "Sinyal yang dikonversi ke audio terdengar seperti bunyi 'bloop/chirp' bernada naik."]
+            },
+            {
+              id: "bhb-3", num: "03", era: "2017–Sekarang · Astronomi Multi-Kurir",
+              title: "Tabrakan Bintang Neutron & Pabrik Emas Kosmik",
+              lead: "Pada Agustus 2017 (GW170817), LIGO dan Virgo mendengar tabrakan dua bintang neutron—dan 1,7 detik kemudian teleskop sinar gamma & optik seluruh dunia melihat kilatan cahayanya!",
+              sections: [
+                { heading: "Era Baru Multi-Messenger Astronomy", paragraphs: [
+                  "Untuk pertama kalinya dalam sejarah, satu peristiwa kosmik diamati lewat gelombang gravitasi SEKALIGUS seluruh spektrum cahaya (gamma, X, optik, inframerah, radio).",
+                  "Pengamatan spektrum ledakan kilonova tersebut membuktikan bahwa sebagian besar logam mulia berat di alam semesta—termasuk emas dan platinum di Bumi—ditempa dari tabrakan dahsyat bintang neutron!"
+                ]}
+              ],
+              formula: { expr: "Bintang Neutron + Bintang Neutron → Kilonova + Emas/Platinum + GW", explain: "Proses penangkapan neutron cepat (r-process) di kilonova membentuk unsur-unsur paling berat di tabel periodik." },
+              highlight: { title: "Detektor Masa Depan: LISA", text: "Pada 2030-an, ESA dan NASA berencana meluncurkan LISA—interferometer laser di luar angkasa dengan lengan sepanjang 2,5 juta km untuk mendengar tabrakan lubang hitam supermasif!" },
+              takeaways: ["GW170817 memulai era Astronomi Multi-Kurir (gelombang gravitasi + cahaya).", "Tabrakan bintang neutron (kilonova) adalah pabrik utama emas dan platinum alam semesta.", "Detektor antariksa LISA akan membuka frekuensi gelombang gravitasi baru."]
+            }
+          ],
+          quiz: [
+            { q: "Peristiwa kosmik apakah yang menghasilkan sinyal gelombang gravitasi pertama GW150914 pada 2015?", options: ["Ledakan Matahari", "Penggabungan dua lubang hitam berjarak 1,3 miliar tahun cahaya", "Tabrakan asteroid di Mars", "Gerhana Jupiter"], answer: 1, explain: "GW150914 berasal dari penggabungan dua lubang hitam (~36 M☉ dan ~29 M☉) yang melepas 3 M☉c² sebagai gelombang gravitasi." },
+            { q: "Apa nama detektor laser raksasa berbentuk huruf L sepanjang 4 km yang menangkap sinyal tersebut?", options: ["Hubble", "LIGO", "Voyager", "Kepler"], answer: 1, explain: "LIGO (Laser Interferometer Gravitational-Wave Observatory) memiliki dua fasilitas di Hanford dan Livingston, AS." },
+            { q: "Tabrakan dua bintang neutron (GW170817 / kilonova) terbukti menjadi pabrik kosmik utama bagi unsur berat apa?", options: ["Hidrogen saja", "Emas dan Platinum", "Helium saja", "Air murni"], answer: 1, explain: "Spektrum kilonova GW170817 mengonfirmasi sintesis unsur berat r-process seperti emas dan platinum." }
+          ]
+        },
+        {
+          id: "gravitys-engines",
+          room: "astronomy",
+          category: "fisika",
+          badge: "Astrofisika · Lubang Hitam & Galaksi",
+          badgeClass: "gold",
+          title: "Gravity's Engines: How Bubble-Blowing Black Holes Rule Galaxies, Stars, and Life",
+          shortTitle: "Gravity's Engines",
+          author: "Caleb Scharf (2012)",
+          description: "Membalik anggapan bahwa lubang hitam sekadar 'perusak': justru lubang hitam supermasif di pusat galaksi bertindak sebagai mesin kosmik paling efisien yang membentuk galaksi dan mengatur kelahiran bintang!",
+          coverCfg: { id: "ast-ge", topLabel: "CALEB SCHARF", mainLine1: "GRAVITY'S", mainLine2: "ENGINES", subLabel: "Lubang Hitam Pengatur Galaksi", c1: "#3a2219", c2: "#080d1e", accent: "#ffae6b", motif: "blackhole" },
+          chapters: [
+            {
+              id: "ge-1", num: "01", era: "Mesin Paling Efisien di Semesta",
+              title: "Mengapa Lubang Hitam Justru Jadi Benda Paling Terang?",
+              lead: "Lubang hitam memang hitam, namun gas yang jatuh berputar cepat di cakram akresinya menjadi tungku energi paling efisien yang pernah ada di alam semesta—jauh melampaui fusi nuklir bintang!",
+              sections: [
+                { heading: "Kuasar & Efisiensi Energi Gravitasi", paragraphs: [
+                  "Reaksi fusi hidrogen di Matahari hanya mengubah sekitar 0,7% massa menjadi energi radiasi. Sebaliknya, gesekan dan medan magnet ekstrem di cakram akresi lubang hitam supermasif (Kuasar / AGN) sanggup mengubah hingga 10%–40% massa gas yang jatuh menjadi cahaya!",
+                  "Akibatnya, satu kuasar di pusat galaksi bisa bersinar ribuan kali lebih terang daripada gabungan ratusan miliar bintang di seluruh galaksi induknya."
+                ]}
+              ],
+              formula: { expr: "L_akresi = η · ṁ · c²   (η ≈ 0,10–0,42 vs fusi nuklir η ≈ 0,007)", explain: "Efisiensi energi akresi lubang hitam puluhan kali lebih tinggi daripada bom termonuklir dan inti bintang!" },
+              highlight: { title: "Batas Eddington", text: "Ketika cahaya dari cakram akresi terlalu terang, tekanan radiasinya mendorong balik gas yang mau jatuh—membatasi kecepatan maksimum lubang hitam 'makan'." },
+              takeaways: ["Cakram akresi lubang hitam supermasif adalah mesin konversi energi paling efisien di alam semesta.", "Kuasar bersinar ribuan kali lebih terang dari seluruh galaksi induknya.", "Efisiensi akresi (~10%–40% mc²) jauh melampaui fusi nuklir (~0,7% mc²)."]
+            },
+            {
+              id: "ge-2", num: "02", era: "Koevolusi · Relasi M–σ",
+              title: "Gelembung Jet Relativistik yang Mengatur Galaksi",
+              lead: "Lubang hitam di pusat galaksi massanya kurang dari 0,1% massa seluruh galaksi—lalu bagaimana 'titik mungil' ini bisa menentukan nasib seluruh galaksi?",
+              sections: [
+                { heading: "Umpan Balik AGN (AGN Feedback)", paragraphs: [
+                  "Astronom menemukan hubungan ketat (Relasi M–σ): makin besar pusat galaksi, makin besar pula lubang hitam supermasif di tengahnya secara proporsional. Rahasianya adalah AGN Feedback!",
+                  "Medan magnet terpilin di sekitar lubang hitam melontarkan dua jet plasma nyaris secepat cahaya sejauh ratusan ribu tahun cahaya, meniupkan gelembung gas panas raksasa. Jika gas galaksi terlalu panas, pembentukan bintang baru melambat—sehingga lubang hitam bertindak seperti termostat raksasa bagi galaksinya!"
+                ]}
+              ],
+              formula: { expr: "M_BH ∝ σ⁴   (Relasi M–σ antara massa BH & kecepatan bintang pusat)", explain: "Menunjukkan lubang hitam supermasif dan galaksi induknya tumbuh bersama secara terhubung." },
+              highlight: { title: "Gelembung Fermi di Bima Sakti", text: "Teleskop sinar gamma Fermi menemukan dua gelembung raksasa setinggi 50.000 tahun cahaya menjulang di atas dan bawah pusat Bima Sakti—jejak letupan masa lalu Sagittarius A*!" },
+              takeaways: ["Hampir setiap galaksi besar memiliki lubang hitam supermasif di pusatnya.", "Jet relativistik dan angin akresi (AGN Feedback) mengatur pendinginan gas dan kelahiran bintang.", "Gelembung Fermi menunjukkan Sagittarius A* di pusat Bima Sakti pernah aktif jutaan tahun lalu."]
+            },
+            {
+              id: "ge-3", num: "03", era: "Perspektif Kosmik",
+              title: "Peran Tak Terduga Lubang Hitam bagi Kehidupan",
+              lead: "Tanpa termostat lubang hitam supermasif, galaksi-galaksi di alam semesta mungkin akan terlalu cepat membakar seluruh gasnya menjadi bintang raksasa berumur pendek.",
+              sections: [
+                { heading: "Keseimbangan Pencipta & Pengatur", paragraphs: [
+                  "Dengan meniup dan mengaduk gas kaya unsur berat dari pusat galaksi hingga ke pinggiran gugus galaksi, mesin gravitasi lubang hitam membantu mendaur ulang bahan kimia penyusun planet generasi berikutnya.",
+                  "Caleb Scharf mengajak pembaca melihat lubang hitam bukan sekadar monster penelan, melainkan arsitek penting yang membentuk pemandangan galaksi tempat Bumi akhirnya bisa lahir."
+                ]}
+              ],
+              formula: { expr: "Akresi → Jet & Angin → Sirkulasi Gas & Pengaturan Laju Bintang", explain: "Siklus umpan balik yang menjaga evolusi galaksi selama miliaran tahun." },
+              highlight: { title: "Sagittarius A* Hari Ini", text: "Saat ini lubang hitam pusat Bima Sakti (~4 juta M☉) sedang dalam fase 'diet tenang', membuat lingkungan galaksi kita aman dan stabil untuk kehidupan di Bumi." },
+              takeaways: ["Lubang hitam supermasif mengaduk dan menyebarkan gas kaya unsur berat di skala galaksi.", "Pengaturan laju pembentukan bintang mencegah galaksi kehabisan gas terlalu dini.", "Sagittarius A* di pusat Bima Sakti kini berada dalam fase tenang."]
+            }
+          ],
+          quiz: [
+            { q: "Dibandingkan reaksi fusi nuklir di bintang (~0,7% mc²), seberapa efisien akresi materi pada lubang hitam mengubah massa menjadi energi?", options: ["Jauh lebih rendah (0,01%)", "Sama persis", "Jauh lebih tinggi (sekitar 10% hingga 40% mc²)", "Tidak menghasilkan energi sama sekali"], answer: 2, explain: "Akresi lubang hitam merupakan proses konversi massa-ke-energi paling efisien di alam semesta." },
+            { q: "Bagaimana lubang hitam supermasif di pusat galaksi bisa memengaruhi kelahiran bintang di seluruh galaksi?", options: ["Melalui jet relativistik dan angin panas (AGN Feedback) yang memanaskan/mengaduk gas galaksi", "Dengan memancarkan hujan air", "Dengan menarik seluruh bintang dalam sehari", "Dengan mengubah warna Matahari"], answer: 0, explain: "AGN Feedback memanaskan dan meniup gas sehingga mengatur seberapa cepat gas dingin bisa membentuk bintang baru." },
+            { q: "Apa nama struktur dua gelembung sinar gamma raksasa di atas dan bawah pusat Galaksi Bima Sakti?", options: ["Cincin Kuiper", "Gelembung Fermi (Fermi Bubbles)", "Sabuk Van Allen", "Awan Oort"], answer: 1, explain: "Gelembung Fermi setinggi ~50.000 tahun cahaya adalah jejak aktivitas masa lalu pusat Bima Sakti." }
+          ]
+        },
+
+        // ---- TATA SURYA & TELESKOP (4 buku tambahan) ----
+        {
+          id: "nightwatch",
+          room: "astronomy",
+          category: "pengamatan",
+          badge: "Pengamatan · Panduan Stargazing",
+          badgeClass: "teal",
+          title: "NightWatch: A Practical Guide to Viewing the Universe",
+          shortTitle: "NightWatch",
+          author: "Terence Dickinson (1983 / Ed. 4)",
+          description: "Salah satu buku panduan pengamatan langit paling laris sepanjang masa: cara mengenali rasi dengan mata telanjang, memilih binokuler dan teleskop pertama, hingga dasar astrofotografi.",
+          coverCfg: { id: "ast-nw", topLabel: "TERENCE DICKINSON", mainLine1: "NIGHTWATCH", mainLine2: "STARGAZING", subLabel: "Panduan Praktis Mengamati Langit", c1: "#113548", c2: "#071021", accent: "#78e3c4", motif: "stars" },
+          chapters: [
+            {
+              id: "nw-1", num: "01", era: "Langkah Pertama · Mata Telanjang",
+              title: "Mengenal Langit Tanpa Alat Mahal",
+              lead: "Kesalahan paling umum pemula astronomi adalah buru-buru membeli teleskop rumit sebelum mengenal pola rasi bintang di atas kepala sendiri!",
+              sections: [
+                { heading: "Teknik Star-Hopping & Skala Tangan", paragraphs: [
+                  "Terence Dickinson menekankan bahwa langkah terbaik memulai adalah membawa peta bintang (atau aplikasi planetarium), senter lampu MERAH agar adaptasi gelap mata tidak rusak, dan mengenali rasi jangkar seperti Orion, Scorpius, atau Crux.",
+                  "Kamu bahkan bisa mengukur jarak sudut di langit memakai tangan terentang: lebar jari kelingking ≈ 1°, tiga jari tengah ≈ 5°, kepalan tangan ≈ 10°, dan jengkal jari kelingking–jempol ≈ 20°!"
+                ]}
+              ],
+              formula: { expr: "Kelingking ≈ 1° · Kepalan ≈ 10° · Jengkal ≈ 20° (lengan lurus)", explain: "Cara instan mengukur jarak sudut antar bintang dan planet di langit malam." },
+              highlight: { title: "Kenapa Pakai Senter Merah?", text: "Cahaya merah redup tidak merusak pigmen penglihatan malam (rhodopsin) pada sel batang retina mata kita, sehingga bintang redup tetap tampak jelas." },
+              takeaways: ["Mulailah belajar astronomi pengamatan dari mata telanjang dan peta rasi.", "Gunakan senter merah redup untuk menjaga adaptasi gelap mata.", "Gunakan tangan terentang sebagai penggaris sudut praktis di langit."]
+            },
+            {
+              id: "nw-2", num: "02", era: "Memilih Alat · Binokuler & Teleskop",
+              title: "Binokuler 7×50 / 10×50 & Aturan Emas Beli Teleskop",
+              lead: "Sebelum membeli teleskop mahal, binokuler standar 7×50 atau 10×50 sudah sanggup menampakkan kawah Bulan, 4 bulan Jupiter, gugus Pleiades, hingga Galaksi Andromeda!",
+              sections: [
+                { heading: "Jangan Tertipu Iklan 'Perbesaran 600×'", paragraphs: [
+                  "Dickinson memperingatkan: jangan pernah membeli teleskop murah yang memamerkan tulisan '600× magnification' di kotaknya! Kualitas teleskop ditentukan oleh diameter bukaan (aperture) dan kekokohan dudukan (mount), bukan angka perbesaran palsu.",
+                  "Untuk pemula yang menginginkan bukaan besar dengan harga paling masuk akal dan pemakaian super gampang, teleskop reflektor Dobsonian (6–8 inci) adalah rekomendasi juara klasik."
+                ]}
+              ],
+              formula: { expr: "Perbesaran Maksimal Berguna ≈ 2 × Diameter Bukaan (mm)", explain: "Teleskop bukaan 100 mm idealnya maksimal ~200×; di atas itu gambar hanya membesar buram dan gelap." },
+              highlight: { title: "Arti Angka 10×50 pada Binokuler", text: "Angka 10 berarti perbesaran 10 kali, sedangkan angka 50 berarti diameter lensa depan 50 mm (semakin besar, semakin banyak cahaya yang masuk)." },
+              takeaways: ["Binokuler 7×50 atau 10×50 adalah alat astronomi pertama terbaik dan paling praktis.", "Aperture (diameter bukaan) dan kestabilan mount jauh lebih penting daripada klaim perbesaran.", "Teleskop Dobsonian menawarkan bukaan terbesar dengan biaya paling efisien untuk pemula."]
+            },
+            {
+              id: "nw-3", num: "03", era: "Astrofotografi Pemula",
+              title: "Memotret Bima Sakti & Bulan dengan Kamera atau HP",
+              lead: "Kini kamu tidak harus punya observatorium jutaan dolar untuk memotret Bulan tajam atau jalur Bima Sakti—cukup tripod kokoh dan pengaturan manual!",
+              sections: [
+                { heading: "Aturan 500 & Eksposur Panjang", paragraphs: [
+                  "Untuk memotret Bima Sakti dengan kamera/HP mode Pro di lokasi langit gelap: pasang di tripod, buka diafragma selebar mungkin, fokus manual ke tak hingga (∞), pakai ISO tinggi (1600–3200), dan eksposur sekitar 15–20 detik.",
+                  "Jika eksposur terlalu lama tanpa pelacak bintang (star tracker), rotasi Bumi membuat titik bintang memanjang jadi garis jejak (star trails)—gunakan Aturan 500 (t_maks ≈ 500 / panjang fokus lensa) agar bintang tetap bulat tajam!"
+                ]}
+              ],
+              formula: { expr: "t_eksposur maks (detik) ≈ 500 / f_ekuivalen (mm)", explain: "Dengan lensa lebar 24 mm di kamera full-frame, eksposur ~20 detik menjaga bintang tetap berupa titik tajam." },
+              highlight: { title: "Memotret Bulan", text: "Bulan ternyata sangat terang (terkena sinar Matahari langsung), jadi justru pakai shutter cepat (1/125–1/500 detik) dan ISO rendah (100–200) supaya kawahnya tidak putih silau!" },
+              takeaways: ["Tripod stabil adalah kunci utama astrofotografi malam.", "Gunakan Aturan 500 agar bintang tidak berubah menjadi garis akibat rotasi Bumi.", "Saat memotret Bulan, gunakan ISO rendah dan shutter cepat karena Bulan sangat terang."]
+            }
+          ],
+          quiz: [
+            { q: "Mengapa pengamat langit memakai senter berwarna merah redup saat membaca peta bintang di malam hari?", options: ["Karena cahaya merah lebih jauh jangkauannya", "Agar adaptasi gelap mata tidak rusak", "Supaya menarik bintang jatuh", "Karena baterai lebih awet"], answer: 1, explain: "Cahaya merah redup menjaga sel batang retina tetap peka terhadap objek langit yang redup." },
+            { q: "Apa arti angka '50' pada binokuler berukuran 10×50?", options: ["Perbesaran 50 kali", "Diameter lensa depan (objektif) 50 mm", "Berat 50 kilogram", "Jarak pandang 50 meter"], answer: 1, explain: "Pada 10×50, 10 adalah perbesaran dan 50 mm adalah diameter lensa pengumpul cahaya." },
+            { q: "Faktor apa yang PALING penting saat memilih teleskop pemula yang bagus?", options: ["Tulisan '600× zoom' di kotak", "Diameter bukaan (aperture) & kekokohan dudukan (mount)", "Warna tabung teleskop", "Panjang kotak kemasan"], answer: 1, explain: "Aperture menentukan banyaknya cahaya & detail gambar, sementara mount kokoh mencegah gambar bergetar." }
+          ]
+        },
+        {
+          id: "planets-sobel",
+          room: "astronomy",
+          category: "pengamatan",
+          badge: "Tata Surya · Sejarah & Sains",
+          badgeClass: "teal",
+          title: "The Planets",
+          shortTitle: "The Planets",
+          author: "Dava Sobel (2005)",
+          description: "Perjalanan puitis dan kaya fakta ilmiah mengelilingi seluruh anggota Tata Surya—menggabungkan sains keplanetan modern, sejarah penemuan para astronom, mitologi, dan misi antariksa.",
+          coverCfg: { id: "ast-pl", topLabel: "DAVA SOBEL", mainLine1: "THE", mainLine2: "PLANETS", subLabel: "Kisah & Sains Anggota Tata Surya", c1: "#183b42", c2: "#081224", accent: "#7ae6c0", motif: "planets" },
+          chapters: [
+            {
+              id: "pl-1", num: "01", era: "Dunia Berbatu · Merkurius, Venus & Mars",
+              title: "Saudara Kembar Bumi yang Berbeda Nasib",
+              lead: "Venus berukuran hampir sama persis dengan Bumi, dan Mars dulu pernah memiliki sungai air mengalir—mengapa hanya Bumi yang tetap rimbun dan layak huni?",
+              sections: [
+                { heading: "Efek Rumah Kaca Tak Terkendali & Hilangnya Medan Magnet", paragraphs: [
+                  "Venus terjebak efek rumah kaca ekstrem oleh atmosfer tebal CO₂ hingga suhu permukaannya mencapai ~465°C (cukup panas untuk melelehkan timah!), bahkan lebih panas dari Merkurius yang lebih dekat ke Matahari.",
+                  "Mars justru bernasib sebaliknya: ukurannya lebih kecil sehingga intinya cepat mendingin, medan magnet globalnya lenyap, dan angin Matahari mengikis sebagian besar atmosfernya hingga Mars menjadi gurun beku merah berkarat."
+                ]}
+              ],
+              formula: { expr: "T_Venus ≈ 465°C (Atmosfer 92 atm CO₂) · T_Mars rata-rata ≈ −63°C", explain: "Atmosfer dan medan magnet sama pentingnya dengan jarak dari Matahari bagi kelayakhunian planet." },
+              highlight: { title: "Rotasi Terbalik Venus", text: "Venus berotasi mundur (Timur ke Barat) amat lambat—satu hari rotasi Venus (243 hari Bumi) bahkan lebih lama daripada satu tahun revolusinya (225 hari Bumi)!" },
+              takeaways: ["Venus menjadi planet terpanas karena efek rumah kaca ekstrem dari atmosfer CO₂ pekat.", "Mars dulunya memiliki air cair sebelum kehilangan medan magnet dan atmosfer tebalnya.", "Bumi berada pada keseimbangan langka antara jarak, atmosfer, air, dan medan magnet."]
+            },
+            {
+              id: "pl-2", num: "02", era: "Raksasa Gas · Jupiter & Saturnus",
+              title: "Pelindung Tata Surya & Permata Bercincin",
+              lead: "Jupiter menyimpan massa lebih dari dua kali gabungan seluruh planet lain, sementara Saturnus memikat manusia sejak Galileo pertama kali mengarahkan teleskop tahun 1610.",
+              sections: [
+                { heading: "Bintik Merah Raksasa & Dunia Bulan yang Ajaib", paragraphs: [
+                  "Badai Bintik Merah Raksasa di Jupiter sudah mengamuk ratusan tahun dengan ukuran lebih besar dari Bumi. Di bawah atmosfer Jupiter, tekanan luar biasa memampatkan hidrogen menjadi logam cair penghantar listrik yang memicu medan magnet terkuat di Tata Surya.",
+                  "Sementara itu, misi Cassini–Huygens di Saturnus mengungkap Titan—satu-satunya bulan beratmosfer tebal dengan danau dan hujan metana cair—serta semburan geyser es dari samudra bawah tanah Enceladus!"
+                ]}
+              ],
+              formula: { expr: "M_Jupiter ≈ 318 M_Bumi · ρ_Saturnus ≈ 0,687 g/cm³ (< air!)", explain: "Massa jenis rata-rata Saturnus lebih rendah dari air, menjadikannya planet paling 'ringan' kepadatannya." },
+              highlight: { title: "Galileo Mengira Saturnus Punya 'Telinga'", text: "Karena teleskop tahun 1610 masih buram, Galileo sempat mengira cincin Saturnus adalah dua bulan besar di kanan-kiri atau 'pegangan cangkir'!" },
+              takeaways: ["Massa Jupiter lebih dari 2× gabungan semua planet lain di Tata Surya.", "Massa jenis rata-rata Saturnus lebih kecil daripada massa jenis air.", "Bulan-bulan Jupiter & Saturnus (Europa, Io, Titan, Enceladus) sama menariknya dengan planetnya."]
+            },
+            {
+              id: "pl-3", num: "03", era: "Raksasa Es · Uranus, Neptunus & Sabuk Kuiper",
+              title: "Penemuan dengan Matematika & Batas Luar Tata Surya",
+              lead: "Neptunus adalah planet pertama dalam sejarah yang ditemukan bukan karena kebetulan melihat di langit, melainkan diprediksi lebih dulu di atas kertas memakai rumus gravitasi!",
+              sections: [
+                { heading: "Kemenangan Hukum Newton pada 1846", paragraphs: [
+                  "Setelah William Herschel menemukan Uranus pada 1781, astronom menyadari lintasan Uranus sedikit menyimpang dari prediksi orbit. Urbain Le Verrier dan John Couch Adams menghitung keberadaan planet tak terlihat yang menarik Uranus—dan pada September 1846, Johann Galle mengarahkan teleskop tepat ke koordinat hitungan itu dan menemukan Neptunus!",
+                  "Di luar Neptunus terbentang Sabuk Kuiper berisi ribuan dunia es kecil seperti Pluto, Eris, dan Arrokoth—jejak beku dari masa awal kelahiran Tata Surya."
+                ]}
+              ],
+              formula: { expr: "Perturbasi Orbit Uranus → Prediksi Matematis → Penemuan Neptunus (1846)", explain: "Salah satu pembuktian paling dramatis dari keakuratan Hukum Gravitasi Universal Newton." },
+              highlight: { title: "Hujan Berlian di Raksasa Es?", text: "Eksperimen tekanan tinggi menunjukkan metana di dalam lapisan dalam Uranus dan Neptunus bisa terurai menjadi kristal karbon yang menghujani inti planet sebagai 'hujan berlian'!" },
+              takeaways: ["Uranus ditemukan oleh William Herschel (1781) dengan sumbu miring 98°.", "Neptunus ditemukan lewat perhitungan matematis gangguan gravitasi pada orbit Uranus (1846).", "Sabuk Kuiper di luar Neptunus menyimpan ribuan benda es purba termasuk Pluto."]
+            }
+          ],
+          quiz: [
+            { q: "Planet manakah yang ditemukan pertama kali melalui perhitungan matematis gangguan orbit sebelum terlihat di teleskop?", options: ["Mars", "Saturnus", "Neptunus", "Venus"], answer: 2, explain: "Neptunus diprediksi oleh Le Verrier & Adams dari penyimpangan orbit Uranus lalu ditemukan tahun 1846." },
+            { q: "Mengapa Venus lebih panas (~465°C) dibanding Merkurius walau Merkurius lebih dekat ke Matahari?", options: ["Karena Venus lebih dekat ke Jupiter", "Karena efek rumah kaca ekstrem dari atmosfer CO₂ Venus yang amat tebal", "Karena Venus punya banyak gunung es", "Karena rotasi Venus super cepat"], answer: 1, explain: "Atmosfer tebal karbon dioksida di Venus memerangkap panas secara ekstrem." },
+            { q: "Bulan milik Saturnus manakah yang memiliki atmosfer tebal serta sungai dan danau metana cair?", options: ["Europa", "Titan", "Phobos", "Ganymede"], answer: 1, explain: "Titan adalah satu-satunya satelit alami di Tata Surya dengan atmosfer pekat dan siklus cairan hidrokarbon di permukaannya." }
+          ]
+        },
+        {
+          id: "exoplanet-hunters",
+          room: "astronomy",
+          category: "pengamatan",
+          badge: "Pengamatan · Perburuan Eksoplanet",
+          badgeClass: "teal",
+          title: "Five Billion Years of Solitude: The Search for Life Among the Stars",
+          shortTitle: "Perburuan Eksoplanet",
+          author: "Lee Billings (2013)",
+          description: "Kisah para pemburu planet di luar Tata Surya (eksoplanet): penemuan 51 Pegasi b, metode transit teleskop Kepler & TESS, hingga upaya menemukan kembaran Bumi di galaksi kita.",
+          coverCfg: { id: "ast-exo", topLabel: "LEE BILLINGS", mainLine1: "PERBURUAN", mainLine2: "EKSOPLANET", subLabel: "Transit, Radial Velocity & Bumi Baru", c1: "#14374a", c2: "#091024", accent: "#70e6d2", motif: "eclipse" },
+          chapters: [
+            {
+              id: "exo-1", num: "01", era: "1995 · Revolusi 51 Pegasi b",
+              title: "Menemukan Dunia di Sekitar Bintang Lain",
+              lead: "Hingga tahun 1995, manusia belum pernah menemukan satu pun planet mengorbit bintang mirip Matahari di luar Tata Surya—lalu segalanya berubah lewat sebuah planet raksasa yang amat mengejutkan!",
+              sections: [
+                { heading: "Metode Kecepatan Radial (Goyangan Bintang)", paragraphs: [
+                  "Planet terlalu redup jika dilihat langsung di sebelah bintangnya yang miliaran kali lebih terang. Namun gravitasi planet membuat bintang induknya ikut bergoyang maju-mundur kecil! Goyangan ini menggeser garis spektrum bintang (Efek Doppler) secara berkala.",
+                  "Dengan cara inilah Michel Mayor dan Didier Queloz menemukan 51 Pegasi b (1995)—planet gas seukuran Jupiter yang mengorbit amat dekat bintangnya dalam 4 hari saja ('Hot Jupiter'), yang mengantar mereka meraih Nobel Fisika 2019."
+                ]}
+              ],
+              formula: { expr: "K = (2πG / P)^(1/3) · (M_p sin i / M_*^(2/3))", explain: "Amplitudo goyangan kecepatan radial bintang mengungkap massa minimum dan periode orbit eksoplanet." },
+              highlight: { title: "Lebih dari 5.600 Eksoplanet!", text: "Dari nol pada awal 1990-an, kini astronom telah mengonfirmasi lebih dari 5.600 eksoplanet—dan diperkirakan ada lebih banyak planet daripada jumlah bintang di Bima Sakti!" },
+              takeaways: ["51 Pegasi b (1995) adalah eksoplanet pertama di sekitar bintang deret utama mirip Matahari.", "Metode kecepatan radial mendeteksi goyangan Doppler bintang akibat tarikan planet.", "Jumlah planet di Bima Sakti diperkirakan melebihi jumlah bintangnya."]
+            },
+            {
+              id: "exo-2", num: "02", era: "2009–Sekarang · Kepler & TESS",
+              title: "Metode Transit: Melihat Kedipan Mikro Bintang",
+              lead: "Jika sebuah planet melintas tepat di depan piringan bintangnya dari sudut pandang Bumi, kecerlangan bintang turun sangat sedikit secara berkala—ibarat nyamuk lewat di depan lampu sorot stadion!",
+              sections: [
+                { heading: "Mengukur Ukuran Planet dari Kedalaman Redupan", paragraphs: [
+                  "Teleskop luar angkasa Kepler memantau 150.000 bintang sekaligus selama bertahun-tahun dan menemukan ribuan eksoplanet lewat metode transit. Besarnya persentase redupan cahaya (ΔF/F = (R_p / R_*)²) langsung memberi tahu jari-jari planet tersebut!",
+                  "Jika digabungkan dengan massa dari metode kecepatan radial, kita bisa menghitung kerapatan (ρ = M/V) untuk tahu apakah planet itu berbatu seperti Bumi, planet samudra, atau raksasa gas!"
+                ]}
+              ],
+              formula: { expr: "ΔF / F = (R_planet / R_bintang)²", explain: "Bumi yang melintas di depan Matahari hanya meredupkan cahaya Matahari sebesar 0,0084% (84 bagian per juta)!" },
+              highlight: { title: "Sistem TRAPPIST-1", text: "Hanya 40 tahun cahaya dari Bumi, bintang katai merah TRAPPIST-1 dikelilingi 7 planet berbatu seukuran Bumi—tiga di antaranya berada tepat di Zona Layak Huni!" },
+              takeaways: ["Metode transit mendeteksi penurunan kecerlangan berkala saat planet melintas di depan bintang.", "Kedalaman transit mengukur jari-jari planet: ΔF/F = (R_p/R_*)².", "Gabungan transit (jari-jari) + kecepatan radial (massa) mengungkap komposisi planet."]
+            },
+            {
+              id: "exo-3", num: "03", era: "Masa Depan · Spektroskopi Atmosfer",
+              title: "Membaca Udara Planet Asing dengan JWST",
+              lead: "Setelah tahu planet mirip Bumi itu ada, tantangan terbesar abad ini adalah mengetahui apa isi udaranya—apakah ada awan air, karbon dioksida, atau bahkan tanda kehidupan?",
+              sections: [
+                { heading: "Spektroskopi Transmisi & Pencitraan Langsung", paragraphs: [
+                  "Saat eksoplanet transit, sebagian kecil cahaya bintang menembus tipis atmosfer planet sebelum sampai ke teleskop JWST. Gas di atmosfer planet meninggalkan garis absorpsi ('barcode' spektroskopi) yang mengungkap keberadaan H₂O, CO₂, CH₄, atau SO₂!",
+                  "Sementara itu, teleskop generasi masa depan (ELT, Habitable Worlds Observatory) akan memakai koronagraf khusus untuk memblokir silau bintang agar bisa memotret 'titik biru pucat' eksoplanet mirip Bumi secara langsung."
+                ]}
+              ],
+              formula: { expr: "Cahaya Bintang → Menembus Atmosfer Eksoplanet → Barcode Gas (H₂O, CO₂, O₂)", explain: "Spektroskopi transmisi memungkinkan analisis kimia udara planet yang berjarak puluhan tahun cahaya." },
+              highlight: { title: "Temuan Awal JWST", text: "James Webb telah sukses mendeteksi uap air, karbon dioksida, metana, dan sulfur dioksida pada atmosfer berbagai eksoplanet seperti WASP-39 b dan K2-18 b." },
+              takeaways: ["Spektroskopi transmisi membaca komposisi atmosfer eksoplanet saat transit.", "Teleskop JWST telah mendeteksi molekul CO₂, H₂O, dan CH₄ di atmosfer eksoplanet.", "Koronagraf masa depan bertujuan memotret langsung planet seukuran Bumi di zona layak huni."]
+            }
+          ],
+          quiz: [
+            { q: "Besaran fisik apakah yang langsung bisa dihitung dari kedalaman redupan cahaya pada metode transit eksoplanet?", options: ["Warna bunga di planet", "Jari-jari planet terhadap bintangnya (R_p / R_*)", "Kecepatan angin di Bumi", "Usia galaksi"], answer: 1, explain: "Kedalaman transit memenuhi ΔF/F = (R_p/R_*)², sehingga langsung menentukan jari-jari planet." },
+            { q: "Metode apa yang dipakai Michel Mayor & Didier Queloz saat menemukan eksoplanet pertama 51 Pegasi b (1995)?", options: ["Metode kecepatan radial (pergeseran Doppler akibat goyangan bintang)", "Pendaratan robot di 51 Pegasi b", "Radar cuaca", "Pengamatan gerhana Bulan"], answer: 0, explain: "Mereka mendeteksi goyangan periodik bintang 51 Pegasi menggunakan spektrograf presisi tinggi." },
+            { q: "Berapa jumlah planet berbatu seukuran Bumi yang ditemukan mengorbit bintang dekat TRAPPIST-1?", options: ["1 planet", "3 planet", "7 planet", "20 planet"], answer: 2, explain: "TRAPPIST-1 memiliki 7 planet berbatu seukuran Bumi, dengan 3 di antaranya berada di zona layak huni." }
+          ]
+        },
+        {
+          id: "packing-for-mars",
+          room: "astronomy",
+          category: "pengamatan",
+          badge: "Antariksa · Kehidupan Astronot",
+          badgeClass: "teal",
+          title: "Packing for Mars: The Curious Science of Life in the Void",
+          shortTitle: "Packing for Mars",
+          author: "Mary Roach (2010)",
+          description: "Mengungkap sisi sains nyata, unik, dan sering luput diceritakan dari perjalanan ruang angkasa manusia: latihan tanpa gravitasi, dampak mikrogravitasi pada tulang & otot, hingga misi panjang ke Mars.",
+          coverCfg: { id: "ast-pfm", topLabel: "MARY ROACH", mainLine1: "PACKING", mainLine2: "FOR MARS", subLabel: "Sains Nyata Hidup di Luar Angkasa", c1: "#3b2121", c2: "#0a1124", accent: "#ff9d82", motif: "rocket" },
+          chapters: [
+            {
+              id: "pfm-1", num: "01", era: "Latihan Astronot · Gravitasi Nol",
+              title: "Bagaimana Tubuh Manusia Beradaptasi Tanpa Gravitasi?",
+              lead: "Tubuh manusia berevolusi selama jutaan tahun di bawah tarikan 1g Bumi—begitu masuk orbit tanpa bobot, cairan tubuh, telinga dalam, tulang, dan otot langsung kaget!",
+              sections: [
+                { heading: "Wajah Sembab, Tulang Rapuh & Olahraga 2 Jam Sehari", paragraphs: [
+                  "Di mikrogravitasi, darah dan cairan tubuh tidak lagi ditarik ke kaki sehingga naik ke dada dan kepala—membuat wajah astronot tampak agak tembam dan hidung tersumbat di minggu-minggu awal.",
+                  "Karena tulang dan otot tidak lagi menopang berat badan, kepadatan tulang bisa menyusut ~1% setiap bulan! Itulah sebabnya astronot di ISS wajib berolahraga sekitar 2 jam setiap hari memakai treadmill bertali karet dan alat beban vakum khusus."
+                ]}
+              ],
+              formula: { expr: "Mikrogravitasi → Kehilangan massa tulang ~1%/bulan tanpa latihan resistensi", explain: "Latihan fisik rutin di ISS menjaga astronot tetap mampu berdiri saat kembali ke gravitasi Bumi." },
+              highlight: { title: "Pesawat 'Vomit Comet'", text: "Sebelum terbang ke orbit, calon astronot berlatih merasakan melayang selama 25 detik per manuver di dalam pesawat terbang yang menukik membentuk lintasan parabola!" },
+              takeaways: ["Mikrogravitasi menggeser cairan tubuh ke arah kepala dan memengaruhi keseimbangan.", "Astronot wajib olahraga ~2 jam/hari di ISS untuk mencegah pengeroposan tulang & otot.", "Simulasi tanpa bobot di Bumi dilakukan lewat penerbangan parabola dan kolam renang raksasa (NBL)."]
+            },
+            {
+              id: "pfm-2", num: "02", era: "Hidup di ISS · Sistem Penunjang Hidup",
+              title: "Daur Ulang Air, Oksigen & Makanan Luar Angkasa",
+              lead: "Mengirim 1 kilogram air atau makanan ke orbit menelan biaya ribuan dolar—jadi stasiun ruang angkasa harus menjadi ekosistem tertutup super hemat!",
+              sections: [
+                { heading: "Kopi Kemarin Adalah Kopi Besok", paragraphs: [
+                  "Di Stasiun Ruang Angkasa Internasional (ISS), sistem penunjang hidup (ECLSS) mendaur ulang lebih dari 93%–98% air—termasuk uap napas, keringat, hingga air seni yang disaring ultra-murni hingga lebih bersih daripada air keran di Bumi!",
+                  "Makanan astronot juga dirancang khusus bebas remah (roti diganti tortilla!) karena remah roti yang melayang bisa masuk ke mata astronot atau menyumbat kipas dan panel elektronik penting."
+                ]}
+              ],
+              formula: { expr: "2 H₂O + Listrik Panel Surya → 2 H₂ + O₂   (Elektrolisis Oksigen ISS)", explain: "Oksigen untuk bernapas di ISS diproduksi terus-menerus dari pemecahan air menggunakan tenaga surya." },
+              highlight: { title: "Kenapa Astronot Suka Sambal?", text: "Karena cairan naik ke kepala membuat indra penciuman sedikit tumpul (seperti sedang flu), banyak astronot sangat menyukai makanan pedas dan saus sambal di luar angkasa!" },
+              takeaways: ["Sistem daur ulang ISS memurnikan >93% air agar misi jangka panjang tetap hemat.", "Roti beremah diganti tortilla agar remah tidak melayang merusak alat elektronik.", "Oksigen pernapasan dihasilkan lewat elektrolisis air bertenaga panel surya."]
+            },
+            {
+              id: "pfm-3", num: "03", era: "Misi Masa Depan · Ekspedisi ke Mars",
+              title: "Tantangan Besar Perjalanan Pulang-Pergi ke Mars",
+              lead: "Ke Bulan hanya butuh 3 hari, tetapi perjalanan pergi-pulang ke Mars memakan waktu 2 hingga 3 tahun penuh—menguji radiasi kosmik, komunikasi tertunda, dan psikologi awak!",
+              sections: [
+                { heading: "Radiasi, Jeda Sinyal & Ketenangan Tim", paragraphs: [
+                  "Di luar perisai medan magnet Bumi, awak misi Mars terpapar sinar kosmik galaksi dan badai partikel Matahari sehingga wahana butuh ruang berlindung berlapiskan air/polietilena.",
+                  "Selain itu, karena jarak Mars yang jauh, sinyal radio butuh 4 hingga 22 menit sekali jalan—tidak ada telepon langsung dengan Bumi! Karena itu, psikologi kerja sama tim di ruang sempit selama ratusan hari (diuji lewat simulasi isolasi seperti Mars500 dan CHAPEA) sama krusialnya dengan mesin roket itu sendiri."
+                ]}
+              ],
+              formula: { expr: "Jeda Komunikasi Bumi–Mars ≈ 4 s.d. 22 menit (tergantung posisi orbit)", explain: "Awak di Mars harus mandiri mengambil keputusan darurat tanpa menunggu balasan kendali misi di Bumi." },
+              highlight: { title: "Gravitasi Mars = 38% Bumi", text: "Jika beratmu di Bumi 60 kg, di Mars beratmu terasa hanya ~23 kg—cukup ringan untuk melompat lebih tinggi, sekaligus tetap membantu tubuh lebih baik daripada gravitasi nol." },
+              takeaways: ["Misi berawak ke Mars diperkirakan memakan waktu total 2–3 tahun pulang-pergi.", "Tantangan utamanya meliputi radiasi ruang angkasa, jeda komunikasi, dan kesehatan mental awak.", "Simulasi isolasi di Bumi membantu mempersiapkan dinamika kru untuk misi antarplanet."]
+            }
+          ],
+          quiz: [
+            { q: "Mengapa astronot di Stasiun Ruang Angkasa (ISS) lebih memilih tortilla daripada roti biasa?", options: ["Tortilla lebih berat", "Karena roti menghasilkan remah melayang yang bisa masuk mata atau merusak panel elektronik", "Karena roti tidak bisa dimasak di Bumi", "Karena tortilla mengandung oksigen"], answer: 1, explain: "Di gravitasi nol, remah roti tidak jatuh ke lantai melainkan melayang dan membahayakan peralatan serta mata astronot." },
+            { q: "Mengapa astronot di ISS wajib berolahraga sekitar 2 jam setiap hari?", options: ["Agar roket melaju lebih cepat", "Untuk mencegah pengeroposan tulang dan penyusutan otot di kondisi tanpa bobot", "Untuk menghasilkan listrik", "Karena cuaca di ISS dingin"], answer: 1, explain: "Tanpa beban gravitasi, tulang dan otot melemah cepat jika tidak dilatih setiap hari." },
+            { q: "Berapa lama jeda sinyal komunikasi satu arah antara Bumi dan Mars?", options: ["Seketika (0 detik)", "Sekitar 4 hingga 22 menit tergantung jarak orbit", "3 hari penuh", "1 tahun"], answer: 1, explain: "Karena kecepatan cahaya terbatas dan jarak Mars berubah dari ~55 juta hingga ~400 juta km, sinyal butuh 4–22 menit." }
+          ]
+        }
+      ];
+
+      EXTRA_ASTRONOMY_BOOKS.forEach((b) => {
+        b.coverSvg = makeLevelCover(b.coverCfg);
+        delete b.coverCfg;
+        BOOKS.push(b);
+      });
 
       LEVEL_BOOKS.forEach((b) => {
         b.coverSvg = makeLevelCover(b.coverCfg);
