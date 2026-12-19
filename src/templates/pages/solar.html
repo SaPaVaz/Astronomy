@@ -135,9 +135,48 @@
     .formula-cta:hover { color: #cce6ff; text-decoration: underline; }
     footer { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
 
+    .home-corner-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9998;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #3c5273;
+      border-radius: 50%;
+      background: rgba(16, 28, 49, 0.92);
+      color: #dbeaff;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+      transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+    }
+    .home-corner-btn:hover {
+      background: #1d3152;
+      border-color: #79b8ff;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .home-corner-btn:focus-visible {
+      outline: 2px solid #79b8ff;
+      outline-offset: 2px;
+    }
+    .home-corner-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    @media (max-width: 1320px) {
+      header { padding-right: 52px; }
+    }
     @media (max-width: 720px) {
       .app { padding: 16px; }
       header { align-items: flex-start; flex-direction: column; }
+      .home-corner-btn { top: 12px; right: 12px; width: 38px; height: 38px; }
+      .home-corner-btn svg { width: 18px; height: 18px; }
       .stage { grid-template-columns: 1fr; }
       canvas { min-height: 360px; }
       aside { border-left: 0; border-top: 1px solid #26334c; }
@@ -152,6 +191,12 @@
   </style>
 </head>
 <body>
+  <a class="home-corner-btn" href="/" aria-label="Kembali ke Beranda" title="Kembali ke Beranda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+    </svg>
+  </a>
   <main class="app">
     <header>
       <div>
