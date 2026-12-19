@@ -107,11 +107,26 @@
     }
 
     /* Room Switcher */
+    .room-group-label {
+      margin: 18px 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
     .room-switcher {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin: 6px 0 22px;
+      margin: 6px 0 14px;
+    }
+
+    .room-switcher.level-rooms {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 11px;
+      margin: 0 0 22px;
     }
 
     .room-tab {
@@ -119,14 +134,21 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 16px 18px;
-      border-radius: 18px;
+      padding: 15px 16px;
+      border-radius: 16px;
       border: 1px solid var(--line);
       background: linear-gradient(145deg, rgba(17, 27, 50, 0.85), rgba(9, 15, 29, 0.92));
       color: var(--muted);
       text-align: left;
       cursor: pointer;
-      transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .room-switcher.level-rooms .room-tab {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 14px 15px;
     }
 
     .room-tab:hover {
@@ -136,73 +158,143 @@
     }
 
     .room-tab.active.room-special {
-      border-color: rgba(244, 201, 107, 0.62);
-      background: linear-gradient(145deg, rgba(52, 39, 18, 0.52), rgba(20, 22, 48, 0.94));
-      box-shadow: 0 14px 36px rgba(244, 201, 107, 0.14);
+      border-color: rgba(244, 201, 107, 0.58);
+      background: linear-gradient(145deg, rgba(52, 39, 18, 0.48), rgba(20, 22, 48, 0.94));
       color: #fff;
     }
 
     .room-tab.active.room-astronomy {
-      border-color: rgba(126, 192, 255, 0.65);
-      background: linear-gradient(145deg, rgba(22, 54, 98, 0.62), rgba(11, 20, 42, 0.94));
-      box-shadow: 0 14px 36px rgba(79, 168, 255, 0.16);
+      border-color: rgba(126, 192, 255, 0.6);
+      background: linear-gradient(145deg, rgba(22, 54, 98, 0.56), rgba(11, 20, 42, 0.94));
+      color: #fff;
+    }
+
+    .room-tab.active.room-tk {
+      border-color: rgba(247, 148, 184, 0.62);
+      background: linear-gradient(145deg, rgba(66, 28, 52, 0.54), rgba(15, 19, 38, 0.94));
+      color: #fff;
+    }
+
+    .room-tab.active.room-sd {
+      border-color: rgba(105, 216, 165, 0.62);
+      background: linear-gradient(145deg, rgba(20, 62, 52, 0.54), rgba(11, 21, 38, 0.94));
+      color: #fff;
+    }
+
+    .room-tab.active.room-smp {
+      border-color: rgba(110, 204, 245, 0.62);
+      background: linear-gradient(145deg, rgba(18, 56, 84, 0.56), rgba(11, 20, 40, 0.94));
+      color: #fff;
+    }
+
+    .room-tab.active.room-sma {
+      border-color: rgba(176, 148, 255, 0.64);
+      background: linear-gradient(145deg, rgba(44, 30, 82, 0.58), rgba(13, 18, 40, 0.94));
+      color: #fff;
+    }
+
+    .room-tab.active.room-kuliah {
+      border-color: rgba(244, 196, 102, 0.64);
+      background: linear-gradient(145deg, rgba(58, 44, 20, 0.56), rgba(14, 20, 42, 0.94));
       color: #fff;
     }
 
     .room-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 16px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
     }
 
-    .room-tab.active.room-special .room-icon {
-      background: rgba(244, 201, 107, 0.16);
-      border-color: rgba(244, 201, 107, 0.42);
+    .room-tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
     }
 
-    .room-tab.active.room-astronomy .room-icon {
-      background: rgba(126, 192, 255, 0.18);
-      border-color: rgba(126, 192, 255, 0.46);
+    .room-tab.active.room-special .room-icon,
+    .room-tab.active.room-kuliah .room-icon {
+      background: rgba(244, 201, 107, 0.14);
+      border-color: rgba(244, 201, 107, 0.38);
+    }
+
+    .room-tab.active.room-astronomy .room-icon,
+    .room-tab.active.room-smp .room-icon {
+      background: rgba(126, 192, 255, 0.15);
+      border-color: rgba(126, 192, 255, 0.4);
+    }
+
+    .room-tab.active.room-tk .room-icon {
+      background: rgba(247, 148, 184, 0.15);
+      border-color: rgba(247, 148, 184, 0.4);
+    }
+
+    .room-tab.active.room-sd .room-icon {
+      background: rgba(105, 216, 165, 0.15);
+      border-color: rgba(105, 216, 165, 0.4);
+    }
+
+    .room-tab.active.room-sma .room-icon {
+      background: rgba(176, 148, 255, 0.16);
+      border-color: rgba(176, 148, 255, 0.42);
     }
 
     .room-tab-body {
       min-width: 0;
       flex: 1;
+      width: 100%;
     }
 
     .room-tab-title {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       font-weight: 750;
-      font-size: 16px;
+      font-size: 15px;
       color: #fff;
       margin-bottom: 4px;
     }
 
     .room-count {
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       color: #dceaff;
     }
 
-    .room-tab.active.room-special .room-count {
+    .room-tab.active.room-special .room-count,
+    .room-tab.active.room-kuliah .room-count {
       background: rgba(244, 201, 107, 0.2);
       color: #ffe39c;
     }
 
+    .room-tab.active.room-tk .room-count {
+      background: rgba(247, 148, 184, 0.2);
+      color: #ffd0e2;
+    }
+
+    .room-tab.active.room-sd .room-count {
+      background: rgba(105, 216, 165, 0.2);
+      color: #b7f5d8;
+    }
+
+    .room-tab.active.room-sma .room-count {
+      background: rgba(176, 148, 255, 0.22);
+      color: #dfd0ff;
+    }
+
     .room-tab-desc {
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.45;
       color: var(--muted);
     }
@@ -220,9 +312,30 @@
       background: linear-gradient(135deg, rgba(22, 34, 62, 0.8), rgba(10, 17, 32, 0.92));
     }
 
-    .room-banner.special {
+    .room-banner.special,
+    .room-banner.kuliah {
       border-color: rgba(244, 201, 107, 0.35);
       background: linear-gradient(135deg, rgba(64, 48, 22, 0.34), rgba(22, 22, 54, 0.92));
+    }
+
+    .room-banner.tk {
+      border-color: rgba(247, 148, 184, 0.38);
+      background: linear-gradient(135deg, rgba(66, 26, 52, 0.38), rgba(15, 19, 38, 0.94));
+    }
+
+    .room-banner.sd {
+      border-color: rgba(105, 216, 165, 0.38);
+      background: linear-gradient(135deg, rgba(20, 62, 52, 0.38), rgba(11, 21, 38, 0.94));
+    }
+
+    .room-banner.smp {
+      border-color: rgba(110, 204, 245, 0.38);
+      background: linear-gradient(135deg, rgba(18, 56, 84, 0.4), rgba(11, 20, 40, 0.94));
+    }
+
+    .room-banner.sma {
+      border-color: rgba(176, 148, 255, 0.4);
+      background: linear-gradient(135deg, rgba(44, 30, 82, 0.42), rgba(13, 18, 40, 0.94));
     }
 
     .room-banner-kicker {
@@ -234,9 +347,11 @@
       margin-bottom: 4px;
     }
 
-    .room-banner.special .room-banner-kicker {
-      color: var(--gold);
-    }
+    .room-banner.special .room-banner-kicker,
+    .room-banner.kuliah .room-banner-kicker { color: var(--gold); }
+    .room-banner.tk .room-banner-kicker { color: #f7a4c4; }
+    .room-banner.sd .room-banner-kicker { color: #84e6b8; }
+    .room-banner.sma .room-banner-kicker { color: #c8b3ff; }
 
     .room-banner h2 {
       margin: 0 0 4px;
@@ -398,6 +513,12 @@
       border-color: rgba(105, 216, 165, 0.36);
       background: rgba(105, 216, 165, 0.12);
       color: #a8f0cf;
+    }
+
+    .book-badge.rose {
+      border-color: rgba(247, 148, 184, 0.38);
+      background: rgba(247, 148, 184, 0.13);
+      color: #ffd0e2;
     }
 
     .book-meta h2 {
@@ -944,6 +1065,7 @@
 
     @media (max-width: 960px) {
       .room-switcher { grid-template-columns: 1fr; }
+      .room-switcher.level-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .shelf-grid { grid-template-columns: 1fr; }
       .reader-layout { grid-template-columns: 1fr; }
       .reader-sidebar { position: static; max-height: 310px; }
@@ -951,6 +1073,9 @@
 
     @media (max-width: 640px) {
       .app { padding: 16px 14px 86px; }
+      .room-switcher.level-rooms { grid-template-columns: 1fr; }
+      .room-switcher.level-rooms .room-tab { flex-direction: row; align-items: center; }
+      .room-switcher.level-rooms .room-tab-head { width: auto; }
       .book-card-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
       .book-cover { width: 156px; }
       .reader-main { padding: 20px 18px 22px; }
@@ -976,12 +1101,13 @@
     <!-- LIBRARY SHELF VIEW -->
     <section id="shelf-view" class="shelf-view">
       <div class="hero">
-        <div class="eyebrow">Perpustakaan Digital · 2 Ruangan · Offline Ready</div>
+        <div class="eyebrow">Perpustakaan Digital · 7 Ruangan · Offline Ready</div>
         <h1>Perpustakaan Buku Astronomi</h1>
-        <p>Pilih ruangan yang ingin kamu masuki: <strong>Ruangan Khusus</strong> untuk dua buku utama pilihan (<em>Quantum</em> &amp; <em>The Cosmos</em>), atau <strong>Ruang Buku Astronomi</strong> yang berisi koleksi lengkap buku klasik dan modern seputar alam semesta.</p>
+        <p>Masuki ruangan sesuai kebutuhan belajarmu: mulai dari <strong>Ruangan Khusus</strong>, <strong>Ruang Buku Astronomi</strong>, hingga ruangan terpisah khusus jenjang <strong>TK, SD, SMP, SMA, dan Kuliah</strong>.</p>
       </div>
 
-      <div class="room-switcher" role="tablist" aria-label="Pilih ruangan perpustakaan">
+      <div class="room-group-label">Koleksi Utama</div>
+      <div class="room-switcher" role="tablist" aria-label="Pilih ruangan koleksi utama">
         <button type="button" class="room-tab room-special active" id="tab-room-special" data-room="special" role="tab" aria-selected="true">
           <span class="room-icon" aria-hidden="true">✨</span>
           <div class="room-tab-body">
@@ -1001,6 +1127,64 @@
               <span class="room-count" id="count-astronomy">8 Buku Astronomi</span>
             </div>
             <div class="room-tab-desc">Rak buku astronomi lengkap: kosmologi, lubang hitam, astrofisika modern, Tata Surya, hingga panduan teleskop.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="room-group-label">Ruangan Berdasarkan Jenjang Pendidikan</div>
+      <div class="room-switcher level-rooms" role="tablist" aria-label="Pilih ruangan jenjang pendidikan">
+        <button type="button" class="room-tab room-tk" id="tab-room-tk" data-room="tk" role="tab" aria-selected="false">
+          <div class="room-tab-head">
+            <span class="room-icon" aria-hidden="true">🧸</span>
+            <span class="room-count" id="count-tk">3 Buku</span>
+          </div>
+          <div class="room-tab-body">
+            <div class="room-tab-title"><span>Ruangan TK</span></div>
+            <div class="room-tab-desc">Cerita singkat ceria tentang Matahari, Bulan, planet &amp; roket.</div>
+          </div>
+        </button>
+
+        <button type="button" class="room-tab room-sd" id="tab-room-sd" data-room="sd" role="tab" aria-selected="false">
+          <div class="room-tab-head">
+            <span class="room-icon" aria-hidden="true">🎒</span>
+            <span class="room-count" id="count-sd">3 Buku</span>
+          </div>
+          <div class="room-tab-body">
+            <div class="room-tab-title"><span>Ruangan SD</span></div>
+            <div class="room-tab-desc">Dasar Tata Surya, siang-malam, gerhana, bintang &amp; galaksi.</div>
+          </div>
+        </button>
+
+        <button type="button" class="room-tab room-smp" id="tab-room-smp" data-room="smp" role="tab" aria-selected="false">
+          <div class="room-tab-head">
+            <span class="room-icon" aria-hidden="true">🔭</span>
+            <span class="room-count" id="count-smp">3 Buku</span>
+          </div>
+          <div class="room-tab-body">
+            <div class="room-tab-title"><span>Ruangan SMP</span></div>
+            <div class="room-tab-desc">Gravitasi, pasang surut, teleskop &amp; siklus hidup bintang.</div>
+          </div>
+        </button>
+
+        <button type="button" class="room-tab room-sma" id="tab-room-sma" data-room="sma" role="tab" aria-selected="false">
+          <div class="room-tab-head">
+            <span class="room-icon" aria-hidden="true">📐</span>
+            <span class="room-count" id="count-sma">3 Buku</span>
+          </div>
+          <div class="room-tab-body">
+            <div class="room-tab-title"><span>Ruangan SMA</span></div>
+            <div class="room-tab-desc">Kepler &amp; Newton, blackbody, spektroskopi &amp; persiapan OSN.</div>
+          </div>
+        </button>
+
+        <button type="button" class="room-tab room-kuliah" id="tab-room-kuliah" data-room="kuliah" role="tab" aria-selected="false">
+          <div class="room-tab-head">
+            <span class="room-icon" aria-hidden="true">🎓</span>
+            <span class="room-count" id="count-kuliah">4 Buku</span>
+          </div>
+          <div class="room-tab-body">
+            <div class="room-tab-title"><span>Ruangan Kuliah</span></div>
+            <div class="room-tab-desc">Mekanika orbit, struktur bintang, spektroskopi &amp; relativitas umum.</div>
           </div>
         </button>
       </div>
@@ -1027,7 +1211,7 @@
       <div class="shelf-grid" id="shelf-grid"></div>
 
       <div class="library-note">
-        <strong>Catatan Pembaca:</strong> Setiap buku di kedua ruangan perpustakaan ini disajikan sebagai <em>edisi panduan studi &amp; ringkasan komprehensif per bab</em> yang ditulis ulang secara orisinal untuk belajar cepat di web maupun aplikasi Astronomy (bisa dibaca 100% offline, dan progres bacamu otomatis tersimpan di perangkat ini).
+        <strong>Catatan Pembaca:</strong> Setiap buku di seluruh 7 ruangan perpustakaan ini (Ruangan Khusus, Ruang Buku Astronomi, TK, SD, SMP, SMA, dan Kuliah) disajikan sebagai <em>edisi panduan studi &amp; bacaan terstruktur per bab</em> yang bisa dibaca 100% offline, lengkap dengan kuis pemahaman dan penyimpanan progres otomatis di perangkat ini.
       </div>
     </section>
 
@@ -3320,6 +3504,1168 @@
         }
       ];
 
+      function makeLevelCover(cfg) {
+        const gid = "lvlbg-" + cfg.id;
+        const glow = "lvlglow-" + cfg.id;
+        let art = "";
+        if (cfg.motif === "sun-moon") {
+          art = `<circle cx="96" cy="132" r="30" fill="#ffd666"/>
+            <g stroke="#ffd666" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+              <line x1="96" y1="88" x2="96" y2="96"/><line x1="96" y1="168" x2="96" y2="176"/>
+              <line x1="52" y1="132" x2="60" y2="132"/><line x1="132" y1="132" x2="140" y2="132"/>
+            </g>
+            <path d="M166 110a24 24 0 1 0 18 38a20 20 0 1 1 -18 -38z" fill="#e8f1ff"/>
+            <circle cx="152" cy="96" r="2.5" fill="#fff"/><circle cx="182" cy="108" r="2" fill="#ffe599"/>`;
+        } else if (cfg.motif === "planets") {
+          art = `<ellipse cx="120" cy="138" rx="68" ry="18" fill="none" stroke="${cfg.accent}" stroke-width="2.2" transform="rotate(-14 120 138)" opacity="0.8"/>
+            <circle cx="120" cy="138" r="28" fill="${cfg.accent}" opacity="0.92"/>
+            <circle cx="64" cy="112" r="10" fill="#7be0ff"/>
+            <circle cx="176" cy="158" r="8" fill="#ff9e8a"/>`;
+        } else if (cfg.motif === "rocket") {
+          art = `<g transform="translate(120 134) rotate(-25)">
+              <path d="M0 -42 C16 -24 18 6 14 26 L-14 26 C-18 6 -16 -24 0 -42 Z" fill="#eef5ff"/>
+              <circle cx="0" cy="-6" r="8" fill="${cfg.accent}"/>
+              <path d="M-14 10 L-26 28 L-12 24 Z" fill="#ff7b9c"/>
+              <path d="M14 10 L26 28 L12 24 Z" fill="#ff7b9c"/>
+              <path d="M-8 26 L0 44 L8 26 Z" fill="#ffd166"/>
+            </g>
+            <circle cx="66" cy="98" r="2.5" fill="#fff"/><circle cx="178" cy="106" r="2.5" fill="#fff"/>`;
+        } else if (cfg.motif === "eclipse") {
+          art = `<circle cx="120" cy="136" r="38" fill="${cfg.accent}" opacity="0.28"/>
+            <circle cx="120" cy="136" r="29" fill="none" stroke="#ffd875" stroke-width="3"/>
+            <circle cx="120" cy="136" r="26" fill="#090f22"/>
+            <circle cx="164" cy="106" r="6" fill="#9ccaff" opacity="0.85"/>`;
+        } else if (cfg.motif === "stars") {
+          art = `<g stroke="${cfg.accent}" stroke-width="1.6" fill="none" opacity="0.72">
+              <polyline points="62,158 92,126 122,138 148,104 180,122"/>
+              <line x1="122" y1="138" x2="140" y2="168"/>
+            </g>
+            <circle cx="62" cy="158" r="4" fill="#fff"/><circle cx="92" cy="126" r="5" fill="#ffe599"/>
+            <circle cx="122" cy="138" r="4.5" fill="#fff"/><circle cx="148" cy="104" r="5.5" fill="${cfg.accent}"/>
+            <circle cx="180" cy="122" r="4" fill="#fff"/><circle cx="140" cy="168" r="3.5" fill="#cfe6ff"/>`;
+        } else if (cfg.motif === "orbit") {
+          art = `<ellipse cx="120" cy="138" rx="74" ry="38" fill="none" stroke="${cfg.accent}" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.8"/>
+            <ellipse cx="120" cy="138" rx="46" ry="22" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.45"/>
+            <circle cx="98" cy="138" r="14" fill="#ffd269"/>
+            <circle cx="186" cy="124" r="7.5" fill="${cfg.accent}"/>`;
+        } else if (cfg.motif === "spectrum") {
+          art = `<defs><linearGradient id="sp-${cfg.id}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6b4dff"/><stop offset="28%" stop-color="#29b6ff"/>
+              <stop offset="52%" stop-color="#4ce08a"/><stop offset="76%" stop-color="#ffd447"/>
+              <stop offset="100%" stop-color="#ff4b5c"/>
+            </linearGradient></defs>
+            <rect x="40" y="114" width="160" height="44" rx="8" fill="url(#sp-${cfg.id})"/>
+            <g stroke="#080d1c" stroke-width="2.6" opacity="0.88">
+              <line x1="68" y1="114" x2="68" y2="158"/><line x1="94" y1="114" x2="94" y2="158"/>
+              <line x1="128" y1="114" x2="128" y2="158"/><line x1="154" y1="114" x2="154" y2="158"/>
+              <line x1="176" y1="114" x2="176" y2="158"/>
+            </g>`;
+        } else {
+          art = `<circle cx="120" cy="136" r="46" fill="none" stroke="${cfg.accent}" stroke-width="1.5" opacity="0.55"/>
+            <ellipse cx="120" cy="136" rx="72" ry="22" fill="none" stroke="${cfg.accent}" stroke-width="2" transform="rotate(-18 120 136)" opacity="0.85"/>
+            <circle cx="120" cy="136" r="20" fill="#060914" stroke="#ffd269" stroke-width="2.5"/>`;
+        }
+        return `<svg viewBox="0 0 240 336" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${cfg.c1}"/>
+              <stop offset="100%" stop-color="${cfg.c2}"/>
+            </linearGradient>
+            <radialGradient id="${glow}" cx="50%" cy="40%" r="46%">
+              <stop offset="0%" stop-color="${cfg.accent}" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="${cfg.accent}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="336" fill="url(#${gid})"/>
+          <rect width="240" height="336" fill="url(#${glow})"/>
+          ${art}
+          <text x="120" y="38" text-anchor="middle" fill="${cfg.accent}" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" letter-spacing="2.4">${escapeHtml(cfg.topLabel)}</text>
+          <text x="120" y="242" text-anchor="middle" fill="#ffffff" font-size="18.5" font-weight="800" font-family="Segoe UI, sans-serif">${escapeHtml(cfg.mainLine1)}</text>
+          <text x="120" y="266" text-anchor="middle" fill="#ffffff" font-size="18.5" font-weight="800" font-family="Segoe UI, sans-serif">${escapeHtml(cfg.mainLine2)}</text>
+          <text x="120" y="292" text-anchor="middle" fill="#cfe0fa" font-size="10.5" font-family="Segoe UI, sans-serif">${escapeHtml(cfg.subLabel)}</text>
+          <line x1="56" y1="310" x2="184" y2="310" stroke="${cfg.accent}" stroke-opacity="0.45"/>
+        </svg>`;
+      }
+
+      const LEVEL_BOOKS = [
+        // ==================== RUANGAN TK ====================
+        {
+          id: "tk-matahari-bulan",
+          room: "tk",
+          category: "pengamatan",
+          badge: "Ruangan TK · Usia 4–6 Tahun",
+          badgeClass: "rose",
+          title: "Halo Matahari, Bulan & Bintang!",
+          shortTitle: "Halo Matahari & Bulan!",
+          author: "Seri Astronomi Cilik · TK",
+          description: "Buku cerita ceria untuk mengenal Matahari yang hangat di siang hari, Bulan yang berubah bentuk, dan ribuan bintang berkelip di langit malam.",
+          coverCfg: { id: "tk1", topLabel: "RUANGAN TK", mainLine1: "HALO MATAHARI", mainLine2: "& BULAN!", subLabel: "Cerita Langit Siang & Malam", c1: "#3b1b3a", c2: "#121530", accent: "#f794b8", motif: "sun-moon" },
+          chapters: [
+            {
+              id: "tk1-1", num: "01", era: "TK · Siang Hari",
+              title: "Matahari Sahabat Siang yang Hangat",
+              lead: "Saat kita bangun pagi dan membuka jendela, ada bola cahaya besar berwarna kuning hangat di langit—itulah Matahari!",
+              sections: [
+                { heading: "Kenapa Langit Terang di Siang Hari?", paragraphs: [
+                  "Matahari adalah bintang raksasa yang sangat dekat dengan Bumi. Cahayanya membantu kita melihat jalan, membuat bunga tumbuh mekar, dan menghangatkan tubuh kita saat bermain di halaman.",
+                  "Ingat ya, walau Matahari sangat baik, kita tidak boleh menatap langsung ke arah Matahari karena cahayanya terlalu silau untuk mata kita."
+                ]}
+              ],
+              formula: { expr: "Siang = Bumi menghadap Matahari", explain: "Saat bagian Bumi tempat kita tinggal menghadap Matahari, langit jadi terang dan hangat." },
+              highlight: { title: "Ayo Ingat!", text: "Matahari selalu terbit di sebelah Timur setiap pagi dan tenggelam di sebelah Barat saat sore hari." },
+              takeaways: ["Matahari memberi cahaya dan kehangatan untuk Bumi.", "Matahari terbit di Timur dan terbenam di Barat.", "Jangan menatap Matahari langsung agar mata tetap sehat."]
+            },
+            {
+              id: "tk1-2", num: "02", era: "TK · Malam Hari",
+              title: "Bulan yang Suka Berganti Bentuk",
+              lead: "Malam ini Bulan berbentuk bulat seperti kue donat, tapi beberapa hari lagi kok seperti pisang sabit ya?",
+              sections: [
+                { heading: "Bulan Tidak Punya Lampu Sendiri", paragraphs: [
+                  "Bulan sebenarnya selalu berbentuk bulat seperti bola. Bulan terlihat bersinar di malam hari karena memantulkan cahaya dari Matahari—seperti cermin raksasa di langit!",
+                  "Karena Bulan terus berputar mengelilingi Bumi, bagian yang terkena cahaya Matahari tampak berubah-ubah: kadang sabit tipis, kadang separuh, lalu bulat penuh bernama Bulan Purnama."
+                ]}
+              ],
+              formula: { expr: "Bulan Sabit → Separuh → Purnama", explain: "Bentuk Bulan yang terlihat dari Bumi berubah pelan-pelan setiap malam." },
+              highlight: { title: "Fakta Lucu", text: "Bulan tidak terbuat dari keju ya, melainkan dari batu dan debu yang penuh lubang kawah!" },
+              takeaways: ["Bulan memantulkan cahaya dari Matahari.", "Bulan Purnama adalah saat Bulan terlihat bulat penuh.", "Bentuk asli Bulan selalu bulat seperti bola."]
+            },
+            {
+              id: "tk1-3", num: "03", era: "TK · Langit Malam",
+              title: "Bintang-Bintang Kecil yang Berkelip",
+              lead: "Di langit malam yang cerah, ada banyak titik cahaya kecil yang berkelip-kelip seperti berlian.",
+              sections: [
+                { heading: "Kenapa Bintang Kelihatan Kecil?", paragraphs: [
+                  "Sebenarnya bintang itu sangat besar, sama besarnya atau bahkan lebih besar dari Matahari! Tapi karena jaraknya jauh sekali dari Bumi, bintang hanya terlihat seperti titik kecil di langit.",
+                  "Kalau kita hubungkan titik-titik bintang di langit dengan garis imajinasi, bentuknya bisa seperti hewan, layang-layang, atau sendok besar!"
+                ]}
+              ],
+              formula: { expr: "Jauh sekali = Tampak kecil", explain: "Sama seperti pesawat di langit yang terlihat kecil walau aslinya sangat besar." },
+              highlight: { title: "Tebak Yuk!", text: "Matahari juga termasuk bintang, hanya saja ia bintang yang paling dekat dengan rumah kita." },
+              takeaways: ["Bintang aslinya sangat besar dan bercahaya sendiri.", "Bintang tampak kecil karena letaknya amat jauh.", "Matahari adalah bintang terdekat dari Bumi."]
+            }
+          ],
+          quiz: [
+            { q: "Di arah mana Matahari terbit setiap pagi?", options: ["Timur", "Barat", "Utara", "Selatan"], answer: 0, explain: "Matahari selalu terbit dari arah Timur dan terbenam di arah Barat." },
+            { q: "Saat Bulan terlihat bulat penuh dan terang di malam hari, disebut apa?", options: ["Bulan Sabit", "Bulan Purnama", "Bulan Tidur", "Bulan Pelangi"], answer: 1, explain: "Bulan yang terlihat bulat penuh disebut Bulan Purnama." },
+            { q: "Kenapa bintang di langit malam terlihat sangat kecil?", options: ["Karena ukurannya sekecil semut", "Karena jaraknya sangat jauh dari Bumi", "Karena lampunya redup", "Karena tertutup air"], answer: 1, explain: "Bintang aslinya raksasa, tapi tampak kecil karena jaraknya sangat jauh dari Bumi." }
+          ]
+        },
+        {
+          id: "tk-delapan-planet",
+          room: "tk",
+          category: "pengamatan",
+          badge: "Ruangan TK · Mengenal Planet",
+          badgeClass: "rose",
+          title: "Jalan-Jalan ke 8 Planet Tata Surya",
+          shortTitle: "Jalan-Jalan ke 8 Planet",
+          author: "Seri Astronomi Cilik · TK",
+          description: "Kenalan dengan 8 planet teman Bumi: mulai dari Merkurius si kecil, Bumi rumah kita, Mars si merah, hingga Saturnus yang punya cincin cantik!",
+          coverCfg: { id: "tk2", topLabel: "RUANGAN TK", mainLine1: "JALAN-JALAN", mainLine2: "KE 8 PLANET", subLabel: "Mengenal Warna & Cincin Planet", c1: "#3c1d45", c2: "#101734", accent: "#ff9ec4", motif: "planets" },
+          chapters: [
+            {
+              id: "tk2-1", num: "01", era: "TK · Planet Dekat",
+              title: "4 Planet Batu yang Dekat Matahari",
+              lead: "Ada 4 planet berbatu yang tinggal paling dekat dengan Matahari—termasuk rumah kita, Bumi!",
+              sections: [
+                { heading: "Merkurius, Venus, Bumi, dan Mars", paragraphs: [
+                  "Merkurius adalah planet paling kecil dan paling dekat dengan Matahari. Di sebelahnya ada Venus yang bersinar paling terang dan sangat panas.",
+                  "Urutan ketiga adalah Bumi, planet biru penuh air, pohon, hewan, dan manusia! Lalu ada Mars yang berwarna merah seperti tanah berkarat."
+                ]}
+              ],
+              formula: { expr: "1. Merkurius · 2. Venus · 3. Bumi · 4. Mars", explain: "Empat planet pertama ini permukaannya padat dan berbatu." },
+              highlight: { title: "Rumah Kita", text: "Bumi adalah satu-satunya planet yang kita tahu punya air cair, udara segar, dan kehidupan!" },
+              takeaways: ["Ada 8 planet yang mengelilingi Matahari.", "Bumi adalah planet ke-3 dari Matahari.", "Mars dijuluki Planet Merah."]
+            },
+            {
+              id: "tk2-2", num: "02", era: "TK · Planet Raksasa",
+              title: "Jupiter Si Raksasa & Saturnus Bercincin",
+              lead: "Lebih jauh dari Mars, ada planet-planet gas yang ukurannya luar biasa besar!",
+              sections: [
+                { heading: "Planet Paling Besar & Paling Cantik", paragraphs: [
+                  "Jupiter adalah planet paling besar di Tata Surya. Saking besarnya, lebih dari seribu Bumi bisa muat di dalamnya!",
+                  "Di sebelahnya ada Saturnus yang terkenal dengan cincin cantiknya. Cincin Saturnus terbuat dari jutaan potongan es dan batu kecil yang berkilau."
+                ]}
+              ],
+              formula: { expr: "5. Jupiter (Terbesar) · 6. Saturnus (Cincin Cantik)", explain: "Jupiter dan Saturnus tersusun dari gas raksasa, bukan daratan batu." },
+              highlight: { title: "Cincin Es", text: "Cincin Saturnus sangat lebar tapi tipis seperti kertas jika dilihat dari samping." },
+              takeaways: ["Jupiter adalah planet terbesar di Tata Surya.", "Saturnus terkenal dengan cincin esnya yang indah.", "Planet gas tidak punya daratan keras untuk dipijak."]
+            },
+            {
+              id: "tk2-3", num: "03", era: "TK · Planet Es",
+              title: "Uranus & Neptunus Si Planet Biru Dingin",
+              lead: "Di ujung paling jauh dari Matahari, ada dua planet berwarna biru es yang super dingin!",
+              sections: [
+                { heading: "Si Miring dan Si Angin Kencang", paragraphs: [
+                  "Uranus berwarna biru muda dan unik sekali karena ia berputar miring seperti bola yang menggelinding.",
+                  "Neptunus adalah planet paling jauh (ke-8) dari Matahari. Warnanya biru tua cantik dan anginnya berembus paling kencang di seluruh Tata Surya."
+                ]}
+              ],
+              formula: { expr: "7. Uranus · 8. Neptunus", explain: "Karena jauh sekali dari Matahari, keduanya sangat dingin." },
+              highlight: { title: "Lagu Urutan Planet", text: "Ayo hafalkan: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus!" },
+              takeaways: ["Uranus berputar miring dan berwarna biru muda.", "Neptunus adalah planet paling jauh dari Matahari.", "Total ada 8 planet utama di Tata Surya."]
+            }
+          ],
+          quiz: [
+            { q: "Planet manakah yang menjadi rumah kita bersama?", options: ["Mars", "Bumi", "Jupiter", "Saturnus"], answer: 1, explain: "Kita semua tinggal di planet Bumi, planet urutan ke-3 dari Matahari." },
+            { q: "Planet manakah yang paling terkenal dengan cincin cantiknya?", options: ["Merkurius", "Mars", "Saturnus", "Venus"], answer: 2, explain: "Saturnus terkenal dengan cincin es dan batunya yang sangat indah." },
+            { q: "Planet apa yang ukurannya paling besar di Tata Surya?", options: ["Jupiter", "Bumi", "Merkurius", "Mars"], answer: 0, explain: "Jupiter adalah planet terbesar di Tata Surya." }
+          ]
+        },
+        {
+          id: "tk-roket-astronot",
+          room: "tk",
+          category: "pengamatan",
+          badge: "Ruangan TK · Petualangan Roket",
+          badgeClass: "rose",
+          title: "Ayo Naik Roket Bersama Astronot!",
+          shortTitle: "Ayo Naik Roket ke Angkasa!",
+          author: "Seri Astronomi Cilik · TK",
+          description: "Kenalan dengan profesi astronot, kenapa harus pakai baju ruang angkasa, hitungan mundur roket meluncur, dan serunya melayang di angkasa.",
+          coverCfg: { id: "tk3", topLabel: "RUANGAN TK", mainLine1: "AYO NAIK ROKET", mainLine2: "KE ANGKASA!", subLabel: "Astronot & Stasiun Luar Angkasa", c1: "#331e4a", c2: "#0d1633", accent: "#ffa8c5", motif: "rocket" },
+          chapters: [
+            {
+              id: "tk3-1", num: "01", era: "TK · Peluncuran",
+              title: "3... 2... 1... Roket Meluncur!",
+              lead: "Untuk pergi keluar dari Bumi, kita tidak bisa naik pesawat biasa—kita butuh roket super kuat!",
+              sections: [
+                { heading: "Kenapa Harus Pakai Roket?", paragraphs: [
+                  "Di luar angkasa tidak ada udara, jadi baling-baling pesawat biasa tidak bisa bekerja. Roket membawa bahan bakar sendiri dan mendorong api besar ke bawah agar bisa melesat cepat ke atas.",
+                  "Saat roket meluncur, suaranya menggelegar dan asap putihnya mengepul tinggi sampai menembus awan!"
+                ]}
+              ],
+              formula: { expr: "Dorong ke bawah → Meluncur ke atas!", explain: "Semburan gas panas ke bawah mendorong roket melesat tinggi ke angkasa." },
+              highlight: { title: "Hitungan Mundur", text: "Sebelum roket terbang, tim di Bumi menghitung mundur: 10, 9, 8... sampai 1, lalu meluncur!" },
+              takeaways: ["Roket membawa bahan bakar sendiri untuk terbang di luar angkasa.", "Pesawat biasa butuh udara, sedangkan roket tidak.", "Dorongan ke bawah membuat roket naik ke atas."]
+            },
+            {
+              id: "tk3-2", num: "02", era: "TK · Astronot",
+              title: "Baju Khusus Astronot",
+              lead: "Kenapa astronot selalu memakai baju putih tebal dan helm kaca besar?",
+              sections: [
+                { heading: "Rumah Mini untuk Badan Astronot", paragraphs: [
+                  "Di luar angkasa tidak ada udara untuk bernapas dan suhunya bisa sangat dingin atau sangat panas. Baju astronot dilengkapi tabung oksigen di punggungnya supaya astronot bisa bernapas dengan aman.",
+                  "Helm kacanya juga melindungi mata astronot dari cahaya Matahari yang sangat terang."
+                ]}
+              ],
+              formula: { expr: "Baju Astronot = Udara + Pelindung Suhu", explain: "Baju ruang angkasa menjaga astronot tetap nyaman dan aman." },
+              highlight: { title: "Tahukah Kamu?", text: "Orang pertama yang berjalan di permukaan Bulan bernama Neil Armstrong pada tahun 1969." },
+              takeaways: ["Astronot adalah penjelajah luar angkasa.", "Baju astronot menyediakan oksigen untuk bernapas.", "Helm melindungi astronot dari silau Matahari."]
+            },
+            {
+              id: "tk3-3", num: "03", era: "TK · Melayang",
+              title: "Serunya Melayang di Stasiun Angkasa",
+              lead: "Di dalam stasiun ruang angkasa (ISS), astronot tidak berjalan di lantai—mereka melayang seperti superhero!",
+              sections: [
+                { heading: "Tidur dan Makan Sambil Melayang", paragraphs: [
+                  "Di Bumi, jika kita menjatuhkan pensil, pensil jatuh ke lantai. Di stasiun angkasa, pensil, tetesan air, dan tubuh astronot semua ikut melayang-layang di udara.",
+                  "Saat tidur pun astronot masuk ke kantong tidur yang diikat ke dinding supaya tidak melayang ke mana-mana saat sedang bermimpi!"
+                ]}
+              ],
+              formula: { expr: "Di ISS = Kondisi Melayang (Mikrogravitasi)", explain: "Astronot mengapung bebas bersama stasiun yang mengelilingi Bumi." },
+              highlight: { title: "Minum Pakai Sedotan", text: "Air di stasiun angkasa melayang jadi bola-bola kecil, jadi astronot minum langsung dari kantong sedotan." },
+              takeaways: ["Di stasiun angkasa, benda dan astronot melayang.", "Astronot tidur di dalam kantong tidur yang diikat ke dinding.", "Air melayang membentuk bola-bola kecil."]
+            }
+          ],
+          quiz: [
+            { q: "Kendaraan apa yang dipakai astronot untuk pergi ke luar angkasa?", options: ["Sepeda", "Roket", "Perahu layar", "Kereta api"], answer: 1, explain: "Roket memiliki pendorong khusus yang bisa bekerja walau tanpa udara di luar angkasa." },
+            { q: "Mengapa astronot memakai baju khusus dan helm di luar angkasa?", options: ["Agar bisa bernapas dan terlindung dari suhu ekstrem", "Agar bisa berenang di laut", "Supaya terlihat berat", "Karena hujan deras"], answer: 0, explain: "Di luar angkasa tidak ada udara untuk bernapas, sehingga baju astronot membawa oksigen." },
+            { q: "Bagaimana posisi astronot saat berada di dalam stasiun ruang angkasa?", options: ["Selalu tenggelam", "Melayang-layang di udara", "Tidak bisa bergerak", "Berlari seperti di taman"], answer: 1, explain: "Dalam kondisi mikrogravitasi di ISS, tubuh astronot dan benda-benda melayang." }
+          ]
+        },
+
+        // ==================== RUANGAN SD ====================
+        {
+          id: "sd-tata-surya",
+          room: "sd",
+          category: "pengamatan",
+          badge: "Ruangan SD · Kelas 1–6",
+          badgeClass: "teal",
+          title: "Petualangan Lengkap Tata Surya Anak SD",
+          shortTitle: "Petualangan Tata Surya SD",
+          author: "Tim Edukasi Astronomi · SD",
+          description: "Belajar mengenal perbedaan planet dalam dan planet luar, sabuk asteroid, komet berekor cahaya, meteor, serta satelit alami di Tata Surya.",
+          coverCfg: { id: "sd1", topLabel: "RUANGAN SD", mainLine1: "PETUALANGAN", mainLine2: "TATA SURYA", subLabel: "Planet, Komet, Asteroid & Satelit", c1: "#123b34", c2: "#0a162b", accent: "#69d8a5", motif: "planets" },
+          chapters: [
+            {
+              id: "sd1-1", num: "01", era: "SD · Susunan Tata Surya",
+              title: "Planet Dalam vs Planet Luar",
+              lead: "Delapan planet di Tata Surya dibagi menjadi dua kelompok besar oleh sabuk asteroid yang berada di antara Mars dan Jupiter.",
+              sections: [
+                { heading: "4 Planet Dalam (Berbatu)", paragraphs: [
+                  "Merkurius, Venus, Bumi, dan Mars disebut planet dalam (terestrial). Ukurannya relatif kecil, permukaannya padat dari batuan dan logam, dan letaknya dekat dengan Matahari.",
+                  "Karena dekat Matahari, waktu yang dibutuhkan untuk satu kali putaran mengelilingi Matahari lebih singkat—Merkurius hanya butuh 88 hari Bumi!"
+                ]},
+                { heading: "4 Planet Luar (Raksasa Gas & Es)", paragraphs: [
+                  "Jupiter, Saturnus, Uranus, dan Neptunus disebut planet luar. Ukurannya raksasa, tersusun terutama dari gas (hidrogen, helium) dan es, punya banyak satelit alami, dan semuanya memiliki cincin (paling terang milik Saturnus)."
+                ]}
+              ],
+              formula: { expr: "Planet Dalam | Sabuk Asteroid | Planet Luar", explain: "Sabuk asteroid di antara Mars dan Jupiter memisahkan planet berbatu dan planet raksasa." },
+              highlight: { title: "Kenapa Pluto Bukan Planet Utama?", text: "Sejak tahun 2006, Pluto digolongkan sebagai Planet Kerdil (Dwarf Planet) karena jalur orbitnya masih berbagi dengan banyak benda es di Sabuk Kuiper." },
+              takeaways: ["Planet dalam (Merkurius–Mars) berbatu dan berukuran kecil.", "Planet luar (Jupiter–Neptunus) berukuran raksasa dari gas dan es.", "Sabuk asteroid terletak di antara orbit Mars dan Jupiter."]
+            },
+            {
+              id: "sd1-2", num: "02", era: "SD · Benda Kecil Langit",
+              title: "Asteroid, Komet, dan Bintang Jatuh (Meteor)",
+              lead: "Selain planet, Tata Surya juga dipenuhi batu luar angkasa dan bola es raksasa yang kadang melintas dekat Bumi.",
+              sections: [
+                { heading: "Bedanya Asteroid, Komet, dan Meteor", paragraphs: [
+                  "Asteroid adalah bongkahan batu dan logam sisa pembentukan Tata Surya. Komet adalah 'bola salju kotor' dari es dan debu—saat mendekati Matahari, esnya menguap dan membentuk ekor cahaya yang panjang!",
+                  "Sedangkan 'bintang jatuh' atau meteor sebenarnya bukan bintang sungguhan, melainkan kerikil ruang angkasa (meteoroid) yang terbakar habis saat bergesekan dengan atmosfer Bumi. Jika ada sisanya yang jatuh sampai tanah, disebut meteorit."
+                ]}
+              ],
+              formula: { expr: "Meteoroid (angkasa) → Meteor (terbakar di udara) → Meteorit (sampai tanah)", explain: "Tiga istilah berbeda untuk batu angkasa tergantung lokasinya." },
+              highlight: { title: "Arah Ekor Komet", text: "Ekor komet selalu menjauhi Matahari karena tertiup angin Matahari, bukan selalu di belakang arah geraknya!" },
+              takeaways: ["Komet terbuat dari es dan debu yang membentuk ekor saat dekat Matahari.", "Bintang jatuh (meteor) adalah batu kecil yang terbakar di atmosfer Bumi.", "Batuan yang berhasil sampai ke permukaan Bumi disebut meteorit."]
+            },
+            {
+              id: "sd1-3", num: "03", era: "SD · Pengiring Planet",
+              title: "Satelit Alami & Satelit Buatan",
+              lead: "Bumi punya satu teman setia bernama Bulan, tapi tahukah kamu kalau Jupiter dan Saturnus punya puluhan bahkan lebih dari seratus bulan?",
+              sections: [
+                { heading: "Dua Jenis Satelit", paragraphs: [
+                  "Satelit alami terbentuk secara alami oleh alam semesta, misalnya Bulan milik Bumi, Phobos & Deimos milik Mars, serta Europa & Titan yang menarik perhatian ilmuwan.",
+                  "Satelit buatan dibuat oleh manusia dan diluncurkan dengan roket, contohnya satelit komunikasi untuk internet & TV, satelit cuaca untuk memantau awan hujan, dan GPS penunjuk jalan."
+                ]}
+              ],
+              formula: { expr: "Merkurius & Venus = 0 Bulan · Bumi = 1 Bulan · Mars = 2 Bulan", explain: "Tidak semua planet memiliki satelit alami." },
+              highlight: { title: "Satelit Indonesia", text: "Indonesia sudah meluncurkan berbagai satelit komunikasi sejak Satelit Palapa A1 tahun 1976 hingga SATRIA-1 untuk internet pelosok!" },
+              takeaways: ["Bulan adalah satelit alami Bumi.", "Merkurius dan Venus tidak memiliki satelit alami.", "Satelit buatan membantu komunikasi, cuaca, dan navigasi GPS."]
+            }
+          ],
+          quiz: [
+            { q: "Di antara planet apakah letak Sabuk Asteroid utama?", options: ["Bumi dan Mars", "Mars dan Jupiter", "Jupiter dan Saturnus", "Venus dan Bumi"], answer: 1, explain: "Sabuk asteroid utama terletak di antara orbit Mars dan Jupiter." },
+            { q: "Apa sebenarnya 'bintang jatuh' (meteor) yang kita lihat di langit malam?", options: ["Bintang raksasa yang jatuh ke laut", "Batu kecil angkasa yang terbakar di atmosfer Bumi", "Bulan yang pecah", "Awan petir"], answer: 1, explain: "Meteor adalah meteoroid yang berpijar karena gesekan kuat saat memasuki atmosfer Bumi." },
+            { q: "Planet mana saja yang TIDAK memiliki satelit alami?", options: ["Bumi dan Mars", "Jupiter dan Saturnus", "Merkurius dan Venus", "Uranus dan Neptunus"], answer: 2, explain: "Merkurius dan Venus adalah dua planet di Tata Surya yang tidak memiliki bulan." }
+          ]
+        },
+        {
+          id: "sd-siang-malam-gerhana",
+          room: "sd",
+          category: "pengamatan",
+          badge: "Ruangan SD · Bumi & Bulan",
+          badgeClass: "teal",
+          title: "Rahasia Siang, Malam, Musim & Gerhana",
+          shortTitle: "Siang, Malam & Gerhana",
+          author: "Tim Edukasi Astronomi · SD",
+          description: "Memahami rotasi dan revolusi Bumi dengan cara mudah, kenapa ada pembagian waktu WIB/WITA/WIT, serta proses terjadinya gerhana Matahari dan Bulan.",
+          coverCfg: { id: "sd2", topLabel: "RUANGAN SD", mainLine1: "SIANG, MALAM", mainLine2: "& GERHANA", subLabel: "Rotasi, Revolusi & Fase Bulan", c1: "#143d40", c2: "#0a1428", accent: "#7ae6b8", motif: "eclipse" },
+          chapters: [
+            {
+              id: "sd2-1", num: "01", era: "SD · Rotasi Bumi",
+              title: "Rotasi Bumi: Penyebab Siang & Malam",
+              lead: "Matahari sebenarnya tidak berlari mengelilingi Bumi—justru Bumi kitalah yang berputar pada porosnya seperti gasing!",
+              sections: [
+                { heading: "Satu Putaran = 24 Jam", paragraphs: [
+                  "Gerakan Bumi berputar pada porosnya sendiri disebut rotasi. Satu kali rotasi penuh memakan waktu sekitar 24 jam (1 hari) dari arah Barat ke Timur.",
+                  "Akibat rotasi Bumi, kita mengalami pergantian siang dan malam, gerak semu harian Matahari dari Timur ke Barat, serta perbedaan zona waktu di Indonesia (WIB, WITA, dan WIT)."
+                ]}
+              ],
+              formula: { expr: "1 Rotasi Bumi ≈ 24 jam (Barat → Timur)", explain: "Karena Bumi berputar ke Timur, wilayah timur (Papua/WIT) melihat Matahari terbit lebih dulu dibanding WIB." },
+              highlight: { title: "Kenapa Tidak Pusing?", text: "Walau Bumi berputar lebih dari 1.600 km/jam di khatulistiwa, kita tidak pusing karena udara, tanah, dan tubuh kita ikut berputar bersama dengan kecepatan tetap." },
+              takeaways: ["Rotasi adalah perputaran Bumi pada porosnya (24 jam).", "Rotasi menyebabkan siang-malam dan perbedaan waktu WIB/WITA/WIT.", "Bumi berotasi dari Barat ke Timur."]
+            },
+            {
+              id: "sd2-2", num: "02", era: "SD · Revolusi Bumi",
+              title: "Revolusi Bumi & Pergantian Musim",
+              lead: "Selain berputar seperti gasing, Bumi juga berjalan mengelilingi Matahari dalam lintasan besar setiap tahun.",
+              sections: [
+                { heading: "1 Tahun = 365¼ Hari & Tahun Kabisat", paragraphs: [
+                  "Gerakan Bumi mengelilingi Matahari disebut revolusi. Satu kali revolusi memakan waktu 365 hari 6 jam (365¼ hari). Sisa 6 jam setiap tahun dikumpulkan selama 4 tahun menjadi 1 hari penuh—itulah mengapa tiap 4 tahun ada tanggal 29 Februari (tahun kabisat)!",
+                  "Karena poros Bumi miring 23,5 derajat, belahan Bumi utara dan selatan bergantian lebih condong ke Matahari sehingga terjadi pergantian 4 musim (semi, panas, gugur, dingin) dan musim hujan–kemarau di daerah tropis."
+                ]}
+              ],
+              formula: { expr: "1 Revolusi = 365¼ hari · Kemiringan Poros = 23,5°", explain: "Kemiringan poros Bumi saat berevolusi adalah penyebab utama pergantian musim." },
+              highlight: { title: "Kalender Masehi vs Hijriah", text: "Kalender Masehi dihitung dari revolusi Bumi mengelilingi Matahari (365/366 hari), sedangkan kalender Hijriah dihitung dari revolusi Bulan mengelilingi Bumi (354/355 hari)." },
+              takeaways: ["Revolusi Bumi mengelilingi Matahari memakan waktu 365¼ hari.", "Sisa ¼ hari tiap tahun melahirkan tanggal 29 Februari di tahun kabisat.", "Kemiringan poros 23,5° menyebabkan perubahan musim."]
+            },
+            {
+              id: "sd2-3", num: "03", era: "SD · Gerhana",
+              title: "Gerhana Matahari & Gerhana Bulan",
+              lead: "Kadang Matahari, Bumi, dan Bulan berada tepat dalam satu garis lurus sehingga saling menutupi cahaya—terjadilah gerhana!",
+              sections: [
+                { heading: "Bedakan Posisi Keduanya!", paragraphs: [
+                  "Gerhana Matahari terjadi di siang hari saat posisi urutannya: Matahari — Bulan — Bumi. Bulan menghalangi sinar Matahari sehingga bayangan Bulan jatuh ke permukaan Bumi.",
+                  "Gerhana Bulan terjadi di malam hari saat Bulan Purnama dengan urutan: Matahari — Bumi — Bulan. Bumi menghalangi cahaya Matahari sehingga Bulan masuk ke dalam bayangan Bumi (umbra) dan sering tampak kemerahan."
+                ]}
+              ],
+              formula: { expr: "Gerhana Matahari: M–Bln–Bm · Gerhana Bulan: M–Bm–Bln", explain: "Ingat siapa yang di tengah: Bulan di tengah = Gerhana Matahari; Bumi di tengah = Gerhana Bulan." },
+              highlight: { title: "Aman Dilihat Mata?", text: "Gerhana Bulan aman dilihat langsung dengan mata telanjang. Sedangkan Gerhana Matahari WAJIB memakai kacamata gerhana khusus!" },
+              takeaways: ["Gerhana Matahari terjadi ketika Bulan berada di antara Matahari dan Bumi.", "Gerhana Bulan terjadi ketika Bumi berada di antara Matahari dan Bulan.", "Bayangan inti yang paling gelap disebut umbra, bayangan kabur disebut penumbra."]
+            }
+          ],
+          quiz: [
+            { q: "Apa akibat utama dari rotasi Bumi pada porosnya?", options: ["Pergantian 4 musim", "Pergantian siang dan malam serta perbedaan waktu", "Terjadinya tahun kabisat", "Terbentuknya cincin planet"], answer: 1, explain: "Rotasi Bumi selama 24 jam menyebabkan pergantian siang-malam dan perbedaan zona waktu." },
+            { q: "Urutan posisi yang tepat saat terjadi Gerhana Bulan adalah...", options: ["Matahari — Bulan — Bumi", "Matahari — Bumi — Bulan", "Bumi — Matahari — Bulan", "Bulan — Matahari — Bumi"], answer: 1, explain: "Saat Gerhana Bulan, Bumi berada di tengah sehingga bayangan Bumi menutupi Bulan." },
+            { q: "Mengapa setiap 4 tahun sekali bulan Februari memiliki 29 hari?", options: ["Karena revolusi Bumi butuh 365¼ hari, sisa ¼ hari × 4 = 1 hari", "Karena Bulan berputar lebih lambat", "Karena kemiringan Matahari", "Karena kesepakatan acak"], answer: 0, explain: "Akumulasi 6 jam (¼ hari) selama 4 tahun menghasilkan 24 jam penuh yang ditambahkan sebagai 29 Februari." }
+          ]
+        },
+        {
+          id: "sd-bintang-rasi",
+          room: "sd",
+          category: "kosmologi",
+          badge: "Ruangan SD · Bintang & Galaksi",
+          badgeClass: "teal",
+          title: "Mengenal Bintang, Rasi & Galaksi Bima Sakti",
+          shortTitle: "Bintang, Rasi & Galaksi",
+          author: "Tim Edukasi Astronomi · SD",
+          description: "Kenapa bintang bisa bersinar sendiri, cara memakai rasi bintang sebagai kompas langit, dan mengenal Galaksi Bima Sakti tempat kita tinggal.",
+          coverCfg: { id: "sd3", topLabel: "RUANGAN SD", mainLine1: "BINTANG, RASI", mainLine2: "& GALAKSI", subLabel: "Mengenal Peta Langit Malam", c1: "#113245", c2: "#0a1328", accent: "#6de0b5", motif: "stars" },
+          chapters: [
+            {
+              id: "sd3-1", num: "01", era: "SD · Cahaya Bintang",
+              title: "Bedanya Bintang dan Planet",
+              lead: "Saat melihat langit malam, bagaimana kita tahu mana yang bintang dan mana yang planet?",
+              sections: [
+                { heading: "Bersinar Sendiri vs Memantulkan Cahaya", paragraphs: [
+                  "Bintang adalah bola gas super panas yang bisa menghasilkan cahaya sendiri, seperti Matahari. Planet tidak punya cahaya sendiri; planet seperti Venus dan Jupiter terlihat terang karena memantulkan cahaya Matahari.",
+                  "Cara gampang membedakannya di langit malam: bintang biasanya tampak berkelap-kelip, sedangkan planet cahayanya tampak lebih tenang dan mantap!"
+                ]}
+              ],
+              formula: { expr: "Bintang = Punya cahaya sendiri · Planet = Memantulkan cahaya", explain: "Perbedaan paling dasar antara bintang dan planet." },
+              highlight: { title: "Bintang Paling Terang", text: "Bintang paling terang di langit malam adalah Sirius yang jaraknya sekitar 8,6 tahun cahaya dari Bumi." },
+              takeaways: ["Bintang menghasilkan cahaya sendiri dari gas yang sangat panas.", "Planet memantulkan cahaya Matahari.", "Di langit malam, bintang tampak berkelip sedangkan planet cenderung tenang."]
+            },
+            {
+              id: "sd3-2", num: "02", era: "SD · Kompas Langit",
+              title: "Rasi Bintang Penunjuk Arah",
+              lead: "Sebelum ada kompas dan HP GPS, pelaut dan petani zaman dulu menggunakan pola rasi bintang untuk menentukan arah dan musim!",
+              sections: [
+                { heading: "Rasi Crux & Rasi Orion", paragraphs: [
+                  "Rasi bintang adalah sekumpulan bintang yang dari Bumi tampak membentuk pola tertentu. Rasi Pari (Crux) yang berbentuk layang-layang sangat terkenal di Indonesia karena ujung panjangnya menunjuk ke arah Selatan.",
+                  "Rasi Orion (Pemburu) mudah sekali dikenali lewat 3 bintang sejajar di tengahnya yang disebut Sabuk Orion."
+                ]}
+              ],
+              formula: { expr: "Rasi Pari (Crux) → Penunjuk Arah Selatan", explain: "Sangat berguna untuk navigasi malam di Indonesia yang berada di dekat khatulistiwa." },
+              highlight: { title: "Jumlah Rasi Resmi", text: "Astronom seluruh dunia menetapkan ada 88 rasi bintang resmi yang membagi seluruh bola langit." },
+              takeaways: ["Rasi bintang adalah pola bintang di langit malam.", "Rasi Pari (Crux) digunakan untuk menunjukkan arah Selatan.", "Rasi Orion mudah dikenali dari tiga bintang sejajarnya."]
+            },
+            {
+              id: "sd3-3", num: "03", era: "SD · Rumah Besar Kita",
+              title: "Galaksi Bima Sakti (Milky Way)",
+              lead: "Tata Surya kita ternyata hanyalah satu tetangga kecil di dalam kota bintang raksasa bernama Galaksi Bima Sakti!",
+              sections: [
+                { heading: "Ratusan Miliar Bintang dalam Satu Pusaran", paragraphs: [
+                  "Galaksi adalah kumpulan ratusan miliar bintang, gas, dan debu yang terikat oleh gravitasi. Galaksi tempat Bumi dan Matahari tinggal bernama Bima Sakti (Milky Way), berbentuk spiral seperti kincir angin raksasa.",
+                  "Jika kamu berada di tempat gelap jauh dari lampu kota, kamu bisa melihat pita awan cahaya putih tipis membentang di langit—itulah pandangan ke arah pusat Galaksi Bima Sakti!"
+                ]}
+              ],
+              formula: { expr: "Bumi ∈ Tata Surya ∈ Galaksi Bima Sakti ∈ Alam Semesta", explain: "Alamat kosmis kita dari yang terkecil hingga terbesar." },
+              highlight: { title: "Tetangga Terdekat", text: "Galaksi spiral besar terdekat dari Bima Sakti adalah Galaksi Andromeda, berjarak sekitar 2,5 juta tahun cahaya." },
+              takeaways: ["Kita tinggal di Galaksi Bima Sakti yang berbentuk spiral.", "Satu galaksi berisi ratusan miliar bintang.", "Andromeda adalah galaksi besar tetangga terdekat Bima Sakti."]
+            }
+          ],
+          quiz: [
+            { q: "Rasi bintang manakah yang terkenal sebagai penunjuk arah Selatan di langit Indonesia?", options: ["Rasi Pari (Crux)", "Rasi Leo", "Rasi Gemini", "Rasi Cancer"], answer: 0, explain: "Rasi Pari atau Salib Selatan (Crux) digunakan pelaut untuk menentukan arah Selatan." },
+            { q: "Apa nama galaksi tempat Bumi dan Matahari kita berada?", options: ["Galaksi Andromeda", "Galaksi Bima Sakti (Milky Way)", "Galaksi Sombrero", "Galaksi Whirlpool"], answer: 1, explain: "Tata Surya kita berada di dalam Galaksi Bima Sakti." },
+            { q: "Apa perbedaan utama antara bintang dan planet?", options: ["Planet lebih panas dari bintang", "Bintang memancarkan cahaya sendiri, planet memantulkan cahaya", "Planet lebih besar dari semua bintang", "Bintang tidak bergerak"], answer: 1, explain: "Bintang menghasilkan cahaya sendiri, sedangkan planet memantulkan cahaya dari bintangnya." }
+          ]
+        },
+
+        // ==================== RUANGAN SMP ====================
+        {
+          id: "smp-gravitasi-orbit",
+          room: "smp",
+          category: "fisika",
+          badge: "Ruangan SMP · Kelas 7–9",
+          badgeClass: "",
+          title: "Gravitasi, Pasang Surut & Gerak Planet",
+          shortTitle: "Gravitasi & Gerak Planet",
+          author: "Seri IPA Astronomi · SMP",
+          description: "Memahami bagaimana gaya gravitasi menjaga planet tetap di orbitnya, penyebab pasang purnama & pasang perbani di laut, dan dasar tiga Hukum Kepler.",
+          coverCfg: { id: "smp1", topLabel: "RUANGAN SMP", mainLine1: "GRAVITASI &", mainLine2: "GERAK PLANET", subLabel: "Pasang Surut & Hukum Kepler", c1: "#123254", c2: "#0a1328", accent: "#6eccf5", motif: "orbit" },
+          chapters: [
+            {
+              id: "smp1-1", num: "01", era: "SMP · Gravitasi",
+              title: "Kenapa Planet Tidak Jatuh ke Matahari?",
+              lead: "Jika Matahari menarik Bumi dengan gaya gravitasi yang luar biasa kuat, mengapa Bumi tidak langsung tersedot masuk ke Matahari?",
+              sections: [
+                { heading: "Keseimbangan Jatuh dan Gerak Menyamping", paragraphs: [
+                  "Bayangkan kamu melempar bola ke depan: semakin kencang lemparanmu, semakin jauh bola melengkung sebelum menyentuh tanah. Jika kecepatan menyampingnya tepat sekali, lengkungan jatuhnya akan mengikuti kelengkungan permukaan planet—itulah yang disebut mengorbit!",
+                  "Bumi bergerak menyamping sekitar 30 km per detik sambil terus ditarik Matahari ke arah pusat. Kombinasi gerak lurus inersia dan tarikan gravitasi membuat Bumi terus berputar mengelilingi Matahari tanpa jatuh."
+                ]}
+              ],
+              formula: { expr: "Gravitasi (tarik ke pusat) + Kecepatan tangensial = Orbit stabil", explain: "Orbit terjadi saat kecepatan menyamping planet seimbang dengan tarikan gravitasi Matahari." },
+              highlight: { title: "Kecepatan Bumi", text: "Saat ini kamu sedang ikut melaju mengelilingi Matahari dengan kecepatan sekitar 107.000 km/jam!" },
+              takeaways: ["Gravitasi adalah gaya tarik-menarik antar semua benda bermassa.", "Planet tidak jatuh ke Matahari karena memiliki kecepatan gerak menyamping yang seimbang.", "Semakin dekat planet ke Matahari, semakin cepat laju orbitnya."]
+            },
+            {
+              id: "smp1-2", num: "02", era: "SMP · Laut & Bulan",
+              title: "Pasang Surut Air Laut: Pasang Purnama vs Perbani",
+              lead: "Nelayan di pantai bisa memprediksi kapan air laut naik tinggi dan kapan surut hanya dengan melihat fase Bulan!",
+              sections: [
+                { heading: "Tarikan Gravitasi Bulan & Matahari", paragraphs: [
+                  "Gravitasi Bulan menarik air laut di sisi Bumi yang menghadap Bulan sehingga permukaan laut menonjol naik (pasang). Karena Bumi berotasi, hampir setiap pantai mengalami dua kali pasang dan dua kali surut setiap hari.",
+                  "Saat Bulan Baru dan Bulan Purnama, posisi Matahari–Bumi–Bulan segaris sehingga tarikan keduanya saling menguatkan → terjadi Pasang Purnama (Spring Tide) yang sangat tinggi. Saat Bulan kuartir pertama & ketiga (membentuk sudut 90°), tarikannya saling mengurangi → terjadi Pasang Perbani (Neap Tide)."
+                ]}
+              ],
+              formula: { expr: "Segaris (0° / 180°) = Pasang Purnama · Siku-siku (90°) = Pasang Perbani", explain: "Gaya pasang surut Bulan sekitar 2,2× lebih kuat daripada Matahari karena Bulan jauh lebih dekat." },
+              highlight: { title: "Pengaruh untuk Kehidupan", text: "Jadwal pasang surut sangat penting bagi kapal besar yang masuk pelabuhan, budidaya tambak, hingga pembangkit listrik tenaga pasang surut." },
+              takeaways: ["Bulan adalah penyebab utama pasang surut air laut.", "Pasang Purnama terjadi saat Bulan Baru dan Bulan Purnama.", "Pasang Perbani terjadi saat Bulan membentuk sudut 90° dengan Matahari."]
+            },
+            {
+              id: "smp1-3", num: "03", era: "SMP · Hukum Kepler Dasar",
+              title: "Mengenal 3 Hukum Kepler dengan Mudah",
+              lead: "Johannes Kepler menemukan tiga aturan indah tentang bagaimana seluruh planet mengelilingi Matahari.",
+              sections: [
+                { heading: "Elips, Kecepatan Berubah, dan Periode Tahun", paragraphs: [
+                  "Hukum I Kepler menyatakan bahwa orbit planet bukan lingkaran sempurna, melainkan lonjong (elips) dengan Matahari di salah satu titik fokusnya. Titik terdekat disebut perihelion, titik terjauh disebut aphelion.",
+                  "Hukum II Kepler menyatakan planet bergerak lebih cepat saat dekat Matahari (perihelion) dan melambat saat jauh (aphelion). Hukum III Kepler menunjukkan makin jauh jarak planet dari Matahari, makin lama waktu satu tahunnya."
+                ]}
+              ],
+              formula: { expr: "Perihelion = Dekat & Cepat · Aphelion = Jauh & Lambat", explain: "Bumi mencapai perihelion setiap awal Januari dan aphelion setiap awal Juli." },
+              highlight: { title: "Fakta Menarik", text: "Bumi justru berada paling dekat dengan Matahari pada bulan Januari, bukan saat musim panas Eropa!" },
+              takeaways: ["Orbit planet berbentuk elips (Hukum I Kepler).", "Planet melaju paling cepat di titik perihelion (Hukum II Kepler).", "Planet yang lebih jauh butuh waktu revolusi lebih lama (Hukum III Kepler)."]
+            }
+          ],
+          quiz: [
+            { q: "Kapan terjadi Pasang Purnama (pasang air laut tertinggi)?", options: ["Saat Bulan kuartir pertama", "Saat Bulan Baru dan Bulan Purnama (segaris)", "Hanya saat hujan deras", "Saat Bumi di titik aphelion"], answer: 1, explain: "Saat Bulan Baru dan Purnama, gravitasi Matahari dan Bulan bekerja segaris sehingga saling menguatkan." },
+            { q: "Di titik manakah planet bergerak paling cepat dalam orbit elipsnya?", options: ["Titik Aphelion (terjauh)", "Titik Perihelion (terdekat dari Matahari)", "Kecepatannya selalu sama", "Saat gerhana"], answer: 1, explain: "Menurut Hukum II Kepler, planet melaju paling cepat saat paling dekat dengan Matahari (perihelion)." },
+            { q: "Mengapa Bumi tidak jatuh langsung ke Matahari meskipun ditarik gravitasi kuat?", options: ["Karena ada angin luar angkasa yang menahan", "Karena kecepatan gerak menyamping Bumi seimbang dengan tarikan gravitasi", "Karena Bumi terlalu berat", "Karena Bulan menarik balik sepenuhnya"], answer: 1, explain: "Gerak tangensial Bumi (~30 km/s) membuat lintasan jatuhnya terus melingkari Matahari." }
+          ]
+        },
+        {
+          id: "smp-teleskop-cahaya",
+          room: "smp",
+          category: "pengamatan",
+          badge: "Ruangan SMP · Alat & Pengamatan",
+          badgeClass: "",
+          title: "Cahaya, Teleskop & Mengukur Jarak Langit",
+          shortTitle: "Teleskop & Jarak Langit",
+          author: "Seri IPA Astronomi · SMP",
+          description: "Memahami cara kerja teleskop lensa dan cermin, arti Satuan Astronomi (AU) dan Tahun Cahaya, serta kenapa teleskop luar angkasa seperti Hubble dan JWST tidak terganggu awan.",
+          coverCfg: { id: "smp2", topLabel: "RUANGAN SMP", mainLine1: "TELESKOP &", mainLine2: "JARAK LANGIT", subLabel: "Optik, AU & Tahun Cahaya", c1: "#14385c", c2: "#0a1328", accent: "#7ec0ff", motif: "stars" },
+          chapters: [
+            {
+              id: "smp2-1", num: "01", era: "SMP · Optik Teleskop",
+              title: "Teleskop Refraktor (Lensa) vs Reflektor (Cermin)",
+              lead: "Fungsi utama teleskop bukan sekadar memperbesar gambar, melainkan mengumpulkan cahaya sebanyak mungkin dari bintang yang redup!",
+              sections: [
+                { heading: "Dua Desain Teleskop Utama", paragraphs: [
+                  "Teleskop Refraktor (dipakai Galileo) menggunakan lensa cembung di depan untuk membiaskan dan memfokuskan cahaya. Kelebihannya tabungnya tertutup sehingga jarang berdebu, tetapi lensa yang sangat besar berat dan mahal.",
+                  "Teleskop Reflektor (diciptakan Newton) menggunakan cermin cekung besar di bagian belakang untuk memantulkan cahaya. Hampir semua teleskop raksasa modern—termasuk Observatorium Bosscha, Hubble, dan James Webb—menggunakan sistem cermin!"
+                ]}
+              ],
+              formula: { expr: "Perbesaran (M) = f_objektif / f_okuler", explain: "Perbesaran teleskop adalah panjang fokus lensa/cermin utama dibagi panjang fokus lensa mata (okuler)." },
+              highlight: { title: "Diameter Lebih Penting!", text: "Semakin lebar diameter bukaan (aperture) teleskop, semakin banyak cahaya yang tertangkap dan semakin tajam detail planet/nebula." },
+              takeaways: ["Refraktor memakai lensa (pembiasan); Reflektor memakai cermin (pemantulan).", "Kemampuan mengumpulkan cahaya ditentukan oleh lebar bukaan (aperture).", "Teleskop ruang angkasa menghindari gangguan awan dan turbulensi atmosfer Bumi."]
+            },
+            {
+              id: "smp2-2", num: "02", era: "SMP · Satuan Jarak",
+              title: "Satuan Astronomi (AU) & Tahun Cahaya",
+              lead: "Mengukur jarak antar bintang dengan kilometer akan menghasilkan angka dengan puluhan nol—karena itu astronom memakai satuan khusus!",
+              sections: [
+                { heading: "Mengukur Tata Surya vs Galaksi", paragraphs: [
+                  "Untuk jarak di dalam Tata Surya, astronom memakai AU (Astronomical Unit / Satuan Astronomi): 1 AU adalah jarak rata-rata Bumi ke Matahari, yaitu sekitar 150 juta kilometer.",
+                  "Untuk jarak bintang dan galaksi, dipakai Tahun Cahaya (Light-Year): jarak yang ditempuh cahaya dalam 1 tahun (~9,46 triliun km). Ingat, tahun cahaya adalah satuan JARAK, bukan waktu!"
+                ]}
+              ],
+              formula: { expr: "1 AU ≈ 150 juta km · 1 Tahun Cahaya ≈ 9,46 triliun km", explain: "Cahaya melaju 300.000 km setiap detik—butuh ~8 menit dari Matahari ke Bumi." },
+              highlight: { title: "Mesin Waktu Alami", text: "Karena cahaya butuh waktu untuk merambat, melihat bintang berjarak 100 tahun cahaya berarti kita sedang melihat wujudnya 100 tahun yang lalu!" },
+              takeaways: ["1 AU = jarak rata-rata Bumi–Matahari (~150 juta km).", "Tahun cahaya adalah satuan jarak, bukan satuan waktu.", "Cahaya Matahari butuh sekitar 8 menit 20 detik untuk sampai ke Bumi."]
+            },
+            {
+              id: "smp2-3", num: "03", era: "SMP · Pengamatan",
+              title: "Polusi Cahaya & Skala Magnitudo",
+              lead: "Kenapa di desa atau gunung kita bisa melihat ribuan bintang, sedangkan di tengah kota besar hanya terlihat segelintir?",
+              sections: [
+                { heading: "Membaca Kecerlangan Bintang", paragraphs: [
+                  "Lampu jalan kota yang menyorot ke atas memantul di debu udara dan menciptakan polusi cahaya (skyglow) sehingga bintang redup tenggelam.",
+                  "Astronom mengukur kecerlangan bintang dengan skala Magnitudo. Aturannya unik: makin KECIL (atau negatif) angkanya, makin TERANG bintangnya! Sirius bermagnitudo −1,46, sedangkan bintang paling redup yang bisa dilihat mata telanjang sekitar magnitudo +6."
+                ]}
+              ],
+              formula: { expr: "Magnitudo kecil/negatif = Sangat Terang · Magnitudo +6 = Batas mata", explain: "Setiap selisih 5 magnitudo berarti perbedaan kecerlangan tepat 100 kali lipat." },
+              highlight: { title: "Tips Mengamati Langit", text: "Biarkan matamu beradaptasi di tempat gelap selama 15–20 menit tanpa melihat layar HP agar bintang redup mulai terlihat." },
+              takeaways: ["Polusi cahaya membuat bintang redup sulit diamati di kota besar.", "Pada skala magnitudo, angka lebih kecil berarti lebih terang.", "Adaptasi gelap selama 15–20 menit meningkatkan kepekaan mata."]
+            }
+          ],
+          quiz: [
+            { q: "Tahun cahaya (light-year) adalah satuan untuk mengukur apa?", options: ["Waktu", "Jarak", "Massa bintang", "Suhu planet"], answer: 1, explain: "Tahun cahaya adalah jarak yang ditempuh cahaya selama satu tahun (~9,46 triliun km)." },
+            { q: "Teleskop reflektor (seperti ciptaan Newton) mengumpulkan cahaya menggunakan...", options: ["Cermin cekung", "Lensa datar", "Prisma segitiga", "Kaca pembesar plastik"], answer: 0, explain: "Teleskop reflektor memakai cermin cekung utama untuk memantulkan dan memfokuskan cahaya." },
+            { q: "Di antara dua bintang, bintang A bermagnitudo +1 dan bintang B bermagnitudo +5. Mana yang lebih terang?", options: ["Bintang A (+1)", "Bintang B (+5)", "Sama terangnya", "Tidak bisa dibandingkan"], answer: 0, explain: "Dalam skala magnitudo, angka yang lebih kecil menunjukkan objek yang lebih terang." }
+          ]
+        },
+        {
+          id: "smp-hidup-bintang",
+          room: "smp",
+          category: "fisika",
+          badge: "Ruangan SMP · Siklus Bintang",
+          badgeClass: "",
+          title: "Lahir, Hidup, dan Matinya Bintang",
+          shortTitle: "Lahir & Matinya Bintang",
+          author: "Seri IPA Astronomi · SMP",
+          description: "Mengikuti perjalanan hidup bintang mulai dari awan nebula dingin, menyala dengan fusi nuklir, mengembang jadi raksasa merah, hingga ledakan supernova & lubang hitam.",
+          coverCfg: { id: "smp3", topLabel: "RUANGAN SMP", mainLine1: "LAHIR & MATINYA", mainLine2: "BINTANG", subLabel: "Nebula, Supernova & Black Hole", c1: "#182d57", c2: "#091024", accent: "#82d4ff", motif: "blackhole" },
+          chapters: [
+            {
+              id: "smp3-1", num: "01", era: "SMP · Kelahiran",
+              title: "Dari Awan Nebula Menjadi Bintang",
+              lead: "Bintang tidak ada selamanya—mereka lahir di dalam awan gas dan debu raksasa yang disebut nebula!",
+              sections: [
+                { heading: "Fusi Nuklir Menyalakan Bintang", paragraphs: [
+                  "Di dalam nebula dingin seperti Nebula Orion, gravitasi menarik gas hidrogen dan debu menggumpal makin padat dan panas hingga membentuk bakal bintang (protobintang).",
+                  "Begitu suhu intinya mencapai sekitar 15 juta derajat Celsius, atom-atom hidrogen mulai bergabung menjadi helium (fusi nuklir) dan memancarkan energi cahaya luar biasa—lahirlah bintang baru!"
+                ]}
+              ],
+              formula: { expr: "4 Hidrogen → 1 Helium + Energi Cahaya (Fusi Nuklir)", explain: "Reaksi fusi di inti bintang inilah yang menjaga bintang tetap bersinar miliaran tahun." },
+              highlight: { title: "Usia Matahari", text: "Matahari kita sekarang berumur sekitar 4,6 miliar tahun—baru setengah jalan dari total masa hidupnya (~10 miliar tahun)." },
+              takeaways: ["Bintang lahir dari runtuhnya awan gas & debu (nebula).", "Bintang bersinar berkat reaksi fusi hidrogen menjadi helium di intinya.", "Keseimbangan antara gravitasi ke dalam dan tekanan panas ke luar menjaga bintang stabil."]
+            },
+            {
+              id: "smp3-2", num: "02", era: "SMP · Akhir Bintang Sedang",
+              title: "Nasib Bintang Seperti Matahari",
+              lead: "Apa yang terjadi sekitar 5 miliar tahun lagi saat bahan bakar hidrogen di inti Matahari mulai habis?",
+              sections: [
+                { heading: "Raksasa Merah & Katai Putih", paragraphs: [
+                  "Bintang bermassa sedang seperti Matahari tidak meledak menjadi lubang hitam. Saat hidrogen intinya habis, lapisan luarnya mengembang sangat besar dan mendingin kemerahan menjadi Raksasa Merah (Red Giant).",
+                  "Setelah itu, lapisan gas luarnya terlepas perlahan membentuk awan cantik bernama Nebula Planet, menyisakan inti panas padat seukuran Bumi yang disebut Katai Putih (White Dwarf)."
+                ]}
+              ],
+              formula: { expr: "Matahari → Raksasa Merah → Nebula Planet + Katai Putih", explain: "Alur akhir bintang bermassa rendah hingga sedang." },
+              highlight: { title: "Kepadatan Katai Putih", text: "Satu sendok teh materi Katai Putih beratnya bisa mencapai beberapa ton—seberat sebuah truk!" },
+              takeaways: ["Matahari akan mengembang menjadi Raksasa Merah sekitar 5 miliar tahun lagi.", "Matahari tidak cukup masif untuk menjadi lubang hitam.", "Sisa inti Matahari kelak adalah Katai Putih yang sangat padat."]
+            },
+            {
+              id: "smp3-3", num: "03", era: "SMP · Akhir Bintang Raksasa",
+              title: "Supernova, Bintang Neutron & Lubang Hitam",
+              lead: "Bintang yang massanya jauh lebih besar dari Matahari (lebih dari 8× massa Matahari) mengakhiri hidupnya dengan ledakan paling dahsyat di alam semesta!",
+              sections: [
+                { heading: "Pabrik Unsur Alam Semesta", paragraphs: [
+                  "Saat bahan bakar bintang masif habis hingga menyisakan inti besi, intinya runtuh seketika dalam hitungan detik dan memicu ledakan kolosal bernama Supernova—cahayanya sesaat bisa menyaingi seluruh galaksi!",
+                  "Jika inti sisanya cukup berat, jadilah Bintang Neutron super padat yang berputar sangat cepat (pulsar). Jika jauh lebih masif lagi, gravitasinya tak terbendung dan membentuk Lubang Hitam (Black Hole). Menariknya, ledakan supernova menyebarkan unsur seperti besi, oksigen, dan emas ke ruang angkasa—termasuk bahan penyusun Bumi dan tubuh kita!"
+                ]}
+              ],
+              formula: { expr: "Bintang Masif → Supernova → Bintang Neutron / Black Hole", explain: "Massa awal bintang menentukan bagaimana ia mengakhiri hidupnya." },
+              highlight: { title: "Kita Terbuat dari Debu Bintang", text: "Zat besi dalam darahmu dan kalsium di tulangmu pernah ditempa di dalam bintang raksasa yang meledak miliaran tahun lalu!" },
+              takeaways: ["Bintang bermassa > 8× Matahari berakhir dengan ledakan Supernova.", "Sisa supernova membentuk Bintang Neutron atau Lubang Hitam.", "Supernova menyebarkan unsur-unsur berat pembentuk planet dan kehidupan."]
+            }
+          ],
+          quiz: [
+            { q: "Reaksi apa yang menjadi sumber energi utama di inti bintang?", options: ["Pembakaran kayu", "Fusi nuklir (Hidrogen menjadi Helium)", "Reaksi kimia baterai", "Gesekan angin"], answer: 1, explain: "Bintang bersinar karena fusi nuklir yang menggabungkan inti hidrogen menjadi helium." },
+            { q: "Apa tahap akhir dari bintang bermassa sedang seperti Matahari?", options: ["Lubang Hitam", "Katai Putih (White Dwarf)", "Bintang Neutron", "Planet gas"], answer: 1, explain: "Matahari akan mengembang jadi Raksasa Merah lalu meninggalkan inti padat Katai Putih." },
+            { q: "Ledakan dahsyat di akhir hidup bintang bermassa sangat besar disebut...", options: ["Gerhana", "Supernova", "Equinox", "Aurora"], answer: 1, explain: "Bintang masif mengakhiri hidupnya dengan ledakan dahsyat bernama Supernova." }
+          ]
+        },
+
+        // ==================== RUANGAN SMA ====================
+        {
+          id: "sma-mekanika-orbit",
+          room: "sma",
+          category: "fisika",
+          badge: "Ruangan SMA · Kelas 10–12 / OSN",
+          badgeClass: "purple",
+          title: "Mekanika Orbit: Kepler, Newton & Persiapan OSN",
+          shortTitle: "Mekanika Orbit & OSN SMA",
+          author: "Seri Astrofisika & OSN · SMA",
+          description: "Pembahasan kuantitatif Hukum Kepler, Hukum Gravitasi Universal Newton, kecepatan orbit melingkar, kecepatan lepas, hingga latihan soal tipe OSN Astronomi.",
+          coverCfg: { id: "sma1", topLabel: "RUANGAN SMA", mainLine1: "MEKANIKA ORBIT", mainLine2: "& OSN SMA", subLabel: "Kepler, Newton & Kecepatan Lepas", c1: "#2a1b54", c2: "#0c1229", accent: "#b094ff", motif: "orbit" },
+          chapters: [
+            {
+              id: "sma1-1", num: "01", era: "SMA · Geometri Elips",
+              title: "Parameter Orbit Elips & Eksentrisitas",
+              lead: "Dalam astronomi tingkat SMA dan OSN, memahami hubungan sumbu semi-mayor (a) dan eksentrisitas (e) adalah kunci menghitung jarak perihelion dan aphelion.",
+              sections: [
+                { heading: "Jarak Perihelion dan Aphelion", paragraphs: [
+                  "Sebuah elips ditentukan oleh sumbu semi-mayor a (setengah panjang sumbu terpanjang) dan eksentrisitas e (0 ≤ e < 1). Semakin dekat e ke 0, orbit makin mendekati lingkaran; semakin dekat ke 1, orbit makin lonjong seperti komet.",
+                  "Karena Matahari berada di salah satu titik fokus (berjarak c = a·e dari pusat elips), jarak terdekat planet ke Matahari adalah r_p = a(1 − e) dan jarak terjauhnya adalah r_a = a(1 + e)."
+                ]}
+              ],
+              formula: { expr: "r_p = a(1 − e)   |   r_a = a(1 + e)   |   b = a√(1 − e²)", explain: "Rata-rata jarak perihelion dan aphelion tepat sama dengan sumbu semi-mayor a." },
+              highlight: { title: "Contoh Cepat OSN", text: "Komet Halley punya a = 17,8 AU dan e = 0,967 → jarak terdekatnya r_p ≈ 0,59 AU (lebih dekat dari Venus) dan terjauhnya r_a ≈ 35 AU (melampaui Neptunus)!" },
+              takeaways: ["r_p = a(1 − e) dan r_a = a(1 + e).", "Eksentrisitas Bumi sangat kecil (e ≈ 0,0167), sehingga orbitnya hampir lingkaran.", "Untuk menghitung periode orbit, yang dipakai selalu sumbu semi-mayor a."]
+            },
+            {
+              id: "sma1-2", num: "02", era: "SMA · Dinamika Newton",
+              title: "Hukum III Kepler Versi Newton & Massa Bintang",
+              lead: "Newton membuktikan bahwa Hukum III Kepler sebenarnya berasal dari keseimbangan gaya gravitasi dan gaya sentripetal—sekaligus memberi cara menimbang massa bintang dan planet!",
+              sections: [
+                { heading: "Menimbang Massa dari Periode Orbit", paragraphs: [
+                  "Dengan menyamakan gaya gravitasi F = G·M·m/r² dengan gaya sentripetal m·v²/r = m·(4π²r/T²), kita memperoleh bentuk umum Hukum III Kepler: T² = [4π² / G(M₁ + M₂)] · a³.",
+                  "Jika kita mengamati satelit mengorbit planet (atau dua bintang saling mengorbit), cukup mengukur jarak a dan periode T, kita langsung bisa menghitung massa total sistem tersebut tanpa timbangan!"
+                ]}
+              ],
+              formula: { expr: "T² = [ 4π² / G(M₁ + M₂) ] · a³", explain: "Dalam satuan tahun, AU, dan massa Matahari (M☉): (M₁ + M₂) = a³ / T²." },
+              highlight: { title: "Trik Cepat OSN", text: "Gunakan satuan astronomi (a dalam AU, T dalam tahun, M dalam M☉) agar konstanta 4π²/G = 1 dan perhitungan jadi sangat singkat!" },
+              takeaways: ["Hukum III Kepler versi Newton memungkinkan kita menentukan massa bintang/planet.", "Dalam satuan (AU, tahun, M☉), berlaku (M₁ + M₂) = a³ / T².", "Massa satelit kecil (m ≪ M) sering bisa diabaikan terhadap massa benda induknya."]
+            },
+            {
+              id: "sma1-3", num: "03", era: "SMA · Energi Orbit",
+              title: "Kecepatan Orbit & Kecepatan Lepas (Escape Velocity)",
+              lead: "Seberapa cepat sebuah roket harus melesat agar bisa lepas sepenuhnya dari tarikan gravitasi Bumi?",
+              sections: [
+                { heading: "Hubungan √2 antara v_orbit dan v_lepas", paragraphs: [
+                  "Kecepatan orbit melingkar pada jarak r dari pusat massa M adalah v_c = √(GM/r). Untuk lepas selamanya ke jarak tak hingga (energi mekanik total E = 0), kecepatan minimum yang dibutuhkan adalah kecepatan lepas v_esc = √(2GM/r).",
+                  "Perhatikan hubungan indahnya: v_esc = √2 × v_c! Di permukaan Bumi, v_esc ≈ 11,2 km/s (sekitar 40.300 km/jam)."
+                ]}
+              ],
+              formula: { expr: "v_orbit = √(GM / r)   |   v_lepas = √(2GM / r) = √2 · v_orbit", explain: "Kecepatan lepas tidak bergantung pada massa roket, melainkan hanya massa M dan jari-jari r planet." },
+              highlight: { title: "Kenapa Bulan Tidak Punya Atmosfer?", text: "Kecepatan lepas Bulan hanya 2,38 km/s—terlalu kecil untuk menahan molekul gas yang bergerak cepat saat dipanaskan Matahari." },
+              takeaways: ["v_lepas selalu √2 kali lebih besar dari kecepatan orbit melingkar di ketinggian sama.", "Kecepatan lepas Bumi di permukaan adalah ~11,2 km/s.", "Kecepatan lepas menentukan apakah sebuah planet mampu mempertahankan atmosfernya."]
+            }
+          ],
+          quiz: [
+            { q: "Sebuah planet mengorbit bintang bermassa 1 M☉ dengan sumbu semi-mayor a = 4 AU. Berapa periode orbitnya?", options: ["2 tahun", "4 tahun", "8 tahun", "16 tahun"], answer: 2, explain: "Dari T² = a³ = 4³ = 64, maka T = √64 = 8 tahun." },
+            { q: "Jika kecepatan orbit melingkar di suatu ketinggian adalah v, maka kecepatan lepas di ketinggian yang sama adalah...", options: ["2v", "√2 · v", "v / 2", "v²"], answer: 1, explain: "Karena v_esc = √(2GM/r) = √2 × √(GM/r) = √2 · v." },
+            { q: "Sebuah asteroid memiliki a = 5 AU dan e = 0,2. Berapa jarak perihelionnya?", options: ["4 AU", "6 AU", "1 AU", "5,2 AU"], answer: 0, explain: "r_p = a(1 − e) = 5 × (1 − 0,2) = 4 AU." }
+          ]
+        },
+        {
+          id: "sma-radiasi-spektroskopi",
+          room: "sma",
+          category: "fisika",
+          badge: "Ruangan SMA · Astrofisika Radiasi",
+          badgeClass: "purple",
+          title: "Astrofisika Radiasi: Blackbody, Wien & Diagram H-R",
+          shortTitle: "Blackbody, Spektrum & H-R",
+          author: "Seri Astrofisika & OSN · SMA",
+          description: "Membedah radiasi benda hitam, Hukum Wien & Stefan–Boltzmann, kelas spektrum OBAFGKM, garis Fraunhofer, dan cara membaca Diagram Hertzsprung–Russell.",
+          coverCfg: { id: "sma2", topLabel: "RUANGAN SMA", mainLine1: "BLACKBODY &", mainLine2: "DIAGRAM H-R", subLabel: "Wien, Stefan-Boltzmann & Spektrum", c1: "#2d1d59", c2: "#0a1126", accent: "#c4a8ff", motif: "spectrum" },
+          chapters: [
+            {
+              id: "sma2-1", num: "01", era: "SMA · Radiasi Benda Hitam",
+              title: "Hukum Pergeseran Wien & Hukum Stefan–Boltzmann",
+              lead: "Dua hukum fisika ini adalah alat utama astrofisikawan untuk mengukur suhu dan ukuran jari-jari bintang dari jarak ratusan tahun cahaya.",
+              sections: [
+                { heading: "Suhu dari Warna, Jari-Jari dari Luminositas", paragraphs: [
+                  "Hukum Wien (λ_max · T = 2,898 × 10⁻³ m·K) menyatakan panjang gelombang puncak cahaya berbanding terbalik dengan suhu permukaan bintang. Bintang biru (~20.000 K) memuncak di ultraviolet/biru; bintang merah (~3.000 K) memuncak di inframerah/merah.",
+                  "Hukum Stefan–Boltzmann (L = 4πR²σT⁴) menghubungkan luminositas total L dengan jari-jari R dan pangkat empat suhu T. Jika dua bintang punya suhu sama tetapi luminositas bintang A 100× lebih besar, berarti jari-jari bintang A 10× lebih besar!"
+                ]}
+              ],
+              formula: { expr: "λ_max · T = 2,898 × 10⁻³ m·K   |   L = 4π R² σ T⁴", explain: "Dengan L dan T diketahui, jari-jari bintang R dapat langsung dihitung tanpa melihat piringannya." },
+              highlight: { title: "Kenapa Bintang Merah Bisa Sangat Terang?", text: "Betelgeuse bersuhu rendah (~3.500 K), tetapi karena jari-jarinya ratusan kali Matahari (R² super besar), luminositas totalnya ribuan kali Matahari!" },
+              takeaways: ["Hukum Wien menghubungkan puncak panjang gelombang warna dengan suhu bintang.", "Luminositas sebanding dengan R² dan T⁴.", "Bintang superraksasa merah sangat terang bukan karena panas, melainkan karena ukurannya masif."]
+            },
+            {
+              id: "sma2-2", num: "02", era: "SMA · Klasifikasi Spektrum",
+              title: "Kelas Spektrum O–B–A–F–G–K–M & Garis Fraunhofer",
+              lead: "Garis gelap absorpsi ('barcode' atom) pada spektrum bintang bukan hanya menunjukkan unsur kimia, tapi juga tingkat ionisasi yang sangat sensitif terhadap suhu!",
+              sections: [
+                { heading: "Mengapa Garis Hidrogen Paling Kuat di Kelas A?", paragraphs: [
+                  "Bintang dikelompokkan dari terpanas ke terdingin: O, B, A, F, G, K, M (jembatan keledai klasik: 'Oh Be A Fine Girl/Guy, Kiss Me').",
+                  "Garis Balmer Hidrogen paling kuat pada bintang kelas A (~10.000 K seperti Sirius). Di bintang O yang terlalu panas (>30.000 K), hidrogen sudah terionisasi (kehilangan elektron), sedangkan di bintang M yang dingin (~3.000 K), elektronnya jarang tereksitasi ke tingkat n=2 sehingga pita molekul TiO lebih dominan."
+                ]}
+              ],
+              formula: { expr: "Panas → Dingin: O · B · A · F · G · K · M (tiap kelas 0–9)", explain: "Matahari adalah bintang kelas G2V (kuning-putih, deret utama)." },
+              highlight: { title: "Kontribusi Cecilia Payne-Gaposchkin", text: "Pada 1925, Cecilia Payne membuktikan lewat teori ionisasi bahwa perbedaan garis spektrum antar bintang terutama disebabkan perbedaan SUHU, dan hampir seluruh bintang tersusun mayoritas dari Hidrogen & Helium!" },
+              takeaways: ["Urutan suhu bintang dari terpanas ke terdingin adalah O-B-A-F-G-K-M.", "Matahari termasuk kelas G2V.", "Kekuatan garis absorpsi bergantung pada suhu dan tingkat ionisasi atmosfer bintang."]
+            },
+            {
+              id: "sma2-3", num: "03", era: "SMA · Peta Evolusi Bintang",
+              title: "Membaca Diagram Hertzsprung–Russell (H-R)",
+              lead: "Diagram H-R adalah grafik paling terkenal di astronomi: memplot luminositas (sumbu vertikal) terhadap suhu efektif atau kelas spektrum (sumbu horizontal, terbalik dari panas ke dingin!).",
+              sections: [
+                { heading: "4 Wilayah Utama di Diagram H-R", paragraphs: [
+                  "1) Deret Utama (Main Sequence): pita diagonal dari kiri-atas (biru, panas, terang) ke kanan-bawah (merah, dingin, redup)—sekitar 90% bintang termasuk Matahari berada di sini.",
+                  "2) Raksasa & Superraksasa Merah (kanan-atas): dingin namun sangat terang karena ukurannya raksasa. 3) Katai Putih (kiri-bawah): sangat panas namun redup karena ukurannya kecil seukuran Bumi."
+                ]}
+              ],
+              formula: { expr: "Sumbu X: Suhu (Panas kiri → Dingin kanan) · Sumbu Y: Luminositas (↑)", explain: "Hati-hati: sumbu suhu pada diagram H-R selalu meningkat ke arah KIRI!" },
+              highlight: { title: "Hubungan Massa–Luminositas", text: "Di Deret Utama berlaku L ∝ M^3,5 — bintang bermassa 10× Matahari bersinar ribuan kali lebih terang sehingga bahan bakarnya habis jauh lebih cepat!" },
+              takeaways: ["Sumbu suhu Diagram H-R terbalik: panas di kiri, dingin di kanan.", "Sekitar 90% bintang berada di Deret Utama.", "Bintang masif di kiri-atas berumur jauh lebih pendek daripada bintang merah kecil di kanan-bawah."]
+            }
+          ],
+          quiz: [
+            { q: "Urutan kelas spektrum bintang dari suhu TERPANAS ke TERDINGIN adalah...", options: ["M-K-G-F-A-B-O", "O-B-A-F-G-K-M", "A-B-C-D-E-F-G", "G-K-M-O-B-A-F"], answer: 1, explain: "Kelas O adalah bintang paling panas (>30.000 K) hingga kelas M paling dingin (~3.000 K)." },
+            { q: "Jika suhu permukaan bintang naik 2 kali lipat dengan jari-jari tetap, luminositasnya menjadi...", options: ["2× lebih besar", "4× lebih besar", "8× lebih besar", "16× lebih besar"], answer: 3, explain: "Menurut Hukum Stefan–Boltzmann L ∝ T⁴, sehingga 2⁴ = 16 kali lipat." },
+            { q: "Di wilayah mana letak Katai Putih (White Dwarf) pada Diagram H-R?", options: ["Kanan atas", "Kiri atas", "Kiri bawah (panas tapi redup)", "Kanan bawah"], answer: 2, explain: "Katai Putih bersuhu tinggi (kiri) tetapi berjari-jari kecil sehingga luminositasnya rendah (bawah)." }
+          ]
+        },
+        {
+          id: "sma-kosmologi-redshift",
+          room: "sma",
+          category: "kosmologi",
+          badge: "Ruangan SMA · Kosmologi Dasar",
+          badgeClass: "purple",
+          title: "Kosmologi SMA: Doppler, Redshift & Big Bang",
+          shortTitle: "Doppler, Redshift & Big Bang",
+          author: "Seri Astrofisika & OSN · SMA",
+          description: "Mempelajari pergeseran merah Doppler, Hukum Hubble–Lemaître untuk menghitung usia alam semesta, bukti Big Bang (CMB), serta misteri materi gelap & energi gelap.",
+          coverCfg: { id: "sma3", topLabel: "RUANGAN SMA", mainLine1: "REDSHIFT &", mainLine2: "BIG BANG", subLabel: "Hukum Hubble, CMB & Materi Gelap", c1: "#251c52", c2: "#080e22", accent: "#b79cff", motif: "blackhole" },
+          chapters: [
+            {
+              id: "sma3-1", num: "01", era: "SMA · Efek Doppler",
+              title: "Pergeseran Merah (Redshift) & Kecepatan Radial",
+              lead: "Dengan membandingkan posisi garis spektrum galaksi terhadap posisinya di laboratorium Bumi, kita bisa mengukur kecepatan galaksi menjauh atau mendekat.",
+              sections: [
+                { heading: "Menghitung z dan Kecepatan", paragraphs: [
+                  "Pergeseran merah didefinisikan sebagai z = (λ_obs − λ₀) / λ₀. Untuk kecepatan yang jauh lebih kecil dari kecepatan cahaya (v ≪ c), kecepatan radial dapat didekati dengan v ≈ c · z.",
+                  "Jika z > 0 (panjang gelombang memanjang ke merah), objek menjauh; jika z < 0 (memendek ke biru / blueshift), objek mendekat seperti Galaksi Andromeda."
+                ]}
+              ],
+              formula: { expr: "z = (λ_obs − λ₀) / λ₀   |   v ≈ c · z  (untuk z ≪ 1)", explain: "c ≈ 3 × 10⁵ km/s adalah kecepatan cahaya dalam ruang hampa." },
+              highlight: { title: "Contoh Hitungan", text: "Jika garis Hα (6563 Å) terlihat di 6629 Å, maka z ≈ 66/6563 ≈ 0,01 → galaksi menjauh dengan kecepatan v ≈ 3.000 km/s!" },
+              takeaways: ["z > 0 berarti redshift (menjauh), z < 0 berarti blueshift (mendekat).", "Untuk z kecil, kecepatan radial v ≈ c · z.", "Untuk z besar (mendekati atau melebihi 1), digunakan rumus relativistik/kosmologis."]
+            },
+            {
+              id: "sma3-2", num: "02", era: "SMA · Ekspansi Semesta",
+              title: "Hukum Hubble–Lemaître & Usia Alam Semesta",
+              lead: "Pada 1929, Edwin Hubble menemukan pola mengejutkan: makin jauh sebuah galaksi, makin cepat pula ia menjauh dari kita!",
+              sections: [
+                { heading: "Menghitung Waktu Hubble (1 / H₀)", paragraphs: [
+                  "Hukum Hubble menyatakan v = H₀ · d, dengan H₀ ≈ 70 km/s/Mpc (konstanta Hubble). Artinya setiap bertambah jarak 1 Megaparsec (~3,26 juta tahun cahaya), kecepatan menjauh galaksi bertambah ~70 km/s.",
+                  "Jika laju pengembangan ditarik mundur ke belakang, seluruh galaksi bertemu di satu titik awal sekitar t_H = 1 / H₀ ≈ 13,8 miliar tahun lalu—perkiraan usia alam semesta!"
+                ]}
+              ],
+              formula: { expr: "v = H₀ · d   |   t_Hubble ≈ 1 / H₀ ≈ 13,8 miliar tahun", explain: "Ekspansi terjadi pada ruang itu sendiri, bukan galaksi yang meledak ke dalam ruang kosong." },
+              highlight: { title: "Analogi Roti Kismis", text: "Saat adonan roti mengembang di oven, semua kismis saling menjauh satu sama lain—tidak ada satu kismis pun yang jadi 'pusat' eksklusif!" },
+              takeaways: ["Hukum Hubble: v = H₀ · d membuktikan alam semesta mengembang.", "Kebalikan konstanta Hubble (1/H₀) memberi estimasi usia alam semesta (~13,8 miliar tahun).", "Bukan Bima Sakti yang menjadi pusat semesta—semua galaksi saling menjauh satu sama lain."]
+            },
+            {
+              id: "sma3-3", num: "03", era: "SMA · Bukti Big Bang",
+              title: "CMB, Materi Gelap & Energi Gelap",
+              lead: "Selain pengembangan Hubble, bukti paling kokoh teori Big Bang adalah gema panas sisa semesta muda yang kini mengisi seluruh langit.",
+              sections: [
+                { heading: "Komposisi Alam Semesta Modern", paragraphs: [
+                  "Cosmic Microwave Background (CMB) adalah radiasi benda hitam bersuhu 2,725 K yang dipancarkan ~380.000 tahun setelah Big Bang saat atom pertama terbentuk dan ruang menjadi transparan.",
+                  "Pengamatan modern (Planck, kurva rotasi galaksi Vera Rubin, supernova tipe Ia) mengungkap bahwa materi biasa (bintang, planet, kita) hanya ~5% dari isi semesta! Sisanya adalah ~27% Materi Gelap (dark matter) yang menjaga galaksi tidak tercerai-berai, dan ~68% Energi Gelap (dark energy) yang mempercepat pengembangan semesta."
+                ]}
+              ],
+              formula: { expr: "Semesta ≈ 5% Materi Biasa + 27% Materi Gelap + 68% Energi Gelap", explain: "Suhu radiasi CMB hari ini sangat seragam: T = 2,725 K di semua arah langit." },
+              highlight: { title: "Penemuan Tak Sengaja", text: "Penzias dan Wilson menemukan CMB pada 1964 saat mengira desis gelombang mikro di antena radio mereka hanyalah gangguan kotoran burung merpati!" },
+              takeaways: ["CMB (2,725 K) adalah jejak radiasi paling awal alam semesta.", "Materi gelap (~27%) terdeteksi lewat pengaruh gravitasinya pada rotasi galaksi.", "Energi gelap (~68%) mendorong percepatan pengembangan alam semesta."]
+            }
+          ],
+          quiz: [
+            { q: "Menurut Hukum Hubble (v = H₀ · d), jika galaksi B dua kali lebih jauh dari galaksi A, maka kecepatan menjauh galaksi B adalah...", options: ["Setengahnya", "Sama cepat", "Dua kali lebih cepat", "Empat kali lebih cepat"], answer: 2, explain: "Kecepatan resesi v berbanding lurus dengan jarak d." },
+            { q: "Berapa suhu radiasi Cosmic Microwave Background (CMB) yang terukur saat ini?", options: ["5.778 K", "2,725 K", "300 K", "100.000 K"], answer: 1, explain: "Radiasi CMB telah mendingin akibat ekspansi semesta hingga bersuhu sekitar 2,725 K." },
+            { q: "Komponen terbesar (~68%) penyusun energi alam semesta saat ini adalah...", options: ["Bintang dan planet", "Energi gelap (dark energy)", "Gas hidrogen", "Lubang hitam"], answer: 1, explain: "Model kosmologi modern menunjukkan ~68% adalah energi gelap, ~27% materi gelap, dan ~5% materi biasa." }
+          ]
+        },
+
+        // ==================== RUANGAN KULIAH ====================
+        {
+          id: "kuliah-mekanika-benda-langit",
+          room: "kuliah",
+          category: "fisika",
+          badge: "Ruangan Kuliah · S1 Astrofisika",
+          badgeClass: "gold",
+          title: "Mekanika Benda Langit & Masalah Dua Benda",
+          shortTitle: "Mekanika Benda Langit",
+          author: "Referensi Kuliah Astronomi · S1/S2",
+          description: "Pendalaman analitik masalah dua benda (two-body problem), persamaan vis-viva, elemen orbit Keplerian, transfer orbit Hohmann, dan titik kesetimbangan Lagrange (L1–L5).",
+          coverCfg: { id: "kul1", topLabel: "RUANGAN KULIAH", mainLine1: "MEKANIKA", mainLine2: "BENDA LANGIT", subLabel: "Vis-Viva, Lagrange & Perturbasi", c1: "#3c2e16", c2: "#0c1328", accent: "#f4c96b", motif: "orbit" },
+          chapters: [
+            {
+              id: "kul1-1", num: "01", era: "Kuliah · Dinamika Orbital",
+              title: "Reduksi Masalah Dua Benda & Persamaan Vis-Viva",
+              lead: "Dengan memperkenalkan massa tereduksi μ = m₁m₂/(m₁+m₂) dan koordinat relatif r = r₂ − r₁, masalah dua benda tereduksi menjadi satu benda dalam potensial sentral.",
+              sections: [
+                { heading: "Konservasi Energi Spesifik & Momentum Sudut", paragraphs: [
+                  "Karena gaya gravitasi bersifat sentral (τ = r × F = 0), vektor momentum sudut spesifik h = r × v selalu konstan—membuktikan orbit terletak pada satu bidang tetap dan hukum luas Kepler (dA/dt = h/2) berlaku eksak.",
+                  "Dari kekekalan energi mekanik spesifik ε = v²/2 − GM/r = −GM/(2a), langsung diturunkan persamaan vis-viva yang menjadi tulang punggung astrodinamika dan penentuan kecepatan sesaat di titik mana pun pada irisan kerucut (elips, parabola, hiperbola)."
+                ]}
+              ],
+              formula: { expr: "v² = G(M₁ + M₂) · ( 2/r − 1/a )   |   ε = −μ_grav / (2a)", explain: "Persamaan vis-viva: untuk orbit elips a > 0 (ε < 0), parabola a → ∞ (ε = 0), hiperbola a < 0 (ε > 0)." },
+              highlight: { title: "6 Elemen Orbit Keplerian", text: "Posisi & lintasan benda langit dalam ruang 3D ditentukan lengkap oleh (a, e, i, Ω, ω, T₀): ukuran, bentuk, inklinasi, bujur simpul naik, argumen periapsis, dan waktu periapsis." },
+              takeaways: ["Masalah dua benda tereduksi ke gerak massa tereduksi dalam potensial sentral.", "Persamaan vis-viva v² = μ(2/r − 1/a) berlaku untuk seluruh jenis orbit konik.", "Enam elemen orbital Keplerian menentukan lintasan 3D secara unik."]
+            },
+            {
+              id: "kul1-2", num: "02", era: "Kuliah · Astrodinamika",
+              title: "Transfer Orbit Hohmann & Efek Oberth",
+              lead: "Bagaimana misi antariksa berpindah dari orbit Bumi ke Mars dengan pemakaian bahan bakar (Δv) seminimal mungkin?",
+              sections: [
+                { heading: "Manuver Dua Impuls Hemat Energi", paragraphs: [
+                  "Transfer Hohmann menghubungkan dua orbit melingkar koplanar r₁ dan r₂ menggunakan setengah elips transfer dengan sumbu semi-mayor a_t = (r₁ + r₂)/2. Diperlukan dua kali penyalaan mesin: Δv₁ di periapsis untuk masuk elips transfer dan Δv₂ di apoapsis untuk membulatkan orbit.",
+                  "Sesuai Efek Oberth, penyalaan roket pada kecepatan tertinggi (di periapsis dekat planet) menghasilkan kenaikan energi kinetik spesifik ΔE = v·Δv yang jauh lebih besar dibanding saat roket melambat di apoapsis."
+                ]}
+              ],
+              formula: { expr: "a_t = (r₁ + r₂)/2   |   t_transfer = π √(a_t³ / μ)", explain: "Waktu tempuh Bumi–Mars via transfer Hohmann sekitar ~8,5 bulan." },
+              highlight: { title: "Gravity Assist (Slingshot)", text: "Wahana seperti Voyager dan Cassini memanfaatkan tumbukan gravitasi elastis dengan Jupiter/Saturnus untuk mencuri momentum orbital planet tanpa menghabiskan propelan." },
+              takeaways: ["Transfer Hohmann menggunakan elips singgung dengan a_t = (r₁ + r₂)/2.", "Efek Oberth membuat manuver Δv paling efisien dilakukan di titik periapsis.", "Gravity assist mengubah energi & arah wahana relatif terhadap Matahari."]
+            },
+            {
+              id: "kul1-3", num: "03", era: "Kuliah · Masalah Tiga Benda Terbatas",
+              title: "Potensial Roche & Titik Lagrange (L1–L5)",
+              lead: "Dalam kerangka berputar bersama dua benda masif (Restricted Three-Body Problem), terdapat lima titik di mana gaya gravitasi dan gaya sentrifugal saling meniadakan.",
+              sections: [
+                { heading: "Stabilitas L1–L3 vs L4–L5", paragraphs: [
+                  "Tiga titik kolinear (L1, L2, L3) berada pada garis hubung kedua massa dan bersifat tidak stabil (saddle point)—wahana seperti JWST di L2 Matahari–Bumi memerlukan koreksi kecil (station-keeping) berkala dalam orbit halo.",
+                  "Dua titik segitiga (L4 dan L5) membentuk segitiga sama sisi dengan kedua massa dan stabil secara linier jika rasio massa m₂/(m₁+m₂) < 0,0385 (misalnya asteroid Trojan Jupiter yang terperangkap miliaran tahun di L4 dan L5!)."
+                ]}
+              ],
+              formula: { expr: "C_J = 2Ω_eff(x,y,z) − v²   (Konstanta Jacobi)", explain: "Dalam CR3BP, energi mekanik biasa tidak kekal, namun Konstanta Jacobi kekal dan mendefinisikan permukaan kecepatan nol." },
+              highlight: { title: "Lokasi Teleskop Antariksa", text: "SOHO memantau Matahari dari L1 (~1,5 juta km ke arah Matahari), sedangkan JWST, Gaia, dan Euclid beroperasi di L2 (~1,5 juta km membelakangi Matahari)." },
+              takeaways: ["Titik Lagrange L1–L3 tidak stabil; L4–L5 dapat stabil untuk rasio massa kecil.", "JWST dan Gaia ditempatkan pada orbit halo di sekitar titik L2 Matahari–Bumi.", "Konstanta Jacobi membatasi wilayah gerak yang diizinkan bagi benda ketiga."]
+            }
+          ],
+          quiz: [
+            { q: "Pada persamaan vis-viva v² = μ(2/r − 1/a), kondisi orbit hiperbola (benda lolos dengan kecepatan sisa) ditandai oleh...", options: ["a > 0 dan ε < 0", "a < 0 dan ε > 0", "a = 0", "e = 0"], answer: 1, explain: "Orbit hiperbola memiliki energi spesifik positif (ε > 0), eksentrisitas e > 1, dan sumbu semi-mayor konvensional negatif (a < 0)." },
+            { q: "Di titik Lagrange manakah teleskop James Webb (JWST) dan Gaia beroperasi?", options: ["L1 Matahari–Bumi", "L2 Matahari–Bumi", "L3 Matahari–Bumi", "L5 Bumi–Bulan"], answer: 1, explain: "L2 berada ~1,5 juta km di sisi malam Bumi sehingga perisai matahari JWST bisa memblokir Matahari, Bumi, dan Bulan sekaligus." },
+            { q: "Mengapa manuver Δv paling efisien dilakukan di titik periapsis (Efek Oberth)?", options: ["Karena gaya gravitasi nol di periapsis", "Karena ΔE ≈ v·Δv lebih besar saat kecepatan orbital v maksimum", "Karena bahan bakar lebih ringan di periapsis", "Karena hambatan udara mendorong roket"], answer: 1, explain: "Pada kecepatan v maksimum di periapsis, tambahan kecepatan Δv menghasilkan perubahan energi kinetik lebih besar." }
+          ]
+        },
+        {
+          id: "kuliah-struktur-bintang",
+          room: "kuliah",
+          category: "fisika",
+          badge: "Ruangan Kuliah · Astrofisika Bintang",
+          badgeClass: "gold",
+          title: "Struktur & Evolusi Bintang (Stellar Astrophysics)",
+          shortTitle: "Struktur & Evolusi Bintang",
+          author: "Referensi Kuliah Astronomi · S1/S2",
+          description: "Empat persamaan dasar struktur bintang, teorema virial, rantai proton–proton vs siklus CNO, transpor energi radiatif–konvektif, serta batas Chandrasekhar.",
+          coverCfg: { id: "kul2", topLabel: "RUANGAN KULIAH", mainLine1: "STRUKTUR &", mainLine2: "EVOLUSI BINTANG", subLabel: "Hidrostatik, Virial & Chandrasekhar", c1: "#422b18", c2: "#0d1328", accent: "#f5c26b", motif: "sun-moon" },
+          chapters: [
+            {
+              id: "kul2-1", num: "01", era: "Kuliah · Persamaan Struktur",
+              title: "Kesetimbangan Hidrostatik & Teorema Virial",
+              lead: "Interior bintang yang stabil diatur oleh empat persamaan diferensial terkopel: kesetimbangan hidrostatik, kontinuitas massa, pembangkitan energi, dan transpor energi.",
+              sections: [
+                { heading: "Kapasitas Panas Negatif Bintang", paragraphs: [
+                  "Kesetimbangan hidrostatik dP/dr = −G·M(r)·ρ(r)/r² memastikan gaya gradien tekanan ke luar tepat mengimbangi tarikan gravitasi ke dalam di setiap lapisan radial r.",
+                  "Dari Teorema Virial (2K + U = 0), energi total bintang E = K + U = U/2 = −K bersifat negatif. Konsekuensi luar biasanya: saat bintang kehilangan energi melalui radiasi, bintang mengerut (U makin negatif), dan suhu intinya justru NAIK (K bertambah)—sebuah termostat alami!"
+                ]}
+              ],
+              formula: { expr: "dP/dr = −G M(r) ρ(r) / r²   |   2K + U = 0", explain: "Teorema Virial menghubungkan energi termal internal K dengan energi potensial gravitasi U." },
+              highlight: { title: "Skala Waktu Kelvin–Helmholtz", text: "Tanpa fusi nuklir, energi gravitasi saja hanya mampu membuat Matahari bersinar ~30 juta tahun (τ_KH ≈ GM²/RL), jauh lebih singkat dari usia geologi Bumi (4,5 miliar tahun)." },
+              takeaways: ["dP/dr = −GM(r)ρ(r)/r² adalah fondasi kesetimbangan hidrostatik bintang.", "Teorema Virial 2K + U = 0 membuat bintang gas ideal memiliki kapasitas panas negatif.", "Energi fusi nuklir (bukan kontraksi gravitasi) menopang bintang miliaran tahun."]
+            },
+            {
+              id: "kul2-2", num: "02", era: "Kuliah · Nukleosintesis",
+              title: "Rantai Proton–Proton, Siklus CNO & Transpor Energi",
+              lead: "Bagaimana proton yang sama-sama bermuatan positif bisa bergabung di inti bintang yang suhunya 'hanya' 15 juta K?",
+              sections: [
+                { heading: "Terowongan Kuantum & Ketergantungan Suhu", paragraphs: [
+                  "Secara klasik, energi termal di inti Matahari jauh di bawah penghalang Coulomb antar proton. Fusi hanya mungkin terjadi berkat efek terowongan kuantum (quantum tunneling) dengan puncak peluang di Jendela Gamow.",
+                  "Pada bintang bermassa rendah–menengah (M ≲ 1,3 M☉, T_c ≲ 18×10⁶ K), rantai proton–proton (ε_pp ∝ T⁴) mendominasi dengan inti radiatif dan selubung konvektif. Pada bintang masif (M > 1,3 M☉), siklus CNO (ε_CNO ∝ T¹⁶) amat sensitif terhadap suhu sehingga memicu gradien suhu curam dan membentuk inti konvektif!"
+                ]}
+              ],
+              formula: { expr: "ε_pp ∝ ρ X² T⁴   |   ε_CNO ∝ ρ X X_CNO T¹⁶", explain: "Kriteria Schwarzschild menentukan kapan transpor energi berpindah dari radiasi ke konveksi." },
+              highlight: { title: "Neutrino Matahari", text: "Foton butuh puluhan ribu tahun untuk berdifusi dari inti ke permukaan Matahari, sementara neutrino hasil fusi langsung menembus Matahari dan tiba di Bumi dalam 8 menit!" },
+              takeaways: ["Efek terowongan kuantum memungkinkan fusi nuklir pada suhu inti bintang.", "Rantai pp (∝ T⁴) dominan di Matahari; siklus CNO (∝ T¹⁶) dominan di bintang > 1,3 M☉.", "Bintang masif berinti konvektif dan berselubung radiatif—kebalikan dari Matahari."]
+            },
+            {
+              id: "kul2-3", num: "03", era: "Kuliah · Objek Kompak",
+              title: "Tekanan Degenerasi & Batas Chandrasekhar",
+              lead: "Ketika fusi berhenti, materi bintang tidak lagi ditopang oleh tekanan gas ideal termal, melainkan oleh mekanika kuantum murni (Prinsip Larangan Pauli).",
+              sections: [
+                { heading: "Mengapa Katai Putih Punya Massa Maksimum?", paragraphs: [
+                  "Pada kerapatan tinggi (~10⁶ g/cm³), elektron terdesak hingga menempati seluruh keadaan momentum terendah dan menghasilkan tekanan degenerasi elektron yang tidak bergantung pada suhu. Pada rezim non-relativistik (P ∝ ρ⁵/³), makin besar massa katai putih, jari-jarinya justru MAKIN KECIL (R ∝ M⁻¹/³)!",
+                  "Saat massa mendekati batas kritis, elektron bergerak mendekati kecepatan cahaya (P ∝ ρ⁴/³). Subrahmanyan Chandrasekhar (1930) menunjukkan tekanan tidak lagi sanggup mengimbangi gravitasi di atas M_Ch ≈ 1,44 M☉—memicu keruntuhan menuju bintang neutron atau ledakan Supernova Tipe Ia."
+                ]}
+              ],
+              formula: { expr: "M_Ch ≈ 1,44 M☉   |   R_WD ∝ M⁻¹/³ (non-relativistik)", explain: "Batas Chandrasekhar untuk katai putih karbon-oksigen (μ_e = 2) adalah ~1,44 M☉." },
+              highlight: { title: "Lilin Standar Kosmologi", text: "Karena katai putih yang mengakresi materi selalu meledak di sekitar batas Chandrasekhar (~1,44 M☉), Supernova Tipe Ia punya luminositas puncak seragam dan dipakai mengukur percepatan ekspansi alam semesta!" },
+              takeaways: ["Tekanan degenerasi elektron berasal dari Prinsip Larangan Pauli dan tak bergantung suhu.", "Semakin masif katai putih, semakin kecil jari-jarinya.", "Batas Chandrasekhar (~1,44 M☉) menjadi pemicu Supernova Ia dan keruntuhan inti."]
+            }
+          ],
+          quiz: [
+            { q: "Menurut Teorema Virial (2K + U = 0), apa yang terjadi pada suhu inti bintang gas ideal ketika ia kehilangan energi radiasi dan mengerut?", options: ["Suhu inti turun drastis", "Suhu inti tetap konstan", "Suhu inti justru meningkat", "Tekanan menjadi nol"], answer: 2, explain: "Karena kapasitas panas bintang negatif (E = −K), berkurangnya energi total membuat energi kinetik termal K bertambah (suhu naik)." },
+            { q: "Berapakah perkiraan Batas Chandrasekhar untuk massa maksimum sebuah Katai Putih stabil?", options: ["0,5 M☉", "1,44 M☉", "8 M☉", "25 M☉"], answer: 1, explain: "Di atas ~1,44 M☉, tekanan degenerasi elektron relativistik tak lagi mampu menahan gravitasi." },
+            { q: "Mekanisme reaksi fusi manakah yang dominan pada bintang deret utama bermassa M > 1,3 M☉?", options: ["Rantai proton–proton", "Siklus CNO", "Fisi uranium", "Pembakaran besi"], answer: 1, explain: "Pada suhu inti lebih tinggi (>18 juta K), siklus CNO yang sangat sensitif suhu (∝ T¹⁶) mengambil alih." }
+          ]
+        },
+        {
+          id: "kuliah-spektroskopi-observasi",
+          room: "kuliah",
+          category: "pengamatan",
+          badge: "Ruangan Kuliah · Astrofisika Observasional",
+          badgeClass: "gold",
+          title: "Spektroskopi Kuantitatif & Astrofisika Observasional",
+          shortTitle: "Spektroskopi & Observasi",
+          author: "Referensi Kuliah Astronomi · S1/S2",
+          description: "Persamaan Boltzmann & Saha, persamaan transfer radiatif, pelebaran garis spektrum (Doppler, tekanan, profil Voigt), fotometri CCD, dan analisis data FITS/SDSS.",
+          coverCfg: { id: "kul3", topLabel: "RUANGAN KULIAH", mainLine1: "SPEKTROSKOPI", mainLine2: "OBSERVASIONAL", subLabel: "Saha-Boltzmann, Transfer Radiatif & CCD", c1: "#332a17", c2: "#0a1428", accent: "#f7cf79", motif: "spectrum" },
+          chapters: [
+            {
+              id: "kul3-1", num: "01", era: "Kuliah · Termodinamika Atmosfer",
+              title: "Persamaan Boltzmann & Persamaan Ionisasi Saha",
+              lead: "Menggabungkan fisika statistik Boltzmann dan teori ionisasi Saha menjelaskan secara kuantitatif mengapa garis spektrum berubah drastis sepanjang deret OBAFGKM.",
+              sections: [
+                { heading: "Eksitasi vs Ionisasi pada Atmosfer Bintang", paragraphs: [
+                  "Persamaan Boltzmann menentukan rasio populasi atom pada tingkat energi eksitasi berbeda (N_b / N_a) sebagai fungsi suhu T. Semakin tinggi suhu, semakin banyak elektron naik ke tingkat n=2 untuk menyerap garis Balmer.",
+                  "Namun Persamaan Saha menunjukkan rasio atom terionisasi terhadap atom netral (N_{i+1} / N_i) juga bergantung eksponensial pada suhu dan berbanding terbalik dengan kerapatan elektron n_e. Kombinasi keduanya memunculkan puncak kekuatan garis Balmer persis di sekitar T ≈ 9.500–10.000 K (bintang kelas A0)!"
+                ]}
+              ],
+              formula: { expr: "N_b/N_a = (g_b/g_a) exp(−ΔE / k_B T)   |   (N_{i+1}/N_i) n_e ∝ T^(3/2) exp(−χ_i / k_B T)", explain: "Boltzmann mengatur tingkat eksitasi; Saha mengatur fraksi ionisasi atmosfer bintang." },
+              highlight: { title: "Tekanan & Kelas Luminositas", text: "Karena persamaan Saha bergantung pada n_e (tekanan), bintang raksasa bertekanan rendah lebih mudah terionisasi dan menghasilkan garis spektrum lebih sempit dibanding bintang katai!" },
+              takeaways: ["Boltzmann + Saha menjelaskan urutan kekuatan garis spektrum terhadap suhu.", "Garis Balmer memuncak pada ~9.900 K (kelas A0) karena kompromi eksitasi dan ionisasi.", "Ketergantungan tekanan n_e membedakan bintang raksasa dari deret utama."]
+            },
+            {
+              id: "kul3-2", num: "02", era: "Kuliah · Transfer Radiatif",
+              title: "Persamaan Transfer Radiatif & Profil Garis Voigt",
+              lead: "Untuk memodelkan atmosfer bintang secara akurat, kita harus melacak bagaimana intensitas spesifik I_λ berubah saat menembus gas dengan opasitas κ_λ dan emisivitas j_λ.",
+              sections: [
+                { heading: "Kedalaman Optik & Pelebaran Garis", paragraphs: [
+                  "Persamaan transfer radiatif dI_λ / dτ_λ = −I_λ + S_λ (dengan fungsi sumber S_λ = j_λ / κ_λ dan kedalaman optik dτ_λ = κ_λ ρ ds) menjelaskan pembentukan garis absorpsi maupun emisi serta efek penggelapan tepi Matahari (limb darkening).",
+                  "Bentuk lebar garis spektrum adalah konvolusi antara pelebaran termal/turbulen (profil Gaussian) dan pelebaran alami/tumbukan tekanan (profil Lorentzian) yang menghasilkan Profil Voigt. Dari lebar ekuivalen (Equivalent Width) dan kurva pertumbuhan, kelimpahan unsur kimia ([Fe/H]) dapat diukur presisi."
+                ]}
+              ],
+              formula: { expr: "dI_λ / dτ_λ = −I_λ + S_λ   |   W_λ = ∫ (1 − F_λ / F_c) dλ", explain: "Lebar ekuivalen W_λ mengukur total energi yang diserap dalam sebuah garis absorpsi." },
+              highlight: { title: "Pelebaran Rotasi (v sin i)", text: "Bintang yang berotasi cepat menunjukkan pelebaran garis Doppler khas karena satu tepi mendekat (blueshift) sementara tepi lain menjauh (redshift)." },
+              takeaways: ["Transfer radiatif menjelaskan limb darkening dan pembentukan garis absorpsi.", "Profil Voigt menggabungkan pelebaran Gaussian (Doppler) dan Lorentzian (tekanan/alami).", "Lebar ekuivalen W_λ digunakan untuk mengekstrak kelimpahan unsur kimia bintang."]
+            },
+            {
+              id: "kul3-3", num: "03", era: "Kuliah · Instrumentasi & Data",
+              title: "Detektor CCD, Reduksi Citra & Format FITS",
+              lead: "Astronomi modern bergantung pada kamera CCD/CMOS ber-efisiensi kuantum tinggi (>80%) serta pipeline reduksi data standar untuk menghilangkan noise instrumen.",
+              sections: [
+                { heading: "Kalibrasi Bias, Dark, dan Flat-Field", paragraphs: [
+                  "Citra mentah CCD (format standar FITS) selalu dikalibrasi dengan tiga kerangka utama: Bias frame (offset elektronik nol detik), Dark frame (arus termal piksel), dan Flat-field frame (koreksi kepekaan tak seragam antar piksel serta vignetting optik).",
+                  "Kualitas pengamatan diukur lewat Signal-to-Noise Ratio (SNR) berdasarkan persamaan CCD yang memperhitungkan foton sumber, latar langit, dark current, dan read noise—fundamental dalam merancang proposal pengamatan di observatorium seperti Bosscha, VLT, SDSS, hingga JWST."
+                ]}
+              ],
+              formula: { expr: "I_cal = (I_raw − Bias − Dark) / Flat_norm", explain: "Alur kalibrasi standar fotometri & spektroskopi CCD sebelum ekstraksi fluks atau spektrum." },
+              highlight: { title: "Survei Langit Besar", text: "Survei modern seperti SDSS, Gaia, dan Vera C. Rubin Observatory (LSST) menghasilkan terabyte data FITS terbuka yang dianalisis menggunakan Python (Astropy, Specutils)." },
+              takeaways: ["Format FITS menyimpan data citra/spektrum sekaligus metadata lengkap di header.", "Kalibrasi CCD wajib mengoreksi bias, dark current, dan flat-field.", "Persamaan SNR menentukan waktu eksposur minimum untuk mendeteksi objek redup."]
+            }
+          ],
+          quiz: [
+            { q: "Persamaan apa yang digunakan untuk menghitung perbandingan fraksi atom terionisasi terhadap atom netral pada suhu dan kerapatan elektron tertentu?", options: ["Persamaan Kepler", "Persamaan Saha", "Persamaan Bernoulli", "Hukum Ohm"], answer: 1, explain: "Persamaan ionisasi Saha menghubungkan rasio tingkat ionisasi dengan suhu T dan kerapatan elektron n_e." },
+            { q: "Konvolusi antara profil pelebaran Gaussian (Doppler) dan Lorentzian (tekanan/alami) pada garis spektrum menghasilkan...", options: ["Profil Voigt", "Kurva Planck", "Kurva Roche", "Distribusi Poisson"], answer: 0, explain: "Profil Voigt adalah gabungan profil Gaussian di inti garis dan sayap Lorentzian di tepi garis." },
+            { q: "Apa fungsi utama Flat-Field frame dalam reduksi data citra CCD?", options: ["Menambah kecerlangan bintang", "Mengoreksi perbedaan sensitivitas antar piksel dan vignetting optik", "Menghapus satelit dari gambar", "Mengubah warna bintang"], answer: 1, explain: "Flat-field meratakan variasi respons piksel CCD serta efek penggelapan tepi optik (vignetting)." }
+          ]
+        },
+        {
+          id: "kuliah-relativitas-kosmologi",
+          room: "kuliah",
+          category: "kosmologi",
+          badge: "Ruangan Kuliah · Relativitas & Kosmologi",
+          badgeClass: "gold",
+          title: "Relativitas Umum, Black Hole & Kosmologi FLRW",
+          shortTitle: "Relativitas & Kosmologi FLRW",
+          author: "Referensi Kuliah Astronomi · S1/S2",
+          description: "Persamaan medan Einstein, metrik Schwarzschild & Kerr, pelensaan gravitasi, persamaan Friedmann (FLRW), parameter densitas Ω, dan model kosmologi standar ΛCDM.",
+          coverCfg: { id: "kul4", topLabel: "RUANGAN KULIAH", mainLine1: "RELATIVITAS &", mainLine2: "KOSMOLOGI FLRW", subLabel: "Schwarzschild, Friedmann & ΛCDM", c1: "#3a241f", c2: "#0a0e22", accent: "#f2be68", motif: "blackhole" },
+          chapters: [
+            {
+              id: "kul4-1", num: "01", era: "Kuliah · Relativitas Umum",
+              title: "Persamaan Medan Einstein & Metrik Schwarzschild",
+              lead: "Dalam Relativitas Umum (1915), gravitasi bukan gaya Newtonian di ruang datar, melainkan kelengkungan ruang-waktu empat dimensi yang disebabkan distribusi massa-energi.",
+              sections: [
+                { heading: "Horizon Peristiwa & Bola Foton", paragraphs: [
+                  "Persamaan medan Einstein G_μν + Λg_μν = (8πG/c⁴) T_μν menghubungkan tensor kelengkungan ruang-waktu dengan tensor energi-momentum. Solusi vakum simetri bola non-rotasi menghasilkan Metrik Schwarzschild.",
+                  "Dari metrik tersebut muncul tiga jari-jari kunci: horizon peristiwa r_s = 2GM/c², bola foton r_ph = 1,5 r_s (orbit foton tak stabil), dan orbit melingkar stabil terdalam ISCO di r_ISCO = 3 r_s yang menentukan tepi dalam cakram akresi lubang hitam non-rotasi."
+                ]}
+              ],
+              formula: { expr: "G_μν + Λg_μν = (8πG/c⁴) T_μν   |   r_s = 2GM / c²   |   r_ISCO = 3 r_s", explain: "Untuk lubang hitam berotasi (Metrik Kerr), r_ISCO dapat menyusut hingga 0,5 r_s untuk orbit searah rotasi." },
+              highlight: { title: "Verifikasi Observasional", text: "Presepsi perihelion Merkurius (+43″/abad), pembelokan cahaya oleh Matahari (1919), gelombang gravitasi LIGO (2015), dan citra bayangan M87* & Sgr A* oleh EHT semuanya mengonfirmasi Relativitas Umum." },
+              takeaways: ["Ruang-waktu melengkung ditentukan oleh tensor energi-momentum T_μν.", "Metrik Schwarzschild menghasilkan r_s = 2GM/c², bola foton 1,5 r_s, dan ISCO 3 r_s.", "Lubang hitam berotasi dideskripsikan oleh Metrik Kerr yang memiliki ergosfer."]
+            },
+            {
+              id: "kul4-2", num: "02", era: "Kuliah · Dinamika Semesta",
+              title: "Metrik FLRW & Persamaan Friedmann",
+              lead: "Berdasarkan Prinsip Kosmologi (alam semesta homogen dan isotropik pada skala besar >100 Mpc), geometri ruang-waktu semesta dijelaskan oleh Metrik Friedmann–Lemaître–Robertson–Walker (FLRW).",
+              sections: [
+                { heading: "Evolusi Faktor Skala a(t)", paragraphs: [
+                  "Memasukkan metrik FLRW ke persamaan Einstein menghasilkan Persamaan Friedmann pertama: H² = (ȧ/a)² = (8πG/3)ρ − kc²/a² + Λc²/3. Parameter faktor skala a(t) melacak pemuaian ruang, dengan hubungan langsung terhadap redshift kosmologis 1 + z = a₀ / a(t).",
+                  "Kepadatan kritis ρ_c = 3H²/(8πG) memisahkan geometri tertutup (Ω > 1, k = +1), datar (Ω = 1, k = 0), dan terbuka (Ω < 1, k = −1). Pengukuran spektrum daya akustik CMB (Planck) menunjukkan semesta kita sangat mendekati datar (Ω_tot ≈ 1,000 ± 0,002)."
+                ]}
+              ],
+              formula: { expr: "H²(z) = H₀² [ Ω_r(1+z)⁴ + Ω_m(1+z)³ + Ω_k(1+z)² + Ω_Λ ]", explain: "Evolusi densitas: radiasi ∝ a⁻⁴ (karena ekspansi volume + redshift energi foton), materi ∝ a⁻³, konstanta kosmologis Λ konstan." },
+              highlight: { title: "Era Dominasi Semesta", text: "Semesta melewati Era Dominasi Radiasi (awal), Era Dominasi Materi (pembentukan galaksi), dan sejak ~5 miliar tahun lalu memasuki Era Dominasi Energi Gelap (ekspansi dipercepat)!" },
+              takeaways: ["Redshift kosmologis terkait faktor skala melalui 1 + z = a₀ / a(t).", "Densitas radiasi meluruh sebagai a⁻⁴, materi sebagai a⁻³, dan energi gelap Λ konstan.", "Observasi CMB menunjukkan geometri ruang alam semesta sangat mendekati datar (k ≈ 0)."]
+            },
+            {
+              id: "kul4-3", num: "03", era: "Kuliah · Kosmologi Modern",
+              title: "Model Standar ΛCDM, Inflasi & Ketegangan Hubble",
+              lead: "Model ΛCDM (Lambda Cold Dark Matter) sangat sukses menjelaskan struktur skala besar semesta—namun menyisakan beberapa teka-teki riset paling panas hari ini.",
+              sections: [
+                { heading: "Inflasi Kosmik & Pertanyaan Terbuka", paragraphs: [
+                  "Teori Inflasi Kosmik (eksponensial sesaat pada ~10⁻³⁶ detik setelah Big Bang) memecahkan masalah horizon (mengapa suhu CMB seragam di sisi langit yang tak pernah berhubungan kausal), masalah kedataran, sekaligus menabur fluktuasi kuantum benih galaksi.",
+                  "Salah satu topik riset aktif terbesar saat ini adalah 'Hubble Tension': pengukuran H₀ dari alam semesta awal (CMB Planck: ~67,4 km/s/Mpc) berbeda signifikan (>5σ) dari pengukuran lokal via Cepheid & Supernova Ia (SH0ES: ~73,0 km/s/Mpc)."
+                ]}
+              ],
+              formula: { expr: "Ω_b ≈ 0,049 · Ω_c ≈ 0,265 · Ω_Λ ≈ 0,685 · H₀ ≈ 67–73 km/s/Mpc", explain: "Parameter inti model kosmologi standar ΛCDM hasil kolaborasi Planck & survei lokal." },
+              highlight: { title: "Tantangan Astronom Masa Depan", text: "Sifat partikel materi gelap, hakikat energi gelap (apakah w = −1 konstan atau berevolusi seperti indikasi awal DESI), dan solusi Hubble Tension menjadi garis depan riset astrofisika abad ke-21." },
+              takeaways: ["Inflasi kosmik menjelaskan keseragaman CMB, kedataran semesta, dan asal fluktuasi benih galaksi.", "Model ΛCDM berhasil memprediksi spektrum CMB dan jaring kosmik skala besar.", "Hubble Tension (67 vs 73 km/s/Mpc) masih menjadi misteri aktif kosmologi modern."]
+            }
+          ],
+          quiz: [
+            { q: "Berapakah jari-jari orbit melingkar stabil terdalam (r_ISCO) untuk lubang hitam Schwarzschild (tidak berotasi)?", options: ["1 r_s", "1,5 r_s", "3 r_s", "6 r_s"], answer: 2, explain: "Untuk lubang hitam Schwarzschild, bola foton berada di 1,5 r_s dan ISCO berada di 3 r_s (= 6GM/c²)." },
+            { q: "Mengapa kerapatan energi radiasi dalam persamaan Friedmann meluruh sebagai a⁻⁴, bukan a⁻³ seperti materi?", options: ["Karena foton meluruh jadi proton", "Volume memuai (a⁻³) sekaligus panjang gelombang foton ikut memanjang (a⁻¹)", "Karena gravitasi menarik cahaya", "Karena radiasi tidak terpengaruh ekspansi"], answer: 1, explain: "Kerapatan jumlah foton turun sebagai a⁻³, sementara energi tiap foton juga turun sebagai a⁻¹ akibat redshift kosmologis." },
+            { q: "Apa yang dimaksud dengan 'Hubble Tension' dalam kosmologi modern?", options: ["Gesekan antara dua galaksi spiral", "Perbedaan signifikan nilai H₀ antara pengukuran CMB (~67 km/s/Mpc) dan pengukuran lokal (~73 km/s/Mpc)", "Ketidakstabilan titik Lagrange L2", "Batas massa maksimum bintang neutron"], answer: 1, explain: "Hubble Tension adalah diskrepansi >5σ antara estimasi H₀ semesta awal (Planck CMB) dan tangga jarak lokal (Cepheid/SN Ia)." }
+          ]
+        }
+      ];
+
+      LEVEL_BOOKS.forEach((b) => {
+        b.coverSvg = makeLevelCover(b.coverCfg);
+        delete b.coverCfg;
+        BOOKS.push(b);
+      });
+
+      const ROOM_META = {
+        special: {
+          name: "Ruangan Khusus",
+          kicker: "RUANGAN KHUSUS · KOLEKSI UNGGULAN",
+          title: "Ruangan Khusus: Quantum & The Cosmos",
+          desc: "Dua buku referensi pilihan utama ditempatkan eksklusif di ruangan ini lengkap dengan pembahasan mendalam per bab, rumus kunci, dan kuis interaktif.",
+          nextRoom: "astronomy",
+          nextLabel: "Masuk ke Ruang Buku Astronomi →",
+          showCategoryFilters: false,
+          showSearch: false,
+          countSuffix: " Buku Utama"
+        },
+        astronomy: {
+          name: "Ruang Buku Astronomi",
+          kicker: "RUANG KOLEKSI ASTRONOMI",
+          title: "Ruang Buku Astronomi",
+          desc: "Jelajahi koleksi buku astronomi klasik dan modern seputar kosmologi, lubang hitam, astrofisika, Tata Surya, hingga panduan pengamatan teleskop.",
+          nextRoom: "tk",
+          nextLabel: "Jelajahi Ruangan Jenjang (TK–Kuliah) →",
+          showCategoryFilters: true,
+          showSearch: true,
+          countSuffix: " Buku Astronomi"
+        },
+        tk: {
+          name: "Ruangan TK",
+          kicker: "RUANGAN KHUSUS TK · USIA 4–6 TAHUN",
+          title: "Ruangan Buku Astronomi TK",
+          desc: "Bacaan cerita singkat yang ceria, lembut, dan mudah dipahami anak TK untuk mengenal Matahari, Bulan, 8 planet, serta roket dan astronot.",
+          nextRoom: "sd",
+          nextLabel: "Lanjut ke Ruangan SD →",
+          showCategoryFilters: false,
+          showSearch: true,
+          countSuffix: " Buku"
+        },
+        sd: {
+          name: "Ruangan SD",
+          kicker: "RUANGAN KHUSUS SD · KELAS 1–6",
+          title: "Ruangan Buku Astronomi SD",
+          desc: "Materi astronomi dasar untuk siswa SD: pengelompokan planet Tata Surya, rotasi & revolusi Bumi, terjadinya gerhana, hingga rasi bintang dan Bima Sakti.",
+          nextRoom: "smp",
+          nextLabel: "Lanjut ke Ruangan SMP →",
+          showCategoryFilters: false,
+          showSearch: true,
+          countSuffix: " Buku"
+        },
+        smp: {
+          name: "Ruangan SMP",
+          kicker: "RUANGAN KHUSUS SMP · KELAS 7–9",
+          title: "Ruangan Buku Astronomi SMP",
+          desc: "Jembatan menuju fisika langit untuk siswa SMP: gravitasi & pasang surut laut, cara kerja teleskop, satuan AU & tahun cahaya, hingga siklus hidup bintang.",
+          nextRoom: "sma",
+          nextLabel: "Lanjut ke Ruangan SMA →",
+          showCategoryFilters: false,
+          showSearch: true,
+          countSuffix: " Buku"
+        },
+        sma: {
+          name: "Ruangan SMA",
+          kicker: "RUANGAN KHUSUS SMA · KELAS 10–12 & OSN",
+          title: "Ruangan Buku Astronomi SMA",
+          desc: "Astrofisika kuantitatif tingkat SMA & persiapan OSN Astronomi: mekanika orbit Kepler–Newton, hukum radiasi blackbody & Diagram H-R, hingga kosmologi Big Bang.",
+          nextRoom: "kuliah",
+          nextLabel: "Lanjut ke Ruangan Kuliah →",
+          showCategoryFilters: false,
+          showSearch: true,
+          countSuffix: " Buku"
+        },
+        kuliah: {
+          name: "Ruangan Kuliah",
+          kicker: "RUANGAN KHUSUS KULIAH · MAHASISWA S1 / S2",
+          title: "Ruangan Buku Astronomi & Astrofisika Kuliah",
+          desc: "Referensi tingkat perguruan tinggi: mekanika benda langit (vis-viva & Lagrange), struktur & evolusi bintang, spektroskopi observasional (Saha–Boltzmann & CCD), serta Relativitas Umum & kosmologi FLRW.",
+          nextRoom: "special",
+          nextLabel: "← Kembali ke Ruangan Khusus",
+          showCategoryFilters: false,
+          showSearch: true,
+          countSuffix: " Buku"
+        }
+      };
+
+      const VALID_ROOMS = Object.keys(ROOM_META);
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -3356,10 +4702,7 @@
 
       const shelfView = document.getElementById("shelf-view");
       const shelfGrid = document.getElementById("shelf-grid");
-      const tabRoomSpecial = document.getElementById("tab-room-special");
-      const tabRoomAstronomy = document.getElementById("tab-room-astronomy");
-      const countSpecialEl = document.getElementById("count-special");
-      const countAstronomyEl = document.getElementById("count-astronomy");
+      const roomTabs = Array.from(document.querySelectorAll(".room-tab[data-room]"));
       const roomBanner = document.getElementById("room-banner");
       const roomBannerKicker = document.getElementById("room-banner-kicker");
       const roomBannerTitle = document.getElementById("room-banner-title");
@@ -3419,7 +4762,9 @@
       }
 
       function setRoom(room, updateUrl) {
-        activeRoom = room === "astronomy" ? "astronomy" : "special";
+        activeRoom = VALID_ROOMS.includes(room) ? room : "special";
+        bookSearchQuery = "";
+        if (bookSearchInput) bookSearchInput.value = "";
         if (updateUrl !== false) {
           try {
             const nextUrl = new URL(window.location.href);
@@ -3432,37 +4777,35 @@
       }
 
       function renderShelf() {
-        const specialCount = BOOKS.filter((b) => b.room === "special").length;
-        const astroCount = BOOKS.filter((b) => b.room === "astronomy").length;
-        if (countSpecialEl) countSpecialEl.textContent = specialCount + " Buku Utama";
-        if (countAstronomyEl) countAstronomyEl.textContent = astroCount + " Buku Astronomi";
+        VALID_ROOMS.forEach((rm) => {
+          const count = BOOKS.filter((b) => b.room === rm).length;
+          const el = document.getElementById("count-" + rm);
+          if (el) el.textContent = count + ROOM_META[rm].countSuffix;
+        });
 
-        const isSpecial = activeRoom === "special";
-        tabRoomSpecial.classList.toggle("active", isSpecial);
-        tabRoomSpecial.setAttribute("aria-selected", String(isSpecial));
-        tabRoomAstronomy.classList.toggle("active", !isSpecial);
-        tabRoomAstronomy.setAttribute("aria-selected", String(!isSpecial));
+        roomTabs.forEach((tab) => {
+          const isActive = tab.getAttribute("data-room") === activeRoom;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
 
-        roomBanner.classList.toggle("special", isSpecial);
-        if (isSpecial) {
-          roomBannerKicker.textContent = "RUANGAN KHUSUS · KOLEKSI UNGGULAN";
-          roomBannerTitle.textContent = "Ruangan Khusus: Quantum & The Cosmos";
-          roomBannerDesc.textContent = "Dua buku referensi pilihan utama ditempatkan eksklusif di ruangan ini lengkap dengan pembahasan mendalam per bab, rumus kunci, dan kuis interaktif.";
-          switchOtherRoomBtn.textContent = "Masuk ke Ruang Buku Astronomi (" + astroCount + " Buku) →";
-          astronomyControls.hidden = true;
-        } else {
-          roomBannerKicker.textContent = "RUANG KOLEKSI ASTRONOMI · " + astroCount + " BUKU";
-          roomBannerTitle.textContent = "Ruang Buku Astronomi";
-          roomBannerDesc.textContent = "Jelajahi koleksi buku astronomi klasik dan modern seputar kosmologi, lubang hitam, astrofisika, Tata Surya, hingga panduan pengamatan teleskop.";
-          switchOtherRoomBtn.textContent = "← Kembali ke Ruangan Khusus (2 Buku)";
-          astronomyControls.hidden = false;
-        }
+        const meta = ROOM_META[activeRoom] || ROOM_META.special;
+        const activeCount = BOOKS.filter((b) => b.room === activeRoom).length;
+        roomBanner.className = "room-banner " + activeRoom;
+        roomBannerKicker.textContent = meta.kicker + " · " + activeCount + " BUKU";
+        roomBannerTitle.textContent = meta.title;
+        roomBannerDesc.textContent = meta.desc;
+        switchOtherRoomBtn.textContent = meta.nextLabel;
+        switchOtherRoomBtn.setAttribute("data-next-room", meta.nextRoom);
+
+        astronomyControls.hidden = !meta.showSearch && !meta.showCategoryFilters;
+        if (categoryFilters) categoryFilters.hidden = !meta.showCategoryFilters;
 
         const q = bookSearchQuery.trim().toLowerCase();
         const filtered = BOOKS.filter((book) => {
           if (book.room !== activeRoom) return false;
-          if (!isSpecial && activeCategory !== "all" && book.category !== activeCategory) return false;
-          if (!isSpecial && q) {
+          if (meta.showCategoryFilters && activeCategory !== "all" && book.category !== activeCategory) return false;
+          if (meta.showSearch && q) {
             const hay = (book.title + " " + book.shortTitle + " " + book.author + " " + book.description + " " + book.badge).toLowerCase();
             if (!hay.includes(q)) return false;
           }
@@ -3530,7 +4873,8 @@
         shelfView.hidden = true;
         readerView.hidden = false;
         readerBookTitle.textContent = book.shortTitle;
-        readerBookAuthor.textContent = "Oleh " + book.author + (book.room === "special" ? " · Ruangan Khusus" : " · Ruang Buku Astronomi");
+        const roomLabel = (ROOM_META[book.room] && ROOM_META[book.room].name) || "Perpustakaan";
+        readerBookAuthor.textContent = "Oleh " + book.author + " · " + roomLabel;
         try {
           const nextUrl = new URL(window.location.href);
           nextUrl.searchParams.set("room", activeRoom);
@@ -3753,9 +5097,16 @@
         });
       }
 
-      tabRoomSpecial.addEventListener("click", () => setRoom("special"));
-      tabRoomAstronomy.addEventListener("click", () => setRoom("astronomy"));
-      switchOtherRoomBtn.addEventListener("click", () => setRoom(activeRoom === "special" ? "astronomy" : "special"));
+      roomTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetRoom = tab.getAttribute("data-room");
+          if (targetRoom) setRoom(targetRoom);
+        });
+      });
+      switchOtherRoomBtn.addEventListener("click", () => {
+        const nextRoom = switchOtherRoomBtn.getAttribute("data-next-room") || "astronomy";
+        setRoom(nextRoom);
+      });
       categoryFilters.querySelectorAll("[data-cat]").forEach((pill) => {
         pill.addEventListener("click", () => {
           activeCategory = pill.getAttribute("data-cat") || "all";
@@ -3796,10 +5147,10 @@
         if (book) renderToc(book);
       });
 
-      // Init: check ?room=special|astronomy or ?book=<id>
+      // Init: check ?room=special|astronomy|tk|sd|smp|sma|kuliah or ?book=<id>
       const params = new URLSearchParams(window.location.search);
       const initialRoom = params.get("room");
-      if (initialRoom === "astronomy" || initialRoom === "special") {
+      if (initialRoom && VALID_ROOMS.includes(initialRoom)) {
         activeRoom = initialRoom;
       }
       renderShelf();
