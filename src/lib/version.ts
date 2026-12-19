@@ -4,5 +4,5 @@ const commitSha =
   process.env.VERCEL_DEPLOYMENT_ID ||
   "";
 
-export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.11-r1";
-export const APP_RELEASE_NOTE = "Perpustakaan 2 Ruangan: Ruangan Khusus (Quantum & The Cosmos) + Ruang Buku Astronomi berisi 8 buku klasik & modern!";
+export const APP_VERSION = commitSha ? commitSha.slice(0, 8) : "2026.12.19-r1";
+export const APP_RELEASE_NOTE = "Panduan Astronomi: tambah Blackbody & Hukum Wien, Spektroskopi & Garis Fraunhofer, Doppler Relativistik & Redshift, serta Proyek Stellar Spectrum Analyzer (data asli SDSS DR17)!";

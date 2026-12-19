@@ -288,6 +288,176 @@
       color: var(--accent);
     }
 
+    /* Interactive widgets & tables matching calm theme */
+    .spec-table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .spec-table th, .spec-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-table th {
+      color: var(--accent);
+      font-weight: 650;
+      background: rgba(126, 192, 255, 0.04);
+      white-space: nowrap;
+    }
+    .spec-table td { color: var(--muted); }
+    .spec-table td strong { color: var(--text); }
+    .spec-table tr:last-child td { border-bottom: 0; }
+    .wl-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 7px;
+      vertical-align: middle;
+      box-shadow: 0 0 8px currentColor;
+    }
+    .interactive-box {
+      margin: 22px 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .interactive-box h3 { margin: 0 0 12px; font-size: 16.5px; }
+    .control-row, .preset-row, .toggle-row, .inline-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin: 10px 0;
+    }
+    .preset-btn, .action-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font: 500 13px "Segoe UI", -apple-system, sans-serif;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .preset-btn:hover, .action-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+    .preset-btn.active {
+      background: rgba(126, 192, 255, 0.14);
+      border-color: rgba(126, 192, 255, 0.45);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .action-btn.primary {
+      background: rgba(126, 192, 255, 0.18);
+      border-color: rgba(126, 192, 255, 0.5);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .action-btn.primary:hover { background: rgba(126, 192, 255, 0.28); }
+    .action-btn:disabled { opacity: .6; cursor: wait; }
+    .inline-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .inline-form input, .inline-form select {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #060a14;
+      color: var(--text);
+      font: 13.5px "Segoe UI", sans-serif;
+      min-width: 105px;
+    }
+    .control-row input[type="range"] { flex: 1 1 200px; accent-color: var(--accent); }
+    .toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .canvas-wrap {
+      position: relative;
+      margin: 14px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050912;
+    }
+    .spec-canvas { display: block; width: 100%; height: 255px; }
+    #sdss-canvas { height: 330px; cursor: crosshair; }
+    .spec-hover-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--subtle);
+      font: 12px Consolas, "Courier New", monospace;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 4px;
+    }
+    .metric-card {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.022);
+    }
+    .metric-label {
+      display: block;
+      color: var(--subtle);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      display: block;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+    .metric-sub { display: block; color: var(--subtle); font-size: 11.5px; margin-top: 3px; }
+    .star-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 6px;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .status-line { min-height: 20px; margin: 8px 0; font-size: 13px; color: var(--accent); }
+    .status-line.error { color: #ff9c9c; }
+    details.code-fold {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 12px 16px;
+    }
+    details.code-fold summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
+
     footer {
       display: flex;
       flex-wrap: wrap;
@@ -304,7 +474,7 @@
       .app { padding: 18px 18px 88px; }
       .hero { padding: 28px 0 22px; }
       section.topic { padding: 30px 0; }
-      .grid, .people-list { grid-template-columns: 1fr; }
+      .grid, .people-list, .metrics-grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; align-items: flex-start; }
     }
 
@@ -332,7 +502,7 @@
     <div class="hero">
       <div class="eyebrow">Belajar membaca langit</div>
       <h1>Panduan Astronomi</h1>
-      <p>Ringkasan tenang dan terstruktur tentang koordinat langit, orbit planet, hukum fisika di baliknya, lubang hitam, hingga arsip data teleskop.</p>
+      <p>Ringkasan tenang dan terstruktur tentang koordinat langit, orbit planet, hukum fisika di baliknya, lubang hitam, radiasi benda hitam &amp; hukum Wien, spektroskopi atom &amp; garis Fraunhofer, efek Doppler relativistik, hingga proyek analisis spektrum bintang asli dari SDSS.</p>
     </div>
 
     <nav class="toc" aria-label="Daftar isi">
@@ -344,6 +514,10 @@
       <a href="#arsip">06. Arsip data</a>
       <a href="#zodiak">07. Zodiak</a>
       <a href="#ilmuwan">08. Ilmuwan</a>
+      <a href="#blackbody">09. Blackbody &amp; Wien</a>
+      <a href="#spektroskopi">10. Spektroskopi &amp; Fraunhofer</a>
+      <a href="#doppler">11. Doppler &amp; Redshift</a>
+      <a href="#spectrum-analyzer">12. Proyek: SDSS Analyzer</a>
     </nav>
 
     <section class="topic" id="koordinat">
@@ -552,6 +726,311 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       </div>
     </section>
 
+    <section class="topic" id="blackbody">
+      <div class="eyebrow">09 · Termodinamika radiasi bintang</div>
+      <h2>Blackbody Radiation &amp; Hukum Pergeseran Wien</h2>
+      <p><strong>Benda hitam (blackbody)</strong> adalah pemancar dan penyerap radiasi ideal dalam kesetimbangan termal. Fotosfer bintang—seperti permukaan Matahari—sangat mendekati perilaku benda hitam, sehingga bentuk spektrum kontinu dan warna bintang ditentukan langsung oleh <strong>suhu efektif (T)</strong> permukaannya.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Hukum Radiasi Planck</h3>
+          <p>Menjelaskan intensitas cahaya benda hitam pada setiap panjang gelombang untuk suhu permukaan <em>T</em>.</p>
+          <code class="formula">B(λ, T) = (2hc²/λ⁵) / [exp(hc/λk_BT) − 1]</code>
+          <a class="detail-link" href="/learn/formulas?from=blackbody#planck">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Hukum Pergeseran Wien</h3>
+          <p>Panjang gelombang puncak pancaran berbanding terbalik dengan suhu: makin panas makin biru, makin dingin makin merah.</p>
+          <code class="formula">λ_max = b / T</code>
+          <a class="detail-link" href="/learn/formulas?from=blackbody#wien">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Hukum Stefan–Boltzmann</h3>
+          <p>Energi radiasi per satuan luas permukaan melonjak drastis sebagai pangkat empat suhu bintang.</p>
+          <code class="formula">F = σ T⁴   ·   L = 4π R² σ T⁴</code>
+          <a class="detail-link" href="/learn/formulas?from=blackbody#stefan-boltzmann">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Warna &amp; Kelas Spektrum Bintang</h3>
+          <p>Urutan suhu terpanas ke terdingin adalah <strong>O – B – A – F – G – K – M</strong>. Bintang O/B (&gt;10.000 K) biru-putih, kelas G (~5.800 K, seperti Matahari) putih-kuning, dan kelas M (~3.000 K) merah.</p>
+        </article>
+      </div>
+
+      <div class="interactive-box" aria-label="Simulator Blackbody Radiation dan Hukum Wien">
+        <h3>Simulator Interaktif Kurva Planck &amp; Hukum Wien</h3>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-bb-temp="3500">Betelgeuse · 3.500 K (M)</button>
+          <button type="button" class="preset-btn active" data-bb-temp="5778">Matahari · 5.778 K (G2)</button>
+          <button type="button" class="preset-btn" data-bb-temp="9940">Sirius · 9.940 K (A1)</button>
+          <button type="button" class="preset-btn" data-bb-temp="12100">Rigel · 12.100 K (B8)</button>
+        </div>
+        <div class="control-row">
+          <label for="bb-temp-slider"><strong>Suhu efektif (T):</strong></label>
+          <input id="bb-temp-slider" type="range" min="2500" max="20000" step="50" value="5778">
+          <output id="bb-temp-out" for="bb-temp-slider">5.778 K</output>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="bb-canvas" class="spec-canvas" aria-label="Grafik kurva radiasi benda hitam Planck"></canvas>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Puncak Hukum Wien (λ_max)</span>
+            <span class="metric-value" id="bb-wien-val">5.015 Å (501,5 nm)</span>
+            <span class="metric-sub" id="bb-band-val">Cahaya tampak (hijau-biru)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Perkiraan Warna &amp; Kelas</span>
+            <span class="metric-value" id="bb-class-val"><span class="star-swatch" style="background:#ffefc7;color:#ffefc7"></span>Kelas G · Kuning-putih</span>
+            <span class="metric-sub">Berdasarkan suhu permukaan T</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Fluks Relatif (T / T☉)⁴</span>
+            <span class="metric-value" id="bb-flux-val">1,00× fluks Matahari</span>
+            <span class="metric-sub">Hukum Stefan–Boltzmann</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note"><strong>Contoh hitung:</strong> Matahari memiliki suhu efektif ~5.778 K, sehingga <code>λ_max = 2,8978 × 10⁷ / 5.778 ≈ 5.015 Å</code> (501,5 nm, tepat di rentang cahaya tampak). Pada Betelgeuse (~3.500 K), puncaknya bergeser ke ~8.280 Å (inframerah dekat) sehingga tampak kemerahan.</div>
+    </section>
+
+    <section class="topic" id="spektroskopi">
+      <div class="eyebrow">10 · Sidik jari cahaya bintang</div>
+      <h2>Spektroskopi Atom &amp; Garis Fraunhofer</h2>
+      <p>Saat cahaya bintang diuraikan oleh prisma atau kisi difraksi, muncul ratusan garis gelap tipis di atas spektrum kontinu. Pada 1814, <strong>Joseph von Fraunhofer</strong> memetakan lebih dari 570 garis gelap pada Matahari—kini disebut <strong>Garis Fraunhofer</strong>—yang mengungkap komposisi kimia, suhu, dan gravitasi atmosfer bintang.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Tiga Hukum Kirchhoff</h3>
+          <p><strong>1. Kontinu:</strong> gas rapat/benda padat panas memancarkan pelangi utuh.<br><strong>2. Emisi:</strong> gas panas renggang memancarkan garis terang khas unsur.<br><strong>3. Absorpsi:</strong> cahaya kontinu melewati gas lebih dingin (atmosfer bintang) kehilangan foton pada panjang gelombang serapan atomnya.</p>
+        </article>
+        <article class="card">
+          <h3>Transisi Elektron &amp; Deret Balmer</h3>
+          <p>Elektron hanya menyerap foton yang energinya tepat sama dengan selisih tingkat energi atom, membentuk garis serapan tajam.</p>
+          <code class="formula">1 / λ = R_H (1 / n₁² − 1 / n₂²)</code>
+          <a class="detail-link" href="/learn/formulas?from=spektroskopi#rydberg">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Notasi</th>
+              <th>Unsur / Ion</th>
+              <th>λ₀ (Å)</th>
+              <th>Peran dalam Analisis Bintang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>K</strong></td><td>Ca II (Kalsium terionisasi)</td><td><span class="wl-dot" style="background:#7a4bff;color:#7a4bff"></span>3933,7</td><td>Sangat kuat pada bintang tipe F, G, dan K (termasuk Matahari)</td></tr>
+            <tr><td><strong>H</strong></td><td>Ca II + Hε</td><td><span class="wl-dot" style="background:#8052ff;color:#8052ff"></span>3968,5</td><td>Pasangan garis K; sensitif terhadap suhu &amp; aktivitas kromosfer</td></tr>
+            <tr><td><strong>h</strong></td><td>Hδ (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#6f6bff;color:#6f6bff"></span>4101,7</td><td>Transisi n = 2 ↔ 6; memuncak pada bintang panas kelas A</td></tr>
+            <tr><td><strong>G</strong></td><td>CH (Pita molekul)</td><td><span class="wl-dot" style="background:#4f86ff;color:#4f86ff"></span>4308,0</td><td>Ciri khas bintang dingin kelas G dan K</td></tr>
+            <tr><td><strong>f</strong></td><td>Hγ (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#4494ff;color:#4494ff"></span>4340,5</td><td>Transisi n = 2 ↔ 5; penunjuk suhu &amp; gravitasi kelas A–F</td></tr>
+            <tr><td><strong>F</strong></td><td>Hβ (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#1fd1ff;color:#1fd1ff"></span>4861,3</td><td>Transisi n = 2 ↔ 4; garis Balmer paling jelas di area cyan</td></tr>
+            <tr><td><strong>b</strong></td><td>Mg I (Triplet Magnesium)</td><td><span class="wl-dot" style="background:#38e57d;color:#38e57d"></span>5175,4</td><td>Penanda logam kuat pada bintang kelas G dan K</td></tr>
+            <tr><td><strong>E</strong></td><td>Fe I (Besi netral)</td><td><span class="wl-dot" style="background:#59eb64;color:#59eb64"></span>5270,0</td><td>Membantu mengukur metalisitas ([Fe/H]) bintang</td></tr>
+            <tr><td><strong>D₁ / D₂</strong></td><td>Na I (Doublet Natrium)</td><td><span class="wl-dot" style="background:#ffd447;color:#ffd447"></span>5892,9</td><td>Kuat pada bintang dingin K &amp; M serta medium antarbintang</td></tr>
+            <tr><td><strong>C</strong></td><td>Hα (Hidrogen Balmer)</td><td><span class="wl-dot" style="background:#ff4b4b;color:#ff4b4b"></span>6562,8</td><td>Transisi n = 2 ↔ 3; garis utama pengukur redshift &amp; aktivitas bintang</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>Kenapa garis Balmer paling kuat di bintang kelas A (~9.500 K)?</strong> Di bintang terlalu dingin (M), hampir semua elektron hidrogen berada di tingkat dasar <code>n = 1</code>. Di bintang terlalu panas (O), hidrogen sudah terionisasi sempurna sehingga tidak ada elektron terikat untuk menyerap foton Balmer.</div>
+    </section>
+
+    <section class="topic" id="doppler">
+      <div class="eyebrow">11 · Gerak radial &amp; kosmologi</div>
+      <h2>Efek Doppler Relativistik &amp; Redshift</h2>
+      <p>Jika sumber cahaya bergerak terhadap pengamat atau ruang kosmos memuai, seluruh garis Fraunhofer ikut bergeser. Pergeseran ke panjang gelombang lebih panjang disebut <strong>redshift (z &gt; 0)</strong>, sedangkan ke lebih pendek disebut <strong>blueshift (z &lt; 0)</strong>.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Definisi Redshift (z)</h3>
+          <p>Mengukur pergeseran panjang gelombang garis spektrum teramati dibandingkan panjang gelombang laboratoriumnya.</p>
+          <code class="formula">z = (λ_obs − λ₀) / λ₀</code>
+          <a class="detail-link" href="/learn/formulas?from=doppler#redshift">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Efek Doppler Relativistik</h3>
+          <p>Memasukkan dilatasi waktu relativitas khusus sehingga kecepatan sumber tidak pernah melampaui kecepatan cahaya <em>c</em>.</p>
+          <code class="formula">1 + z = √[(1 + β) / (1 − β)]</code>
+          <a class="detail-link" href="/learn/formulas?from=doppler#doppler-rel">Pencet aku untuk penjelasan lebih detail →</a>
+        </article>
+        <article class="card">
+          <h3>Tiga Jenis Redshift</h3>
+          <p><strong>1. Doppler:</strong> gerak radial bintang/galaksi lokal.<br><strong>2. Kosmologis:</strong> pemuaian ruang alam semesta meregangkan panjang gelombang galaksi jauh.<br><strong>3. Gravitasi:</strong> foton kehilangan energi saat lolos dari medan gravitasi ekstrem (katai putih / black hole).</p>
+        </article>
+        <article class="card">
+          <h3>Klasik vs Relativistik</h3>
+          <p>Untuk <code>z &lt; 0,01</code>, rumus klasik <code>v ≈ cz</code> sangat akurat. Namun pada <code>z = 1,5</code>, rumus klasik keliru memberi <code>1,5c</code> (&gt; kecepatan cahaya), sedangkan rumus relativistik memberi <code>0,724c</code>.</p>
+        </article>
+      </div>
+
+      <div class="interactive-box" aria-label="Kalkulator Efek Doppler Relativistik dan Redshift">
+        <h3>Kalkulator Interaktif Doppler Relativistik &amp; Redshift</h3>
+        <div class="inline-form">
+          <label>
+            Garis referensi (λ₀)
+            <select id="dop-line">
+              <option value="6562.80">Hα (6562,8 Å)</option>
+              <option value="4861.33">Hβ (4861,3 Å)</option>
+              <option value="5892.90">Na I D (5892,9 Å)</option>
+              <option value="3933.66">Ca II K (3933,7 Å)</option>
+            </select>
+          </label>
+          <label>
+            λ teramati (Å)
+            <input id="dop-obs" type="number" step="0.1" value="7268.0">
+          </label>
+          <label>
+            atau langsung Redshift (z)
+            <input id="dop-z" type="number" step="0.0001" value="0.107455">
+          </label>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-dop-z="-0.001001">Andromeda (z = −0,001)</button>
+          <button type="button" class="preset-btn active" data-dop-z="0.107455">Galaksi SDSS (z = 0,1075)</button>
+          <button type="button" class="preset-btn" data-dop-z="0.1583">Kuasar 3C 273 (z = 0,1583)</button>
+          <button type="button" class="preset-btn" data-dop-z="1.5">Kuasar Jauh (z = 1,50)</button>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Redshift (z) &amp; Arah</span>
+            <span class="metric-value" id="dop-z-out">+0,107455</span>
+            <span class="metric-sub" id="dop-dir-out">Redshift · menjauh</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Kecepatan Relativistik (β = v/c)</span>
+            <span class="metric-value" id="dop-vrel-out">30.525 km/s</span>
+            <span class="metric-sub" id="dop-beta-out">β = 0,101821 c</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Perbandingan Klasik (v = c·z)</span>
+            <span class="metric-value" id="dop-vcls-out">32.214 km/s</span>
+            <span class="metric-sub" id="dop-diff-out">Selisih klasik vs relativistik</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic" id="spectrum-analyzer">
+      <div class="eyebrow">12 · Proyek astrofisika data asli</div>
+      <h2>Proyek: Stellar Spectrum Analyzer (SDSS DR17)</h2>
+      <p>Proyek ini mengambil <strong>data spektrum bintang dan galaksi asli secara langsung dari Sloan Digital Sky Survey (SDSS DR17)</strong>. Server mengambil metadata dari <em>SDSS SkyServer SQL API</em>, lalu mengunduh &amp; mem-parsing file biner <code>spec-PLATE-MJD-FIBER.fits</code> langsung dari <em>SDSS Science Archive Server (data.sdss.org)</em>.</p>
+
+      <div class="interactive-box" aria-label="Stellar Spectrum Analyzer SDSS">
+        <h3>Analyzer Spektrum Bintang Asli (Live SDSS DR17)</h3>
+        <div class="preset-row" id="sdss-presets">
+          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="557">Bintang A0 Panas</button>
+          <button type="button" class="preset-btn active" data-plate="3105" data-mjd="54825" data-fiber="640">Bintang G2 (Mirip Matahari)</button>
+          <button type="button" class="preset-btn" data-plate="3105" data-mjd="54825" data-fiber="528">Bintang K5 Oranye</button>
+          <button type="button" class="preset-btn" data-plate="2109" data-mjd="53468" data-fiber="313">Bintang M2 Katai Merah</button>
+          <button type="button" class="preset-btn" data-plate="6110" data-mjd="56279" data-fiber="32">Galaksi SDSS (z ≈ 0,107)</button>
+        </div>
+
+        <form class="inline-form" id="sdss-form">
+          <label>
+            Plate
+            <input id="sdss-plate" type="number" min="1" max="99999" value="3105" required>
+          </label>
+          <label>
+            MJD
+            <input id="sdss-mjd" type="number" min="50000" max="70000" value="54825" required>
+          </label>
+          <label>
+            Fiber ID
+            <input id="sdss-fiber" type="number" min="1" max="2000" value="640" required>
+          </label>
+          <button type="submit" id="sdss-load-btn" class="action-btn primary" style="align-self:flex-end">Ambil Data Asli SDSS</button>
+        </form>
+
+        <div class="toggle-row">
+          <label><input type="checkbox" id="sdss-show-lines" checked> Garis Fraunhofer</label>
+          <label><input type="checkbox" id="sdss-shift-lines" checked> Geser ke (1+z)λ₀</label>
+          <label><input type="checkbox" id="sdss-show-bb" checked> Kurva Blackbody Fit (Planck)</label>
+          <label><input type="checkbox" id="sdss-show-model"> Model Template SDSS</label>
+        </div>
+
+        <p class="status-line" id="sdss-status" role="status">Memuat spektrum bintang asli dari SDSS DR17…</p>
+
+        <div class="canvas-wrap">
+          <canvas id="sdss-canvas" class="spec-canvas" aria-label="Grafik spektrum bintang asli dari SDSS DR17"></canvas>
+          <div class="spec-hover-bar" id="sdss-hover-info">
+            <span>Arahkan kursor ke grafik untuk membaca panjang gelombang (Å) &amp; fluks</span>
+            <span id="sdss-links"></span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Klasifikasi SDSS</span>
+            <span class="metric-value" id="sdss-m-class">—</span>
+            <span class="metric-sub" id="sdss-m-id">Plate / MJD / Fiber</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Suhu Blackbody Fit (T_BB)</span>
+            <span class="metric-value" id="sdss-m-temp">—</span>
+            <span class="metric-sub" id="sdss-m-hint">Estimasi kelas spektrum</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Puncak Wien (λ_max = b/T)</span>
+            <span class="metric-value" id="sdss-m-wien">—</span>
+            <span class="metric-sub" id="sdss-m-peak">Puncak fluks optik</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Redshift SDSS (z)</span>
+            <span class="metric-value" id="sdss-m-z">—</span>
+            <span class="metric-sub" id="sdss-m-zerr">Ketidakpastian ±zErr</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Kecepatan Doppler Relativistik</span>
+            <span class="metric-value" id="sdss-m-vel">—</span>
+            <span class="metric-sub" id="sdss-m-beta">β = v/c</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Koordinat Langit &amp; S/N</span>
+            <span class="metric-value" id="sdss-m-coord">—</span>
+            <span class="metric-sub" id="sdss-m-sn">Signal-to-Noise Median</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note"><strong>Eksperimen cepat:</strong> Bandingkan <em>Bintang A0 Panas</em> (~9.750 K, puncak ke biru &amp; garis Balmer dalam) dengan <em>Bintang M2 Katai Merah</em> (~2.950 K, puncak ke merah). Lalu klik <em>Galaksi SDSS (z ≈ 0,107)</em> dan coba centang/hapus centang <em>Geser ke (1+z)λ₀</em> untuk menyaksikan pergeseran garis Fraunhofer akibat redshift!</div>
+
+      <details class="code-fold">
+        <summary>Lihat kode Python untuk analisis FITS SDSS secara lokal</summary>
+        <pre><code>import urllib.parse, urllib.request, json
+import numpy as np
+from astropy.io import fits
+import matplotlib.pyplot as plt
+
+plate, mjd, fiber = 3105, 54825, 640
+sql = f"SELECT TOP 1 run2d,survey,class,subclass,z FROM SpecObj WHERE plate={plate} AND mjd={mjd} AND fiberid={fiber}"
+url_sql = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=" + urllib.parse.quote(sql) + "&amp;format=json"
+meta = json.loads(urllib.request.urlopen(url_sql).read())[0]["Rows"][0]
+tree = "eboss" if meta["survey"] in ("boss", "eboss") else "sdss"
+
+fits_url = f"https://data.sdss.org/sas/dr17/{tree}/spectro/redux/{meta['run2d']}/spectra/lite/{plate:04d}/spec-{plate:04d}-{mjd}-{fiber:04d}.fits"
+with fits.open(fits_url) as hdul:
+    coadd = hdul["COADD"].data
+    lam = 10 ** coadd["loglam"]   # Panjang gelombang (Angstrom)
+    flux = coadd["flux"]          # Fluks (10^-17 erg/cm^2/s/A)
+
+z = float(meta["z"])
+beta = ((1 + z)**2 - 1) / ((1 + z)**2 + 1)
+print(f"{meta['class']} {meta['subclass']} | z = {z:+.6f} | v_rel = {beta * 299792.458:+.1f} km/s")
+
+fraunhofer = {"Ca II K": 3933.7, "Hβ": 4861.3, "Mg b": 5175.4, "Na D": 5892.9, "Hα": 6562.8}
+plt.figure(figsize=(10, 4.5))
+plt.plot(lam, flux, lw=0.8, label="Fluks SDSS DR17")
+for nama, lam0 in fraunhofer.items():
+    plt.axvline(lam0 * (1 + z), ls="--", alpha=0.6, label=f"{nama} ({lam0*(1+z):.1f} Å)")
+plt.xlabel("Panjang Gelombang (Å)")
+plt.ylabel("Fluks (10⁻¹⁷ erg/cm²/s/Å)")
+plt.legend(ncol=3, fontsize=8)
+plt.tight_layout()
+plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
+      </details>
+    </section>
+
     <section class="topic" id="rujukan">
       <div class="eyebrow">Bacaan lanjutan</div>
       <h2>Sumber &amp; Video Pilihan</h2>
@@ -560,11 +1039,16 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">NASA: Black Holes ↗</a>
         <a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">MAST ↗</a>
         <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia ↗</a>
+        <a href="https://skyserver.sdss.org/dr17/" target="_blank" rel="noopener noreferrer">SDSS DR17 SkyServer ↗</a>
+        <a href="https://data.sdss.org/sas/dr17/" target="_blank" rel="noopener noreferrer">SDSS Science Archive ↗</a>
         <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">IAU ↗</a>
       </div>
       <div class="link-row">
         <a href="https://www.youtube.com/results?search_query=NASA+Kepler+laws+of+planetary+motion" target="_blank" rel="noopener noreferrer">YouTube: Hukum Kepler ↗</a>
         <a href="https://www.youtube.com/results?search_query=NASA+black+hole+explained" target="_blank" rel="noopener noreferrer">YouTube: Lubang Hitam ↗</a>
+        <a href="https://www.youtube.com/results?search_query=blackbody+radiation+wien+law+astronomy+explained" target="_blank" rel="noopener noreferrer">YouTube: Blackbody &amp; Wien ↗</a>
+        <a href="https://www.youtube.com/results?search_query=fraunhofer+absorption+lines+stellar+spectroscopy+explained" target="_blank" rel="noopener noreferrer">YouTube: Spektroskopi &amp; Fraunhofer ↗</a>
+        <a href="https://www.youtube.com/results?search_query=relativistic+doppler+effect+redshift+astronomy+explained" target="_blank" rel="noopener noreferrer">YouTube: Doppler &amp; Redshift ↗</a>
         <a href="https://www.youtube.com/results?search_query=astronomy+right+ascension+declination+explained" target="_blank" rel="noopener noreferrer">YouTube: Koordinat Langit ↗</a>
         <a href="https://www.youtube.com/results?search_query=NASA+ecliptic+plane+explained" target="_blank" rel="noopener noreferrer">YouTube: Ekliptika ↗</a>
       </div>
@@ -638,6 +1122,579 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       ambientButton.title=ambientPlaying?"Nonaktifkan backsound":"Aktifkan backsound";
       localStorage.setItem("astronomyAmbientEnabled",ambientPlaying?"true":"false");
     });
+  </script>
+  <script>
+  (() => {
+    const C_KMS = 299792.458;
+    const WIEN_B = 2.897771955e7;
+    const HC_OVER_K = 1.438776877e8;
+    const FRAUNHOFER = [
+      { label: "Ca K", name: "Ca II K", wl: 3933.66, color: "#8c6bff" },
+      { label: "Ca H", name: "Ca II H", wl: 3968.47, color: "#9b7cff" },
+      { label: "Hδ", name: "Hidrogen Hδ", wl: 4101.74, color: "#7689ff" },
+      { label: "G", name: "Pita G (CH)", wl: 4308.0, color: "#5e9cff" },
+      { label: "Hγ", name: "Hidrogen Hγ", wl: 4340.47, color: "#4da8ff" },
+      { label: "Hβ", name: "Hidrogen Hβ (F)", wl: 4861.33, color: "#32d5ff" },
+      { label: "Mg b", name: "Mg I b", wl: 5175.4, color: "#4be38a" },
+      { label: "Fe E", name: "Fe I E", wl: 5270.0, color: "#6ee868" },
+      { label: "Na D", name: "Na I D1/D2", wl: 5892.9, color: "#ffd54f" },
+      { label: "Hα", name: "Hidrogen Hα (C)", wl: 6562.8, color: "#ff5c5c" },
+      { label: "Ca IR", name: "Ca II Triplet", wl: 8542.1, color: "#d67a7a" }
+    ];
+
+    function fmtNum(value, decimals = 0) {
+      return Number(value).toLocaleString("id-ID", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function planckRel(wlA, tempK) {
+      const x = HC_OVER_K / (wlA * tempK);
+      if (x > 700) return 0;
+      const denom = Math.exp(x) - 1;
+      if (denom <= 0 || !Number.isFinite(denom)) return 0;
+      return 1 / (Math.pow(wlA / 5000, 5) * denom);
+    }
+
+    function wavelengthToRgb(wlA) {
+      const nm = wlA / 10;
+      let r = 0, g = 0, b = 0, factor = 0;
+      if (nm >= 380 && nm < 440) { r = -(nm - 440) / 60; b = 1; }
+      else if (nm >= 440 && nm < 490) { g = (nm - 440) / 50; b = 1; }
+      else if (nm >= 490 && nm < 510) { g = 1; b = -(nm - 510) / 20; }
+      else if (nm >= 510 && nm < 580) { r = (nm - 510) / 70; g = 1; }
+      else if (nm >= 580 && nm < 645) { r = 1; g = -(nm - 645) / 65; }
+      else if (nm >= 645 && nm <= 750) { r = 1; }
+      if (nm >= 380 && nm < 420) factor = 0.3 + 0.7 * (nm - 380) / 40;
+      else if (nm >= 420 && nm <= 700) factor = 1;
+      else if (nm > 700 && nm <= 750) factor = 0.3 + 0.7 * (750 - nm) / 50;
+      const to255 = v => Math.round(255 * Math.pow(Math.max(0, v * factor), 0.8));
+      return `rgb(${to255(r)},${to255(g)},${to255(b)})`;
+    }
+
+    function starMetaFromTemp(T) {
+      if (T >= 10500) return { cls: "Kelas B · Biru-putih", color: "#a8caff" };
+      if (T >= 7500) return { cls: "Kelas A · Putih-biru", color: "#dceaff" };
+      if (T >= 6000) return { cls: "Kelas F · Putih-kuning", color: "#fff8eb" };
+      if (T >= 5200) return { cls: "Kelas G · Kuning-putih", color: "#ffefc7" };
+      if (T >= 3800) return { cls: "Kelas K · Oranye", color: "#ffc27a" };
+      return { cls: "Kelas M · Merah", color: "#ff8c66" };
+    }
+
+    function bandNameFromAngstrom(wlA) {
+      if (wlA < 3800) return "Rentang Ultraviolet (UV)";
+      if (wlA < 4500) return "Cahaya tampak (ungu–biru)";
+      if (wlA < 5000) return "Cahaya tampak (biru–cyan)";
+      if (wlA < 5700) return "Cahaya tampak (hijau)";
+      if (wlA < 6200) return "Cahaya tampak (kuning–oranye)";
+      if (wlA <= 7500) return "Cahaya tampak (merah)";
+      return "Rentang Inframerah dekat (NIR)";
+    }
+
+    // 1. Blackbody & Wien Simulator
+    const bbCanvas = document.getElementById("bb-canvas");
+    const bbSlider = document.getElementById("bb-temp-slider");
+    const bbOut = document.getElementById("bb-temp-out");
+    const bbWienVal = document.getElementById("bb-wien-val");
+    const bbBandVal = document.getElementById("bb-band-val");
+    const bbClassVal = document.getElementById("bb-class-val");
+    const bbFluxVal = document.getElementById("bb-flux-val");
+    const bbPresetBtns = Array.from(document.querySelectorAll("[data-bb-temp]"));
+
+    function drawBlackbody(tempK) {
+      if (!bbCanvas) return;
+      const rect = bbCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(220, Math.round(rect.height));
+      bbCanvas.width = Math.round(w * dpr);
+      bbCanvas.height = Math.round(h * dpr);
+      const ctx = bbCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pad = { l: 48, r: 18, t: 22, b: 36 };
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+      const minWl = 1000, maxWl = 16000;
+      const xOf = wl => pad.l + ((wl - minWl) / (maxWl - minWl)) * plotW;
+
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, w, h);
+
+      const visStart = xOf(3800), visEnd = xOf(7500);
+      const gradVis = ctx.createLinearGradient(visStart, 0, visEnd, 0);
+      [3800, 4400, 4900, 5400, 5900, 6500, 7400].forEach((wl, idx, arr) => {
+        gradVis.addColorStop(idx / (arr.length - 1), wavelengthToRgb(wl));
+      });
+      ctx.save();
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = gradVis;
+      ctx.fillRect(visStart, pad.t, visEnd - visStart, plotH);
+      ctx.globalAlpha = 0.85;
+      ctx.fillRect(visStart, pad.t + plotH - 5, visEnd - visStart, 5);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(130, 165, 215, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.font = "11px Consolas, monospace";
+      ctx.fillStyle = "#8ba3c7";
+      ctx.textAlign = "center";
+      for (let wl = 2000; wl <= 16000; wl += 2000) {
+        const x = xOf(wl);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.t);
+        ctx.lineTo(x, pad.t + plotH);
+        ctx.stroke();
+        ctx.fillText(`${wl / 1000}k Å`, x, h - 12);
+      }
+      ctx.fillStyle = "#7d95b8";
+      ctx.fillText("UV", xOf(2400), pad.t + 14);
+      ctx.fillText("Tampak", xOf(5650), pad.t + 14);
+      ctx.fillText("Inframerah (IR)", xOf(11500), pad.t + 14);
+
+      const samples = 240;
+      const pts = [];
+      let maxVal = 0;
+      for (let i = 0; i <= samples; i++) {
+        const wl = minWl + (i / samples) * (maxWl - minWl);
+        const val = planckRel(wl, tempK);
+        if (val > maxVal) maxVal = val;
+        pts.push({ wl, val });
+      }
+      if (maxVal <= 0) maxVal = 1;
+
+      const meta = starMetaFromTemp(tempK);
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const x = xOf(p.wl);
+        const y = pad.t + plotH - (p.val / maxVal) * (plotH - 22);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = meta.color;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.lineTo(xOf(maxWl), pad.t + plotH);
+      ctx.lineTo(xOf(minWl), pad.t + plotH);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(126, 192, 255, 0.1)";
+      ctx.fill();
+
+      const wienWl = WIEN_B / tempK;
+      if (wienWl >= minWl && wienWl <= maxWl) {
+        const px = xOf(wienWl);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, pad.t);
+        ctx.lineTo(px, pad.t + plotH);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = "#ffd166";
+        ctx.textAlign = px > w - 110 ? "right" : "left";
+        ctx.fillText(`λ_max ≈ ${Math.round(wienWl)} Å`, px + (px > w - 110 ? -6 : 6), pad.t + 28);
+      }
+
+      ctx.save();
+      ctx.translate(14, pad.t + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#8ba3c7";
+      ctx.fillText("Intensitas relatif B(λ,T)", 0, 0);
+      ctx.restore();
+
+      bbOut.textContent = `${fmtNum(tempK)} K`;
+      bbWienVal.textContent = `${fmtNum(Math.round(wienWl))} Å (${fmtNum(wienWl / 10, 1)} nm)`;
+      bbBandVal.textContent = bandNameFromAngstrom(wienWl);
+      bbClassVal.innerHTML = `<span class="star-swatch" style="background:${meta.color};color:${meta.color}"></span>${meta.cls}`;
+      const relFlux = Math.pow(tempK / 5778, 4);
+      bbFluxVal.textContent = `${fmtNum(relFlux, relFlux >= 10 ? 1 : 2)}× fluks Matahari`;
+    }
+
+    if (bbSlider) {
+      bbSlider.addEventListener("input", () => {
+        const t = Number(bbSlider.value);
+        bbPresetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.bbTemp) === t));
+        drawBlackbody(t);
+      });
+      bbPresetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = Number(btn.dataset.bbTemp);
+          bbSlider.value = String(t);
+          bbPresetBtns.forEach(b => b.classList.toggle("active", b === btn));
+          drawBlackbody(t);
+        });
+      });
+      drawBlackbody(Number(bbSlider.value));
+    }
+
+    // 2. Relativistic Doppler Calculator
+    const dopLine = document.getElementById("dop-line");
+    const dopObs = document.getElementById("dop-obs");
+    const dopZ = document.getElementById("dop-z");
+    const dopZOut = document.getElementById("dop-z-out");
+    const dopDirOut = document.getElementById("dop-dir-out");
+    const dopVrelOut = document.getElementById("dop-vrel-out");
+    const dopBetaOut = document.getElementById("dop-beta-out");
+    const dopVclsOut = document.getElementById("dop-vcls-out");
+    const dopDiffOut = document.getElementById("dop-diff-out");
+    const dopPresetBtns = Array.from(document.querySelectorAll("[data-dop-z]"));
+
+    function updateDopplerFromZ(z) {
+      if (!Number.isFinite(z) || z <= -0.999) return;
+      const onePlusZ = 1 + z;
+      const beta = (onePlusZ * onePlusZ - 1) / (onePlusZ * onePlusZ + 1);
+      const vRel = beta * C_KMS;
+      const vCls = z * C_KMS;
+
+      dopZOut.textContent = `${z >= 0 ? "+" : ""}${fmtNum(z, 6)}`;
+      if (Math.abs(z) < 1e-6) dopDirOut.textContent = "Diam relatif terhadap pengamat";
+      else if (z > 0) dopDirOut.textContent = "Redshift · sumber menjauh / ruang memuai";
+      else dopDirOut.textContent = "Blueshift · sumber mendekat";
+
+      dopVrelOut.textContent = `${vRel >= 0 ? "+" : ""}${fmtNum(vRel, Math.abs(vRel) < 100 ? 2 : 0)} km/s`;
+      dopBetaOut.textContent = `β = ${beta >= 0 ? "+" : ""}${fmtNum(beta, 6)} c`;
+      dopVclsOut.textContent = `${vCls >= 0 ? "+" : ""}${fmtNum(vCls, Math.abs(vCls) < 100 ? 2 : 0)} km/s`;
+
+      if (Math.abs(z) >= 1) {
+        dopDiffOut.textContent = `Rumus klasik melampaui c (${fmtNum(Math.abs(z), 2)}c) — tidak fisis!`;
+      } else if (Math.abs(vRel) > 0.001) {
+        const pct = (Math.abs(vCls - vRel) / Math.abs(vRel)) * 100;
+        dopDiffOut.textContent = `Selisih klasik vs relativistik: ${fmtNum(pct, 2)}%`;
+      } else {
+        dopDiffOut.textContent = "Identik pada z ≈ 0";
+      }
+    }
+
+    if (dopLine && dopObs && dopZ) {
+      const syncFromObs = () => {
+        const lam0 = Number(dopLine.value);
+        const obs = Number(dopObs.value);
+        if (lam0 > 0 && obs > 0) {
+          const z = (obs - lam0) / lam0;
+          dopZ.value = z.toFixed(6);
+          dopPresetBtns.forEach(b => b.classList.remove("active"));
+          updateDopplerFromZ(z);
+        }
+      };
+      const syncFromZ = () => {
+        const lam0 = Number(dopLine.value);
+        const z = Number(dopZ.value);
+        if (Number.isFinite(z) && z > -0.999) {
+          dopObs.value = (lam0 * (1 + z)).toFixed(2);
+          updateDopplerFromZ(z);
+        }
+      };
+      dopLine.addEventListener("change", syncFromZ);
+      dopObs.addEventListener("input", syncFromObs);
+      dopZ.addEventListener("input", () => {
+        dopPresetBtns.forEach(b => b.classList.remove("active"));
+        syncFromZ();
+      });
+      dopPresetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          dopPresetBtns.forEach(b => b.classList.toggle("active", b === btn));
+          dopZ.value = btn.dataset.dopZ;
+          syncFromZ();
+        });
+      });
+      syncFromZ();
+    }
+
+    // 3. Live SDSS DR17 Stellar Spectrum Analyzer
+    const sdssCanvas = document.getElementById("sdss-canvas");
+    const sdssForm = document.getElementById("sdss-form");
+    const sdssPlate = document.getElementById("sdss-plate");
+    const sdssMjd = document.getElementById("sdss-mjd");
+    const sdssFiber = document.getElementById("sdss-fiber");
+    const sdssLoadBtn = document.getElementById("sdss-load-btn");
+    const sdssStatus = document.getElementById("sdss-status");
+    const sdssHoverInfo = document.getElementById("sdss-hover-info");
+    const sdssLinks = document.getElementById("sdss-links");
+    const sdssShowLines = document.getElementById("sdss-show-lines");
+    const sdssShiftLines = document.getElementById("sdss-shift-lines");
+    const sdssShowBb = document.getElementById("sdss-show-bb");
+    const sdssShowModel = document.getElementById("sdss-show-model");
+    const sdssPresetBtns = Array.from(document.querySelectorAll("#sdss-presets [data-plate]"));
+
+    let currentSdss = null;
+    let hoverWl = null;
+
+    function drawSdssSpectrum() {
+      if (!sdssCanvas || !currentSdss) return;
+      const rect = sdssCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(320, Math.round(rect.width));
+      const h = Math.max(260, Math.round(rect.height));
+      sdssCanvas.width = Math.round(w * dpr);
+      sdssCanvas.height = Math.round(h * dpr);
+      const ctx = sdssCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pad = { l: 54, r: 18, t: 28, b: 44 };
+      const plotW = w - pad.l - pad.r;
+      const plotH = h - pad.t - pad.b;
+
+      const pts = currentSdss.points;
+      const minWl = pts[0].wavelength;
+      const maxWl = pts[pts.length - 1].wavelength;
+      const fluxes = pts.map(p => p.flux).slice().sort((a, b) => a - b);
+      const p02 = fluxes[Math.floor(fluxes.length * 0.01)] ?? 0;
+      const p99 = fluxes[Math.min(fluxes.length - 1, Math.floor(fluxes.length * 0.99))] ?? 10;
+      const yMin = Math.min(0, p02 * 1.1);
+      const yMax = Math.max(yMin + 1, p99 * 1.18);
+
+      const xOf = wl => pad.l + ((wl - minWl) / (maxWl - minWl)) * plotW;
+      const yOf = fl => pad.t + plotH - ((fl - yMin) / (yMax - yMin)) * plotH;
+
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, w, h);
+
+      const visA = Math.max(minWl, 3800);
+      const visB = Math.min(maxWl, 7500);
+      if (visB > visA) {
+        const x1 = xOf(visA), x2 = xOf(visB);
+        const grad = ctx.createLinearGradient(x1, 0, x2, 0);
+        for (let i = 0; i <= 12; i++) {
+          const wl = visA + (i / 12) * (visB - visA);
+          grad.addColorStop(i / 12, wavelengthToRgb(wl));
+        }
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = 0.85;
+        ctx.fillRect(x1, pad.t + plotH - 5, x2 - x1, 5);
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.strokeStyle = "rgba(130, 165, 215, 0.14)";
+      ctx.lineWidth = 1;
+      ctx.font = "11px Consolas, monospace";
+      ctx.fillStyle = "#8ba3c7";
+      ctx.textAlign = "center";
+      const firstTick = Math.ceil(minWl / 1000) * 1000;
+      for (let wl = firstTick; wl <= maxWl; wl += 1000) {
+        const x = xOf(wl);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.t);
+        ctx.lineTo(x, pad.t + plotH);
+        ctx.stroke();
+        ctx.fillText(`${wl} Å`, x, h - 18);
+      }
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const val = yMin + (i / 4) * (yMax - yMin);
+        const y = yOf(val);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(pad.l + plotW, y);
+        ctx.stroke();
+        ctx.fillText(val.toFixed(1), pad.l - 6, y + 3);
+      }
+
+      const zShift = sdssShiftLines.checked ? (1 + currentSdss.metadata.z) : 1;
+      if (sdssShowLines.checked) {
+        ctx.save();
+        ctx.font = "10px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        let lastLabelX = -999;
+        let rowToggle = 0;
+        for (const line of FRAUNHOFER) {
+          const wl = line.wl * zShift;
+          if (wl < minWl || wl > maxWl) continue;
+          const x = xOf(wl);
+          ctx.strokeStyle = line.color;
+          ctx.globalAlpha = 0.48;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(x, pad.t + 16);
+          ctx.lineTo(x, pad.t + plotH - 5);
+          ctx.stroke();
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = line.color;
+          const yOffset = (x - lastLabelX < 34) ? ((rowToggle++ % 2) * 12) : ((rowToggle = 0), 0);
+          ctx.fillText(line.label, x, pad.t + 10 + yOffset);
+          lastLabelX = x;
+        }
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = xOf(p.wavelength);
+        const y = Math.max(pad.t, Math.min(pad.t + plotH, yOf(p.flux)));
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = "#52c4ff";
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+
+      if (sdssShowModel.checked) {
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          const x = xOf(p.wavelength);
+          const y = Math.max(pad.t, Math.min(pad.t + plotH, yOf(p.model)));
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = "rgba(182, 146, 255, 0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      if (sdssShowBb.checked) {
+        const T = currentSdss.analysis.blackbodyTempK;
+        const rf = 1 + (Number.isFinite(currentSdss.metadata.z) ? currentSdss.metadata.z : 0);
+        let dot = 0, norm = 0;
+        const bbVals = pts.map(p => planckRel(p.wavelength / rf, T));
+        for (let i = 0; i < pts.length; i++) {
+          const refFlux = pts[i].model > 0 ? pts[i].model : Math.max(0, pts[i].flux);
+          dot += refFlux * bbVals[i];
+          norm += bbVals[i] * bbVals[i];
+        }
+        const scale = norm > 0 ? dot / norm : 0;
+        if (scale > 0) {
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = "#ffb85c";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          pts.forEach((p, idx) => {
+            const x = xOf(p.wavelength);
+            const y = Math.max(pad.t, Math.min(pad.t + plotH, yOf(bbVals[idx] * scale)));
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      if (hoverWl !== null && hoverWl >= minWl && hoverWl <= maxWl) {
+        const hx = xOf(hoverWl);
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(hx, pad.t);
+        ctx.lineTo(hx, pad.t + plotH);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "#8ba3c7";
+      ctx.font = "11px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Panjang Gelombang Teramati (Ångström)", pad.l + plotW / 2, h - 4);
+      ctx.save();
+      ctx.translate(14, pad.t + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Fluks (10⁻¹⁷ erg/cm²/s/Å)", 0, 0);
+      ctx.restore();
+    }
+
+    async function loadSdssSpectrum(plate, mjd, fiberid) {
+      sdssLoadBtn.disabled = true;
+      sdssStatus.classList.remove("error");
+      sdssStatus.textContent = `Mengambil data FITS asli dari SDSS DR17 (Plate ${plate}, MJD ${mjd}, Fiber ${fiberid})…`;
+      try {
+        const res = await fetch(`/api/sdss/spectrum?plate=${encodeURIComponent(plate)}&mjd=${encodeURIComponent(mjd)}&fiberid=${encodeURIComponent(fiberid)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        currentSdss = data;
+        hoverWl = null;
+
+        const m = data.metadata;
+        const a = data.analysis;
+        document.getElementById("sdss-m-class").textContent = m.subclass ? `${m.specClass} · ${m.subclass}` : m.specClass;
+        document.getElementById("sdss-m-id").textContent = `Plate ${m.plate} · MJD ${m.mjd} · Fiber ${m.fiberid} (${m.survey.toUpperCase()})`;
+        const starMeta = starMetaFromTemp(a.blackbodyTempK);
+        document.getElementById("sdss-m-temp").innerHTML = `<span class="star-swatch" style="background:${starMeta.color};color:${starMeta.color}"></span>${fmtNum(a.blackbodyTempK)} K`;
+        document.getElementById("sdss-m-hint").textContent = a.spectralHint;
+        document.getElementById("sdss-m-wien").textContent = `${fmtNum(a.wienPeakAngstrom)} Å`;
+        document.getElementById("sdss-m-peak").textContent = `Puncak kontinu optik ≈ ${fmtNum(a.fluxPeakAngstrom)} Å`;
+        document.getElementById("sdss-m-z").textContent = `${m.z >= 0 ? "+" : ""}${fmtNum(m.z, 6)}`;
+        document.getElementById("sdss-m-zerr").textContent = `± ${fmtNum(m.zErr, 6)} · ${data.totalPixels} piksel asli`;
+        document.getElementById("sdss-m-vel").textContent = `${a.velocityRelKmS >= 0 ? "+" : ""}${fmtNum(a.velocityRelKmS, 1)} km/s`;
+        document.getElementById("sdss-m-beta").textContent = `β = ${a.betaRelativistic >= 0 ? "+" : ""}${fmtNum(a.betaRelativistic, 6)} c (klasik: ${fmtNum(a.velocityClassicKmS, 1)} km/s)`;
+        document.getElementById("sdss-m-coord").textContent = `RA ${m.ra.toFixed(3)}°, Dec ${m.dec >= 0 ? "+" : ""}${m.dec.toFixed(3)}°`;
+        document.getElementById("sdss-m-sn").textContent = `Median S/N = ${fmtNum(m.snMedian, 1)}`;
+
+        sdssLinks.innerHTML = `<a href="${data.skyServerUrl}" target="_blank" rel="noopener noreferrer">SkyServer ↗</a> · <a href="${data.fitsUrl}" target="_blank" rel="noopener noreferrer">Unduh FITS Asli ↗</a>`;
+        sdssStatus.textContent = `Data asli SDSS DR17 berhasil dimuat (${data.totalPixels} piksel, ${Math.round(data.wavelengthMin)}–${Math.round(data.wavelengthMax)} Å).`;
+        drawSdssSpectrum();
+      } catch (error) {
+        sdssStatus.classList.add("error");
+        sdssStatus.textContent = `Gagal mengambil data SDSS: ${error.message}`;
+      } finally {
+        sdssLoadBtn.disabled = false;
+      }
+    }
+
+    if (sdssCanvas && sdssForm) {
+      sdssForm.addEventListener("submit", event => {
+        event.preventDefault();
+        sdssPresetBtns.forEach(b => b.classList.remove("active"));
+        loadSdssSpectrum(sdssPlate.value, sdssMjd.value, sdssFiber.value);
+      });
+      sdssPresetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          sdssPresetBtns.forEach(b => b.classList.toggle("active", b === btn));
+          sdssPlate.value = btn.dataset.plate;
+          sdssMjd.value = btn.dataset.mjd;
+          sdssFiber.value = btn.dataset.fiber;
+          loadSdssSpectrum(btn.dataset.plate, btn.dataset.mjd, btn.dataset.fiber);
+        });
+      });
+      [sdssShowLines, sdssShiftLines, sdssShowBb, sdssShowModel].forEach(el => {
+        el.addEventListener("change", drawSdssSpectrum);
+      });
+      sdssCanvas.addEventListener("mousemove", event => {
+        if (!currentSdss) return;
+        const rect = sdssCanvas.getBoundingClientRect();
+        const padL = 54, padR = 18;
+        const plotW = Math.max(1, rect.width - padL - padR);
+        const relX = Math.max(0, Math.min(1, (event.clientX - rect.left - padL) / plotW));
+        const pts = currentSdss.points;
+        const minWl = pts[0].wavelength;
+        const maxWl = pts[pts.length - 1].wavelength;
+        const wl = minWl + relX * (maxWl - minWl);
+        hoverWl = wl;
+        let nearest = pts[0], bestDist = Infinity;
+        for (const p of pts) {
+          const d = Math.abs(p.wavelength - wl);
+          if (d < bestDist) { bestDist = d; nearest = p; }
+        }
+        const zFactor = 1 + currentSdss.metadata.z;
+        const restWl = nearest.wavelength / zFactor;
+        const shiftFactor = sdssShiftLines.checked ? zFactor : 1;
+        let nearLine = null, nearLineDist = 55;
+        for (const line of FRAUNHOFER) {
+          const d = Math.abs(line.wl * shiftFactor - nearest.wavelength);
+          if (d < nearLineDist) { nearLineDist = d; nearLine = line; }
+        }
+        const infoSpan = sdssHoverInfo.firstElementChild;
+        if (infoSpan) {
+          infoSpan.textContent = `λ_obs: ${nearest.wavelength.toFixed(1)} Å | λ_rest: ${restWl.toFixed(1)} Å | Flux: ${nearest.flux.toFixed(2)}${nearLine ? ` | Dekat: ${nearLine.name}` : ""}`;
+        }
+        drawSdssSpectrum();
+      });
+      sdssCanvas.addEventListener("mouseleave", () => {
+        hoverWl = null;
+        drawSdssSpectrum();
+      });
+
+      loadSdssSpectrum(3105, 54825, 640);
+    }
+
+    window.addEventListener("resize", () => {
+      if (bbSlider) drawBlackbody(Number(bbSlider.value));
+      if (currentSdss) drawSdssSpectrum();
+    });
+  })();
   </script>
 </body>
 </html>

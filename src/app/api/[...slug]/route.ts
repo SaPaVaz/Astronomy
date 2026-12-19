@@ -12,6 +12,7 @@ import * as downloadAppHandler from "@/lib/api/download-app";
 import * as musicHandler from "@/lib/api/music";
 import * as musicIdHandler from "@/lib/api/music-id";
 import * as progressHandler from "@/lib/api/progress";
+import * as sdssSpectrumHandler from "@/lib/api/sdss-spectrum";
 import * as versionHandler from "@/lib/api/version";
 import { jsonResponse } from "@/lib/storage";
 
@@ -37,6 +38,7 @@ export async function GET(request: Request, context: RouteContext) {
   }
   if (route === "version") return versionHandler.GET();
   if (route === "download-app") return downloadAppHandler.GET();
+  if (route === "sdss/spectrum") return sdssSpectrumHandler.GET(request);
 
   return jsonResponse(404, { error: "Endpoint tidak ditemukan." });
 }

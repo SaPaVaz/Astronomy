@@ -263,6 +263,12 @@
       <a href="#blackhole" data-topic="blackhole">Black Hole</a>
       <a href="#paralaks" data-topic="paralaks">Paralaks</a>
       <a href="#hubble" data-topic="hubble">Hukum Hubble</a>
+      <a href="#planck" data-topic="planck">Planck</a>
+      <a href="#wien" data-topic="wien">Hukum Wien</a>
+      <a href="#stefan-boltzmann" data-topic="stefan-boltzmann">Stefan–Boltzmann</a>
+      <a href="#rydberg" data-topic="rydberg">Rydberg &amp; Balmer</a>
+      <a href="#redshift" data-topic="redshift">Redshift (z)</a>
+      <a href="#doppler-rel" data-topic="doppler-rel">Doppler Relativistik</a>
       <a href="#simbol" data-topic="simbol">Kamus Simbol</a>
     </nav>
 
@@ -504,6 +510,146 @@
       <div class="note"><strong>Kenapa Andromeda tidak menjauh?</strong> Pada jarak dekat (Grup Lokal), tarikan gravitasi antara Bima Sakti dan Andromeda jauh lebih kuat daripada laju pemuaian kosmik.</div>
     </section>
 
+    <section class="detail-topic" id="planck" data-back="/learn#blackbody">
+      <div class="eyebrow">Radiasi benda hitam · Max Planck</div>
+      <h1>Hukum Radiasi Planck</h1>
+      <p>Menjelaskan berapa banyak energi cahaya yang dipancarkan benda hitam ideal (seperti fotosfer bintang) pada setiap panjang gelombang λ dan suhu permukaan T.</p>
+      <code class="formula">B(λ, T) = (2hc² / λ⁵) · 1 / [exp(hc / (λ k_B T)) − 1]</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>B(λ, T)</dt>
+          <dd><strong>Radiansi spektral:</strong> intensitas energi radiasi per satuan luas, sudut ruang, dan panjang gelombang (W·m⁻³·sr⁻¹).</dd>
+        </div>
+        <div class="def-row">
+          <dt>h</dt>
+          <dd><strong>Konstanta Planck:</strong> 6,626 × 10⁻³⁴ J·s. Menunjukkan bahwa energi cahaya dipancarkan dalam paket-paket kecil (kuanta/foton).</dd>
+        </div>
+        <div class="def-row">
+          <dt>c</dt>
+          <dd><strong>Kecepatan cahaya di ruang hampa:</strong> 2,998 × 10⁸ m/s.</dd>
+        </div>
+        <div class="def-row">
+          <dt>λ</dt>
+          <dd><strong>Panjang gelombang cahaya:</strong> dinyatakan dalam meter (1 Ångström = 10⁻¹⁰ m; 1 nm = 10⁻⁹ m).</dd>
+        </div>
+        <div class="def-row">
+          <dt>k_B dan T</dt>
+          <dd><strong>Konstanta Boltzmann</strong> (1,381 × 10⁻²³ J/K) dan <strong>suhu mutlak permukaan</strong> dalam Kelvin (K).</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Mengapa penting?</strong> Fisika klasik (Rayleigh–Jeans) memprediksi energi tak terhingga di ultraviolet ("bencana ultraviolet"). Faktor eksponensial <code>exp(hc/λk_BT) − 1</code> dari Planck menyelesaikan paradoks ini sekaligus melahirkan fisika kuantum.</div>
+    </section>
+
+    <section class="detail-topic" id="wien" data-back="/learn#blackbody">
+      <div class="eyebrow">Suhu dan warna bintang · Wilhelm Wien</div>
+      <h1>Hukum Pergeseran Wien</h1>
+      <p>Panjang gelombang tempat spektrum benda hitam mencapai puncak intensitas tertingginya berbanding terbalik dengan suhu permukaan bintang.</p>
+      <code class="formula">λ_max = b / T</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>λ_max</dt>
+          <dd><strong>Panjang gelombang puncak radiasi:</strong> dalam meter (m) atau Ångström (Å). Makin panas bintang, makin kecil λ_max (bergeser ke biru/UV).</dd>
+        </div>
+        <div class="def-row">
+          <dt>b</dt>
+          <dd><strong>Konstanta pergeseran Wien:</strong> 2,8978 × 10⁻³ m·K, atau 2,8978 × 10⁷ Å·K jika λ_max memakai Ångström.</dd>
+        </div>
+        <div class="def-row">
+          <dt>T</dt>
+          <dd><strong>Suhu efektif fotosfer bintang (Kelvin):</strong> dapat langsung diperkirakan begitu puncak kontinu spektrum diketahui (T = b / λ_max).</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Contoh cepat:</strong> Matahari (T ≈ 5.778 K) → λ_max ≈ 5.015 Å (cahaya tampak). Sirius (T ≈ 9.940 K) → λ_max ≈ 2.915 Å (UV, tampak putih-biru). Betelgeuse (T ≈ 3.500 K) → λ_max ≈ 8.280 Å (inframerah dekat, tampak merah).</div>
+    </section>
+
+    <section class="detail-topic" id="stefan-boltzmann" data-back="/learn#blackbody">
+      <div class="eyebrow">Fluks &amp; luminositas bintang</div>
+      <h1>Hukum Stefan–Boltzmann</h1>
+      <p>Menyatakan total energi radiasi yang dipancarkan setiap meter persegi permukaan benda hitam per detik meningkat amat cepat sebagai pangkat empat suhunya.</p>
+      <code class="formula">F = σ T⁴   ·   L = 4π R² σ T⁴</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>F</dt>
+          <dd><strong>Fluks radiasi permukaan (W/m²):</strong> jika suhu naik 2× lipat, energi per satuan luas melonjak 2⁴ = 16× lipat.</dd>
+        </div>
+        <div class="def-row">
+          <dt>σ</dt>
+          <dd><strong>Konstanta Stefan–Boltzmann:</strong> 5,670 × 10⁻⁸ W·m⁻²·K⁻⁴.</dd>
+        </div>
+        <div class="def-row">
+          <dt>L dan R</dt>
+          <dd><strong>Luminositas total (Watt)</strong> dan <strong>radius bintang (meter)</strong>. Luas permukaan bola bintang adalah 4πR², sehingga bintang raksasa merah bisa amat terang meski suhunya rendah karena R-nya sangat besar.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Perbandingan cepat ke Matahari:</strong> Fluks relatif bintang terhadap Matahari cukup dihitung dengan <code>(T / 5778)⁴</code>.</div>
+    </section>
+
+    <section class="detail-topic" id="rydberg" data-back="/learn#spektroskopi">
+      <div class="eyebrow">Spektroskopi atom · Deret Balmer</div>
+      <h1>Transisi Elektron &amp; Persamaan Rydberg</h1>
+      <p>Elektron dalam atom hanya dapat berpindah antar-tingkat energi diskret dengan menyerap atau memancarkan foton yang energinya persis sama dengan selisih kedua tingkat tersebut.</p>
+      <code class="formula">ΔE = hc / λ   ·   1 / λ = R_H (1 / n₁² − 1 / n₂²)</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>ΔE</dt>
+          <dd><strong>Selisih energi antar-level atom (Joule atau eV):</strong> foton hanya diserap bila hc/λ tepat sama dengan ΔE, membentuk garis gelap Fraunhofer yang tajam.</dd>
+        </div>
+        <div class="def-row">
+          <dt>R_H</dt>
+          <dd><strong>Konstanta Rydberg hidrogen:</strong> sekitar 1,097 × 10⁷ m⁻¹.</dd>
+        </div>
+        <div class="def-row">
+          <dt>n₁, n₂</dt>
+          <dd><strong>Bilangan kuantum utama (n₂ &gt; n₁):</strong> untuk Deret Balmer (cahaya tampak), n₁ = 2 dan n₂ = 3 (Hα 6562,8 Å), 4 (Hβ 4861,3 Å), 5 (Hγ 4340,5 Å), 6 (Hδ 4101,7 Å).</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Sidik jari unsur:</strong> Setiap atom dan ion (Ca II, Na I, Mg I, Fe I, H) memiliki susunan tingkat energi unik, sehingga pola garis absorpsinya menjadi sidik jari kimia atmosfer bintang.</div>
+    </section>
+
+    <section class="detail-topic" id="redshift" data-back="/learn#doppler">
+      <div class="eyebrow">Pergeseran panjang gelombang</div>
+      <h1>Rumus Redshift (z)</h1>
+      <p>Redshift mengukur fraksi peregangan panjang gelombang cahaya dari garis spektrum yang diamati dibandingkan posisi laboratoriumnya.</p>
+      <code class="formula">z = (λ_obs − λ₀) / λ₀   ⇒   λ_obs = (1 + z) λ₀</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>z</dt>
+          <dd><strong>Nilai redshift (tanpa satuan):</strong> z &gt; 0 berarti bergeser ke merah (redshift); z &lt; 0 berarti bergeser ke biru (blueshift).</dd>
+        </div>
+        <div class="def-row">
+          <dt>λ_obs</dt>
+          <dd><strong>Panjang gelombang teramati</strong> di teleskop/spektrograf (misalnya dari data SDSS).</dd>
+        </div>
+        <div class="def-row">
+          <dt>λ₀</dt>
+          <dd><strong>Panjang gelombang diam (rest-frame)</strong> yang diukur di laboratorium (contoh: Hα = 6562,8 Å).</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Contoh galaksi SDSS (z = 0,1075):</strong> Garis Hα laboratorium 6562,8 Å bergeser menjadi <code>(1 + 0,1075) × 6562,8 ≈ 7268 Å</code>.</div>
+    </section>
+
+    <section class="detail-topic" id="doppler-rel" data-back="/learn#doppler">
+      <div class="eyebrow">Relativitas Khusus · Kecepatan radial</div>
+      <h1>Efek Doppler Relativistik</h1>
+      <p>Ketika benda bergerak sangat cepat (mendekati kecepatan cahaya c), dilatasi waktu relativitas khusus harus ikut dihitung agar hasil kecepatan tidak pernah melampaui c.</p>
+      <code class="formula">1 + z = √[(1 + β) / (1 − β)]   ·   β = [(1 + z)² − 1] / [(1 + z)² + 1]</code>
+      <dl class="def-list">
+        <div class="def-row">
+          <dt>β = v / c</dt>
+          <dd><strong>Rasio kecepatan radial terhadap kecepatan cahaya:</strong> nilainya selalu berada di antara −1 dan +1 (−c &lt; v &lt; +c).</dd>
+        </div>
+        <div class="def-row">
+          <dt>v = β · c</dt>
+          <dd><strong>Kecepatan radial relativistik (km/s):</strong> c ≈ 299.792,458 km/s. Positif berarti menjauh, negatif berarti mendekat.</dd>
+        </div>
+        <div class="def-row">
+          <dt>v ≈ c · z</dt>
+          <dd><strong>Pendekatan klasik:</strong> hanya akurat saat z sangat kecil (|z| ≪ 1). Pada z = 1,5, rumus klasik keliru memberi 1,5c, sedangkan rumus relativistik memberi β ≈ 0,724c.</dd>
+        </div>
+      </dl>
+      <div class="note"><strong>Catatan kosmologi:</strong> Untuk galaksi amat jauh (z besar), redshift utamanya disebabkan oleh pemuaian ruang-waktu (<code>1 + z = a_sekarang / a_emisi</code>), bukan sekadar gerak melintasi ruang statis.</div>
+    </section>
+
     <section class="detail-topic" id="simbol" data-back="/learn#kepler">
       <div class="eyebrow">Referensi cepat</div>
       <h1>Kamus Simbol Matematika</h1>
@@ -533,6 +679,14 @@
           <dt>r⃗  dan  |r⃗|</dt>
           <dd>Huruf berpanah adalah vektor (punya nilai dan arah); garis tegak |...| adalah panjang/besar vektornya.</dd>
         </div>
+        <div class="def-row">
+          <dt>λ  dan  Å</dt>
+          <dd><strong>Lambda (λ)</strong> melambangkan panjang gelombang cahaya; <strong>Ångström (Å)</strong> = 10⁻¹⁰ meter (umum pada spektrum optik).</dd>
+        </div>
+        <div class="def-row">
+          <dt>β,  σ,  Δ</dt>
+          <dd><strong>β</strong> = rasio kecepatan v/c; <strong>σ</strong> = konstanta Stefan–Boltzmann; <strong>Δ</strong> = selisih atau perubahan suatu besaran.</dd>
+        </div>
       </dl>
     </section>
 
@@ -554,7 +708,7 @@
       const toggleAllBtn = document.getElementById("toggle-all-btn");
       const prevLink = document.getElementById("prev-topic-link");
       const nextLink = document.getElementById("next-topic-link");
-      const allowedLearnFrom = new Set(["koordinat", "ekliptika", "kepler", "blackhole", "python", "arsip", "zodiak", "ilmuwan"]);
+      const allowedLearnFrom = new Set(["koordinat", "ekliptika", "kepler", "blackhole", "python", "arsip", "zodiak", "ilmuwan", "blackbody", "spektroskopi", "doppler", "spectrum-analyzer"]);
       const allowedLessonsFrom = new Set(["dasar", "pengamatan", "bumi-bulan", "tata-surya", "orbit", "matahari", "bintang", "objek-ekstrem", "eksoplanet", "galaksi", "kosmologi", "eksplorasi", "glosarium"]);
       const params = new URLSearchParams(window.location.search);
       const pageParam = params.get("page");
