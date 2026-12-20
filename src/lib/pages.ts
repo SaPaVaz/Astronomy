@@ -858,6 +858,7 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     "Pilih foto profil": "Choose profile photo",
     "Keluar": "Sign out",
     "Kelola Member & Admin": "Manage Members & Admins",
+    "Profil Pembuat": "Creator Profile",
     "Pilih backsound": "Choose Background Music",
     "1. Bawaan · Space ambient": "1. Built-in · Space ambient",
     "2. Pilih musik dari File Explorer": "2. Pick music from File Explorer",

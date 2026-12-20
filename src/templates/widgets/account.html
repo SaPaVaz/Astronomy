@@ -49,6 +49,48 @@
     border-color: #f3cf83 !important; background: linear-gradient(135deg, rgba(243, 207, 131, 0.22), rgba(23, 36, 58, 0.95)) !important;
     color: #ffe9b5 !important;
   }
+  #account-creator-open {
+    display: block; width: 100%; margin-top: 8px;
+    border-color: #79b8ff !important; background: linear-gradient(135deg, rgba(79, 152, 235, 0.22), rgba(18, 30, 54, 0.95)) !important;
+    color: #dceeff !important;
+  }
+  #admin-creator-dialog {
+    width: min(620px, calc(100% - 28px)); max-width: none; padding: 24px;
+    border: 1px solid #526b8e; border-radius: 20px; background: #0c1527;
+    color: #eef4ff; font: 14px "Segoe UI",sans-serif; box-shadow: 0 20px 70px #000b;
+  }
+  #admin-creator-dialog::backdrop { background: #020611cc; backdrop-filter: blur(6px); }
+  #admin-creator-dialog h2 { margin: 0 0 6px; font-size: 21px; }
+  #admin-creator-dialog .account-close {
+    float: right; width: 38px; min-height: 38px; padding: 0; font-size: 20px;
+    border: 1px solid #526b8e; border-radius: 11px; background: #17243a; color: #eef4ff; cursor: pointer;
+  }
+  .creator-badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .creator-chip {
+    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid #3c567d; background: rgba(60, 86, 125, 0.24); color: #d5e6ff;
+    font-size: 11.5px; font-weight: 600;
+  }
+  .creator-chip.gold { border-color: rgba(243, 207, 131, 0.55); background: rgba(243, 207, 131, 0.14); color: #ffe3a3; }
+  .creator-hero {
+    display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 18px;
+    align-items: start; margin-top: 12px;
+  }
+  .creator-photo-wrap {
+    border-radius: 14px; overflow: hidden; border: 1px solid #3c567d;
+    background: #101c31; aspect-ratio: 3 / 4;
+  }
+  .creator-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .creator-card {
+    margin-top: 12px; padding: 14px 16px; border-radius: 14px;
+    border: 1px solid #2b4061; background: rgba(255, 255, 255, 0.03);
+  }
+  .creator-card h3 { margin: 0 0 6px; font-size: 15px; color: #ffe3a3; }
+  .creator-card p { margin: 0; color: #d2e0f5; font-size: 13.5px; line-height: 1.68; }
+  @media (max-width: 560px) {
+    .creator-hero { grid-template-columns: 1fr; }
+    .creator-photo-wrap { max-width: 210px; margin: 0 auto; }
+  }
   #admin-members-dialog {
     width: min(560px, calc(100% - 28px)); max-width: none; padding: 24px;
     border: 1px solid #526b8e; border-radius: 20px; background: #0c1527;
@@ -183,7 +225,14 @@
     <input id="account-photo-file" type="file" accept="image/png,image/jpeg,image/webp">
     <button id="account-signout" type="button">Keluar</button>
     <button id="account-members-open" type="button" hidden>Kelola Member &amp; Admin</button>
+    <button id="account-creator-open" type="button" hidden>Profil Pembuat</button>
   </section>
+</dialog>
+<dialog id="admin-creator-dialog" aria-labelledby="admin-creator-title">
+  <button class="account-close" id="admin-creator-close" type="button" aria-label="Tutup">×</button>
+  <h2 id="admin-creator-title">Profil Pembuat</h2>
+  <p id="admin-creator-status" role="status" style="margin:6px 0 12px;color:#aabbd2;font-size:12.5px">Khusus Admin · Memuat profil pembuat…</p>
+  <div id="admin-creator-body"></div>
 </dialog>
 <dialog id="admin-members-dialog" aria-labelledby="admin-members-title">
   <button class="account-close" id="admin-members-close" type="button" aria-label="Tutup">×</button>
@@ -335,6 +384,7 @@
       : "";
     const roleBadge = document.getElementById("account-role-badge");
     const membersOpenBtn = document.getElementById("account-members-open");
+    const creatorOpenBtn = document.getElementById("account-creator-open");
     if (roleBadge) {
       roleBadge.hidden = !user;
       roleBadge.classList.toggle("is-admin", isAdmin);
@@ -342,6 +392,9 @@
     }
     if (membersOpenBtn) {
       membersOpenBtn.hidden = !isAdmin;
+    }
+    if (creatorOpenBtn) {
+      creatorOpenBtn.hidden = !isAdmin;
     }
     document.getElementById("account-display-name").value = user ? user.name : "";
     let cachedPhoto = null;
@@ -728,6 +781,96 @@
   if (membersCloseEl && membersDialog) {
     membersCloseEl.addEventListener("click", () => membersDialog.close());
     membersDialog.addEventListener("click", e => { if (e.target === membersDialog) membersDialog.close(); });
+  }
+
+  const creatorDialog = document.getElementById("admin-creator-dialog");
+  const creatorStatus = document.getElementById("admin-creator-status");
+  const creatorBody = document.getElementById("admin-creator-body");
+  const renderCreatorDialog = async () => {
+    if (!creatorStatus || !creatorBody) return;
+    creatorStatus.textContent = "Khusus Admin · Memuat profil pembuat…";
+    creatorBody.replaceChildren();
+    try {
+      const data = await fetchJsonWithRetry("/api/admin/creator", { cache: "no-store" });
+      const c = data && data.creator;
+      if (!c) throw new Error("Data profil pembuat tidak tersedia.");
+      creatorStatus.textContent = "Khusus Admin · Hanya dapat dilihat oleh akun berstatus Admin.";
+
+      const hero = document.createElement("div");
+      hero.className = "creator-hero";
+
+      const photoWrap = document.createElement("div");
+      photoWrap.className = "creator-photo-wrap";
+      const img = document.createElement("img");
+      img.src = `${c.photoUrl}?v=${Date.now()}`;
+      img.alt = c.fullName;
+      photoWrap.appendChild(img);
+
+      const right = document.createElement("div");
+      const nameHeading = document.createElement("h3");
+      nameHeading.style.cssText = "margin:0;font-size:19px;color:#ffffff";
+      nameHeading.textContent = c.fullName;
+
+      const chips = document.createElement("div");
+      chips.className = "creator-badge-row";
+      [
+        { text: c.school, gold: true },
+        { text: c.nicknames, gold: false },
+        { text: `${c.age} (${c.birthDate})`, gold: false },
+        { text: c.origin, gold: false },
+        { text: c.residence, gold: false },
+      ].forEach(item => {
+        const chip = document.createElement("span");
+        chip.className = "creator-chip" + (item.gold ? " gold" : "");
+        chip.textContent = item.text;
+        chips.appendChild(chip);
+      });
+
+      const introCard = document.createElement("div");
+      introCard.className = "creator-card";
+      introCard.style.marginTop = "0";
+      const introP = document.createElement("p");
+      introP.textContent = c.intro;
+      introCard.appendChild(introP);
+
+      right.append(nameHeading, chips, introCard);
+      hero.append(photoWrap, right);
+
+      const jazCard = document.createElement("div");
+      jazCard.className = "creator-card";
+      const jazH = document.createElement("h3");
+      jazH.textContent = c.jazTitle;
+      const jazP = document.createElement("p");
+      jazP.textContent = c.jazBody;
+      jazCard.append(jazH, jazP);
+
+      const bioCard = document.createElement("div");
+      bioCard.className = "creator-card";
+      const bioH = document.createElement("h3");
+      bioH.textContent = c.bioTitle;
+      const bioP = document.createElement("p");
+      bioP.textContent = c.bioBody;
+      bioCard.append(bioH, bioP);
+
+      creatorBody.append(hero, jazCard, bioCard);
+    } catch (err) {
+      creatorStatus.textContent = err.message || "Gagal memuat Profil Pembuat.";
+    }
+  };
+  window.__astronomyOpenCreatorDialog = () => {
+    if (!creatorDialog) return;
+    if (dialog.open) dialog.close();
+    if (!creatorDialog.open) creatorDialog.showModal();
+    renderCreatorDialog();
+  };
+  const creatorOpenBtnEl = document.getElementById("account-creator-open");
+  if (creatorOpenBtnEl) {
+    creatorOpenBtnEl.addEventListener("click", () => window.__astronomyOpenCreatorDialog());
+  }
+  const creatorCloseEl = document.getElementById("admin-creator-close");
+  if (creatorCloseEl && creatorDialog) {
+    creatorCloseEl.addEventListener("click", () => creatorDialog.close());
+    creatorDialog.addEventListener("click", e => { if (e.target === creatorDialog) creatorDialog.close(); });
   }
   const loadAccount = async () => {
     const seq = ++loadAccountSeq;
