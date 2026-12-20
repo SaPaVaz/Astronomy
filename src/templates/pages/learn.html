@@ -1265,11 +1265,18 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
 
       <div class="note"><strong>Bingung dengan nama-nama asing di atas?</strong> Semua singkatan seperti <em>BOSS/eBOSS</em>, <em>APOGEE</em>, <em>Milky Way Mapper</em>, <em>Black Hole Mapper</em>, <em>MaNGA</em>, dan <em>Local Volume Mapper</em> sebenarnya hanyalah <strong>nama tim / sub-proyek di dalam SDSS</strong> yang masing-masing punya tugas khusus (ada yang memetakan Bima Sakti, ada yang memetakan lubang hitam, ada yang memetakan isi galaksi dekat). Kamu juga bisa cek arti semua istilah sulit di <a href="#kamus-istilah" onclick="if(typeof openTopic==='function'){event.preventDefault();openTopic('kamus-istilah',true);}">Bab 13: Kamus Istilah Astronomi →</a></div>
 
-      <div class="interactive-box" aria-label="Tautan resmi Sloan Digital Sky Survey">
-        <h3>Kunjungi Website Resmi SDSS</h3>
-        <p style="margin:0 0 14px;color:var(--muted)">Semua berita riset terbaru, peta langit, panduan belajar, dan akses data terbuka SDSS bisa kamu buka langsung di portal resminya:</p>
+      <div class="interactive-box" aria-label="Unduh Paket Data SDSS dalam format arsip ZIP untuk WinRAR dan File Explorer">
+        <h3>Unduh Paket Data SDSS (.zip · Siap Buka di WinRAR)</h3>
+        <p style="margin:0 0 12px;color:var(--muted)">Klik tombol di bawah untuk langsung mengunduh arsip <strong>SDSS-Astronomy-Data-Pack.zip</strong> ke folder <strong>Downloads</strong> di File Explorer-mu (bisa langsung dibuka &amp; diekstrak dengan <strong>WinRAR</strong>, 7-Zip, atau Windows Explorer). Di dalamnya berisi:</p>
+        <ul style="margin:0 0 16px;padding-left:20px;color:var(--muted);line-height:1.65;font-size:13.5px">
+          <li><strong>katalog-objek-sdss-dr17.csv</strong> — Daftar 12 objek SDSS (bintang panas A0, mirip Matahari G2, katai merah M2, galaksi, kuasar) lengkap dengan Plate, MJD, Fiber, suhu &amp; redshift (siap dibuka di Excel).</li>
+          <li><strong>garis-fraunhofer-acuan.csv</strong> — Tabel acuan garis gelap "barcode" unsur kimia bintang.</li>
+          <li><strong>4 file data spektrum (.csv)</strong> — Kurva spektrum Bintang A0, Bintang G2, Bintang M2, dan Galaksi ber-redshift (<code>z = 0,107</code>).</li>
+          <li><strong>plot_spektrum_sdss.py</strong> &amp; <strong>README-BACA-DULU.txt</strong> — Skrip Python siap jalan &amp; panduan singkat pemakaian.</li>
+        </ul>
         <div class="extra-links" style="margin:0">
-          <a class="action-btn primary" style="display:inline-block" href="https://www.sdss.org/" target="_blank" rel="noopener noreferrer">Buka Website Resmi SDSS (https://www.sdss.org/) ↗</a>
+          <a class="action-btn primary" style="display:inline-block" href="/api/sdss/download" download="SDSS-Astronomy-Data-Pack.zip">⬇ Download Paket Data SDSS (.zip / WinRAR)</a>
+          <a class="action-btn" style="display:inline-block" href="https://www.sdss.org/" target="_blank" rel="noopener noreferrer">Buka Website Resmi SDSS (sdss.org) ↗</a>
         </div>
       </div>
 
