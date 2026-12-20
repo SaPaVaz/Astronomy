@@ -775,6 +775,12 @@
         <strong>SDSS (Sloan Digital Sky Survey)</strong>
         <span class="menu-card-desc">Mengenal SDSS ("Google Maps 3D alam semesta"), siapa pemiliknya, cara kerjanya, &amp; link resmi sdss.org</span>
       </button>
+      <button type="button" class="menu-card" data-open-topic="kamus-istilah">
+        <span class="menu-card-icon">📖</span>
+        <span class="menu-card-num">Bab 13 · Kamus</span>
+        <strong>Kamus Istilah Astronomi</strong>
+        <span class="menu-card-desc">Arti gampang kata-kata asing &amp; sulit (kuasar, MaNGA, Black Hole Mapper, redshift, dll.)</span>
+      </button>
     </section>
 
     <div class="reader-bar" id="reader-bar" hidden>
@@ -794,7 +800,8 @@
       <a href="#blackbody">09. Blackbody &amp; Wien</a>
       <a href="#spektroskopi">10. Spektroskopi &amp; Fraunhofer</a>
       <a href="#doppler">11. Doppler &amp; Redshift</a>
-      <a href="#spectrum-analyzer">12. Proyek: SDSS Analyzer</a>
+      <a href="#spectrum-analyzer">12. Mengenal SDSS</a>
+      <a href="#kamus-istilah">13. Kamus Istilah</a>
     </nav>
 
     <section class="topic" id="koordinat">
@@ -813,7 +820,7 @@
           <p class="meta">1° = 60′ (menit busur) dan 1′ = 60″ (detik busur).</p>
         </article>
       </div>
-      <div class="note"><strong>Contoh:</strong> Nebula Orion terletak di RA 05h 35m, Dec −05° 23′. Berbeda dari Altitude/Azimuth yang berubah tiap menit sesuai lokasi pengamat, RA/Dec tetap stabil (mengacu pada epoch J2000.0).</div>
+      <div class="note"><strong>Contoh:</strong> Nebula Orion terletak di RA 05h 35m, Dec −05° 23′. Berbeda dari <em>Altitude/Azimuth</em> (tinggi &amp; arah kompas di langit yang berubah tiap menit sesuai tempat kita berdiri), RA/Dec tetap stabil (mengacu pada standar peta langit <em>epoch J2000.0</em>, yaitu patokan posisi bintang tahun 2000).</div>
     </section>
 
     <section class="topic" id="ekliptika">
@@ -883,11 +890,11 @@
       <div class="grid">
         <article class="card">
           <h3>Terbentuknya</h3>
-          <p>Black hole bermassa bintang (3–100 M☉) lahir dari runtuhnya inti bintang masif saat supernova. Jenis supermasif (jutaan–miliaran M☉) berada di pusat galaksi, seperti Sagittarius A* di Bima Sakti.</p>
+          <p>Black hole bermassa bintang (3–100 kali massa Matahari / M☉) lahir dari runtuhnya inti bintang raksasa saat meledak (<strong>supernova</strong>). Jenis supermasif (jutaan–miliaran kali massa Matahari) berada di pusat galaksi, seperti Sagittarius A* di pusat Bima Sakti.</p>
         </article>
         <article class="card">
           <h3>Cara Mendeteksi</h3>
-          <p>Astronom mengamati gerak cepat bintang di sekitarnya, pendaran sinar-X dari gas panas cakram akresi, gelombang gravitasi (LIGO), serta pembelokan cahaya latar.</p>
+          <p>Astronom mengamati gerak cepat bintang di sekitarnya, pendaran sinar-X dari gas panas yang berputar di sekeliling lubang hitam (<strong>cakram akresi</strong>), riak ruang-waktu bernama <strong>gelombang gravitasi</strong> (dideteksi alat laser <strong>LIGO</strong>), serta pembelokan cahaya bintang di belakangnya.</p>
         </article>
       </div>
       <code class="formula">Rₛ = 2GM / c²</code>
@@ -1210,19 +1217,19 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       <div class="grid">
         <article class="card">
           <h3>Apa itu SDSS?</h3>
-          <p><strong>SDSS (Sloan Digital Sky Survey)</strong> adalah proyek pemetaan langit digital raksasa yang berjalan sejak tahun 2000. Gampangnya, bayangkan <strong>"Google Maps versi 3D untuk alam semesta"</strong>: SDSS memotret langit malam sekaligus merekam spektrum ("barcode" cahaya) jutaan bintang, galaksi, dan kuasar, lalu membuka datanya <strong>gratis untuk semua orang</strong>.</p>
+          <p><strong>SDSS (Sloan Digital Sky Survey)</strong> adalah proyek pemetaan langit digital raksasa yang berjalan sejak tahun 2000. Gampangnya, bayangkan <strong>"Google Maps versi 3D untuk alam semesta"</strong>: SDSS memotret langit malam sekaligus merekam <strong>spektrum</strong> (grafik pelangi/"barcode" cahaya) jutaan bintang, galaksi, dan <strong>kuasar</strong> (pusat galaksi super terang yang ditenagai lubang hitam raksasa), lalu membuka semua datanya <strong>gratis untuk umum</strong>.</p>
         </article>
         <article class="card">
           <h3>Punya / Milik Siapa Saja?</h3>
-          <p>SDSS <strong>bukan milik satu orang atau satu negara</strong>, melainkan <strong>kolaborasi internasional</strong> yang dikelola <em>Astrophysical Research Consortium (ARC)</em>. Pendanaan utamanya dari <strong>Alfred P. Sloan Foundation</strong> (asal nama "Sloan"), didukung <strong>NSF</strong>, <strong>U.S. Department of Energy</strong>, serta lebih dari 50 universitas &amp; lembaga riset dunia (seperti <strong>Johns Hopkins, Princeton, Chicago, Fermilab, Max Planck Jerman, Jepang, Inggris, hingga Tiongkok</strong>).</p>
+          <p>SDSS <strong>bukan milik satu orang atau satu negara</strong>, melainkan <strong>kerja sama internasional</strong> yang dikelola <em>Astrophysical Research Consortium / ARC</em> (gabungan universitas &amp; lembaga riset astronomi). Dana utamanya berasal dari <strong>Alfred P. Sloan Foundation</strong> (yayasan pendidikan asal AS—itulah asal nama "Sloan"), dibantu <strong>NSF</strong> (Badan Sains Nasional AS), <strong>Kementerian Energi AS</strong>, dan lebih dari 50 universitas top dunia (Johns Hopkins, Princeton, Chicago, Fermilab, Max Planck Jerman, Jepang, Inggris, hingga Tiongkok).</p>
         </article>
         <article class="card">
           <h3>Di Mana Teleskopnya &amp; Cara Kerjanya?</h3>
-          <p>SDSS memakai teleskop utama berdiameter <strong>2,5 meter</strong> di <strong>Apache Point Observatory (New Mexico, AS)</strong> untuk langit utara dan <strong>Las Campanas Observatory (Chili)</strong> untuk langit selatan. Uniknya, teleskop ini tidak memotret satu bintang per satu, melainkan memakai ratusan <strong>serat optik berrobot (SDSS-V)</strong> untuk merekam spektrum ratusan bintang dan galaksi sekaligus dalam sekali bidik!</p>
+          <p>SDSS memakai teleskop utama selebar <strong>2,5 meter</strong> di <strong>Apache Point Observatory (New Mexico, AS)</strong> untuk langit utara dan <strong>Las Campanas Observatory (Chili)</strong> untuk langit selatan. Uniknya, teleskop ini tidak memotret satu bintang per satu, melainkan memakai ratusan <strong>serat optik berrobot</strong> (kabel kaca tipis sehalus rambut yang digerakkan lengan robot mini pada versi terbaru <strong>SDSS-V</strong>) untuk menangkap cahaya ratusan bintang dan galaksi sekaligus dalam sekali bidik!</p>
         </article>
         <article class="card">
           <h3>Apa Manfaat &amp; Hasil Besarnya?</h3>
-          <p>SDSS telah memetakan ratusan juta objek langit dan jutaan spektrum asli. Datanya dipakai ilmuwan dunia untuk <strong>membuat peta 3D galaksi terbesar</strong>, mengukur percepatan mengembangnya alam semesta (<strong>energi gelap</strong>), melacak sejarah pembentukan <strong>Galaksi Bima Sakti</strong>, hingga menemukan ribuan lubang hitam supermasif.</p>
+          <p>SDSS sudah memetakan ratusan juta objek langit dan jutaan spektrum asli. Datanya dipakai ilmuwan seluruh dunia untuk <strong>membuat peta 3D galaksi terbesar</strong>, mengukur percepatan mengembangnya alam semesta akibat <strong>energi gelap</strong> (tenaga misterius tak terlihat yang mendorong ruang terus memuai), melacak sejarah <strong>Galaksi Bima Sakti</strong>, hingga menemukan ribuan lubang hitam raksasa.</p>
         </article>
       </div>
 
@@ -1231,30 +1238,32 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         <div class="grid" style="margin-top:12px">
           <article class="card">
             <h3>1. Peta 3D Alam Semesta &amp; Energi Gelap</h3>
-            <p>Menjelaskan posisi 3D jutaan galaksi yang membentuk "jaring kosmik" (<em>cosmic web</em>) serta bukti bagaimana alam semesta terus mengembang makin cepat akibat <strong>energi gelap</strong> (proyek BOSS &amp; eBOSS).</p>
+            <p>Menjelaskan posisi 3D jutaan galaksi yang membentuk <strong>jaring kosmik (cosmic web)</strong>—susunan galaksi mirip jaring laba-laba raksasa—serta bukti alam semesta mengembang makin cepat karena <strong>energi gelap</strong>. Ini dikerjakan lewat program <strong>BOSS &amp; eBOSS</strong> (program SDSS pembuat peta 3D galaksi jauh).</p>
           </article>
           <article class="card">
             <h3>2. Sejarah Galaksi Bima Sakti</h3>
-            <p>Membahas kandungan kimia, suhu, umur, dan arah gerak jutaan bintang di dalam Bima Sakti untuk tahu bagaimana galaksi rumah kita lahir dan tumbuh (proyek <strong>Milky Way Mapper / APOGEE</strong>).</p>
+            <p>Membahas bahan kimia, suhu, umur, dan arah gerak jutaan bintang di dalam Bima Sakti untuk tahu bagaimana galaksi rumah kita lahir dan tumbuh. Ini dikerjakan lewat program <strong>Milky Way Mapper &amp; APOGEE</strong> (program khusus pemetaan jutaan bintang di Bima Sakti).</p>
           </article>
           <article class="card">
             <h3>3. Lubang Hitam Supermasif &amp; Kuasar</h3>
-            <p>Menjelaskan perilaku ratusan ribu lubang hitam raksasa di pusat galaksi yang sedang aktif menarik gas panas hingga bersinar super terang sebagai kuasar (proyek <strong>Black Hole Mapper</strong>).</p>
+            <p>Menjelaskan ratusan ribu lubang hitam raksasa di pusat galaksi yang menyedot gas panas hingga pusat galaksinya menyala super terang—objek super terang inilah yang disebut <strong>kuasar</strong>. Program SDSS yang khusus memantau dan memetakan lubang hitam raksasa ini bernama <strong>Black Hole Mapper</strong> (Pemeta Lubang Hitam).</p>
           </article>
           <article class="card">
             <h3>4. Isi Bagian Dalam Galaksi &amp; Pembentukan Bintang</h3>
-            <p>Memetakan bagian dalam ribuan galaksi dan awan gas di sekitar kita—melihat di mana bintang baru lahir, ke mana gas berputar, dan bagaimana galaksi menua (proyek <strong>MaNGA &amp; Local Volume Mapper</strong>).</p>
+            <p>Kalau biasanya teleskop cuma memotret galaksi sebagai 1 titik, program <strong>MaNGA</strong> (pemeta bagian dalam galaksi dekat) &amp; <strong>Local Volume Mapper</strong> (pemeta awan gas di sekitar Bima Sakti) memetakan "isi perut" ribuan galaksi—melihat di mana bintang baru sedang lahir dan ke mana gasnya berputar.</p>
           </article>
           <article class="card">
             <h3>5. Spektrum ("Barcode") Cahaya Bintang</h3>
-            <p>Menjelaskan cara membaca grafik warna cahaya bintang &amp; garis Fraunhofer untuk mengetahui suhu, bahan kimia (Hidrogen, Besi, Kalsium, dll.), hingga kecepatan menjauhnya (<em>redshift</em>).</p>
+            <p>Menjelaskan cara membaca grafik pelangi cahaya bintang &amp; garis gelap Fraunhofer (seperti barcode barang di supermarket) untuk tahu suhu, unsur kimia (Hidrogen, Besi, Kalsium, dll.), hingga kecepatan menjauhnya (<strong>redshift</strong> / pergeseran warna ke merah).</p>
           </article>
           <article class="card">
             <h3>6. Edukasi, Berita Riset &amp; Data Gratis</h3>
-            <p>Di website <strong>sdss.org</strong> juga ada halaman edukasi (<em>Education / Voyages</em>), berita penemuan terbaru, foto langit asli, dan rilis data terbuka (<em>Data Release</em>) yang bisa dipakai pelajar maupun peneliti.</p>
+            <p>Di website <strong>sdss.org</strong> ada menu belajar gratis (<strong>Education / Voyages</strong>, kumpulan materi belajar astronomi untuk pelajar &amp; guru), berita penemuan terbaru, foto langit asli, dan <strong>Data Release</strong> (paket data resmi terbaru SDSS yang dibagikan gratis untuk siapa saja).</p>
           </article>
         </div>
       </div>
+
+      <div class="note"><strong>Bingung dengan nama-nama asing di atas?</strong> Semua singkatan seperti <em>BOSS/eBOSS</em>, <em>APOGEE</em>, <em>Milky Way Mapper</em>, <em>Black Hole Mapper</em>, <em>MaNGA</em>, dan <em>Local Volume Mapper</em> sebenarnya hanyalah <strong>nama tim / sub-proyek di dalam SDSS</strong> yang masing-masing punya tugas khusus (ada yang memetakan Bima Sakti, ada yang memetakan lubang hitam, ada yang memetakan isi galaksi dekat). Kamu juga bisa cek arti semua istilah sulit di <a href="#kamus-istilah" onclick="if(typeof openTopic==='function'){event.preventDefault();openTopic('kamus-istilah',true);}">Bab 13: Kamus Istilah Astronomi →</a></div>
 
       <div class="interactive-box" aria-label="Tautan resmi Sloan Digital Sky Survey">
         <h3>Kunjungi Website Resmi SDSS</h3>
@@ -1265,6 +1274,54 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       </div>
 
       <div class="note"><strong>Ringkasan 1 kalimat buat gampang diingat:</strong> SDSS adalah <em>proyek kolaborasi universitas dunia (didanai Yayasan Sloan)</em> yang membuat <strong>peta 3D &amp; arsip cahaya jutaan bintang dan galaksi secara gratis</strong> lewat teleskop di AS dan Chili.</div>
+    </section>
+
+    <section class="topic" id="kamus-istilah">
+      <div class="eyebrow">13 · Bahasa gampang untuk pemula</div>
+      <h2>Kamus Istilah Astronomi (Arti Kata-Kata Sulit)</h2>
+      <div class="topic-intro">
+        <strong>Bab ini membahas tentang apa?</strong>
+        Sering ketemu kata asing atau singkatan ilmiah yang bikin bingung saat membaca panduan astronomi—seperti <b>kuasar, MaNGA, Black Hole Mapper, redshift, cakram akresi, horizon peristiwa, atau energi gelap</b>? Di sini semua istilah sulit dijelaskan pakai bahasa sehari-hari yang pendek dan gampang dimengerti!
+      </div>
+
+      <div class="interactive-box" aria-label="Pencarian kamus istilah astronomi">
+        <div class="inline-form" style="margin-bottom:0">
+          <label style="flex:1 1 260px">
+            Cari istilah yang kurang dimengerti
+            <input id="glossary-search" type="search" placeholder="Ketik kata sulit, mis. kuasar, MaNGA, redshift, fluks…">
+          </label>
+        </div>
+      </div>
+
+      <div class="grid" id="glossary-grid">
+        <article class="card glossary-item"><h3>Kuasar (Quasar)</h3><p>Pusat galaksi yang bersinar super terang (bisa ribuan kali lebih terang dari seluruh bintang di satu galaksi!) karena lubang hitam raksasa di tengahnya sedang menyedot gas panas dalam jumlah besar.</p></article>
+        <article class="card glossary-item"><h3>Black Hole Mapper</h3><p>Nama salah satu program kerja di dalam SDSS yang tugas khususnya memantau dan memetakan ratusan ribu lubang hitam raksasa (dan kuasar) di berbagai galaksi.</p></article>
+        <article class="card glossary-item"><h3>MaNGA</h3><p>Singkatan dari <em>Mapping Nearby Galaxies at Apache Point Observatory</em>—program SDSS yang memetakan bagian dalam ribuan galaksi dekat (seperti "memfoto isi perut" galaksi untuk melihat lokasi bintang baru lahir &amp; arah putaran gasnya).</p></article>
+        <article class="card glossary-item"><h3>Local Volume Mapper</h3><p>Program SDSS terbaru yang memetakan awan gas dan debu tempat lahirnya bintang di Galaksi Bima Sakti serta galaksi-galaksi tetangga terdekat kita.</p></article>
+        <article class="card glossary-item"><h3>Milky Way Mapper &amp; APOGEE</h3><p>Program khusus di SDSS yang mengamati jutaan bintang di dalam Galaksi Bima Sakti (rumah kita) untuk mengetahui umur, suhu, bahan kimia, dan sejarah terbentuknya Bima Sakti.</p></article>
+        <article class="card glossary-item"><h3>BOSS &amp; eBOSS</h3><p>Program SDSS yang memetakan posisi 3D jutaan galaksi jauh dan kuasar untuk mengukur seberapa cepat alam semesta mengembang dari masa lalu sampai sekarang.</p></article>
+        <article class="card glossary-item"><h3>Cosmic Web (Jaring Kosmik)</h3><p>Bentuk susunan ratusan juta galaksi di alam semesta yang kalau dilihat dari jauh ternyata tidak tersebar acak, melainkan saling terhubung membentuk benang-benang mirip jaring laba-laba raksasa.</p></article>
+        <article class="card glossary-item"><h3>Energi Gelap (Dark Energy)</h3><p>Tenaga misterius yang tidak terlihat dan belum diketahui wujud pastinya, tetapi terbukti mendorong alam semesta mengembang semakin lama semakin cepat.</p></article>
+        <article class="card glossary-item"><h3>Materi Gelap (Dark Matter)</h3><p>Materi tak terlihat yang tidak memancarkan atau memantulkan cahaya, tetapi punya gaya tarik gravitasi kuat yang bertindak seperti "lem" agar galaksi tidak tercerai-berai saat berputar cepat.</p></article>
+        <article class="card glossary-item"><h3>Spektrum &amp; Spektroskopi</h3><p><strong>Spektrum</strong> adalah cahaya bintang yang dipecah jadi pita pelangi warna-warni. <strong>Spektroskopi</strong> adalah teknik membaca pita pelangi itu untuk tahu suhu, unsur kimia, dan kecepatan bintang.</p></article>
+        <article class="card glossary-item"><h3>Garis Fraunhofer ("Barcode" Cahaya)</h3><p>Garis-garis gelap tipis pada pelangi cahaya bintang. Disebut "barcode" karena setiap unsur kimia (Hidrogen, Besi, Natrium, dll.) punya pola garis yang unik dan tidak pernah tertukar, persis barcode barang di supermarket.</p></article>
+        <article class="card glossary-item"><h3>Blackbody (Benda Hitam)</h3><p>Istilah fisika untuk benda panas ideal yang memancarkan cahaya murni karena suhunya sendiri—seperti besi membara atau permukaan bintang. Makin panas, warnanya makin biru; makin dingin, makin merah.</p></article>
+        <article class="card glossary-item"><h3>Fluks (Flux)</h3><p>Gampangnya adalah tingkat terang / jumlah energi cahaya bintang yang sampai dan tertangkap oleh mata atau teleskop kita.</p></article>
+        <article class="card glossary-item"><h3>Inframerah &amp; Ultraviolet</h3><p>Jenis cahaya yang tidak bisa dilihat mata manusia. <strong>Inframerah</strong> berada di sebelah warna merah (dipancarkan benda hangat/dingin &amp; bisa menembus debu). <strong>Ultraviolet (UV)</strong> berada di sebelah ungu (berenergi tinggi, banyak dipancarkan bintang super panas).</p></article>
+        <article class="card glossary-item"><h3>Redshift &amp; Blueshift</h3><p><strong>Redshift</strong> = warna cahaya bintang/galaksi bergeser ke arah merah karena objeknya bergerak <em>menjauh</em> dari Bumi. <strong>Blueshift</strong> = bergeser ke arah biru karena objeknya bergerak <em>mendekat</em>.</p></article>
+        <article class="card glossary-item"><h3>Relativistik</h3><p>Berhubungan dengan teori Relativitas Einstein—dipakai saat menghitung benda yang melaju super ngebut mendekati kecepatan cahaya (sehingga rumus hitung biasa tidak akurat lagi).</p></article>
+        <article class="card glossary-item"><h3>Horizon Peristiwa (Event Horizon)</h3><p>Batas "titik tanpa kembali" di sekitar lubang hitam. Bukan dinding padat, melainkan batas jarak: kalau sesuatu (bahkan cahaya) sudah lewat garis ini, tidak bisa keluar lagi selamanya.</p></article>
+        <article class="card glossary-item"><h3>Cakram Akresi</h3><p>Piringan gas dan debu super panas yang berputar amat kencang mengelilingi lubang hitam sebelum tersedot masuk—gesekan gas inilah yang membuat sekitar lubang hitam bersinar terang.</p></article>
+        <article class="card glossary-item"><h3>Supernova</h3><p>Ledakan raksasa yang sangat dahsyat ketika sebuah bintang bermassa sangat besar kehabisan bahan bakar di akhir hidupnya. Cahayanya sesaat bisa menyaingi satu galaksi penuh!</p></article>
+        <article class="card glossary-item"><h3>Ekliptika, Ekuinoks &amp; Solstis</h3><p><strong>Ekliptika</strong> = jalur tampak Matahari di langit sepanjang tahun. <strong>Ekuinoks</strong> = saat siang dan malam sama panjang (Maret &amp; September). <strong>Solstis</strong> = saat Matahari di titik paling utara/selatan (Juni &amp; Desember).</p></article>
+        <article class="card glossary-item"><h3>Presesi Ekuinoks</h3><p>Goyangan pelan poros putaran Bumi mirip gasing yang mulai melambat, satu putaran penuhnya butuh ~25.772 tahun sehingga posisi rasi bintang di langit pelan-pelan bergeser.</p></article>
+        <article class="card glossary-item"><h3>Eksentrisitas (e)</h3><p>Angka (0 sampai &lt;1) yang menunjukkan seberapa "lonjong" bentuk orbit sebuah planet. Kalau 0 berarti lingkaran sempurna; makin dekat ke 1 berarti makin lonjong seperti lintasan komet.</p></article>
+        <article class="card glossary-item"><h3>Right Ascension (RA) &amp; Declination (Dec)</h3><p>Alamat koordinat bintang di langit—gampangnya <strong>RA</strong> itu seperti garis bujur (timur–barat) dan <strong>Dec</strong> itu seperti garis lintang (utara–selatan) yang dipasang di bola langit.</p></article>
+        <article class="card glossary-item"><h3>Paralaks</h3><p>Cara mengukur jarak bintang dekat dengan melihat seberapa kecil posisi bintang itu tampak bergeser saat Bumi berpindah dari satu sisi orbitnya ke sisi seberang (6 bulan kemudian).</p></article>
+        <article class="card glossary-item"><h3>Serat Optik &amp; Data Release</h3><p><strong>Serat optik</strong> = kabel kaca super tipis sehalus rambut yang mengalirkan cahaya bintang di teleskop. <strong>Data Release</strong> = kumpulan paket data terbaru dari survei langit (seperti SDSS) yang dibagikan gratis ke publik.</p></article>
+        <article class="card glossary-item"><h3>AU, Ångström (Å) &amp; Kelvin (K)</h3><p><strong>1 AU</strong> = jarak Bumi ke Matahari (~150 juta km). <strong>Ångström (Å)</strong> = satuan panjang super mungil untuk mengukur panjang gelombang warna cahaya. <strong>Kelvin (K)</strong> = satuan suhu ilmiah (0°C = 273 K).</p></article>
+      </div>
+      <p id="glossary-empty" class="meta" hidden style="margin-top:14px">Istilah yang dicari belum ada di daftar. Coba kata lain seperti <em>kuasar</em>, <em>MaNGA</em>, <em>redshift</em>, atau <em>fluks</em>.</p>
     </section>
 
     <section class="topic" id="rujukan">
@@ -1668,7 +1725,8 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
       { id: "blackbody", title: "09. Blackbody & Wien" },
       { id: "spektroskopi", title: "10. Spektroskopi & Fraunhofer" },
       { id: "doppler", title: "11. Doppler & Redshift" },
-      { id: "spectrum-analyzer", title: "12. SDSS Spectrum Analyzer" }
+      { id: "spectrum-analyzer", title: "12. Mengenal SDSS" },
+      { id: "kamus-istilah", title: "13. Kamus Istilah Astronomi" }
     ];
     const topicIds = new Set(TOPIC_ORDER.map(t => t.id));
     const chapterSections = TOPIC_ORDER.map(t => document.getElementById(t.id)).filter(Boolean);
@@ -1709,7 +1767,7 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         readerPager.hidden = true;
         chapterSections.forEach(s => { s.hidden = false; });
         if (rujukanSection) rujukanSection.hidden = false;
-        modeHint.textContent = "Menampilkan seluruh 12 bab secara berurutan";
+        modeHint.textContent = "Menampilkan seluruh 13 bab secara berurutan";
       } else if (activeTopicId && topicIds.has(activeTopicId)) {
         const idx = TOPIC_ORDER.findIndex(t => t.id === activeTopicId);
         menuGrid.hidden = true;
@@ -1759,6 +1817,23 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
         history.pushState(null, "", `#${id}`);
       }
       applyLearnView(true);
+    }
+    window.openTopic = openTopic;
+
+    const glossarySearch = document.getElementById("glossary-search");
+    const glossaryItems = Array.from(document.querySelectorAll(".glossary-item"));
+    const glossaryEmpty = document.getElementById("glossary-empty");
+    if (glossarySearch && glossaryItems.length) {
+      glossarySearch.addEventListener("input", () => {
+        const q = glossarySearch.value.trim().toLowerCase();
+        let shown = 0;
+        glossaryItems.forEach(item => {
+          const match = !q || item.textContent.toLowerCase().includes(q);
+          item.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (glossaryEmpty) glossaryEmpty.hidden = shown > 0;
+      });
     }
 
     function backToCardMenu() {
