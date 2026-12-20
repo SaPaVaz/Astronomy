@@ -139,11 +139,13 @@ export async function POST(request: Request) {
 
       if (action === "unban") {
         target.moderation = null;
+        target.unbannedAt = Date.now();
         if (store.deletedAccounts && store.deletedAccounts[targetId]) {
           delete store.deletedAccounts[targetId];
         }
       } else {
         target.moderation = moderation;
+        target.unbannedAt = null;
         if (store.deletedAccounts && store.deletedAccounts[targetId]) {
           delete store.deletedAccounts[targetId];
         }

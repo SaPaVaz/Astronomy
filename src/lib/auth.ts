@@ -177,6 +177,7 @@ export interface AccountUser {
   role?: UserRole;
   roleUpdatedAt?: number;
   moderation?: ModerationStatus | null;
+  unbannedAt?: number | null;
   password_salt?: string;
   password_hash?: string;
   photo?: string | null;

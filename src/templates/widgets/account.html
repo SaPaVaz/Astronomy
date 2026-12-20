@@ -255,27 +255,11 @@
     margin-bottom: 4px;
   }
   .mod-lock-note {
-    margin: 0 0 18px;
+    margin: 0;
     font-size: 12.5px;
     line-height: 1.55;
     color: #9eb3d1;
   }
-  #moderation-lock-check {
-    min-height: 42px;
-    padding: 10px 18px;
-    border: 1px solid #5c7da8;
-    border-radius: 12px;
-    background: #172742;
-    color: #eef4ff;
-    font: 600 13.5px "Segoe UI", sans-serif;
-    cursor: pointer;
-    transition: background .15s ease, border-color .15s ease;
-  }
-  #moderation-lock-check:hover:not(:disabled) {
-    background: #21375c;
-    border-color: #8cc4ff;
-  }
-  #moderation-lock-check:disabled { opacity: 0.6; cursor: wait; }
   @media (max-width: 520px) {
     .member-card { flex-wrap: wrap; }
     .member-actions-wrap { max-width: none; width: 100%; justify-content: flex-start; }
@@ -376,7 +360,6 @@
     <div class="mod-lock-reason" id="moderation-lock-reason" hidden></div>
     <div class="mod-lock-timer" id="moderation-lock-timer"></div>
     <p class="mod-lock-note" id="moderation-lock-note">Anda tidak dapat membuka website ini sampai masa kick/ban berakhir atau Admin melakukan Unban.</p>
-    <button id="moderation-lock-check" type="button">↻ Cek Status Unban</button>
   </div>
 </div>
 <script>
@@ -542,7 +525,6 @@
   const modLockReason = document.getElementById("moderation-lock-reason");
   const modLockTimer = document.getElementById("moderation-lock-timer");
   const modLockNote = document.getElementById("moderation-lock-note");
-  const modLockCheckBtn = document.getElementById("moderation-lock-check");
   const MOD_LOCK_KEY = "astronomy_moderation_lock";
   let activeModerationLock = null;
   let modLockTickInterval = null;
@@ -931,20 +913,6 @@
     }
   } catch {}
 
-  if (modLockCheckBtn) {
-    modLockCheckBtn.addEventListener("click", async () => {
-      modLockCheckBtn.disabled = true;
-      modLockCheckBtn.textContent = "Memeriksa status…";
-      try {
-        await loadAccount();
-      } catch {}
-      finally {
-        modLockCheckBtn.disabled = false;
-        modLockCheckBtn.textContent = "↻ Cek Status Unban";
-      }
-    });
-  }
-
   const renderMembersDialog = async () => {
     if (!membersList || !membersStatus) return;
     membersStatus.textContent = "Memuat daftar member…";
@@ -1231,11 +1199,18 @@
     }
     if (activeModerationLock) {
       const m = activeModerationLock.moderation;
+      const createdAt = m && typeof m.createdAt === "number" ? m.createdAt : 0;
+      const explicitlyUnbanned = Boolean(
+        result.authenticated &&
+          typeof result.unbannedAt === "number" &&
+          result.unbannedAt >= createdAt
+      );
       const timerExpired = Boolean(m && !m.permanent && typeof m.until === "number" && m.until <= Date.now());
-      if (result.authenticated || timerExpired) {
+      if (explicitlyUnbanned || timerExpired) {
         clearModerationLock(true);
         return Boolean(result.authenticated);
       }
+      return false;
     }
     setUser(result.authenticated ? result.user : null);
     return result.authenticated;

@@ -72,6 +72,7 @@ export async function GET(request: Request) {
     200,
     {
       authenticated: true,
+      unbannedAt: typeof user.unbannedAt === "number" ? user.unbannedAt : null,
       user: {
         id: userId,
         name: user.name,
