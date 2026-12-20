@@ -869,6 +869,55 @@
       border-bottom: 1px solid var(--line);
     }
 
+    .chapter-illustration {
+      margin: 0 0 22px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(247, 148, 184, 0.34);
+      background: linear-gradient(155deg, rgba(46, 24, 52, 0.44), rgba(11, 18, 36, 0.94));
+    }
+
+    .chapter-illus-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #081022;
+    }
+
+    .chapter-illus-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .chapter-illus-caption {
+      margin: 12px 2px 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e6eefc;
+      text-align: center;
+    }
+
+    .chapter-illus-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .illus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 148, 184, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f6e7f2;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
     .chapter-body p {
       margin: 0 0 16px;
       font-size: var(--reader-size);
@@ -1140,7 +1189,7 @@
           </div>
           <div class="room-tab-body">
             <div class="room-tab-title"><span>Ruangan TK</span></div>
-            <div class="room-tab-desc">Cerita singkat ceria tentang Matahari, Bulan, planet &amp; roket.</div>
+            <div class="room-tab-desc">Cerita bergambar ceria tentang Matahari, Bulan, planet &amp; roket.</div>
           </div>
         </button>
 
@@ -3593,7 +3642,7 @@
           id: "tk-matahari-bulan",
           room: "tk",
           category: "pengamatan",
-          badge: "Ruangan TK · Usia 4–6 Tahun",
+          badge: "Ruangan TK · Bergambar · Usia 4–6 Tahun",
           badgeClass: "rose",
           title: "Halo Matahari, Bulan & Bintang!",
           shortTitle: "Halo Matahari & Bulan!",
@@ -3654,7 +3703,7 @@
           id: "tk-delapan-planet",
           room: "tk",
           category: "pengamatan",
-          badge: "Ruangan TK · Mengenal Planet",
+          badge: "Ruangan TK · Bergambar · Mengenal Planet",
           badgeClass: "rose",
           title: "Jalan-Jalan ke 8 Planet Tata Surya",
           shortTitle: "Jalan-Jalan ke 8 Planet",
@@ -3715,7 +3764,7 @@
           id: "tk-roket-astronot",
           room: "tk",
           category: "pengamatan",
-          badge: "Ruangan TK · Petualangan Roket",
+          badge: "Ruangan TK · Bergambar · Petualangan Roket",
           badgeClass: "rose",
           title: "Ayo Naik Roket Bersama Astronot!",
           shortTitle: "Ayo Naik Roket ke Angkasa!",
@@ -5755,6 +5804,397 @@
         if (shelfBtn) shelfBtn.addEventListener("click", closeBook);
       }
 
+      const TK_ILLUSTRATIONS = {
+        "tk1-1": {
+          caption: "Matahari kuning hangat terbit dari sebelah Timur, menerangi rumah, bukit, dan bunga-bunga di siang hari!",
+          pills: ["🌅 Terbit di Timur", "☀️ Hangat & Terang", "🌻 Bunga Mekar", "🌇 Terbenam di Barat"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Matahari tersenyum menerangi rumah dan bunga di siang hari">
+            <defs>
+              <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a4e8c"/>
+                <stop offset="65%" stop-color="#3e8ed0"/>
+                <stop offset="100%" stop-color="#87c8f5"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="270" fill="url(#sky-day)"/>
+            <path d="M90 138 Q320 18 550 138" fill="none" stroke="#ffe999" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+            <text x="58" y="156" fill="#fff6cc" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">Timur</text>
+            <text x="546" y="156" fill="#fff6cc" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">Barat</text>
+            <!-- Matahari tersenyum -->
+            <g transform="translate(320 82)">
+              <circle r="46" fill="#ffd859" opacity="0.25"/>
+              <g stroke="#ffd859" stroke-width="4" stroke-linecap="round">
+                <line x1="0" y1="-52" x2="0" y2="-40"/><line x1="0" y1="40" x2="0" y2="52"/>
+                <line x1="-52" y1="0" x2="-40" y2="0"/><line x1="40" y1="0" x2="52" y2="0"/>
+                <line x1="-37" y1="-37" x2="-28" y2="-28"/><line x1="28" y1="28" x2="37" y2="37"/>
+                <line x1="37" y1="-37" x2="28" y2="-28"/><line x1="-28" y1="28" x2="-37" y2="37"/>
+              </g>
+              <circle r="32" fill="#ffd24c" stroke="#fff0a6" stroke-width="2"/>
+              <circle cx="-10" cy="-5" r="3.4" fill="#4d3200"/><circle cx="10" cy="-5" r="3.4" fill="#4d3200"/>
+              <circle cx="-16" cy="2" r="4" fill="#ff9e80" opacity="0.65"/><circle cx="16" cy="2" r="4" fill="#ff9e80" opacity="0.65"/>
+              <path d="M-10 6 Q0 16 10 6" fill="none" stroke="#4d3200" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Awan lembut -->
+            <g fill="#ffffff" opacity="0.9">
+              <circle cx="145" cy="72" r="18"/><circle cx="166" cy="64" r="22"/><circle cx="188" cy="73" r="16"/><rect x="145" y="72" width="43" height="18" rx="8"/>
+              <circle cx="468" cy="76" r="15"/><circle cx="486" cy="68" r="19"/><circle cx="504" cy="77" r="14"/><rect x="468" y="76" width="36" height="15" rx="7"/>
+            </g>
+            <!-- Bukit hijau -->
+            <path d="M0 215 Q160 165 340 205 T640 195 L640 270 L0 270 Z" fill="#2e8b57"/>
+            <path d="M0 232 Q220 198 440 226 T640 218 L640 270 L0 270 Z" fill="#3da367"/>
+            <!-- Rumah lucu -->
+            <g transform="translate(268 174)">
+              <rect x="0" y="24" width="76" height="48" rx="4" fill="#fff3d6" stroke="#d4b483" stroke-width="2"/>
+              <polygon points="-8,26 38,-6 84,26" fill="#e86452"/>
+              <rect x="29" y="44" width="18" height="28" rx="3" fill="#8d5524"/>
+              <rect x="8" y="34" width="14" height="14" rx="2" fill="#7fd1ff" stroke="#5b9bd5" stroke-width="1.5"/>
+              <rect x="54" y="34" width="14" height="14" rx="2" fill="#7fd1ff" stroke="#5b9bd5" stroke-width="1.5"/>
+            </g>
+            <!-- Bunga mekar -->
+            <g transform="translate(170 218)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#1b5e36" stroke-width="3"/>
+              <circle cx="-7" cy="-2" r="6" fill="#ff8fb1"/><circle cx="7" cy="-2" r="6" fill="#ff8fb1"/>
+              <circle cx="0" cy="-9" r="6" fill="#ff8fb1"/><circle cx="0" cy="5" r="6" fill="#ff8fb1"/>
+              <circle cx="0" cy="-2" r="5" fill="#ffd859"/>
+            </g>
+            <g transform="translate(455 216)">
+              <line x1="0" y1="0" x2="0" y2="28" stroke="#1b5e36" stroke-width="3"/>
+              <circle cx="-7" cy="-2" r="6" fill="#ffd166"/><circle cx="7" cy="-2" r="6" fill="#ffd166"/>
+              <circle cx="0" cy="-9" r="6" fill="#ffd166"/><circle cx="0" cy="5" r="6" fill="#ffd166"/>
+              <circle cx="0" cy="-2" r="5" fill="#8c5420"/>
+            </g>
+          </svg>`
+        },
+        "tk1-2": {
+          caption: "Bulan memantulkan cahaya Matahari sehingga tampak berubah bentuk dari Sabit, Separuh, sampai Purnama bulat penuh!",
+          pills: ["🌙 Bulan Sabit", "🌓 Bulan Separuh", "🌕 Bulan Purnama", "🪞 Cermin Cahaya Matahari"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perubahan bentuk Bulan dari Sabit, Separuh, hingga Purnama">
+            <rect width="640" height="270" fill="#0b1530"/>
+            <!-- Bintang kecil latar -->
+            <g fill="#ffffff" opacity="0.75">
+              <circle cx="52" cy="40" r="2"/><circle cx="145" cy="30" r="1.8"/><circle cx="242" cy="54" r="2.2"/>
+              <circle cx="385" cy="34" r="2"/><circle cx="520" cy="42" r="2.4"/><circle cx="595" cy="70" r="1.8"/>
+              <circle cx="88" cy="222" r="1.8"/><circle cx="490" cy="230" r="2"/>
+            </g>
+            <!-- Sinar Matahari kecil dari kiri -->
+            <g opacity="0.75">
+              <circle cx="10" cy="135" r="36" fill="#ffd859"/>
+              <line x1="56" y1="115" x2="96" y2="115" stroke="#ffd859" stroke-width="2" stroke-dasharray="4 4"/>
+              <line x1="56" y1="135" x2="96" y2="135" stroke="#ffd859" stroke-width="2" stroke-dasharray="4 4"/>
+              <line x1="56" y1="155" x2="96" y2="155" stroke="#ffd859" stroke-width="2" stroke-dasharray="4 4"/>
+            </g>
+            <!-- 1. Bulan Sabit -->
+            <g transform="translate(175 128)">
+              <circle r="44" fill="#18274a"/>
+              <path d="M-8 -42 A42 42 0 1 0 -8 42 A32 42 0 1 1 -8 -42 Z" fill="#fff0a8"/>
+              <text x="0" y="74" text-anchor="middle" fill="#ffe9a3" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif">1. Bulan Sabit</text>
+              <text x="0" y="94" text-anchor="middle" fill="#a8bedf" font-size="12" font-family="Segoe UI, sans-serif">Seperti pisang</text>
+            </g>
+            <text x="266" y="136" text-anchor="middle" fill="#89b8ff" font-size="24" font-weight="700">→</text>
+            <!-- 2. Bulan Separuh -->
+            <g transform="translate(352 128)">
+              <circle r="44" fill="#18274a"/>
+              <path d="M0 -44 A44 44 0 0 0 0 44 Z" fill="#fff0a8"/>
+              <circle cx="-18" cy="-12" r="6" fill="#e6cf7e" opacity="0.65"/>
+              <circle cx="-14" cy="14" r="8" fill="#e6cf7e" opacity="0.65"/>
+              <text x="0" y="74" text-anchor="middle" fill="#ffe9a3" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif">2. Bulan Separuh</text>
+              <text x="0" y="94" text-anchor="middle" fill="#a8bedf" font-size="12" font-family="Segoe UI, sans-serif">Setengah terang</text>
+            </g>
+            <text x="442" y="136" text-anchor="middle" fill="#89b8ff" font-size="24" font-weight="700">→</text>
+            <!-- 3. Bulan Purnama tersenyum -->
+            <g transform="translate(534 128)">
+              <circle r="52" fill="#fff0a8" opacity="0.16"/>
+              <circle r="44" fill="#fff0a8"/>
+              <circle cx="-22" cy="-16" r="7" fill="#e6cf7e" opacity="0.6"/>
+              <circle cx="22" cy="16" r="9" fill="#e6cf7e" opacity="0.6"/>
+              <circle cx="18" cy="-20" r="5" fill="#e6cf7e" opacity="0.55"/>
+              <circle cx="-12" cy="-4" r="3.4" fill="#4d3d12"/><circle cx="12" cy="-4" r="3.4" fill="#4d3d12"/>
+              <path d="M-9 9 Q0 18 9 9" fill="none" stroke="#4d3d12" stroke-width="3" stroke-linecap="round"/>
+              <text x="0" y="74" text-anchor="middle" fill="#ffe9a3" font-size="15" font-weight="700" font-family="Segoe UI, sans-serif">3. Bulan Purnama</text>
+              <text x="0" y="94" text-anchor="middle" fill="#a8bedf" font-size="12" font-family="Segoe UI, sans-serif">Bulat penuh!</text>
+            </g>
+          </svg>`
+        },
+        "tk1-3": {
+          caption: "Titik-titik bintang di langit malam bisa dihubungkan jadi bentuk layang-layang atau sendok besar!",
+          pills: ["✨ Berkelip Seperti Berlian", "🪁 Pola Layang-Layang", "🥄 Pola Sendok Besar", "☀️ Matahari Juga Bintang"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi langit malam berbintang dengan pola rasi layang-layang dan sendok besar">
+            <defs>
+              <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#070e24"/>
+                <stop offset="100%" stop-color="#14234a"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="270" fill="url(#night-sky)"/>
+            <!-- Pola Rasi Layang-Layang (Crux) -->
+            <g stroke="#7cc4ff" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.8">
+              <polygon points="150,46 196,104 150,174 104,104"/>
+              <line x1="150" y1="46" x2="150" y2="174"/>
+              <line x1="104" y1="104" x2="196" y2="104"/>
+            </g>
+            <g fill="#fff4b8">
+              <circle cx="150" cy="46" r="6"/><circle cx="196" cy="104" r="5.5"/>
+              <circle cx="150" cy="174" r="6.5"/><circle cx="104" cy="104" r="5.5"/>
+            </g>
+            <text x="150" y="202" text-anchor="middle" fill="#cfe6ff" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Pola Layang-Layang</text>
+            <!-- Pola Sendok Besar -->
+            <g stroke="#b89cff" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.85">
+              <polyline points="315,92 365,86 410,104 452,118 462,162 532,158 538,108 452,118"/>
+            </g>
+            <g fill="#ffffff">
+              <circle cx="315" cy="92" r="5"/><circle cx="365" cy="86" r="5.5"/>
+              <circle cx="410" cy="104" r="5"/><circle cx="452" cy="118" r="5"/>
+              <circle cx="462" cy="162" r="5"/><circle cx="532" cy="158" r="5.5"/><circle cx="538" cy="108" r="6"/>
+            </g>
+            <text x="442" y="202" text-anchor="middle" fill="#dfd0ff" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Pola Sendok Besar</text>
+            <!-- Bintang kecil taburan -->
+            <g fill="#ffffff" opacity="0.7">
+              <circle cx="48" cy="42" r="2"/><circle cx="74" cy="166" r="2"/><circle cx="264" cy="46" r="2.2"/>
+              <circle cx="282" cy="154" r="1.8"/><circle cx="585" cy="54" r="2.4"/><circle cx="602" cy="178" r="2"/>
+            </g>
+            <!-- Bukit malam -->
+            <path d="M0 240 Q180 218 350 238 T640 232 L640 270 L0 270 Z" fill="#0d1a33"/>
+          </svg>`
+        },
+        "tk2-1": {
+          caption: "Ini dia 4 planet berbatu yang paling dekat dengan Matahari—lihat Bumi kita di urutan ke-3 berwarna biru dan hijau!",
+          pills: ["1️⃣ Merkurius (Kecil)", "2️⃣ Venus (Panas)", "3️⃣ 🌍 Bumi (Rumah Kita)", "4️⃣ Mars (Merah)"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi 4 planet berbatu: Merkurius, Venus, Bumi, dan Mars">
+            <rect width="640" height="270" fill="#091228"/>
+            <g fill="#ffffff" opacity="0.6">
+              <circle cx="130" cy="36" r="1.8"/><circle cx="275" cy="28" r="2"/><circle cx="455" cy="42" r="1.8"/><circle cx="595" cy="32" r="2"/>
+            </g>
+            <!-- Tepi Matahari di kiri -->
+            <circle cx="-18" cy="130" r="88" fill="#ffc947"/>
+            <circle cx="-18" cy="130" r="102" fill="#ffc947" opacity="0.22"/>
+            <text x="26" y="135" fill="#4f2d00" font-size="12" font-weight="800" font-family="Segoe UI, sans-serif">Matahari</text>
+            <!-- 1. Merkurius -->
+            <g transform="translate(152 130)">
+              <circle r="18" fill="#b7ad9f"/>
+              <circle cx="-5" cy="-5" r="4" fill="#92887b"/><circle cx="6" cy="5" r="3" fill="#92887b"/>
+              <text x="0" y="48" text-anchor="middle" fill="#eef4ff" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">1. Merkurius</text>
+              <text x="0" y="66" text-anchor="middle" fill="#9fb6d8" font-size="11.5" font-family="Segoe UI, sans-serif">Paling kecil</text>
+            </g>
+            <!-- 2. Venus -->
+            <g transform="translate(274 130)">
+              <circle r="29" fill="#ebb767"/>
+              <path d="M-24 -6 Q0 -16 24 -4" fill="none" stroke="#f7d699" stroke-width="5" opacity="0.65"/>
+              <path d="M-22 10 Q0 2 22 12" fill="none" stroke="#d4933b" stroke-width="4" opacity="0.55"/>
+              <text x="0" y="56" text-anchor="middle" fill="#eef4ff" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">2. Venus</text>
+              <text x="0" y="74" text-anchor="middle" fill="#f7d38c" font-size="11.5" font-family="Segoe UI, sans-serif">Paling terang</text>
+            </g>
+            <!-- 3. Bumi (Rumah Kita!) -->
+            <g transform="translate(412 130)">
+              <circle r="39" fill="#4fa8ff" opacity="0.2"/>
+              <circle r="32" fill="#3a8ef6"/>
+              <path d="M-16 -18 Q-4 -22 4 -10 Q8 2 -6 8 Q-20 4 -16 -18 Z" fill="#46c97b"/>
+              <path d="M10 -8 Q22 -4 20 12 Q10 20 4 8 Z" fill="#46c97b"/>
+              <rect x="-46" y="-68" width="92" height="24" rx="12" fill="#235c3e" stroke="#69d8a5"/>
+              <text x="0" y="-52" text-anchor="middle" fill="#d9ffec" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">Rumah Kita!</text>
+              <text x="0" y="58" text-anchor="middle" fill="#9fe6ff" font-size="14.5" font-weight="800" font-family="Segoe UI, sans-serif">3. Bumi</text>
+              <text x="0" y="76" text-anchor="middle" fill="#a8f0cf" font-size="11.5" font-family="Segoe UI, sans-serif">Ada air &amp; pohon</text>
+            </g>
+            <!-- 4. Mars -->
+            <g transform="translate(550 130)">
+              <circle r="23" fill="#e0664a"/>
+              <circle cx="-7" cy="-6" r="5" fill="#b8432a" opacity="0.65"/>
+              <circle cx="8" cy="7" r="4" fill="#b8432a" opacity="0.55"/>
+              <text x="0" y="50" text-anchor="middle" fill="#eef4ff" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">4. Mars</text>
+              <text x="0" y="68" text-anchor="middle" fill="#ffb19e" font-size="11.5" font-family="Segoe UI, sans-serif">Planet Merah</text>
+            </g>
+          </svg>`
+        },
+        "tk2-2": {
+          caption: "Lihat betapa besarnya Jupiter dibanding Bumi kecil di bawahnya, dan lihat cincin es cantik milik Saturnus!",
+          pills: ["🟠 Jupiter (Terbesar!)", "🪐 Saturnus (Cincin Cantik)", "🌍 Bumi Kecil di Sebelahnya"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi planet raksasa Jupiter dan Saturnus bercincin dibandingkan dengan Bumi kecil">
+            <rect width="640" height="270" fill="#091228"/>
+            <g fill="#ffffff" opacity="0.6">
+              <circle cx="50" cy="36" r="2"/><circle cx="310" cy="30" r="1.8"/><circle cx="585" cy="40" r="2.2"/><circle cx="330" cy="236" r="1.6"/>
+            </g>
+            <!-- 5. Jupiter Raksasa -->
+            <g transform="translate(180 124)">
+              <circle r="70" fill="#d9a679"/>
+              <rect x="-68" y="-38" width="136" height="14" rx="7" fill="#f2d3b1" opacity="0.7"/>
+              <rect x="-70" y="-12" width="140" height="16" rx="8" fill="#bd7b4d" opacity="0.65"/>
+              <rect x="-66" y="18" width="132" height="14" rx="7" fill="#f0cba4" opacity="0.65"/>
+              <ellipse cx="22" cy="14" rx="16" ry="10" fill="#d4553b"/>
+              <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Segoe UI, sans-serif">5. Jupiter (Raksasa!)</text>
+              <text x="0" y="115" text-anchor="middle" fill="#ffd9b3" font-size="12" font-family="Segoe UI, sans-serif">Planet paling besar</text>
+            </g>
+            <!-- Perbandingan Bumi mini -->
+            <g transform="translate(292 178)">
+              <circle r="9" fill="#3a8ef6"/>
+              <circle cx="-2" cy="-2" r="3" fill="#46c97b"/>
+              <text x="0" y="24" text-anchor="middle" fill="#9fd3ff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif">Bumi</text>
+            </g>
+            <!-- 6. Saturnus Bercincin -->
+            <g transform="translate(465 124)">
+              <ellipse cx="0" cy="4" rx="108" ry="26" fill="none" stroke="#f0d799" stroke-width="12" transform="rotate(-14)" opacity="0.78"/>
+              <ellipse cx="0" cy="4" rx="92" ry="20" fill="none" stroke="#c9a861" stroke-width="4" transform="rotate(-14)" opacity="0.75"/>
+              <circle r="48" fill="#e6c87e"/>
+              <path d="M-45 -8 Q0 -18 45 -8" fill="none" stroke="#f7e2a8" stroke-width="7" opacity="0.6"/>
+              <path d="M-44 12 Q0 4 44 12" fill="none" stroke="#c9a353" stroke-width="6" opacity="0.5"/>
+              <path d="M-104 26 A108 26 -14 0 0 104 -18" fill="none" stroke="#f6e3ad" stroke-width="10" opacity="0.88"/>
+              <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Segoe UI, sans-serif">6. Saturnus</text>
+              <text x="0" y="115" text-anchor="middle" fill="#ffe7a6" font-size="12" font-family="Segoe UI, sans-serif">Punya cincin es cantik!</text>
+            </g>
+          </svg>`
+        },
+        "tk2-3": {
+          caption: "Di bagian paling jauh dan dingin ada Uranus yang berputar miring dan Neptunus yang punya angin super kencang!",
+          pills: ["🩵 7. Uranus (Berputar Miring)", "💙 8. Neptunus (Angin Kencang)", "❄️ Jauh & Super Dingin"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi planet es Uranus yang miring dan Neptunus yang biru berangin kencang">
+            <rect width="640" height="270" fill="#08132b"/>
+            <!-- Kepingan salju / es simbol dingin -->
+            <g fill="#b8ebff" opacity="0.7" font-size="16" font-family="Segoe UI, sans-serif">
+              <text x="58" y="54">❄</text><text x="310" y="48">❄</text><text x="568" y="58">❄</text><text x="314" y="218">❄</text>
+            </g>
+            <!-- 7. Uranus Miring -->
+            <g transform="translate(195 126)">
+              <ellipse cx="0" cy="0" rx="20" ry="74" fill="none" stroke="#a6f0ff" stroke-width="5" transform="rotate(10)" opacity="0.72"/>
+              <circle r="44" fill="#7adbe8"/>
+              <circle cx="-12" cy="-12" r="14" fill="#a8f1fa" opacity="0.45"/>
+              <line x1="-62" y1="10" x2="62" y2="-10" stroke="#e4fbff" stroke-width="2" stroke-dasharray="5 5" opacity="0.75"/>
+              <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Segoe UI, sans-serif">7. Uranus</text>
+              <text x="0" y="115" text-anchor="middle" fill="#a8f0ff" font-size="12" font-family="Segoe UI, sans-serif">Biru muda &amp; berputar miring!</text>
+            </g>
+            <!-- 8. Neptunus Biru Tua Berangin -->
+            <g transform="translate(450 126)">
+              <circle r="44" fill="#3b6ef0"/>
+              <path d="M-36 -12 Q-6 -20 26 -10" fill="none" stroke="#9ec5ff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+              <path d="M-32 10 Q2 2 34 12" fill="none" stroke="#7fb3ff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+              <!-- Garis angin di luar planet -->
+              <path d="M56 -16 Q76 -22 86 -10" fill="none" stroke="#9ec5ff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M58 6 Q82 2 92 14" fill="none" stroke="#9ec5ff" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="0" y="96" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Segoe UI, sans-serif">8. Neptunus</text>
+              <text x="0" y="115" text-anchor="middle" fill="#a8c9ff" font-size="12" font-family="Segoe UI, sans-serif">Paling jauh &amp; angin kencang!</text>
+            </g>
+          </svg>`
+        },
+        "tk3-1": {
+          caption: "Hitungan mundur 3... 2... 1... Api mendorong ke bawah dan roket meluncur tinggi menembus awan ke luar angkasa!",
+          pills: ["🔢 Hitung Mundur 3-2-1", "🔥 Api Dorong ke Bawah", "🚀 Roket Melesat ke Atas"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi roket meluncur ke langit luar angkasa">
+            <defs>
+              <linearGradient id="launch-bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#081028"/>
+                <stop offset="70%" stop-color="#193366"/>
+                <stop offset="100%" stop-color="#2c4f8a"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="270" fill="url(#launch-bg)"/>
+            <g fill="#ffffff" opacity="0.8">
+              <circle cx="80" cy="40" r="2.2"/><circle cx="170" cy="70" r="1.8"/><circle cx="490" cy="44" r="2.4"/><circle cx="565" cy="92" r="2"/>
+            </g>
+            <!-- Teks hitungan mundur -->
+            <text x="140" y="138" text-anchor="middle" fill="#ffe28a" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif">3... 2... 1...</text>
+            <text x="498" y="138" text-anchor="middle" fill="#8ce0ff" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif">WUSH! 🚀</text>
+            <!-- Asap landasan -->
+            <g fill="#e6f0ff" opacity="0.9">
+              <circle cx="242" cy="248" r="26"/><circle cx="282" cy="240" r="32"/><circle cx="320" cy="244" r="34"/>
+              <circle cx="358" cy="240" r="32"/><circle cx="398" cy="248" r="26"/>
+            </g>
+            <!-- Api dorongan ke bawah -->
+            <path d="M300 176 L320 232 L340 176 Z" fill="#ff7b3b"/>
+            <path d="M308 176 L320 214 L332 176 Z" fill="#ffe169"/>
+            <!-- Badan Roket -->
+            <g transform="translate(320 112)">
+              <path d="M0 -72 C24 -42 28 8 24 62 L-24 62 C-28 8 -24 -42 0 -72 Z" fill="#f3f8ff" stroke="#bfd4f2" stroke-width="2"/>
+              <path d="M-16 -46 Q0 -58 16 -46 L0 -72 Z" fill="#ff6b8b"/>
+              <circle cx="0" cy="-10" r="14" fill="#4fb3ff" stroke="#d4e8ff" stroke-width="4"/>
+              <path d="M-24 24 L-44 62 L-22 52 Z" fill="#ff6b8b"/>
+              <path d="M24 24 L44 62 L22 52 Z" fill="#ff6b8b"/>
+              <rect x="-14" y="60" width="28" height="8" rx="3" fill="#4d6285"/>
+            </g>
+          </svg>`
+        },
+        "tk3-2": {
+          caption: "Baju astronot melindungi seluruh tubuh: ada helm kaca anti-silau dan tabung oksigen di punggung untuk bernapas!",
+          pills: ["👨‍🚀 Helm Kaca Anti-Silau", "🫧 Tabung Oksigen", "🧥 Baju Tebal Nyaman"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi astronot lengkap dengan helm kaca, baju putih tebal, dan tabung oksigen">
+            <rect width="640" height="270" fill="#09132b"/>
+            <g fill="#ffffff" opacity="0.75">
+              <circle cx="66" cy="48" r="2"/><circle cx="148" cy="30" r="1.8"/><circle cx="520" cy="40" r="2.2"/><circle cx="584" cy="96" r="1.8"/>
+            </g>
+            <!-- Permukaan Bulan abu di bawah -->
+            <ellipse cx="320" cy="276" rx="270" ry="52" fill="#596880"/>
+            <ellipse cx="220" cy="246" rx="22" ry="7" fill="#465368"/>
+            <ellipse cx="430" cy="250" rx="26" ry="8" fill="#465368"/>
+            <!-- Karakter Astronot Lucu -->
+            <g transform="translate(320 144)">
+              <!-- Tabung oksigen di punggung -->
+              <rect x="-42" y="-22" width="84" height="62" rx="14" fill="#c7d8ee" stroke="#89a4c9" stroke-width="2"/>
+              <!-- Kaki -->
+              <rect x="-24" y="42" width="18" height="40" rx="8" fill="#eef4ff"/>
+              <rect x="6" y="42" width="18" height="40" rx="8" fill="#eef4ff"/>
+              <rect x="-28" y="74" width="24" height="14" rx="6" fill="#ff7d99"/>
+              <rect x="4" y="74" width="24" height="14" rx="6" fill="#ff7d99"/>
+              <!-- Tangan melambai -->
+              <rect x="-54" y="-8" width="26" height="16" rx="8" fill="#eef4ff" transform="rotate(-24 -40 0)"/>
+              <rect x="28" y="-8" width="26" height="16" rx="8" fill="#eef4ff" transform="rotate(24 40 0)"/>
+              <!-- Badan -->
+              <rect x="-30" y="-18" width="60" height="66" rx="18" fill="#ffffff" stroke="#c2d4ed" stroke-width="2"/>
+              <rect x="-16" y="2" width="32" height="20" rx="5" fill="#2b4570"/>
+              <circle cx="-6" cy="12" r="3.5" fill="#69d8a5"/><circle cx="6" cy="12" r="3.5" fill="#ffd859"/>
+              <!-- Helm Kaca -->
+              <circle cx="0" cy="-46" r="34" fill="#ffffff" stroke="#c2d4ed" stroke-width="2"/>
+              <ellipse cx="0" cy="-46" rx="24" ry="20" fill="#2c6eb8"/>
+              <path d="M-14 -56 Q-4 -64 8 -56" fill="none" stroke="#9fe0ff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+            </g>
+            <!-- Label bagian baju -->
+            <g font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">
+              <line x1="358" y1="92" x2="430" y2="74" stroke="#8ce0ff" stroke-width="2"/>
+              <text x="438" y="78" fill="#cfeaff">Helm Kaca Pelindung</text>
+              <line x1="274" y1="142" x2="200" y2="128" stroke="#ffd880" stroke-width="2"/>
+              <text x="192" y="132" text-anchor="end" fill="#ffe6a8">Tabung Oksigen</text>
+              <line x1="354" y1="164" x2="430" y2="174" stroke="#ff9ec4" stroke-width="2"/>
+              <text x="438" y="178" fill="#ffd2e4">Baju Hangat &amp; Aman</text>
+            </g>
+          </svg>`
+        },
+        "tk3-3": {
+          caption: "Di Stasiun Ruang Angkasa (ISS), astronot, pensil, dan tetesan air semua melayang bebas sambil melihat Bumi dari jendela!",
+          pills: ["🧑‍🚀 Melayang Bebas", "💧 Air Jadi Bola-Bola", "🛏️ Kantong Tidur Terikat", "🌍 Bumi dari Jendela"],
+          svg: `<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi astronot melayang bersama bola air dan kantong tidur di dalam stasiun ruang angkasa">
+            <rect width="640" height="270" fill="#13223e"/>
+            <!-- Dinding kabin ISS -->
+            <rect x="20" y="18" width="600" height="234" rx="20" fill="#1b2d4f" stroke="#456494" stroke-width="3"/>
+            <!-- Jendela bundar melihat Bumi -->
+            <g transform="translate(132 132)">
+              <circle r="66" fill="#071024" stroke="#6d8fc2" stroke-width="8"/>
+              <circle cx="14" cy="24" r="44" fill="#3a8ef6"/>
+              <path d="M-8 14 Q10 0 26 12 Q30 28 8 34 Q-6 28 -8 14 Z" fill="#46c97b"/>
+              <circle cx="-32" cy="-28" r="2.2" fill="#fff"/><circle cx="-16" cy="-40" r="1.8" fill="#fff"/>
+              <text x="0" y="88" text-anchor="middle" fill="#a8cdf5" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif">Bumi dari Jendela</text>
+            </g>
+            <!-- Astronot melayang miring ceria -->
+            <g transform="translate(335 128) rotate(-18)">
+              <rect x="-24" y="-12" width="48" height="46" rx="14" fill="#ffffff"/>
+              <circle cx="0" cy="-34" r="24" fill="#ffffff"/>
+              <ellipse cx="0" cy="-34" rx="16" ry="13" fill="#3478c9"/>
+              <rect x="-42" y="-4" width="22" height="12" rx="6" fill="#ffffff" transform="rotate(-25 -32 0)"/>
+              <rect x="20" y="-4" width="22" height="12" rx="6" fill="#ffffff" transform="rotate(25 32 0)"/>
+              <rect x="-18" y="32" width="14" height="28" rx="6" fill="#eef4ff"/>
+              <rect x="4" y="32" width="14" height="28" rx="6" fill="#eef4ff"/>
+            </g>
+            <!-- Bola-bola air melayang -->
+            <g fill="#7be0ff" opacity="0.88">
+              <circle cx="255" cy="72" r="9"/><circle cx="272" cy="96" r="6"/><circle cx="242" cy="108" r="5"/>
+              <circle cx="424" cy="84" r="8"/><circle cx="446" cy="104" r="5.5"/>
+            </g>
+            <text x="256" y="54" text-anchor="middle" fill="#aeeeff" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">Bola Air</text>
+            <!-- Kantong tidur terikat di dinding kanan -->
+            <g transform="translate(534 134)">
+              <rect x="-28" y="-64" width="56" height="126" rx="18" fill="#6b52ae" stroke="#b99eff" stroke-width="2"/>
+              <line x1="-34" y1="-20" x2="34" y2="-20" stroke="#ffd866" stroke-width="4"/>
+              <line x1="-34" y1="24" x2="34" y2="24" stroke="#ffd866" stroke-width="4"/>
+              <text x="0" y="84" text-anchor="middle" fill="#dfd0ff" font-size="11.5" font-weight="700" font-family="Segoe UI, sans-serif">Kantong Tidur</text>
+            </g>
+          </svg>`
+        }
+      };
+
       function renderReader() {
         const book = getActiveBook();
         if (!book) return;
@@ -5773,6 +6213,16 @@
         bookmarkBtn.textContent = starred ? "★ Tersimpan" : "☆ Bookmark";
 
         const isRead = isChapterRead(book.id, ch.id);
+        const illus = TK_ILLUSTRATIONS[ch.id] || null;
+        const illusHtml = illus ? `
+          <figure class="chapter-illustration">
+            <div class="chapter-illus-frame">${illus.svg}</div>
+            <figcaption class="chapter-illus-caption">${escapeHtml(illus.caption)}</figcaption>
+            <div class="chapter-illus-pills">
+              ${illus.pills.map((pill) => `<span class="illus-pill">${escapeHtml(pill)}</span>`).join("")}
+            </div>
+          </figure>
+        ` : "";
         const sectionsHtml = ch.sections.map((sec) => `
           <h3>${escapeHtml(sec.heading)}</h3>
           ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
@@ -5785,6 +6235,8 @@
           </div>
           <h2 class="chapter-title">${escapeHtml(ch.title)}</h2>
           <p class="chapter-lead">${escapeHtml(ch.lead)}</p>
+
+          ${illusHtml}
 
           <div class="chapter-body">
             ${sectionsHtml}
