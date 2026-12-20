@@ -16,6 +16,7 @@ export interface ModerationStatus {
   type: "kick" | "ban";
   permanent: boolean;
   until: number | null;
+  durationLabel?: string;
   reason?: string;
   by?: string;
   createdAt: number;
@@ -55,6 +56,7 @@ export function getActiveModeration(user?: AccountUser | null): ModerationStatus
       type: mod.type,
       permanent: false,
       until: Math.floor(mod.until),
+      durationLabel: typeof mod.durationLabel === "string" ? mod.durationLabel : undefined,
       reason: typeof mod.reason === "string" ? mod.reason : undefined,
       by: typeof mod.by === "string" ? mod.by : undefined,
       createdAt: typeof mod.createdAt === "number" ? mod.createdAt : Date.now(),
@@ -87,7 +89,8 @@ export function formatModerationMessage(mod: ModerationStatus): string {
     return `Anda di-ban oleh Admin selamanya. Anda tidak dapat membuka website ini sampai di-unban oleh Admin.${reasonSuffix}`;
   }
   const rem = mod.until ? formatDurationRemaining(mod.until - Date.now()) : "beberapa saat";
-  return `Anda di-ban oleh Admin. Sisa waktu: ${rem}.${reasonSuffix}`;
+  const dur = mod.durationLabel ? ` selama ${mod.durationLabel}` : "";
+  return `Anda di-ban oleh Admin${dur}. Sisa waktu: ${rem}.${reasonSuffix}`;
 }
 
 function getSessionSecret(): Buffer {

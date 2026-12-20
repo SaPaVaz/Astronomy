@@ -236,13 +236,23 @@
   .mod-lock-timer {
     display: inline-block;
     margin: 0 0 16px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(244, 201, 107, 0.45);
-    background: rgba(244, 201, 107, 0.12);
+    padding: 12px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(244, 201, 107, 0.5);
+    background: rgba(244, 201, 107, 0.13);
     color: #ffe4a1;
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
+    line-height: 1.45;
+  }
+  .mod-lock-clock {
+    display: block;
+    font-size: clamp(26px, 6vw, 34px);
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
   }
   .mod-lock-note {
     margin: 0 0 18px;
@@ -766,16 +776,52 @@
     return parts.join(" ");
   };
 
-  const clearModerationLock = () => {
+  const formatClockRemaining = ms => {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const pad = n => String(n).padStart(2, "0");
+    if (d > 0) return `${d}h ${pad(h)}:${pad(m)}:${pad(s)}`;
+    if (h > 0) return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    return `${pad(m)}:${pad(s)}`;
+  };
+
+  const setBackgroundInert = locked => {
+    const children = Array.from(document.body.children || []);
+    children.forEach(el => {
+      if (el === modLockScreen) return;
+      try { el.inert = Boolean(locked); } catch {}
+    });
+  };
+
+  const blockLockedKeyEvent = e => {
+    if (!activeModerationLock) return;
+    if (e.target && modLockScreen && modLockScreen.contains(e.target) && (e.key === "Enter" || e.key === " ")) {
+      return;
+    }
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  window.addEventListener("keydown", blockLockedKeyEvent, true);
+  window.addEventListener("keyup", blockLockedKeyEvent, true);
+  window.addEventListener("keypress", blockLockedKeyEvent, true);
+
+  const clearModerationLock = (redirectHome = false) => {
     activeModerationLock = null;
     if (modLockTickInterval) {
       clearInterval(modLockTickInterval);
       modLockTickInterval = null;
     }
     try { localStorage.removeItem(MOD_LOCK_KEY); } catch {}
+    setBackgroundInert(false);
     if (modLockScreen) modLockScreen.hidden = true;
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
+    if (redirectHome) {
+      window.location.replace("/");
+    }
   };
 
   const updateModLockCountdown = () => {
@@ -787,15 +833,21 @@
     }
     const rem = mod.until ? mod.until - Date.now() : 0;
     if (rem <= 0) {
-      modLockTimer.textContent = "Waktu selesai — memeriksa status akses…";
+      modLockTimer.textContent = "Waktu selesai — mengarahkan ke Beranda…";
       if (modLockTickInterval) {
         clearInterval(modLockTickInterval);
         modLockTickInterval = null;
       }
-      loadAccount().catch(() => {});
+      loadAccount().then(() => {
+        if (activeModerationLock) {
+          clearModerationLock(true);
+        }
+      }).catch(() => {
+        clearModerationLock(true);
+      });
       return;
     }
-    modLockTimer.textContent = `Sisa waktu: ${formatFullRemaining(rem)}`;
+    modLockTimer.innerHTML = `<span class="mod-lock-clock">${formatClockRemaining(rem)}</span>Sisa waktu: ${formatFullRemaining(rem)}`;
   };
 
   const activateModerationLock = (moderation, message) => {
@@ -803,6 +855,9 @@
     activeModerationLock = { moderation: moderation || { type: "ban", permanent: true, until: null }, message: message || "" };
     try { localStorage.setItem(MOD_LOCK_KEY, JSON.stringify(activeModerationLock)); } catch {}
     try {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       if (dialog && dialog.open) dialog.close();
       if (membersDialog && membersDialog.open) membersDialog.close();
       if (banDialog && banDialog.open) banDialog.close();
@@ -811,17 +866,20 @@
     const mod = activeModerationLock.moderation;
     const isKick = mod && mod.type === "kick";
     const isPerm = Boolean(mod && mod.permanent);
+    const durLabel = mod && typeof mod.durationLabel === "string" && mod.durationLabel ? mod.durationLabel : "";
     if (modLockIcon) modLockIcon.textContent = isKick ? "⚡" : "⛔";
     modLockTitle.textContent = isKick
-      ? "Anda di-kick oleh Admin selama 2 menit"
+      ? `Anda di-kick oleh Admin selama ${durLabel || "2 menit"}`
       : isPerm
         ? "Anda di-ban oleh Admin selamanya"
-        : "Anda di-ban oleh Admin";
+        : durLabel
+          ? `Anda di-ban oleh Admin selama ${durLabel}`
+          : "Anda di-ban oleh Admin";
     modLockText.textContent = isKick
-      ? "Akses Anda ke website Astronomy sedang dikunci sementara oleh Admin."
+      ? "Akses Anda ke website dan game Astronomy dikunci sementara. Tunggu hingga hitung mundur selesai untuk kembali ke Beranda."
       : isPerm
         ? "Akses Anda ke website Astronomy telah diblokir selamanya oleh Admin."
-        : (message || "Akses Anda ke website Astronomy sedang diblokir sementara oleh Admin.");
+        : "Akses Anda ke website dan game Astronomy dikunci sementara. Tunggu hingga hitung mundur selesai atau Admin melakukan Unban.";
     if (modLockReason) {
       const reason = mod && typeof mod.reason === "string" ? mod.reason.trim() : "";
       if (reason) {
@@ -834,7 +892,7 @@
     if (modLockNote) {
       modLockNote.textContent = isPerm
         ? "Anda tidak dapat membuka website ini sampai Admin melakukan Unban pada akun Anda."
-        : "Anda tidak dapat membuka website ini sampai waktu habis atau Admin melakukan Unban.";
+        : "Setelah waktu habis atau di-Unban Admin, Anda akan otomatis kembali ke Beranda.";
     }
     updateModLockCountdown();
     if (modLockTickInterval) clearInterval(modLockTickInterval);
@@ -842,9 +900,22 @@
       modLockTickInterval = setInterval(updateModLockCountdown, 1000);
     }
     modLockScreen.hidden = false;
+    setBackgroundInert(true);
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
   };
+
+  window.addEventListener("storage", e => {
+    if (e.key !== MOD_LOCK_KEY) return;
+    if (e.newValue) {
+      try {
+        const parsed = JSON.parse(e.newValue);
+        if (parsed && parsed.moderation) activateModerationLock(parsed.moderation, parsed.message);
+      } catch {}
+    } else if (activeModerationLock) {
+      clearModerationLock(true);
+    }
+  });
 
   // Restore active moderation lock immediately on page load so user cannot browse before API responds
   try {
@@ -1162,14 +1233,19 @@
       const m = activeModerationLock.moderation;
       const timerExpired = Boolean(m && !m.permanent && typeof m.until === "number" && m.until <= Date.now());
       if (result.authenticated || timerExpired) {
-        clearModerationLock();
-        window.dispatchEvent(new Event("cosmic-account-changed"));
+        clearModerationLock(true);
+        return Boolean(result.authenticated);
       }
     }
     setUser(result.authenticated ? result.user : null);
     return result.authenticated;
   };
   window.addEventListener("online", () => { loadAccount().catch(() => {}); });
+  window.addEventListener("focus", () => {
+    if ((currentUserId || activeModerationLock) && navigator.onLine !== false) {
+      loadAccount().catch(() => {});
+    }
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && (currentUserId || activeModerationLock) && navigator.onLine !== false) {
       loadAccount().catch(() => {});
@@ -1179,7 +1255,7 @@
     if ((currentUserId || activeModerationLock) && navigator.onLine !== false && document.visibilityState === "visible") {
       loadAccount().catch(() => {});
     }
-  }, 10000);
+  }, 4000);
   document.getElementById("account-open").addEventListener("click", async () => {
     dialog.showModal();
     authMode = "register";

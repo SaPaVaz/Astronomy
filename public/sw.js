@@ -1,4 +1,4 @@
-const CACHE_NAME = "astronomy-app-v35";
+const CACHE_NAME = "astronomy-app-v36";
 const PRECACHE_URLS = [
   "/",
   "/solar",

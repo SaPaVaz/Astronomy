@@ -70,6 +70,7 @@ export async function POST(request: Request) {
       type: "kick",
       permanent: false,
       until: Date.now() + KICK_DURATION_MS,
+      durationLabel: "2 menit",
       reason: rawReason || undefined,
       by: authenticated.user.name,
       createdAt: Date.now(),
@@ -99,15 +100,17 @@ export async function POST(request: Request) {
         });
       }
       const clampedMs = Math.min(totalMs, MAX_BAN_DURATION_MS);
+      const durationLabel = formatDurationRemaining(clampedMs);
       moderation = {
         type: "ban",
         permanent: false,
         until: Date.now() + clampedMs,
+        durationLabel,
         reason: rawReason || undefined,
         by: authenticated.user.name,
         createdAt: Date.now(),
       };
-      summary = `di-banned selama ${formatDurationRemaining(clampedMs)}`;
+      summary = `di-banned selama ${durationLabel}`;
     }
   }
 
