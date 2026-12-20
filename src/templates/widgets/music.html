@@ -1,5 +1,46 @@
 
 <style>
+  #ambient-sound {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9998;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #526b8e;
+    border-radius: 50%;
+    background: #17243a;
+    color: #fff;
+    box-shadow: 0 8px 24px #0008;
+    font-size: 22px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  #ambient-sound:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  #ambient-sound.music-waiting-resume {
+    border-color: #63b5ff;
+    box-shadow: 0 0 0 3px rgba(88, 180, 255, 0.25), 0 8px 24px #0008;
+  }
+  #music-resume-hint {
+    position: fixed;
+    right: 74px;
+    bottom: 24px;
+    z-index: 9998;
+    padding: 8px 13px;
+    border: 1px solid #58b4ff;
+    border-radius: 999px;
+    background: rgba(12, 23, 42, 0.95);
+    color: #eef4ff;
+    font: 600 12px/1.2 "Segoe UI", sans-serif;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  #music-resume-hint[hidden] { display: none !important; }
   #music-dialog { width: min(460px,calc(100% - 28px)); max-width: none; padding: 22px; border: 1px solid #526b8e; border-radius: 18px; background: #0c1527; color: #eef4ff; font: 14px "Segoe UI",sans-serif; box-shadow: 0 20px 70px #000b; }
   #music-dialog::backdrop { background: #020611bd; backdrop-filter: blur(5px); }
   #music-dialog h2 { margin: 0 0 8px; font-size: 20px; }
@@ -32,12 +73,21 @@
   #music-player-loop, #music-player-volume { width: 28px; padding: 0; border: 0 !important; background: transparent !important; font-size: 15px !important; }
   #music-player-loop[data-loop="false"] { opacity: 0.42; }
   #music-audio { display: none; }
-  @media (max-width: 420px) { #music-player-dock { right: 10px; bottom: 68px; } }
+  @media (max-width: 560px) {
+    #ambient-sound { right: 10px; bottom: 10px; width: 44px; height: 44px; font-size: 20px; }
+    #music-resume-hint { right: 62px; bottom: 16px; font-size: 11px; padding: 7px 10px; }
+    #music-player-dock { right: 10px; left: 10px; bottom: 62px; width: auto; max-width: none; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    #ambient-sound { right: 10px; bottom: 10px; width: 42px; height: 42px; font-size: 18px; }
+    #music-resume-hint { right: 110px; bottom: 14px; }
+  }
 </style>
+<button id="music-resume-hint" type="button" hidden>▶ Lanjutkan musik</button>
 <dialog id="music-dialog" aria-labelledby="music-title">
   <button id="music-close" type="button" aria-label="Tutup">×</button>
   <h2 id="music-title">Pilih backsound</h2>
-  <p>Gunakan backsound bawaan atau pilih musik dari perangkatmu (unlimited, bebas tambah dan putar berkali-kali).</p>
+  <p>Gunakan backsound bawaan atau pilih musik dari perangkatmu (unlimited, bebas tambah dan putar berkali-kali). Musik otomatis berlanjut saat pindah halaman.</p>
   <div id="music-options">
     <button type="button" data-music-source="builtin">1. Bawaan · Space ambient</button>
     <button type="button" data-music-source="local">2. Pilih musik dari File Explorer</button>
@@ -67,12 +117,28 @@
     <button id="music-player-loop" type="button" data-loop="true" aria-label="Ulangi lagu aktif" title="Ulangi otomatis (Loop)">🔁</button>
     <button id="music-player-volume" type="button" aria-label="Bisukan musik" title="Bisukan musik">🔊</button>
   </div>
-  <audio id="music-audio" preload="none" loop></audio>
+  <audio id="music-audio" preload="auto" loop></audio>
 </aside>
 <script>
 (() => {
-  const speaker = document.getElementById("ambient-sound");
-  if (!speaker) return;
+  // Ensure #ambient-sound exists on EVERY page and strip any legacy per-page listeners
+  let speaker = document.getElementById("ambient-sound");
+  if (speaker) {
+    const fresh = speaker.cloneNode(true);
+    fresh.removeAttribute("style");
+    speaker.replaceWith(fresh);
+    speaker = fresh;
+  } else {
+    speaker = document.createElement("button");
+    speaker.type = "button";
+    speaker.id = "ambient-sound";
+    speaker.setAttribute("aria-label", "Aktifkan backsound");
+    speaker.title = "Aktifkan backsound (Klik 2x: pilih musik)";
+    speaker.textContent = "🔇";
+    document.body.appendChild(speaker);
+  }
+
+  const resumeHint = document.getElementById("music-resume-hint");
   const dialog = document.getElementById("music-dialog");
   const status = document.getElementById("music-status");
   const uploadPanel = document.getElementById("music-upload-panel");
@@ -80,6 +146,7 @@
   const uploadBtn = document.getElementById("music-upload");
   const library = document.getElementById("music-library");
   const playerDock = document.getElementById("music-player-dock");
+  const playerTitle = document.getElementById("music-player-title");
   const audio = document.getElementById("music-audio");
   const playerToggle = document.getElementById("music-player-toggle");
   const seek = document.getElementById("music-player-seek");
@@ -90,15 +157,204 @@
 
   const DB_NAME = "AstronomyMusicLibraryV1";
   const STORE_NAME = "tracks";
+  const STATE_KEY = "astronomyMusicStateV1";
+  const LEGACY_AMBIENT_KEY = "astronomyAmbientEnabled";
+  const TAB_ID = `tab-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const ALLOWED_EXTENSIONS = new Set(["mp3", "wav", "ogg", "webm", "m4a", "mp4", "aac", "opus", "flac"]);
 
   let dbPromise = null;
   let memoryTracks = [];
+  let activeMode = "off"; // "off" | "builtin" | "local"
+  let builtinPlaying = false;
   let localMusicPlaying = false;
   let activeTrackId = null;
+  let activeTrackName = null;
   let activeObjectUrl = null;
-  let builtinPlaying = speaker.textContent.trim() === "🔊";
   let pendingClick = null;
+  let isRestoring = false;
+  let waitingForGesture = false;
+  let lastSavedTimeStamp = 0;
+  let lastGestureResumeAt = 0;
+  let targetResumeTime = null;
+  let suspendedByOtherTab = false;
+
+  // Built-in Web Audio Space Ambient synthesizer (shared across all pages)
+  let ambientContext = null;
+  let ambientGain = null;
+
+  let syncChannel = null;
+  try {
+    if ("BroadcastChannel" in window) {
+      syncChannel = new BroadcastChannel("astronomy-music-sync-v1");
+    }
+  } catch {}
+
+  const claimPlayback = () => {
+    suspendedByOtherTab = false;
+    if (syncChannel) {
+      try { syncChannel.postMessage({ type: "claim", tabId: TAB_ID }); } catch {}
+    }
+  };
+
+  const readSavedState = () => {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") return parsed;
+      }
+    } catch {}
+    try {
+      if (localStorage.getItem(LEGACY_AMBIENT_KEY) === "true") {
+        return {
+          mode: "builtin",
+          playing: true,
+          trackId: null,
+          trackName: null,
+          currentTime: 0,
+          loop: true,
+          muted: false,
+          dockOpen: false,
+          savedAt: Date.now(),
+        };
+      }
+    } catch {}
+    return null;
+  };
+
+  const savePlaybackState = (forcePlayingOverride = null) => {
+    if (suspendedByOtherTab) return;
+    const isPlaying = forcePlayingOverride !== null
+      ? Boolean(forcePlayingOverride)
+      : (activeMode === "builtin" ? builtinPlaying : activeMode === "local" ? (localMusicPlaying || waitingForGesture) : false);
+    const currentPos = activeMode === "local"
+      ? (Number.isFinite(audio.currentTime) && audio.currentTime > 0
+          ? audio.currentTime
+          : (Number.isFinite(targetResumeTime) ? targetResumeTime : 0))
+      : 0;
+    const payload = {
+      mode: activeMode,
+      playing: isPlaying,
+      trackId: activeMode === "local" ? activeTrackId : null,
+      trackName: activeMode === "local" ? activeTrackName : null,
+      currentTime: currentPos,
+      loop: Boolean(audio.loop),
+      muted: Boolean(audio.muted),
+      dockOpen: !playerDock.hidden,
+      savedAt: Date.now(),
+    };
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(payload));
+      localStorage.setItem(LEGACY_AMBIENT_KEY, activeMode === "builtin" && isPlaying ? "true" : "false");
+    } catch {}
+  };
+
+  const setSpeakerState = active => {
+    speaker.textContent = active ? "🔊" : "🔇";
+    speaker.setAttribute("aria-label", active ? "Nonaktifkan backsound" : "Aktifkan backsound");
+    speaker.title = active
+      ? "Backsound aktif · Klik: atur/jeda · Klik 2x: pilih musik"
+      : "Aktifkan backsound · Klik 2x: pilih musik";
+  };
+
+  const setWaitingForGesture = waiting => {
+    waitingForGesture = Boolean(waiting);
+    speaker.classList.toggle("music-waiting-resume", waitingForGesture);
+    resumeHint.hidden = !waitingForGesture;
+  };
+
+  const createAmbientSynth = () => {
+    if (ambientContext) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    ambientContext = new AudioCtx();
+    ambientGain = ambientContext.createGain();
+    ambientGain.gain.value = 0;
+
+    const filter = ambientContext.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 820;
+    ambientGain.connect(filter);
+    filter.connect(ambientContext.destination);
+
+    const echo = ambientContext.createDelay(2);
+    const feedback = ambientContext.createGain();
+    const echoGain = ambientContext.createGain();
+    echo.delayTime.value = 0.75;
+    feedback.gain.value = 0.2;
+    echoGain.gain.value = 0.18;
+    filter.connect(echo);
+    echo.connect(feedback);
+    feedback.connect(echo);
+    echo.connect(echoGain);
+    echoGain.connect(ambientContext.destination);
+
+    [55, 82.41, 110, 164.81, 220].forEach((frequency, index) => {
+      const oscillator = ambientContext.createOscillator();
+      const voiceGain = ambientContext.createGain();
+      oscillator.type = index === 0 || index === 2 ? "sine" : "triangle";
+      oscillator.frequency.value = frequency;
+      oscillator.detune.value = [-3, 4, 0, -4, 3][index];
+      voiceGain.gain.value = index === 0 ? 0.34 : 0.22;
+      oscillator.connect(voiceGain);
+      voiceGain.connect(ambientGain);
+      oscillator.start();
+    });
+
+    const lfo = ambientContext.createOscillator();
+    const lfoGain = ambientContext.createGain();
+    lfo.frequency.value = 0.08;
+    lfoGain.gain.value = 130;
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+    lfo.start();
+  };
+
+  const startBuiltin = async ({ fast = false, persist = true } = {}) => {
+    if (activeMode === "local") {
+      stopLocalMusic({ keepSpeaker: true, persist: false });
+    }
+    createAmbientSynth();
+    activeMode = "builtin";
+    builtinPlaying = true;
+    setSpeakerState(true);
+    if (ambientContext && ambientGain) {
+      const targetVol = audio.muted ? 0 : 0.18;
+      const now = ambientContext.currentTime;
+      ambientGain.gain.cancelScheduledValues(now);
+      ambientGain.gain.setValueAtTime(ambientGain.gain.value, now);
+      ambientGain.gain.linearRampToValueAtTime(targetVol, now + (fast ? 0.25 : 0.7));
+      try {
+        await ambientContext.resume();
+      } catch {}
+      if (ambientContext.state === "running") {
+        setWaitingForGesture(false);
+        claimPlayback();
+      } else {
+        setWaitingForGesture(true);
+        attachGestureResume();
+      }
+    }
+    if (persist) savePlaybackState(true);
+  };
+
+  const stopBuiltin = ({ persist = true, fast = false } = {}) => {
+    builtinPlaying = false;
+    if (activeMode === "builtin") {
+      activeMode = "off";
+      setWaitingForGesture(false);
+    }
+    if (ambientContext && ambientGain) {
+      try {
+        const now = ambientContext.currentTime;
+        ambientGain.gain.cancelScheduledValues(now);
+        ambientGain.gain.setValueAtTime(ambientGain.gain.value, now);
+        ambientGain.gain.linearRampToValueAtTime(0, now + (fast ? 0.15 : 0.5));
+      } catch {}
+    }
+    if (!localMusicPlaying) setSpeakerState(false);
+    if (persist) savePlaybackState(false);
+  };
 
   const openMusicDb = () => {
     if (dbPromise) return dbPromise;
@@ -118,6 +374,23 @@
       req.onerror = () => reject(req.error || new Error("Gagal membuka penyimpanan musik."));
     });
     return dbPromise;
+  };
+
+  const getLocalTrackById = async (id) => {
+    if (!id) return null;
+    const fromMem = memoryTracks.find(item => item.id === id);
+    if (fromMem) return fromMem;
+    try {
+      const db = await openMusicDb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch {
+      return null;
+    }
   };
 
   const getAllLocalTracks = async () => {
@@ -175,20 +448,12 @@
     } catch {}
   };
 
-  const toggleBuiltin = () => {
-    builtinPlaying = !builtinPlaying;
-    speaker.click();
-  };
-  const setSpeakerState = active => {
-    speaker.textContent = active ? "🔊" : "🔇";
-    speaker.setAttribute("aria-label", active ? "Nonaktifkan backsound" : "Aktifkan backsound");
-    speaker.title = active ? "Nonaktifkan backsound" : "Aktifkan backsound";
-  };
   const formatTime = seconds => {
     if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
     const minutes = Math.floor(seconds / 60);
     return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
   };
+
   const updatePlayerProgress = () => {
     const duration = audio.duration;
     playerTime.textContent = formatTime(audio.currentTime);
@@ -197,23 +462,35 @@
       ? String(Math.round(audio.currentTime / duration * 1000))
       : "0";
   };
+
   const clearActiveUrl = () => {
     if (activeObjectUrl) {
       try { URL.revokeObjectURL(activeObjectUrl); } catch {}
       activeObjectUrl = null;
     }
   };
-  const stopLocalMusic = () => {
+
+  const stopLocalMusic = ({ keepSpeaker = false, persist = true } = {}) => {
     localMusicPlaying = false;
     activeTrackId = null;
+    activeTrackName = null;
+    targetResumeTime = null;
+    if (activeMode === "local") {
+      activeMode = "off";
+      setWaitingForGesture(false);
+    }
     audio.pause();
     audio.removeAttribute("src");
     clearActiveUrl();
     audio.load();
     playerDock.hidden = true;
-    setSpeakerState(builtinPlaying);
+    playerToggle.textContent = "▶";
+    playerToggle.setAttribute("aria-label", "Putar musik");
+    if (!keepSpeaker) setSpeakerState(builtinPlaying);
+    if (persist) savePlaybackState(false);
     loadLibrary().catch(() => {});
   };
+
   const openChooser = (showLocalPanel = false) => {
     uploadPanel.hidden = !showLocalPanel;
     status.textContent = "";
@@ -221,9 +498,36 @@
     loadLibrary().catch(error => { status.textContent = error.message; });
   };
 
-  const playTrack = async track => {
-    if (builtinPlaying) toggleBuiltin();
+  const applyTargetSeek = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds <= 0) return;
+    const seekNow = () => {
+      let target = seconds;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        if (target >= audio.duration) {
+          target = audio.loop ? (target % audio.duration) : Math.max(0, audio.duration - 0.15);
+        }
+      }
+      try {
+        audio.currentTime = target;
+      } catch {}
+      updatePlayerProgress();
+    };
+    if (audio.readyState >= 1) {
+      seekNow();
+    } else {
+      audio.addEventListener("loadedmetadata", seekNow, { once: true });
+    }
+  };
+
+  const playTrack = async (track, { startTime = 0, autoPlay = true, showDock = true, isAutoRestore = false } = {}) => {
+    if (builtinPlaying) stopBuiltin({ persist: false, fast: true });
     clearActiveUrl();
+    isRestoring = isAutoRestore;
+    activeMode = "local";
+    activeTrackId = track.id;
+    activeTrackName = track.name;
+    targetResumeTime = startTime > 0 ? startTime : 0;
+
     if (track.blob) {
       activeObjectUrl = URL.createObjectURL(track.blob);
       audio.src = activeObjectUrl;
@@ -231,21 +535,102 @@
       audio.src = `/api/music/${encodeURIComponent(track.id)}`;
     }
     audio.load();
-    document.getElementById("music-player-title").textContent = `Backsound · ${track.name}`;
-    playerDock.hidden = false;
-    activeTrackId = track.id;
+    playerTitle.textContent = `Backsound · ${track.name}`;
+    playerDock.hidden = !showDock;
+    if (startTime > 0) {
+      applyTargetSeek(startTime);
+    }
+
+    if (!autoPlay) {
+      localMusicPlaying = false;
+      playerToggle.textContent = "▶";
+      playerToggle.setAttribute("aria-label", "Putar musik");
+      setSpeakerState(false);
+      isRestoring = false;
+      savePlaybackState(false);
+      return;
+    }
+
     try {
       await audio.play();
+      if (startTime > 0 && audio.currentTime < 0.5 && audio.readyState >= 1) {
+        applyTargetSeek(startTime);
+      }
       localMusicPlaying = true;
+      setWaitingForGesture(false);
       setSpeakerState(true);
-      status.textContent = `Memutar ${track.name}.`;
-      await loadLibrary();
+      claimPlayback();
+      isRestoring = false;
+      savePlaybackState(true);
+      if (!isAutoRestore) {
+        status.textContent = `Memutar ${track.name}.`;
+        await loadLibrary();
+      }
     } catch (error) {
-      localMusicPlaying = false;
-      setSpeakerState(builtinPlaying);
-      status.textContent = `Musik tidak dapat diputar: ${error.message}`;
+      isRestoring = false;
+      if (isAutoRestore) {
+        // Browser autoplay policy paused playback on fresh load — keep state & resume on first interaction
+        localMusicPlaying = false;
+        setSpeakerState(true);
+        setWaitingForGesture(true);
+        attachGestureResume();
+      } else {
+        localMusicPlaying = false;
+        setSpeakerState(builtinPlaying);
+        status.textContent = `Musik tidak dapat diputar: ${error.message}`;
+        savePlaybackState(false);
+      }
     }
   };
+
+  let gestureAttached = false;
+  const resumePendingAudio = async () => {
+    if (!waitingForGesture) return;
+    if (activeMode === "builtin" && builtinPlaying && ambientContext) {
+      try {
+        await ambientContext.resume();
+        if (ambientContext.state === "running") {
+          setWaitingForGesture(false);
+          claimPlayback();
+          savePlaybackState(true);
+        }
+      } catch {}
+    } else if (activeMode === "local" && activeTrackId) {
+      try {
+        if (Number.isFinite(targetResumeTime) && targetResumeTime > 0 && audio.currentTime < 0.5) {
+          applyTargetSeek(targetResumeTime);
+        }
+        await audio.play();
+        localMusicPlaying = true;
+        setWaitingForGesture(false);
+        setSpeakerState(true);
+        claimPlayback();
+        savePlaybackState(true);
+      } catch {}
+    }
+  };
+
+  const attachGestureResume = () => {
+    if (gestureAttached) return;
+    gestureAttached = true;
+    const onFirstGesture = () => {
+      gestureAttached = false;
+      lastGestureResumeAt = Date.now();
+      window.removeEventListener("pointerdown", onFirstGesture, true);
+      window.removeEventListener("touchstart", onFirstGesture, true);
+      window.removeEventListener("keydown", onFirstGesture, true);
+      window.removeEventListener("click", onFirstGesture, true);
+      resumePendingAudio();
+    };
+    window.addEventListener("pointerdown", onFirstGesture, true);
+    window.addEventListener("touchstart", onFirstGesture, true);
+    window.addEventListener("keydown", onFirstGesture, true);
+    window.addEventListener("click", onFirstGesture, true);
+  };
+
+  resumeHint.addEventListener("click", () => {
+    resumePendingAudio();
+  });
 
   const loadLibrary = async () => {
     const tracks = await getAllLocalTracks();
@@ -267,7 +652,7 @@
       const play = document.createElement("button");
       play.type = "button";
       play.textContent = activeTrackId === track.id && localMusicPlaying ? "Putar Ulang" : "Putar";
-      play.addEventListener("click", () => playTrack(track));
+      play.addEventListener("click", () => playTrack(track, { startTime: 0, autoPlay: true, showDock: true }));
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "Hapus";
@@ -313,7 +698,7 @@
           ? `${firstAdded.name} berhasil ditambahkan dan siap diputar kapan saja.`
           : `${added} musik berhasil ditambahkan. Bebas tambah lagi kapan saja!`;
       if (firstAdded && !localMusicPlaying) {
-        await playTrack(firstAdded);
+        await playTrack(firstAdded, { startTime: 0, autoPlay: true, showDock: true });
       }
     } else {
       status.textContent = "Format harus MP3, WAV, OGG, WebM, M4A, MP4, AAC, OPUS, atau FLAC.";
@@ -321,52 +706,70 @@
   };
 
   speaker.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
     if (event.detail > 1) {
       if (pendingClick !== null) window.clearTimeout(pendingClick);
       pendingClick = null;
-      event.preventDefault();
-      event.stopImmediatePropagation();
       openChooser(false);
       return;
     }
-    if (event.detail === 1 && localMusicPlaying) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      pendingClick = window.setTimeout(() => {
-        pendingClick = null;
+    if (waitingForGesture) {
+      resumePendingAudio();
+      return;
+    }
+    if (Date.now() - lastGestureResumeAt < 450) {
+      return;
+    }
+    if (pendingClick !== null) window.clearTimeout(pendingClick);
+    pendingClick = window.setTimeout(() => {
+      pendingClick = null;
+      if (activeMode === "local" && activeTrackId !== null) {
         playerDock.hidden = !playerDock.hidden;
-      }, 280);
-      return;
-    }
-    if (event.detail === 1 && activeTrackId !== null) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      playerDock.hidden = !playerDock.hidden;
-      return;
-    }
-    if (event.detail === 1) builtinPlaying = !builtinPlaying;
-  }, true);
+        savePlaybackState();
+        return;
+      }
+      if (builtinPlaying) {
+        stopBuiltin({ persist: true });
+      } else {
+        startBuiltin({ fast: false, persist: true });
+      }
+    }, 220);
+  });
+
+  speaker.addEventListener("contextmenu", event => {
+    event.preventDefault();
+    openChooser(false);
+  });
 
   document.getElementById("music-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
   document.getElementById("music-player-list").addEventListener("click", () => openChooser(true));
-  document.getElementById("music-player-close").addEventListener("click", () => { playerDock.hidden = true; });
-  document.getElementById("music-player-stop").addEventListener("click", stopLocalMusic);
+  document.getElementById("music-player-close").addEventListener("click", () => {
+    playerDock.hidden = true;
+    savePlaybackState();
+  });
+  document.getElementById("music-player-stop").addEventListener("click", () => stopLocalMusic());
 
   audio.addEventListener("play", () => {
     localMusicPlaying = true;
+    setWaitingForGesture(false);
     playerToggle.textContent = "Ⅱ";
     playerToggle.setAttribute("aria-label", "Jeda musik");
     setSpeakerState(true);
+    claimPlayback();
+    if (!isRestoring) savePlaybackState(true);
   });
   audio.addEventListener("pause", () => {
     playerToggle.textContent = "▶";
     playerToggle.setAttribute("aria-label", "Putar musik");
+    if (isRestoring || suspendedByOtherTab) return;
     if (localMusicPlaying) {
       localMusicPlaying = false;
       setSpeakerState(builtinPlaying);
+      savePlaybackState(false);
     }
   });
   audio.addEventListener("ended", () => {
@@ -375,8 +778,16 @@
     playerToggle.textContent = "▶";
     playerToggle.setAttribute("aria-label", "Putar musik");
     setSpeakerState(builtinPlaying);
+    savePlaybackState(false);
   });
-  audio.addEventListener("timeupdate", updatePlayerProgress);
+  audio.addEventListener("timeupdate", () => {
+    updatePlayerProgress();
+    const now = Date.now();
+    if (localMusicPlaying && now - lastSavedTimeStamp >= 350) {
+      lastSavedTimeStamp = now;
+      savePlaybackState(true);
+    }
+  });
   audio.addEventListener("loadedmetadata", updatePlayerProgress);
   audio.addEventListener("durationchange", updatePlayerProgress);
 
@@ -395,26 +806,43 @@
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       audio.currentTime = Number(seek.value) / 1000 * audio.duration;
       updatePlayerProgress();
+      savePlaybackState();
     }
   });
-  loopButton.addEventListener("click", () => {
-    audio.loop = !audio.loop;
+
+  const syncLoopUi = () => {
     loopButton.dataset.loop = String(audio.loop);
     loopButton.setAttribute("aria-label", audio.loop ? "Ulangi lagu aktif" : "Ulangi lagu nonaktif");
     loopButton.title = audio.loop ? "Ulangi otomatis (Loop aktif)" : "Ulangi otomatis (Loop mati)";
-  });
-  volumeButton.addEventListener("click", () => {
-    audio.muted = !audio.muted;
+  };
+  const syncVolumeUi = () => {
     volumeButton.textContent = audio.muted ? "🔇" : "🔊";
     volumeButton.setAttribute("aria-label", audio.muted ? "Nyalakan suara musik" : "Bisukan musik");
     volumeButton.title = audio.muted ? "Nyalakan suara musik" : "Bisukan musik";
+    if (ambientContext && ambientGain && builtinPlaying) {
+      const now = ambientContext.currentTime;
+      ambientGain.gain.cancelScheduledValues(now);
+      ambientGain.gain.setValueAtTime(ambientGain.gain.value, now);
+      ambientGain.gain.linearRampToValueAtTime(audio.muted ? 0 : 0.18, now + 0.15);
+    }
+  };
+
+  loopButton.addEventListener("click", () => {
+    audio.loop = !audio.loop;
+    syncLoopUi();
+    savePlaybackState();
+  });
+  volumeButton.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    syncVolumeUi();
+    savePlaybackState();
   });
 
   document.querySelectorAll("[data-music-source]").forEach(button => {
     button.addEventListener("click", () => {
       if (button.dataset.musicSource === "builtin") {
-        stopLocalMusic();
-        if (!builtinPlaying) toggleBuiltin();
+        stopLocalMusic({ keepSpeaker: true, persist: false });
+        startBuiltin({ fast: false, persist: true });
         status.textContent = "Backsound bawaan Space ambient dipilih.";
         dialog.close();
         return;
@@ -442,5 +870,94 @@
       status.textContent = error.message || "Gagal menambahkan musik.";
     }
   });
+
+  // Prevent double audio echo if user opens another tab while music plays
+  if (syncChannel) {
+    syncChannel.onmessage = (event) => {
+      const msg = event && event.data;
+      if (!msg || msg.type !== "claim" || msg.tabId === TAB_ID) return;
+      if (localMusicPlaying || builtinPlaying) {
+        suspendedByOtherTab = true;
+        if (localMusicPlaying) {
+          localMusicPlaying = false;
+          audio.pause();
+        }
+        if (builtinPlaying) {
+          builtinPlaying = false;
+          if (ambientContext && ambientGain) {
+            try {
+              const now = ambientContext.currentTime;
+              ambientGain.gain.cancelScheduledValues(now);
+              ambientGain.gain.setValueAtTime(ambientGain.gain.value, now);
+              ambientGain.gain.linearRampToValueAtTime(0, now + 0.15);
+            } catch {}
+          }
+        }
+        setWaitingForGesture(false);
+        setSpeakerState(false);
+      }
+    };
+  }
+
+  // Save exact timestamp right before navigating away to any page
+  const flushStateBeforeLeave = () => {
+    if (activeMode !== "off") {
+      savePlaybackState();
+    }
+  };
+  document.addEventListener("click", (event) => {
+    const link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (link && activeMode !== "off") {
+      savePlaybackState();
+    }
+  }, true);
+  window.addEventListener("pagehide", flushStateBeforeLeave);
+  window.addEventListener("beforeunload", flushStateBeforeLeave);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushStateBeforeLeave();
+  });
+
+  // Auto-restore backsound seamlessly when opening any new page
+  const restoreOnLoad = async () => {
+    const saved = readSavedState();
+    if (!saved) return;
+
+    audio.loop = saved.loop !== false;
+    audio.muted = Boolean(saved.muted);
+    syncLoopUi();
+    syncVolumeUi();
+
+    if (saved.mode === "builtin" && saved.playing) {
+      await startBuiltin({ fast: true, persist: false });
+      return;
+    }
+
+    if (saved.mode === "local" && saved.trackId) {
+      activeMode = "local";
+      activeTrackId = saved.trackId;
+      activeTrackName = saved.trackName || "Musik";
+      playerTitle.textContent = `Backsound · ${activeTrackName}`;
+      playerDock.hidden = !saved.dockOpen;
+      setSpeakerState(Boolean(saved.playing));
+
+      const track = await getLocalTrackById(saved.trackId);
+      if (!track) {
+        stopLocalMusic({ persist: true });
+        return;
+      }
+
+      const elapsedSec = saved.savedAt ? Math.max(0, (Date.now() - Number(saved.savedAt)) / 1000) : 0;
+      const resumeAt = Math.max(0, Number(saved.currentTime || 0) + (saved.playing && elapsedSec < 10 ? elapsedSec : 0));
+
+      await playTrack(track, {
+        startTime: resumeAt,
+        autoPlay: Boolean(saved.playing),
+        showDock: Boolean(saved.dockOpen),
+        isAutoRestore: true,
+      });
+    }
+  };
+
+  restoreOnLoad().catch(() => {});
 })();
 </script>
