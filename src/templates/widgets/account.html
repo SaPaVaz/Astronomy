@@ -858,14 +858,13 @@
     }
   };
   window.__astronomyOpenCreatorDialog = () => {
-    if (!creatorDialog) return;
-    if (dialog.open) dialog.close();
-    if (!creatorDialog.open) creatorDialog.showModal();
-    renderCreatorDialog();
+    window.location.href = "/creator";
   };
   const creatorOpenBtnEl = document.getElementById("account-creator-open");
   if (creatorOpenBtnEl) {
-    creatorOpenBtnEl.addEventListener("click", () => window.__astronomyOpenCreatorDialog());
+    creatorOpenBtnEl.addEventListener("click", () => {
+      window.location.href = "/creator";
+    });
   }
   const creatorCloseEl = document.getElementById("admin-creator-close");
   if (creatorCloseEl && creatorDialog) {

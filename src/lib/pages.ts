@@ -16,7 +16,8 @@ export type PageName =
   | "game"
   | "streak"
   | "galaxy-strike"
-  | "satellite";
+  | "satellite"
+  | "creator";
 
 const htmlCache = new Map<PageName, string>();
 

@@ -1641,7 +1641,7 @@
         case "next-question": if(activeLevel&&quizCorrect&&quizQuestionIndex<activeLevel.questions.length-1){quizQuestionIndex++;quizCorrect=false;quizClueShown=false;quizWrongAnswers=[];quizFeedback="Pilih jawaban terbaik.";render();}break;
         case "show-quiz-clue": if(isAdmin()){quizClueShown=true;render();}break;
         case "show-daily-clue": if(isAdmin()){dailyClueShown=true;render();}break;
-        case "open-creator-profile": if(isAdmin() && typeof window.__astronomyOpenCreatorDialog === "function"){window.__astronomyOpenCreatorDialog();}break;
+        case "open-creator-profile": if(isAdmin()){window.location.href="/creator";}break;
         case "refresh-members": if(isAdmin()){adminMembersLoaded=false;loadAdminMembers(true);}break;
         case "set-member-role": {
           if (!isAdmin()) break;
