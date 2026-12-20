@@ -38,7 +38,7 @@ export async function GET_INFO(request: Request) {
         school: "Pelajar Jaz Academy",
         photoUrl: "/api/admin/creator/photo",
         intro:
-          "Hello namaku Rafandra adelard alif kalian bisa memanggilku Fandra, Rafa, atau juga Alif, teman-temanku memanggilku Fandra aku pelajar dari Jaz academy.",
+          "Halo namaku Rafandra adelard alif kalian bisa memanggilku Fandra, Rafa, atau juga Alif, teman-temanku memanggilku Fandra aku pelajar dari Jaz academy.",
         jazTitle: "Apa itu Jaz Academy ??",
         jazBody:
           "Jaz academy adalah sekolah yang cenderung belajar tentang ilmu komputer / IT, di Jaz academy juga kita gak belajar bahasa inggris yang gampang, kita langsung belajar tentang IELTS, latihan practice speaking english, oh ya disini juga kita dilatih untuk mandiri.",
