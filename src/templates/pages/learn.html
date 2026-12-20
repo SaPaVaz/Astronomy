@@ -772,8 +772,8 @@
       <button type="button" class="menu-card" data-open-topic="spectrum-analyzer">
         <span class="menu-card-icon">🔭</span>
         <span class="menu-card-num">Bab 12 · Proyek</span>
-        <strong>SDSS Spectrum Analyzer</strong>
-        <span class="menu-card-desc">Praktik langsung membuka &amp; membaca data spektrum bintang asli dari teleskop SDSS DR17</span>
+        <strong>SDSS (Sloan Digital Sky Survey)</strong>
+        <span class="menu-card-desc">Mengenal SDSS ("Google Maps 3D alam semesta"), siapa pemiliknya, cara kerjanya, &amp; link resmi sdss.org</span>
       </button>
     </section>
 
@@ -1200,126 +1200,41 @@ print(f"Periode orbit Mars ≈ {periode_tahun:.2f} tahun")</code></pre>
     </section>
 
     <section class="topic" id="spectrum-analyzer">
-      <div class="eyebrow">12 · Proyek praktik data asli</div>
-      <h2>Proyek: Stellar Spectrum Analyzer (Data Asli SDSS)</h2>
+      <div class="eyebrow">12 · Proyek &amp; arsip langit dunia</div>
+      <h2>Mengenal SDSS (Sloan Digital Sky Survey)</h2>
       <div class="topic-intro">
         <strong>Bab ini membahas tentang apa?</strong>
-        Bab ini adalah <b>proyek praktik langsung memakai data bintang &amp; galaksi sungguhan</b> hasil pemotretan teleskop <b>SDSS (Sloan Digital Sky Survey DR17)</b>. Di sini kamu bisa membuka langsung halaman spektrum bintang panas, bintang mirip Matahari, katai merah, hingga galaksi ber-redshift di SDSS SkyServer—sekaligus mengunduh berkas <code>.fits</code> aslinya untuk dianalisis memakai Python.
+        Bab ini menjelaskan secara singkat, detail, dan gampang dipahami tentang <b>SDSS (Sloan Digital Sky Survey)</b>: apa itu SDSS, milik siapa saja proyek raksasa ini, di mana teleskopnya berada, bagaimana cara kerjanya merekam cahaya jutaan bintang dan galaksi, serta tautan resmi ke <b>sdss.org</b>.
       </div>
-      <p>Kamu bisa langsung membuka dan mengunduh <strong>data spektrum bintang &amp; galaksi asli dari teleskop SDSS (Sloan Digital Sky Survey DR17)</strong> lewat tautan resmi di bawah ini. Di halaman SDSS SkyServer kamu bisa langsung melihat grafik pelangi cahaya, garis Fraunhofer, suhu/kelas bintang, hingga nilai redshift-nya, atau mengunduh berkas <code>.fits</code> aslinya untuk diolah sendiri dengan Python.</p>
 
       <div class="grid">
         <article class="card">
-          <h3>Bintang A0 (Panas · Biru-Putih)</h3>
-          <p>Bintang panas (~9.750 K) dengan garis serapan Hidrogen Balmer (Hα, Hβ, Hγ, Hδ) sangat kuat.</p>
-          <p class="meta">Plate 3105 · MJD 54825 · Fiber 557 · z = −0,00033</p>
-          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=557" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
-            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/104/spectra/lite/3105/spec-3105-54825-0557.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
-          </div>
+          <h3>Apa itu SDSS?</h3>
+          <p><strong>SDSS (Sloan Digital Sky Survey)</strong> adalah proyek pemetaan langit digital raksasa yang berjalan sejak tahun 2000. Gampangnya, bayangkan <strong>"Google Maps versi 3D untuk alam semesta"</strong>: SDSS memotret langit malam sekaligus merekam spektrum ("barcode" cahaya) jutaan bintang, galaksi, dan kuasar, lalu membuka datanya <strong>gratis untuk semua orang</strong>.</p>
         </article>
         <article class="card">
-          <h3>Bintang G2 (Mirip Matahari)</h3>
-          <p>Bintang kuning (~5.825 K) yang spektrum &amp; garis Fraunhofer-nya (Ca II, Mg b, Na D, Hα) sangat mirip Matahari.</p>
-          <p class="meta">Plate 3105 · MJD 54825 · Fiber 640 · z = −0,00007</p>
-          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=640" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
-            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/104/spectra/lite/3105/spec-3105-54825-0640.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
-          </div>
+          <h3>Punya / Milik Siapa Saja?</h3>
+          <p>SDSS <strong>bukan milik satu orang atau satu negara</strong>, melainkan <strong>kolaborasi internasional</strong> yang dikelola <em>Astrophysical Research Consortium (ARC)</em>. Pendanaan utamanya dari <strong>Alfred P. Sloan Foundation</strong> (asal nama "Sloan"), didukung <strong>NSF</strong>, <strong>U.S. Department of Energy</strong>, serta lebih dari 50 universitas &amp; lembaga riset dunia (seperti <strong>Johns Hopkins, Princeton, Chicago, Fermilab, Max Planck Jerman, Jepang, Inggris, hingga Tiongkok</strong>).</p>
         </article>
         <article class="card">
-          <h3>Bintang K5 (Oranye)</h3>
-          <p>Bintang lebih dingin (~4.450 K) dengan puncak warna bergeser ke oranye–merah serta garis Natrium &amp; logam kuat.</p>
-          <p class="meta">Plate 3105 · MJD 54825 · Fiber 528 · z = −0,00003</p>
-          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=528" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
-            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/104/spectra/lite/3105/spec-3105-54825-0528.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
-          </div>
+          <h3>Di Mana Teleskopnya &amp; Cara Kerjanya?</h3>
+          <p>SDSS memakai teleskop utama berdiameter <strong>2,5 meter</strong> di <strong>Apache Point Observatory (New Mexico, AS)</strong> untuk langit utara dan <strong>Las Campanas Observatory (Chili)</strong> untuk langit selatan. Uniknya, teleskop ini tidak memotret satu bintang per satu, melainkan memakai ratusan <strong>serat optik berrobot (SDSS-V)</strong> untuk merekam spektrum ratusan bintang dan galaksi sekaligus dalam sekali bidik!</p>
         </article>
         <article class="card">
-          <h3>Bintang M2 (Katai Merah)</h3>
-          <p>Bintang katai merah dingin (~2.950 K) dengan puncak spektrum condong ke inframerah dekat &amp; pita molekul TiO.</p>
-          <p class="meta">Plate 2109 · MJD 53468 · Fiber 313 · z = +0,00009</p>
-          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=2109&amp;mjd=53468&amp;fiber=313" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
-            <a class="detail-link" href="https://data.sdss.org/sas/dr17/sdss/spectro/redux/26/spectra/lite/2109/spec-2109-53468-0313.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Galaksi SDSS (Redshift z ≈ 0,107)</h3>
-          <p>Contoh nyata pergeseran merah kosmik (~30.493 km/s): seluruh garis spektrumnya bergeser ~10,7% ke arah merah.</p>
-          <p class="meta">Plate 6110 · MJD 56279 · Fiber 32 · z = +0,10746</p>
-          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=6110&amp;mjd=56279&amp;fiber=32" target="_blank" rel="noopener noreferrer">Buka di SkyServer ↗</a>
-            <a class="detail-link" href="https://data.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/6110/spec-6110-56279-0032.fits" target="_blank" rel="noopener noreferrer">Unduh FITS ↗</a>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Portal Pencarian Resmi SDSS</h3>
-          <p>Mau cari bintang, galaksi, atau kuasar lain dari jutaan objek langit? Jelajahi langsung katalog &amp; peta langit resmi SDSS DR17.</p>
-          <div class="extra-links" style="margin-top:12px;margin-bottom:0">
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/VisualTools/navi" target="_blank" rel="noopener noreferrer">Peta Langit Navigate ↗</a>
-            <a class="detail-link" href="https://skyserver.sdss.org/dr17/SearchTools/sql" target="_blank" rel="noopener noreferrer">SQL Search ↗</a>
-            <a class="detail-link" href="https://data.sdss.org/sas/dr17/" target="_blank" rel="noopener noreferrer">Arsip FITS SAS ↗</a>
-          </div>
+          <h3>Apa Manfaat &amp; Hasil Besarnya?</h3>
+          <p>SDSS telah memetakan ratusan juta objek langit dan jutaan spektrum asli. Datanya dipakai ilmuwan dunia untuk <strong>membuat peta 3D galaksi terbesar</strong>, mengukur percepatan mengembangnya alam semesta (<strong>energi gelap</strong>), melacak sejarah pembentukan <strong>Galaksi Bima Sakti</strong>, hingga menemukan ribuan lubang hitam supermasif.</p>
         </article>
       </div>
 
-      <div class="interactive-box" aria-label="Buka langsung objek SDSS berdasarkan Plate, MJD, dan Fiber">
-        <h3>Buka Langsung Spektrum SDSS Lainnya (Plate · MJD · Fiber)</h3>
-        <form class="inline-form" id="sdss-link-form">
-          <label>
-            Plate
-            <input id="sdss-plate" type="number" min="1" max="99999" value="3105" required>
-          </label>
-          <label>
-            MJD
-            <input id="sdss-mjd" type="number" min="50000" max="70000" value="54825" required>
-          </label>
-          <label>
-            Fiber ID
-            <input id="sdss-fiber" type="number" min="1" max="2000" value="640" required>
-          </label>
-          <a id="sdss-direct-link" class="action-btn primary" style="align-self:flex-end;display:inline-block" href="https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=3105&amp;mjd=54825&amp;fiber=640" target="_blank" rel="noopener noreferrer">Buka di SDSS SkyServer ↗</a>
-        </form>
+      <div class="interactive-box" aria-label="Tautan resmi Sloan Digital Sky Survey">
+        <h3>Kunjungi Website Resmi SDSS</h3>
+        <p style="margin:0 0 14px;color:var(--muted)">Semua berita riset terbaru, peta langit, panduan belajar, dan akses data terbuka SDSS bisa kamu buka langsung di portal resminya:</p>
+        <div class="extra-links" style="margin:0">
+          <a class="action-btn primary" style="display:inline-block" href="https://www.sdss.org/" target="_blank" rel="noopener noreferrer">Buka Website Resmi SDSS (https://www.sdss.org/) ↗</a>
+        </div>
       </div>
 
-      <div class="note"><strong>Tips eksplorasi:</strong> Buka <em>Bintang A0</em> dan <em>Bintang M2</em> di tab sebelah-sebelahan pada SDSS SkyServer—kamu langsung bisa melihat sendiri puncak kurva spektrum bergeser dari biru ke merah sesuai <strong>Hukum Wien</strong>!</div>
-
-      <details class="code-fold">
-        <summary>Lihat kode Python untuk analisis FITS SDSS secara lokal</summary>
-        <pre><code>import urllib.parse, urllib.request, json
-import numpy as np
-from astropy.io import fits
-import matplotlib.pyplot as plt
-
-plate, mjd, fiber = 3105, 54825, 640
-sql = f"SELECT TOP 1 run2d,survey,class,subclass,z FROM SpecObj WHERE plate={plate} AND mjd={mjd} AND fiberid={fiber}"
-url_sql = "https://skyserver.sdss.org/dr17/SkyServerWS/SearchTools/SqlSearch?cmd=" + urllib.parse.quote(sql) + "&amp;format=json"
-meta = json.loads(urllib.request.urlopen(url_sql).read())[0]["Rows"][0]
-tree = "eboss" if meta["survey"] in ("boss", "eboss") else "sdss"
-
-fits_url = f"https://data.sdss.org/sas/dr17/{tree}/spectro/redux/{meta['run2d']}/spectra/lite/{plate:04d}/spec-{plate:04d}-{mjd}-{fiber:04d}.fits"
-with fits.open(fits_url) as hdul:
-    coadd = hdul["COADD"].data
-    lam = 10 ** coadd["loglam"]   # Panjang gelombang (Angstrom)
-    flux = coadd["flux"]          # Fluks (10^-17 erg/cm^2/s/A)
-
-z = float(meta["z"])
-beta = ((1 + z)**2 - 1) / ((1 + z)**2 + 1)
-print(f"{meta['class']} {meta['subclass']} | z = {z:+.6f} | v_rel = {beta * 299792.458:+.1f} km/s")
-
-fraunhofer = {"Ca II K": 3933.7, "Hβ": 4861.3, "Mg b": 5175.4, "Na D": 5892.9, "Hα": 6562.8}
-plt.figure(figsize=(10, 4.5))
-plt.plot(lam, flux, lw=0.8, label="Fluks SDSS DR17")
-for nama, lam0 in fraunhofer.items():
-    plt.axvline(lam0 * (1 + z), ls="--", alpha=0.6, label=f"{nama} ({lam0*(1+z):.1f} Å)")
-plt.xlabel("Panjang Gelombang (Å)")
-plt.ylabel("Fluks (10⁻¹⁷ erg/cm²/s/Å)")
-plt.legend(ncol=3, fontsize=8)
-plt.tight_layout()
-plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
-      </details>
+      <div class="note"><strong>Ringkasan 1 kalimat buat gampang diingat:</strong> SDSS adalah <em>proyek kolaborasi universitas dunia (didanai Yayasan Sloan)</em> yang membuat <strong>peta 3D &amp; arsip cahaya jutaan bintang dan galaksi secara gratis</strong> lewat teleskop di AS dan Chili.</div>
     </section>
 
     <section class="topic" id="rujukan">
@@ -1330,8 +1245,7 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         <a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">NASA: Black Holes ↗</a>
         <a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">MAST ↗</a>
         <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia ↗</a>
-        <a href="https://skyserver.sdss.org/dr17/" target="_blank" rel="noopener noreferrer">SDSS DR17 SkyServer ↗</a>
-        <a href="https://data.sdss.org/sas/dr17/" target="_blank" rel="noopener noreferrer">SDSS Science Archive ↗</a>
+        <a href="https://www.sdss.org/" target="_blank" rel="noopener noreferrer">SDSS (Sloan Digital Sky Survey) ↗</a>
         <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">IAU ↗</a>
       </div>
       <div class="link-row">
@@ -1705,33 +1619,6 @@ plt.savefig("sdss_spectrum.png", dpi=150)</code></pre>
         });
       });
       syncFromZ();
-    }
-
-    // 3. SDSS Direct SkyServer Link Builder (no server fetch needed)
-    const sdssPlate = document.getElementById("sdss-plate");
-    const sdssMjd = document.getElementById("sdss-mjd");
-    const sdssFiber = document.getElementById("sdss-fiber");
-    const sdssDirectLink = document.getElementById("sdss-direct-link");
-    const sdssLinkForm = document.getElementById("sdss-link-form");
-
-    function updateSdssDirectLink() {
-      if (!sdssPlate || !sdssMjd || !sdssFiber || !sdssDirectLink) return;
-      const p = encodeURIComponent(sdssPlate.value || "3105");
-      const m = encodeURIComponent(sdssMjd.value || "54825");
-      const f = encodeURIComponent(sdssFiber.value || "640");
-      sdssDirectLink.href = `https://skyserver.sdss.org/dr17/VisualTools/quickobj?plate=${p}&mjd=${m}&fiber=${f}`;
-    }
-
-    if (sdssLinkForm && sdssDirectLink) {
-      [sdssPlate, sdssMjd, sdssFiber].forEach(el => {
-        if (el) el.addEventListener("input", updateSdssDirectLink);
-      });
-      sdssLinkForm.addEventListener("submit", event => {
-        event.preventDefault();
-        updateSdssDirectLink();
-        window.open(sdssDirectLink.href, "_blank", "noopener,noreferrer");
-      });
-      updateSdssDirectLink();
     }
 
     window.addEventListener("resize", () => {
