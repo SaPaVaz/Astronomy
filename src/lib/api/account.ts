@@ -4,6 +4,7 @@ import {
   getAuthenticatedUser,
   getSessionModeration,
   getSessionToken,
+  getSignedSessionPayload,
   issueSessionCookie,
   readAccountStore,
   withAccountLock,
@@ -46,8 +47,16 @@ export async function GET(request: Request) {
 
   const { userId, user } = authenticated;
   const rawToken = getSessionToken(request);
+  const signedPayload = getSignedSessionPayload(request);
+  const needsCookieRefresh = Boolean(
+    rawToken &&
+      (!rawToken.startsWith("v1.") ||
+        !signedPayload ||
+        signedPayload.rl !== user.role ||
+        signedPayload.nm !== user.name)
+  );
   let extraHeaders: Record<string, string> | undefined;
-  if (rawToken && !rawToken.startsWith("v1.")) {
+  if (needsCookieRefresh) {
     try {
       const upgradedCookie = await withAccountLock(async () => {
         const store = await readAccountStore();

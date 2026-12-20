@@ -98,12 +98,13 @@ function getSessionSecret(): Buffer {
   return crypto.createHash("sha256").update(configured, "utf-8").digest();
 }
 
-interface SignedSessionPayload {
+export interface SignedSessionPayload {
   uid: string;
   un: string;
   nm: string;
   ph: string | null;
   rl?: UserRole;
+  iat?: number;
   exp: number;
 }
 
@@ -145,12 +146,14 @@ function verifySignedSession(token: string): SignedSessionPayload | null {
     }
     const ph = typeof parsed.ph === "string" ? parsed.ph : null;
     const rl: UserRole = parsed.rl === "admin" || isOwnerAccount(parsed.un) ? "admin" : "member";
+    const iat = typeof parsed.iat === "number" && Number.isFinite(parsed.iat) ? parsed.iat : undefined;
     return {
       uid: parsed.uid,
       un: parsed.un,
       nm: parsed.nm,
       ph,
       rl,
+      iat,
       exp: parsed.exp,
     };
   } catch {
@@ -158,11 +161,18 @@ function verifySignedSession(token: string): SignedSessionPayload | null {
   }
 }
 
+export function getSignedSessionPayload(request: Request): SignedSessionPayload | null {
+  const token = getSessionToken(request);
+  if (!token) return null;
+  return verifySignedSession(token);
+}
+
 export interface AccountUser {
   username?: string;
   email?: string;
   name: string;
   role?: UserRole;
+  roleUpdatedAt?: number;
   moderation?: ModerationStatus | null;
   password_salt?: string;
   password_hash?: string;
@@ -326,7 +336,7 @@ export function issueSessionCookie(
 
   const sessionToken =
     username && name
-      ? signSessionPayload({ uid: userId, un: username, nm: name, ph: photo, rl: role, exp: expiresAt })
+      ? signSessionPayload({ uid: userId, un: username, nm: name, ph: photo, rl: role, iat: Date.now(), exp: expiresAt })
       : crypto.randomBytes(32).toString("base64url");
   const sessionKey = crypto.createHash("sha256").update(sessionToken, "utf-8").digest("hex");
   store.sessions[sessionKey] = {
@@ -471,12 +481,31 @@ export async function getAuthenticatedUser(
         (storedUser && typeof storedUser.username === "string" ? storedUser.username : null) ??
         signed.un;
       const email = storedUser && typeof storedUser.email === "string" ? storedUser.email : undefined;
+      const cloudKv = isCloudKvEnabled();
+      const storedRoleUpdatedAt =
+        storedUser && typeof storedUser.roleUpdatedAt === "number" && Number.isFinite(storedUser.roleUpdatedAt)
+          ? storedUser.roleUpdatedAt
+          : 0;
+      const cookieIssuedAt = typeof signed.iat === "number" ? signed.iat : 0;
+      let effectiveRoleInput: string | null | undefined;
+      if (isOwnerAccount(username, email)) {
+        effectiveRoleInput = "admin";
+      } else if (cloudKv) {
+        effectiveRoleInput = storedUser?.role ?? signed.rl;
+      } else if (storedRoleUpdatedAt > 0 && storedRoleUpdatedAt >= cookieIssuedAt) {
+        // Explicit Owner promote/unadmin action on this server instance takes priority
+        effectiveRoleInput = storedUser?.role ?? "member";
+      } else if (storedUser?.role === "admin" || signed.rl === "admin") {
+        // Keep promoted Admin permanent across Vercel cold starts until Owner explicitly unadmins
+        effectiveRoleInput = "admin";
+      } else {
+        effectiveRoleInput = storedUser?.role ?? signed.rl;
+      }
       const role = resolveUserRole({
         username,
         email,
-        role: storedUser?.role ?? signed.rl,
+        role: effectiveRoleInput,
       });
-      const cloudKv = isCloudKvEnabled();
       const storedName = storedUser && typeof storedUser.name === "string" && storedUser.name ? storedUser.name : null;
       const storedPhoto = storedUser && typeof storedUser.photo === "string" && storedUser.photo ? storedUser.photo : null;
       const resolvedName = cloudKv
@@ -505,10 +534,13 @@ export async function getAuthenticatedUser(
       } else if (
         storedUser &&
         !cloudKv &&
-        (storedUser.name !== mergedUser.name || (storedUser.photo ?? null) !== (mergedUser.photo ?? null))
+        (storedUser.name !== mergedUser.name ||
+          (storedUser.photo ?? null) !== (mergedUser.photo ?? null) ||
+          storedUser.role !== role)
       ) {
         storedUser.name = mergedUser.name;
         storedUser.photo = mergedUser.photo ?? null;
+        storedUser.role = role;
         await writeAccountStore(store).catch(() => {});
       }
       return { userId: signed.uid, user: mergedUser };

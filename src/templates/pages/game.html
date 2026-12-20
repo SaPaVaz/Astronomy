@@ -1505,8 +1505,11 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Gagal memuat daftar member.");
         const isDeleted = typeof window.__astronomyIsDeletedMember === "function" ? window.__astronomyIsDeletedMember : () => false;
-        adminMembersList = (Array.isArray(data.members) ? data.members : []).filter(m => !isDeleted(m.id));
+        const rawMembers = (Array.isArray(data.members) ? data.members : []).filter(m => !isDeleted(m.id));
         adminCloudDbActive = Boolean(data.cloudDb);
+        adminMembersList = typeof window.__astronomySyncOwnerRoles === "function"
+          ? window.__astronomySyncOwnerRoles(rawMembers, adminCloudDbActive)
+          : rawMembers;
         adminMembersLoaded = true;
       } catch (err) {
         adminMembersError = err.message || "Gagal memuat daftar member.";
@@ -1655,7 +1658,14 @@
           }).then(async res => {
             const out = await res.json();
             if (!res.ok) throw new Error(out.error || "Gagal mengubah tingkatan.");
-            notify(`${out.member.name} sekarang menjadi ${out.member.role === "admin" ? "Admin " : "Member 👤"}.`);
+            if (typeof window.__astronomySaveOwnerRoleOverride === "function") {
+              window.__astronomySaveOwnerRoleOverride(id, out.member.role);
+            }
+            notify(
+              out.member.role === "admin"
+                ? `${out.member.name} sekarang menjadi Admin selamanya (hanya kamu yang bisa Unadmin).`
+                : `${out.member.name} berhasil di-Unadmin dan kembali menjadi Member 👤.`
+            );
             await loadAdminMembers(true);
           }).catch(err => {
             notify(err.message || "Gagal mengubah tingkatan.");

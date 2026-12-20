@@ -60,6 +60,7 @@ export async function POST(request: Request) {
         };
       }
       target.role = nextRole as UserRole;
+      target.roleUpdatedAt = Date.now();
       await writeAccountStore(store);
       return {
         status: 200 as const,

@@ -490,6 +490,7 @@
   };
 
   const DELETED_MEMBERS_KEY = "astronomy_admin_deleted_ids";
+  const OWNER_ROLES_KEY = "astronomy_owner_role_overrides";
   const getDeletedMemberIds = () => {
     try {
       const raw = JSON.parse(localStorage.getItem(DELETED_MEMBERS_KEY) || "[]");
@@ -507,6 +508,45 @@
     } catch {}
   };
   window.__astronomyIsDeletedMember = userId => getDeletedMemberIds().includes(userId);
+
+  const getOwnerRoleOverrides = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(OWNER_ROLES_KEY) || "{}");
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch { return {}; }
+  };
+  window.__astronomySaveOwnerRoleOverride = (userId, role) => {
+    if (!userId || (role !== "admin" && role !== "member")) return;
+    try {
+      const map = getOwnerRoleOverrides();
+      map[userId] = role;
+      localStorage.setItem(OWNER_ROLES_KEY, JSON.stringify(map));
+    } catch {}
+  };
+  window.__astronomySyncOwnerRoles = (members, cloudDb) => {
+    if (!Array.isArray(members)) return [];
+    if (!currentUserIsOwner) return members;
+    const overrides = getOwnerRoleOverrides();
+    if (cloudDb) {
+      // Once Cloud KV is enabled, server store is globally authoritative
+      return members;
+    }
+    return members.map(m => {
+      if (!m || m.isOwner) return m;
+      const savedRole = overrides[m.id];
+      if ((savedRole === "admin" || savedRole === "member") && m.role !== savedRole) {
+        // Re-sync Owner's permanent role choice to server instance if /tmp cold-started
+        fetch("/api/admin/members/role", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: m.id, role: savedRole }),
+        }).catch(() => {});
+        return { ...m, role: savedRole };
+      }
+      return m;
+    });
+  };
 
   window.__astronomyModerateMember = async payload => {
     const out = await fetchJsonWithRetry("/api/admin/members/moderate", {
@@ -630,7 +670,8 @@
     try {
       const data = await fetchJsonWithRetry("/api/admin/members", { cache: "no-store" });
       const deletedSet = new Set(getDeletedMemberIds());
-      const members = (Array.isArray(data.members) ? data.members : []).filter(m => !deletedSet.has(m.id));
+      const rawMembers = (Array.isArray(data.members) ? data.members : []).filter(m => !deletedSet.has(m.id));
+      const members = window.__astronomySyncOwnerRoles(rawMembers, Boolean(data.cloudDb));
       const adminCount = members.filter(m => m.role === "admin").length;
       const memberCount = members.length - adminCount;
       membersStatus.textContent = `Total ${members.length} akun · ${adminCount} Admin · ${memberCount} Member.`;
@@ -700,8 +741,9 @@
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({ userId: m.id, role: nextRole }),
                 });
+                window.__astronomySaveOwnerRoleOverride(m.id, nextRole);
                 await renderMembersDialog();
-                window.dispatchEvent(new Event("cosmic-account-changed"));
+                window.dispatchEvent(new CustomEvent("cosmic-profile-updated", { detail: window.__astronomyCurrentUser }));
               } catch (err) {
                 membersStatus.textContent = err.message;
                 roleBtn.disabled = false;
