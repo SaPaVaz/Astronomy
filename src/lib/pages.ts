@@ -900,6 +900,41 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     "Klaim Hadiah 45 Koin Anda di Sini": "Claim Your 45 Coin Reward Here",
     "Mulai Game": "Start Game",
     "Main Lagi": "Play Again",
+    "Universitas Astronomi": "Astronomy Universities",
+    "Jelajahi kampus astronomi di seluruh dunia": "Explore astronomy universities around the world",
+    "Panduan": "Guide",
+    "Visualizer": "Visualizer",
+    "Mode Kartu (Rapi)": "Card Mode (Clean)",
+    "Mode Baca Semua": "Read All Mode",
+    "← Semua Bab Panduan": "← All Guide Chapters",
+    "← Semua Bab": "← All Chapters",
+    "Merkurius": "Mercury",
+    "Bumi": "Earth",
+    "Saturnus": "Saturn",
+    "Neptunus": "Neptune",
+    "Matahari": "Sun",
+    "Bulan": "Moon",
+    "Peta Langit": "Star Map",
+    "Orbit simulator": "Orbit Simulator",
+    "Belajar astronomi": "Learn Astronomy",
+    "Koleksi benda langit": "Celestial Collection",
+    "Tandai Bab Selesai Dibaca": "Mark Chapter as Read",
+    "✓ Tandai Bab Selesai Dibaca": "✓ Mark Chapter as Read",
+    "✓ Sudah Dibaca (Batal)": "✓ Read (Undo)",
+    "Rumus & Konsep Kunci": "Key Formulas & Concepts",
+    "Bookmark": "Bookmark",
+    "☆ Bookmark": "☆ Bookmark",
+    "★ Tersimpan": "★ Saved",
+    "Bab ini membahas tentang apa?": "What is this chapter about?",
+    "Kunjungi Website Resmi SDSS": "Visit the Official SDSS Website",
+    "Sumber & Video Pilihan": "Featured Sources & Videos",
+    "Bacaan lanjutan": "Further Reading",
+    "Tidak ada akun yang cocok.": "No matching accounts found.",
+    "Belum ada buku yang cocok dengan pencarianmu di ruangan ini.": "No books match your search in this room.",
+    "Catatan Pembaca:": "Reader's Note:",
+    "Perpustakaan Buku Astronomy · Tersedia offline di Web & Aplikasi": "Astronomy Book Library · Available offline on Web & App",
+    "Semua Negara": "All Countries",
+    "Semua Wilayah": "All Regions",
   };
 
   const EN_PATTERNS = [
@@ -916,38 +951,226 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     [new RegExp("^Update baru tersedia! \\\\((.+)\\\\)$"), "New update available! ($1)"],
     [new RegExp("^Astronomy berhasil diperbarui!$"), "Astronomy updated successfully!"],
     [new RegExp("^(\\\\d+) / 300 XP menuju level pemain berikutnya$"), "$1 / 300 XP to next player level"],
+    [new RegExp("^(\\\\d+) Buku Utama$"), "$1 Featured Books"],
+    [new RegExp("^(\\\\d+) Buku Astronomi$"), "$1 Astronomy Books"],
+    [new RegExp("^(\\\\d+) Buku$"), "$1 Books"],
+    [new RegExp("^Bab (\\\\d+) dari (\\\\d+)$"), "Chapter $1 of $2"],
+    [new RegExp("^Bab (\\\\d+) / (\\\\d+)$"), "Chapter $1 / $2"],
+    [new RegExp("^Bab (\\\\d+)$"), "Chapter $1"],
+    [new RegExp("^Bab (\\\\d+) · Proyek$"), "Chapter $1 · Project"],
+    [new RegExp("^Progres baca: (\\\\d+) dari (\\\\d+) bab$"), "Reading progress: $1 of $2 chapters"],
+    [new RegExp("^Intisari Bab (\\\\d+)$"), "Chapter $1 Takeaways"],
+    [new RegExp("^(\\\\d+) Soal$"), "$1 Questions"],
+    [new RegExp("^Kuis Pemahaman \\\\((\\\\d+) Soal\\\\)$"), "Comprehension Quiz ($1 Questions)"],
+    [new RegExp("^← Kembali ke Bab (\\\\d+)$"), "← Back to Chapter $1"],
+    [new RegExp("^Penulis: (.+) · (\\\\d+) Bab \\\\+ Kuis$"), "Author: $1 · $2 Chapters + Quiz"],
+    [new RegExp("^(\\\\d+) akun · (\\\\d+) Admin · (\\\\d+) Member$"), "$1 accounts · $2 Admin · $3 Members"],
+    [new RegExp("^Skor saat ini: (\\\\d+) / (\\\\d+) benar \\\\((\\\\d+)/(\\\\d+) terjawab\\\\)$"), "Current score: $1 / $2 correct ($3/$4 answered)"],
+    [new RegExp("^(\\\\d+) / (\\\\d+) ditemukan$"), "$1 / $2 discovered"],
+    [new RegExp("^(\\\\d+)/(\\\\d+) ditemukan$"), "$1/$2 discovered"],
+    [new RegExp("^(\\\\d+)/(\\\\d+) terbuka$"), "$1/$2 unlocked"],
   ];
+
+  const EN_CACHE_KEY = "astronomy_en_cache_v1";
+  const MAX_LOCAL_CACHE = 1800;
+  const enCache = new Map();
+  try {
+    const rawCache = localStorage.getItem(EN_CACHE_KEY);
+    if (rawCache) {
+      const parsed = JSON.parse(rawCache);
+      if (parsed && typeof parsed === "object") {
+        Object.entries(parsed).forEach(([k, v]) => {
+          if (typeof k === "string" && typeof v === "string") enCache.set(k, v);
+        });
+      }
+    }
+  } catch {}
+
+  let cacheSaveTimer = null;
+  const scheduleSaveCache = () => {
+    if (cacheSaveTimer) return;
+    cacheSaveTimer = setTimeout(() => {
+      cacheSaveTimer = null;
+      try {
+        const entries = Array.from(enCache.entries());
+        const sliced = entries.length > MAX_LOCAL_CACHE ? entries.slice(entries.length - MAX_LOCAL_CACHE) : entries;
+        const obj = {};
+        for (let i = 0; i < sliced.length; i++) obj[sliced[i][0]] = sliced[i][1];
+        localStorage.setItem(EN_CACHE_KEY, JSON.stringify(obj));
+      } catch {}
+    }, 600);
+  };
+
+  const SKIP_EXACT = new Set([
+    "ID", "EN", "AU", "XP", "MJD", "Plate", "Fiber ID", "SDSS", "NASA", "MAST",
+    "ESA Gaia", "IAU", "JWST", "LIGO", "ISS", "ASTRONOMY", "ASTRONOMY PROJECT",
+    "COSMIC QUEST", "SPACE EXPLORER", "Welcome", "Solar System", "Cosmic Quest",
+    "Galaxy Strike", "Create Account", "Download App", "Admin", "ADMIN",
+    "MEMBER", "OWNER · ADMIN", "Zoom", "Light", "Dark", "Python", "SQL", "FITS",
+    "A−", "A+", "Q", "×", "✕", "✓", "★", "☆", "→", "←", "↗", "🔇", "🔊",
+  ]);
+
+  const shouldSkipElement = (el) => {
+    if (!el) return true;
+    const tag = el.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE") {
+      return true;
+    }
+    if (el.closest) {
+      if (
+        el.closest("#lang-dialog") ||
+        el.closest("#lang-open-btn") ||
+        el.closest(".book-cover") ||
+        el.closest(".voucher-art") ||
+        el.closest("#account-open-name") ||
+        el.closest("#account-name") ||
+        el.closest("#account-username") ||
+        el.closest(".admin-member-info strong") ||
+        el.closest(".admin-member-info small") ||
+        el.closest(".member-meta strong") ||
+        el.closest(".member-meta small") ||
+        el.closest("[data-no-translate]")
+      ) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const needsAutoTranslate = (trimmed) => {
+    if (!trimmed || trimmed.length < 2 || trimmed.length > 1350) return false;
+    if (SKIP_EXACT.has(trimmed)) return false;
+    if (!/[A-Za-zÀ-ÿ]/.test(trimmed)) return false;
+    if (/^https?:\\/\\//i.test(trimmed)) return false;
+    if (/^\\S+@\\S+\\.\\S+$/.test(trimmed)) return false;
+    if (/^[\\d.,+\\-×÷=≈∝√^°′″%()\\s:\\/·–—]+(km|km\\/s|AU|K|Å|nm|Mpc|ly|th|M☉|g\\/cm³|m\\/s|s|h|j|m|d|c|Hz)?$/i.test(trimmed)) return false;
+    if (/^v\\d+(\\.\\d+)+$/i.test(trimmed)) return false;
+    if (/^@\\S+$/.test(trimmed)) return false;
+    return true;
+  };
 
   const origTextMap = new WeakMap();
   const origAttrMap = new WeakMap();
+  const origDocTitle = document.title;
+  const pendingSet = new Set();
+  const failedSet = new Set();
+  let langGen = 0;
+  let inFlightCount = 0;
   let currentLang = "id";
   try {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === "en" || saved === "id") currentLang = saved;
   } catch {}
 
-  const translateString = (raw, lang) => {
-    if (lang !== "en") return raw;
+  const replaceTrimmed = (raw, replacement) => {
+    const leadMatch = raw.match(/^\\s*/);
+    const trailMatch = raw.match(/\\s*$/);
+    const lead = leadMatch ? leadMatch[0] : "";
+    const trail = trailMatch ? trailMatch[0] : "";
+    return lead + replacement + trail;
+  };
+
+  const translateInstant = (raw, lang) => {
+    if (lang !== "en") return { text: raw, resolved: true };
     const trimmed = raw.trim();
-    if (!trimmed) return raw;
+    if (!trimmed) return { text: raw, resolved: true };
     if (Object.prototype.hasOwnProperty.call(EN_EXACT, trimmed)) {
-      return raw.replace(trimmed, EN_EXACT[trimmed]);
+      return { text: replaceTrimmed(raw, EN_EXACT[trimmed]), resolved: true };
     }
     for (let i = 0; i < EN_PATTERNS.length; i++) {
       if (EN_PATTERNS[i][0].test(trimmed)) {
-        return raw.replace(trimmed, trimmed.replace(EN_PATTERNS[i][0], EN_PATTERNS[i][1]));
+        return { text: replaceTrimmed(raw, trimmed.replace(EN_PATTERNS[i][0], EN_PATTERNS[i][1])), resolved: true };
       }
     }
-    return raw;
+    if (enCache.has(trimmed)) {
+      return { text: replaceTrimmed(raw, enCache.get(trimmed)), resolved: true };
+    }
+    return { text: raw, resolved: false };
+  };
+
+  const syncLangBadge = () => {
+    codeSpan.textContent = currentLang === "en"
+      ? (inFlightCount > 0 ? "EN…" : "EN")
+      : "ID";
+  };
+
+  const queueAutoTranslate = (strings, gen) => {
+    if (currentLang !== "en" || !strings.length || navigator.onLine === false) return;
+    const toFetch = [];
+    for (let i = 0; i < strings.length; i++) {
+      const s = strings[i];
+      if (!enCache.has(s) && !pendingSet.has(s) && !failedSet.has(s)) {
+        pendingSet.add(s);
+        toFetch.push(s);
+      }
+    }
+    if (!toFetch.length) return;
+
+    const batches = [];
+    for (let i = 0; i < toFetch.length; i += 32) {
+      batches.push(toFetch.slice(i, i + 32));
+    }
+
+    let cursor = 0;
+    const runWorker = async () => {
+      while (cursor < batches.length) {
+        if (gen !== langGen || currentLang !== "en") return;
+        const batch = batches[cursor++];
+        inFlightCount += 1;
+        syncLangBadge();
+        try {
+          const res = await fetch("/api/translate", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texts: batch }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const map = data && data.translations && typeof data.translations === "object" ? data.translations : {};
+            let gotAny = false;
+            for (let j = 0; j < batch.length; j++) {
+              const orig = batch[j];
+              pendingSet.delete(orig);
+              if (typeof map[orig] === "string" && map[orig].trim()) {
+                enCache.set(orig, map[orig].trim());
+                gotAny = true;
+              } else {
+                failedSet.add(orig);
+              }
+            }
+            if (gotAny) {
+              scheduleSaveCache();
+              if (gen === langGen && currentLang === "en") {
+                applyLanguage(document.body, false);
+              }
+            }
+          } else {
+            batch.forEach((orig) => { pendingSet.delete(orig); failedSet.add(orig); });
+          }
+        } catch {
+          batch.forEach((orig) => pendingSet.delete(orig));
+        } finally {
+          inFlightCount = Math.max(0, inFlightCount - 1);
+          syncLangBadge();
+        }
+      }
+    };
+
+    const workers = Math.min(2, batches.length);
+    for (let w = 0; w < workers; w++) runWorker();
   };
 
   let applying = false;
-  const applyLanguage = (root) => {
+  const applyLanguage = (root, allowRemote = true) => {
     if (applying) return;
     applying = true;
+    const missingVisible = [];
+    const missingHidden = [];
+    const missingSeen = new Set();
     try {
       document.documentElement.lang = currentLang;
-      codeSpan.textContent = currentLang.toUpperCase();
+      syncLangBadge();
       titleEl.textContent = currentLang === "en" ? "Language Settings" : "Pengaturan Bahasa";
       descEl.textContent = currentLang === "en"
         ? "Choose the display language for Astronomy web & app."
@@ -956,35 +1179,50 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
         btn.classList.toggle("active", btn.dataset.setLang === currentLang);
       });
 
+      if (origDocTitle) {
+        if (currentLang === "id") {
+          if (document.title !== origDocTitle) document.title = origDocTitle;
+        } else {
+          const titleRes = translateInstant(origDocTitle, "en");
+          if (titleRes.resolved) {
+            if (document.title !== titleRes.text) document.title = titleRes.text;
+          } else if (allowRemote && needsAutoTranslate(origDocTitle.trim())) {
+            missingVisible.push(origDocTitle.trim());
+            missingSeen.add(origDocTitle.trim());
+          }
+        }
+      }
+
       const targetRoot = root || document.body;
       if (!targetRoot) return;
       const walker = document.createTreeWalker(targetRoot, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
-        if (!parent) continue;
-        const tag = parent.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA") continue;
-        if (parent.closest && parent.closest("#lang-dialog")) continue;
+        if (shouldSkipElement(parent)) continue;
         const val = node.nodeValue || "";
         if (!origTextMap.has(node)) {
           origTextMap.set(node, val);
-        } else if (currentLang === "en") {
-          const prevOrig = origTextMap.get(node);
-          const expectedEn = translateString(prevOrig, "en");
-          if (val !== expectedEn && val !== prevOrig) {
-            origTextMap.set(node, val);
-          }
         } else {
           const prevOrig = origTextMap.get(node);
-          if (val !== prevOrig && translateString(prevOrig, "en") !== val) {
+          const expectedEn = translateInstant(prevOrig, "en").text;
+          if (val !== prevOrig && val !== expectedEn) {
             origTextMap.set(node, val);
           }
         }
         const baseText = origTextMap.get(node);
-        const nextText = translateString(baseText, currentLang);
-        if (node.nodeValue !== nextText) {
-          node.nodeValue = nextText;
+        const res = translateInstant(baseText, currentLang);
+        if (node.nodeValue !== res.text) {
+          node.nodeValue = res.text;
+        }
+        if (currentLang === "en" && allowRemote && !res.resolved) {
+          const trimmed = baseText.trim();
+          if (needsAutoTranslate(trimmed) && !missingSeen.has(trimmed)) {
+            missingSeen.add(trimmed);
+            const isHidden = parent.hidden || (parent.closest && parent.closest("[hidden]"));
+            if (isHidden) missingHidden.push(trimmed);
+            else missingVisible.push(trimmed);
+          }
         }
       }
 
@@ -992,19 +1230,30 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
       inputs.forEach((inp) => {
         if (!origAttrMap.has(inp)) origAttrMap.set(inp, inp.getAttribute("placeholder") || "");
         const origPh = origAttrMap.get(inp);
-        const nextPh = currentLang === "en"
-          ? origPh
-              .replace("Masukkan kode redeem…", "Enter redeem code…")
-              .replace("Cari nama atau username/gmail…", "Search name or username/email…")
-              .replace("Email atau nama pengguna", "Email or username")
-              .replace("Minimal 8 karakter", "Minimum 8 characters")
-              .replace("Nama yang ditampilkan", "Display name")
-              .replace("Tulis nama akunmu", "Enter your display name")
-              .replace("Contoh: Melanggar aturan…", "Example: Rule violation…")
-              .replace("Cari bab atau topik…", "Search chapters or topics…")
-              .replace("Cari judul atau penulis buku…", "Search book title or author…")
-              .replace("Cari negara (mis. Russia, Jepang, USA) atau nama kampus…", "Search country (e.g. Russia, Japan, USA) or university…")
-          : origPh;
+        if (currentLang === "id") {
+          if (inp.getAttribute("placeholder") !== origPh) inp.setAttribute("placeholder", origPh);
+          return;
+        }
+        let nextPh = origPh
+          .replace("Masukkan kode redeem…", "Enter redeem code…")
+          .replace("Cari nama atau username/gmail…", "Search name or username/email…")
+          .replace("Email atau nama pengguna", "Email or username")
+          .replace("Minimal 8 karakter", "Minimum 8 characters")
+          .replace("Nama yang ditampilkan", "Display name")
+          .replace("Tulis nama akunmu", "Enter your display name")
+          .replace("Contoh: Melanggar aturan…", "Example: Rule violation…")
+          .replace("Cari bab atau topik…", "Search chapters or topics…")
+          .replace("Cari judul atau penulis buku…", "Search book title or author…")
+          .replace("Cari negara (mis. Russia, Jepang, USA) atau nama kampus…", "Search country (e.g. Russia, Japan, USA) or university…");
+        if (nextPh === origPh) {
+          const phRes = translateInstant(origPh, "en");
+          if (phRes.resolved) {
+            nextPh = phRes.text;
+          } else if (allowRemote && needsAutoTranslate(origPh.trim()) && !missingSeen.has(origPh.trim())) {
+            missingSeen.add(origPh.trim());
+            missingVisible.push(origPh.trim());
+          }
+        }
         if (inp.getAttribute("placeholder") !== nextPh) {
           inp.setAttribute("placeholder", nextPh);
         }
@@ -1012,18 +1261,25 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     } finally {
       applying = false;
     }
+
+    if (currentLang === "en" && allowRemote) {
+      const prioritized = missingVisible.concat(missingHidden);
+      if (prioritized.length) {
+        queueAutoTranslate(prioritized, langGen);
+      }
+    }
   };
 
   let moTimer = null;
   const observer = new MutationObserver(() => {
     if (applying || currentLang === "id") return;
     if (moTimer) clearTimeout(moTimer);
-    moTimer = setTimeout(() => applyLanguage(document.body), 40);
+    moTimer = setTimeout(() => applyLanguage(document.body, true), 60);
   });
   observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
   openBtn.addEventListener("click", () => {
-    applyLanguage(document.body);
+    applyLanguage(document.body, true);
     if (!dialog.open) dialog.showModal();
   });
   if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
@@ -1032,13 +1288,16 @@ const MOBILE_LANDSCAPE_FULLSCREEN_SCRIPT = `
     btn.addEventListener("click", () => {
       const next = btn.dataset.setLang === "en" ? "en" : "id";
       currentLang = next;
+      langGen += 1;
+      inFlightCount = 0;
+      pendingSet.clear();
       try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
-      applyLanguage(document.body);
+      applyLanguage(document.body, true);
       dialog.close();
     });
   });
 
-  applyLanguage(document.body);
+  applyLanguage(document.body, true);
 })();
 </script>`;
 

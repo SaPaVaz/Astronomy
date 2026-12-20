@@ -13,6 +13,7 @@ import * as musicHandler from "@/lib/api/music";
 import * as musicIdHandler from "@/lib/api/music-id";
 import * as progressHandler from "@/lib/api/progress";
 import * as sdssSpectrumHandler from "@/lib/api/sdss-spectrum";
+import * as translateHandler from "@/lib/api/translate";
 import * as versionHandler from "@/lib/api/version";
 import { jsonResponse } from "@/lib/storage";
 
@@ -56,6 +57,7 @@ export async function POST(request: Request, context: RouteContext) {
   if (route === "admin/members/moderate") return adminModerateHandler.POST(request);
   if (route === "progress") return progressHandler.POST(request);
   if (route === "music") return musicHandler.POST(request);
+  if (route === "translate") return translateHandler.POST(request);
 
   return jsonResponse(404, { error: "Endpoint tidak ditemukan." });
 }
