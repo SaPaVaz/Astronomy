@@ -174,6 +174,98 @@
   }
   .ban-footer .ban-confirm { border-color: #e05d6e; background: linear-gradient(135deg, #b8293d, #8a1d2d); color: #fff; }
   #admin-ban-error { min-height: 18px; margin: 8px 0 0; color: #ff8c9b; font-size: 12px; }
+  #moderation-lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+      radial-gradient(ellipse at 50% 18%, rgba(120, 26, 44, 0.94), rgba(7, 11, 22, 0.99) 62%),
+      #060913;
+    backdrop-filter: blur(18px);
+    color: #eef4ff;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-y: auto;
+  }
+  #moderation-lock-screen[hidden] { display: none !important; }
+  .mod-lock-card {
+    width: min(500px, 100%);
+    padding: 30px 26px;
+    border-radius: 22px;
+    border: 1px solid rgba(232, 98, 118, 0.48);
+    background: linear-gradient(155deg, rgba(28, 15, 29, 0.96), rgba(10, 15, 30, 0.98));
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    text-align: center;
+  }
+  .mod-lock-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    border: 1px solid rgba(232, 98, 118, 0.45);
+    background: rgba(217, 74, 96, 0.18);
+  }
+  .mod-lock-card h2 {
+    margin: 0 0 10px;
+    font-size: clamp(20px, 3.6vw, 25px);
+    line-height: 1.28;
+    color: #ffffff;
+  }
+  .mod-lock-msg {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #ffd5dc;
+  }
+  .mod-lock-reason {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e4ecfa;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .mod-lock-reason[hidden] { display: none !important; }
+  .mod-lock-timer {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 201, 107, 0.45);
+    background: rgba(244, 201, 107, 0.12);
+    color: #ffe4a1;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .mod-lock-note {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #9eb3d1;
+  }
+  #moderation-lock-check {
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 1px solid #5c7da8;
+    border-radius: 12px;
+    background: #172742;
+    color: #eef4ff;
+    font: 600 13.5px "Segoe UI", sans-serif;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  #moderation-lock-check:hover:not(:disabled) {
+    background: #21375c;
+    border-color: #8cc4ff;
+  }
+  #moderation-lock-check:disabled { opacity: 0.6; cursor: wait; }
   @media (max-width: 520px) {
     .member-card { flex-wrap: wrap; }
     .member-actions-wrap { max-width: none; width: 100%; justify-content: flex-start; }
@@ -258,7 +350,7 @@
     <label>Menit<input id="ban-minutes" type="number" min="0" max="525600" value="10"></label>
     <label>Detik<input id="ban-seconds" type="number" min="0" max="86400" value="0"></label>
   </div>
-  <label class="ban-perm-row"><input id="ban-permanent" type="checkbox"> Banned Selamanya (Akun Astronomy langsung dihapus)</label>
+  <label class="ban-perm-row"><input id="ban-permanent" type="checkbox"> Banned Selamanya (Terkunci dari website sampai di-Unban Admin)</label>
   <label style="display:block;font-size:12px;color:#c4d2e6">Alasan (opsional)<input id="ban-reason" class="ban-reason-input" type="text" maxlength="140" placeholder="Contoh: Melanggar aturan…"></label>
   <p id="admin-ban-error" role="alert"></p>
   <div class="ban-footer">
@@ -266,13 +358,17 @@
     <button id="admin-ban-submit" class="ban-confirm" type="button">⛔ Terapkan Ban</button>
   </div>
 </dialog>
-<dialog id="moderation-alert-dialog" aria-labelledby="moderation-alert-title">
-  <h2 id="moderation-alert-title">⛔ Akses Akun Dibatasi</h2>
-  <p id="moderation-alert-text" style="color:#ffd4da;line-height:1.6"></p>
-  <div class="ban-footer">
-    <button id="moderation-alert-ok" type="button">Mengerti</button>
+<div id="moderation-lock-screen" role="alertdialog" aria-modal="true" aria-labelledby="moderation-lock-title" hidden>
+  <div class="mod-lock-card">
+    <div class="mod-lock-icon" id="moderation-lock-icon" aria-hidden="true">⛔</div>
+    <h2 id="moderation-lock-title">Anda di-ban oleh Admin</h2>
+    <p class="mod-lock-msg" id="moderation-lock-text"></p>
+    <div class="mod-lock-reason" id="moderation-lock-reason" hidden></div>
+    <div class="mod-lock-timer" id="moderation-lock-timer"></div>
+    <p class="mod-lock-note" id="moderation-lock-note">Anda tidak dapat membuka website ini sampai masa kick/ban berakhir atau Admin melakukan Unban.</p>
+    <button id="moderation-lock-check" type="button">↻ Cek Status Unban</button>
   </div>
-</dialog>
+</div>
 <script>
 (() => {
   const dialog = document.getElementById("account-dialog");
@@ -429,9 +525,17 @@
   const banReasonEl = document.getElementById("ban-reason");
   const banErrorEl = document.getElementById("admin-ban-error");
   const banSubmitBtn = document.getElementById("admin-ban-submit");
-  const modAlertDialog = document.getElementById("moderation-alert-dialog");
-  const modAlertTitle = document.getElementById("moderation-alert-title");
-  const modAlertText = document.getElementById("moderation-alert-text");
+  const modLockScreen = document.getElementById("moderation-lock-screen");
+  const modLockIcon = document.getElementById("moderation-lock-icon");
+  const modLockTitle = document.getElementById("moderation-lock-title");
+  const modLockText = document.getElementById("moderation-lock-text");
+  const modLockReason = document.getElementById("moderation-lock-reason");
+  const modLockTimer = document.getElementById("moderation-lock-timer");
+  const modLockNote = document.getElementById("moderation-lock-note");
+  const modLockCheckBtn = document.getElementById("moderation-lock-check");
+  const MOD_LOCK_KEY = "astronomy_moderation_lock";
+  let activeModerationLock = null;
+  let modLockTickInterval = null;
 
   const formatModRemaining = ms => {
     const totalSec = Math.max(1, Math.ceil(ms / 1000));
@@ -566,7 +670,7 @@
     const disabled = Boolean(banPermEl && banPermEl.checked);
     [banDaysEl, banHoursEl, banMinutesEl, banSecondsEl].forEach(el => { if (el) el.disabled = disabled; });
     if (banSubmitBtn) {
-      banSubmitBtn.textContent = disabled ? "🗑️ Ban Selamanya & Hapus Akun" : "⛔ Terapkan Ban";
+      banSubmitBtn.textContent = disabled ? "⛔ Ban Selamanya" : "⛔ Terapkan Ban";
     }
   };
   if (banPermEl) banPermEl.addEventListener("change", () => { syncBanInputsDisabled(); banErrorEl.textContent = ""; });
@@ -648,20 +752,127 @@
     });
   }
 
-  const modAlertOk = document.getElementById("moderation-alert-ok");
-  if (modAlertOk && modAlertDialog) {
-    modAlertOk.addEventListener("click", () => modAlertDialog.close());
-  }
-  const showModerationAlert = (moderation, message) => {
-    if (!modAlertDialog || !modAlertTitle || !modAlertText) return;
-    modAlertTitle.textContent = moderation && moderation.type === "kick"
-      ? "⚡ Kamu Di-Kick (2 Menit)"
-      : moderation && moderation.permanent
-        ? "🗑️ Akun Di-Banned Selamanya & Dihapus"
-        : "⛔ Akun Kamu Di-Banned";
-    modAlertText.textContent = message || "Akses akun kamu sedang dibatasi oleh Admin.";
-    if (!modAlertDialog.open) modAlertDialog.showModal();
+  const formatFullRemaining = ms => {
+    const totalSec = Math.max(1, Math.ceil(ms / 1000));
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const parts = [];
+    if (d > 0) parts.push(`${d} hari`);
+    if (h > 0) parts.push(`${h} jam`);
+    if (m > 0) parts.push(`${m} menit`);
+    if (s > 0 || !parts.length) parts.push(`${s} detik`);
+    return parts.join(" ");
   };
+
+  const clearModerationLock = () => {
+    activeModerationLock = null;
+    if (modLockTickInterval) {
+      clearInterval(modLockTickInterval);
+      modLockTickInterval = null;
+    }
+    try { localStorage.removeItem(MOD_LOCK_KEY); } catch {}
+    if (modLockScreen) modLockScreen.hidden = true;
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  };
+
+  const updateModLockCountdown = () => {
+    if (!activeModerationLock || !modLockTimer) return;
+    const mod = activeModerationLock.moderation;
+    if (!mod || mod.permanent) {
+      modLockTimer.textContent = "Status: Terkunci selamanya sampai di-Unban Admin";
+      return;
+    }
+    const rem = mod.until ? mod.until - Date.now() : 0;
+    if (rem <= 0) {
+      modLockTimer.textContent = "Waktu selesai — memeriksa status akses…";
+      if (modLockTickInterval) {
+        clearInterval(modLockTickInterval);
+        modLockTickInterval = null;
+      }
+      loadAccount().catch(() => {});
+      return;
+    }
+    modLockTimer.textContent = `Sisa waktu: ${formatFullRemaining(rem)}`;
+  };
+
+  const activateModerationLock = (moderation, message) => {
+    if (!modLockScreen || !modLockTitle || !modLockText) return;
+    activeModerationLock = { moderation: moderation || { type: "ban", permanent: true, until: null }, message: message || "" };
+    try { localStorage.setItem(MOD_LOCK_KEY, JSON.stringify(activeModerationLock)); } catch {}
+    try {
+      if (dialog && dialog.open) dialog.close();
+      if (membersDialog && membersDialog.open) membersDialog.close();
+      if (banDialog && banDialog.open) banDialog.close();
+    } catch {}
+
+    const mod = activeModerationLock.moderation;
+    const isKick = mod && mod.type === "kick";
+    const isPerm = Boolean(mod && mod.permanent);
+    if (modLockIcon) modLockIcon.textContent = isKick ? "⚡" : "⛔";
+    modLockTitle.textContent = isKick
+      ? "Anda di-kick oleh Admin selama 2 menit"
+      : isPerm
+        ? "Anda di-ban oleh Admin selamanya"
+        : "Anda di-ban oleh Admin";
+    modLockText.textContent = isKick
+      ? "Akses Anda ke website Astronomy sedang dikunci sementara oleh Admin."
+      : isPerm
+        ? "Akses Anda ke website Astronomy telah diblokir selamanya oleh Admin."
+        : (message || "Akses Anda ke website Astronomy sedang diblokir sementara oleh Admin.");
+    if (modLockReason) {
+      const reason = mod && typeof mod.reason === "string" ? mod.reason.trim() : "";
+      if (reason) {
+        modLockReason.textContent = `Alasan: ${reason}`;
+        modLockReason.hidden = false;
+      } else {
+        modLockReason.hidden = true;
+      }
+    }
+    if (modLockNote) {
+      modLockNote.textContent = isPerm
+        ? "Anda tidak dapat membuka website ini sampai Admin melakukan Unban pada akun Anda."
+        : "Anda tidak dapat membuka website ini sampai waktu habis atau Admin melakukan Unban.";
+    }
+    updateModLockCountdown();
+    if (modLockTickInterval) clearInterval(modLockTickInterval);
+    if (!isPerm && mod && mod.until) {
+      modLockTickInterval = setInterval(updateModLockCountdown, 1000);
+    }
+    modLockScreen.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  };
+
+  // Restore active moderation lock immediately on page load so user cannot browse before API responds
+  try {
+    const savedLockRaw = localStorage.getItem(MOD_LOCK_KEY);
+    if (savedLockRaw) {
+      const savedLock = JSON.parse(savedLockRaw);
+      const m = savedLock && savedLock.moderation;
+      if (m && (m.permanent || (typeof m.until === "number" && m.until > Date.now()))) {
+        activateModerationLock(m, savedLock.message);
+      } else {
+        localStorage.removeItem(MOD_LOCK_KEY);
+      }
+    }
+  } catch {}
+
+  if (modLockCheckBtn) {
+    modLockCheckBtn.addEventListener("click", async () => {
+      modLockCheckBtn.disabled = true;
+      modLockCheckBtn.textContent = "Memeriksa status…";
+      try {
+        await loadAccount();
+      } catch {}
+      finally {
+        modLockCheckBtn.disabled = false;
+        modLockCheckBtn.textContent = "↻ Cek Status Unban";
+      }
+    });
+  }
 
   const renderMembersDialog = async () => {
     if (!membersList || !membersStatus) return;
@@ -941,28 +1152,34 @@
       return false;
     }
     if (result.blocked) {
-      const blockedUserId = currentUserId;
-      if (result.moderation && result.moderation.permanent && blockedUserId) {
-        try {
-          localStorage.removeItem(`cosmicQuestSpaceExplorerV1:account:${blockedUserId}`);
-          localStorage.removeItem(photoCacheKey(blockedUserId));
-        } catch {}
-      }
       setUser(null);
       window.dispatchEvent(new Event("cosmic-account-changed"));
-      showModerationAlert(result.moderation, result.message);
-      setStatus(result.message || "Akun kamu sedang dibatasi oleh Admin.");
+      activateModerationLock(result.moderation, result.message);
+      setStatus(result.message || "Anda sedang diblokir oleh Admin.");
       return false;
+    }
+    if (activeModerationLock) {
+      const m = activeModerationLock.moderation;
+      const timerExpired = Boolean(m && !m.permanent && typeof m.until === "number" && m.until <= Date.now());
+      if (result.authenticated || timerExpired) {
+        clearModerationLock();
+        window.dispatchEvent(new Event("cosmic-account-changed"));
+      }
     }
     setUser(result.authenticated ? result.user : null);
     return result.authenticated;
   };
   window.addEventListener("online", () => { loadAccount().catch(() => {}); });
-  setInterval(() => {
-    if (currentUserId && navigator.onLine !== false && document.visibilityState === "visible") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && (currentUserId || activeModerationLock) && navigator.onLine !== false) {
       loadAccount().catch(() => {});
     }
-  }, 30000);
+  });
+  setInterval(() => {
+    if ((currentUserId || activeModerationLock) && navigator.onLine !== false && document.visibilityState === "visible") {
+      loadAccount().catch(() => {});
+    }
+  }, 10000);
   document.getElementById("account-open").addEventListener("click", async () => {
     dialog.showModal();
     authMode = "register";
@@ -993,7 +1210,12 @@
         body:JSON.stringify(registering ? {username,password,name} : {username,password})
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Login gagal.");
+      if (!response.ok) {
+        if (result && result.moderation) {
+          activateModerationLock(result.moderation, result.error);
+        }
+        throw new Error(result.error || "Login gagal.");
+      }
       document.getElementById("local-password").value = "";
       await loadAccount();
       window.dispatchEvent(new Event("cosmic-account-changed"));

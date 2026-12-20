@@ -81,13 +81,13 @@ export function formatModerationMessage(mod: ModerationStatus): string {
   const reasonSuffix = mod.reason ? ` Alasan: ${mod.reason}.` : "";
   if (mod.type === "kick") {
     const rem = mod.until ? formatDurationRemaining(mod.until - Date.now()) : "2 menit";
-    return `Akun kamu sedang di-kick oleh Admin. Coba masuk lagi dalam ${rem}.${reasonSuffix}`;
+    return `Anda di-kick oleh Admin selama 2 menit. Sisa waktu: ${rem}.${reasonSuffix}`;
   }
   if (mod.permanent) {
-    return `Akun Astronomy kamu telah di-banned SELAMANYA dan dihapus oleh Admin.${reasonSuffix}`;
+    return `Anda di-ban oleh Admin selamanya. Anda tidak dapat membuka website ini sampai di-unban oleh Admin.${reasonSuffix}`;
   }
   const rem = mod.until ? formatDurationRemaining(mod.until - Date.now()) : "beberapa saat";
-  return `Akun kamu sedang di-banned oleh Admin. Sisa waktu: ${rem}.${reasonSuffix}`;
+  return `Anda di-ban oleh Admin. Sisa waktu: ${rem}.${reasonSuffix}`;
 }
 
 function getSessionSecret(): Buffer {

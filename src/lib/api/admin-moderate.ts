@@ -1,5 +1,3 @@
-import fsp from "node:fs/promises";
-import path from "node:path";
 import {
   formatDurationRemaining,
   getAuthenticatedUser,
@@ -12,8 +10,7 @@ import {
   writeAccountStore,
   type ModerationStatus,
 } from "@/lib/auth";
-import { isCloudKvEnabled, kvDelete } from "@/lib/cloud-kv";
-import { getAccountProgressDir, getProfilePhotoDir, jsonResponse } from "@/lib/storage";
+import { jsonResponse } from "@/lib/storage";
 
 const KICK_DURATION_MS = 2 * 60 * 1000;
 const MAX_BAN_DURATION_MS = 100 * 365 * 24 * 60 * 60 * 1000;
@@ -136,55 +133,28 @@ export async function POST(request: Request) {
 
       const targetName = target.name || target.username || targetId;
       const targetUsername = target.username || target.email || targetId;
-      const targetPhotoExt = typeof target.photo === "string" ? target.photo : "";
 
       if (action === "unban") {
         target.moderation = null;
         if (store.deletedAccounts && store.deletedAccounts[targetId]) {
           delete store.deletedAccounts[targetId];
         }
-      } else if (action === "ban" && moderation?.permanent) {
-        delete store.users[targetId];
-        if (!store.deletedAccounts || typeof store.deletedAccounts !== "object") {
-          store.deletedAccounts = {};
-        }
-        store.deletedAccounts[targetId] = {
-          deletedAt: Date.now(),
-          reason: moderation.reason,
-          by: authenticated.user.name,
-        };
-        for (const [sessionKey, session] of Object.entries(store.sessions)) {
-          if (session && session.user_id === targetId) {
-            delete store.sessions[sessionKey];
-          }
-        }
-        await fsp.unlink(path.join(getAccountProgressDir(), `${targetId}.json`)).catch(() => {});
-        if (targetPhotoExt) {
-          await fsp.unlink(path.join(getProfilePhotoDir(), `${targetId}.${targetPhotoExt}`)).catch(() => {});
-        }
-        if (isCloudKvEnabled()) {
-          await kvDelete(`astronomy:photo:${targetId}`).catch(() => {});
-          await kvDelete(`astronomy:progress:${targetId}`).catch(() => {});
-        }
       } else {
         target.moderation = moderation;
-        for (const [sessionKey, session] of Object.entries(store.sessions)) {
-          if (session && session.user_id === targetId) {
-            delete store.sessions[sessionKey];
-          }
+        if (store.deletedAccounts && store.deletedAccounts[targetId]) {
+          delete store.deletedAccounts[targetId];
         }
       }
 
       await writeAccountStore(store);
-      const isDeleted = action === "ban" && Boolean(moderation?.permanent);
       return {
         status: 200 as const,
-        deleted: isDeleted,
+        deleted: false,
         member: {
           id: targetId,
           name: targetName,
           username: targetUsername,
-          moderation: isDeleted ? moderation : (target.moderation ?? null),
+          moderation: target.moderation ?? null,
         },
       };
     });
@@ -194,13 +164,12 @@ export async function POST(request: Request) {
     }
     return jsonResponse(200, {
       ok: true,
-      deleted: result.deleted,
+      deleted: false,
       member: result.member,
-      message: result.deleted
-        ? `Akun ${result.member.name} di-banned selamanya dan berhasil dihapus dari Astronomy.`
-        : action === "unban"
-          ? `${result.member.name} berhasil di-unban dan bisa masuk kembali.`
-          : `${result.member.name} berhasil ${summary}.`,
+      message:
+        action === "unban"
+          ? `${result.member.name} berhasil di-unban dan sekarang bisa membuka website kembali.`
+          : `${result.member.name} berhasil ${summary} (tidak bisa membuka website sampai waktu habis atau di-unban).`,
     });
   } catch (error) {
     return jsonResponse(500, {

@@ -1,5 +1,4 @@
 import {
-  clearSessionCookie,
   formatModerationMessage,
   getAuthenticatedUser,
   getSessionModeration,
@@ -28,16 +27,12 @@ export async function GET(request: Request) {
     try {
       const moderation = await getSessionModeration(request);
       if (moderation) {
-        return jsonResponse(
-          200,
-          {
-            authenticated: false,
-            blocked: true,
-            moderation,
-            message: formatModerationMessage(moderation),
-          },
-          { "Set-Cookie": clearSessionCookie(request) }
-        );
+        return jsonResponse(200, {
+          authenticated: false,
+          blocked: true,
+          moderation,
+          message: formatModerationMessage(moderation),
+        });
       }
     } catch {
       // Fall through to unauthenticated response
