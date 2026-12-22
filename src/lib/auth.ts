@@ -176,6 +176,8 @@ export interface AccountUser {
   name: string;
   role?: UserRole;
   roleUpdatedAt?: number;
+  createdAt?: number;
+  lastLoginAt?: number;
   moderation?: ModerationStatus | null;
   unbannedAt?: number | null;
   password_salt?: string;
@@ -533,6 +535,7 @@ export async function getAuthenticatedUser(
           name: mergedUser.name,
           role,
           photo: mergedUser.photo ?? null,
+          lastLoginAt: Date.now(),
         };
         await writeAccountStore(store).catch(() => {});
       } else if (

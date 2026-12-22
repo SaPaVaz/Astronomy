@@ -587,6 +587,7 @@
 
   const DELETED_MEMBERS_KEY = "astronomy_admin_deleted_ids";
   const OWNER_ROLES_KEY = "astronomy_owner_role_overrides";
+  const SEEN_MEMBERS_KEY = "astronomy_admin_seen_members_v1";
   const getDeletedMemberIds = () => {
     try {
       const raw = JSON.parse(localStorage.getItem(DELETED_MEMBERS_KEY) || "[]");
@@ -601,9 +602,42 @@
         ids.push(userId);
         localStorage.setItem(DELETED_MEMBERS_KEY, JSON.stringify(ids));
       }
+      const seen = JSON.parse(localStorage.getItem(SEEN_MEMBERS_KEY) || "[]");
+      if (Array.isArray(seen)) {
+        localStorage.setItem(SEEN_MEMBERS_KEY, JSON.stringify(seen.filter(m => m && m.id !== userId)));
+      }
     } catch {}
   };
   window.__astronomyIsDeletedMember = userId => getDeletedMemberIds().includes(userId);
+
+  window.__astronomyMergeMembers = (serverMembers, cloudDb) => {
+    const list = Array.isArray(serverMembers) ? serverMembers : [];
+    const deletedSet = new Set(getDeletedMemberIds());
+    const cleanServer = list.filter(m => m && m.id && !deletedSet.has(m.id));
+    if (cloudDb) {
+      try { localStorage.removeItem(SEEN_MEMBERS_KEY); } catch {}
+      return cleanServer;
+    }
+    const map = new Map();
+    try {
+      const cached = JSON.parse(localStorage.getItem(SEEN_MEMBERS_KEY) || "[]");
+      if (Array.isArray(cached)) {
+        for (const m of cached) {
+          if (m && m.id && !deletedSet.has(m.id)) map.set(m.id, m);
+        }
+      }
+    } catch {}
+    for (const m of cleanServer) {
+      map.set(m.id, m);
+    }
+    const merged = Array.from(map.values()).sort((a, b) => {
+      if (Boolean(a.isOwner) !== Boolean(b.isOwner)) return a.isOwner ? -1 : 1;
+      if ((a.role === "admin") !== (b.role === "admin")) return a.role === "admin" ? -1 : 1;
+      return String(a.name || "").localeCompare(String(b.name || ""), "id");
+    });
+    try { localStorage.setItem(SEEN_MEMBERS_KEY, JSON.stringify(merged)); } catch {}
+    return merged;
+  };
 
   const getOwnerRoleOverrides = () => {
     try {
@@ -913,18 +947,27 @@
     }
   } catch {}
 
-  const renderMembersDialog = async () => {
+  let lastMembersDialogSignature = "";
+  const renderMembersDialog = async (silent = false) => {
     if (!membersList || !membersStatus) return;
-    membersStatus.textContent = "Memuat daftar member…";
-    membersList.replaceChildren();
+    if (!silent) {
+      membersStatus.textContent = "Memuat daftar member…";
+      membersList.replaceChildren();
+    }
     try {
       const data = await fetchJsonWithRetry("/api/admin/members", { cache: "no-store" });
-      const deletedSet = new Set(getDeletedMemberIds());
-      const rawMembers = (Array.isArray(data.members) ? data.members : []).filter(m => !deletedSet.has(m.id));
-      const members = window.__astronomySyncOwnerRoles(rawMembers, Boolean(data.cloudDb));
+      const cloudDb = Boolean(data.cloudDb);
+      const mergedMembers = window.__astronomyMergeMembers(data.members, cloudDb);
+      const members = window.__astronomySyncOwnerRoles(mergedMembers, cloudDb);
+      const sig = JSON.stringify({ cloudDb, members });
+      if (silent && sig === lastMembersDialogSignature) return;
+      lastMembersDialogSignature = sig;
+      membersList.replaceChildren();
       const adminCount = members.filter(m => m.role === "admin").length;
       const memberCount = members.length - adminCount;
-      membersStatus.textContent = `Total ${members.length} akun · ${adminCount} Admin · ${memberCount} Member.`;
+      membersStatus.textContent = cloudDb
+        ? `Total ${members.length} akun · ${adminCount} Admin · ${memberCount} Member · ✓ Cloud Database Aktif.`
+        : `Total ${members.length} akun · ${adminCount} Admin · ${memberCount} Member · ⚠ Hubungkan Redis / Upstash for Redis di Vercel → Storage agar akun teman tersimpan permanen di server.`;
       if (!members.length) {
         membersList.textContent = "Belum ada akun yang terdaftar.";
         return;
@@ -1063,8 +1106,14 @@
     if (!membersDialog) return;
     if (dialog.open) dialog.close();
     if (!membersDialog.open) membersDialog.showModal();
-    renderMembersDialog();
+    lastMembersDialogSignature = "";
+    renderMembersDialog(false);
   };
+  setInterval(() => {
+    if (membersDialog && membersDialog.open && document.visibilityState === "visible" && navigator.onLine !== false) {
+      renderMembersDialog(true).catch(() => {});
+    }
+  }, 5000);
   const membersOpenBtnEl = document.getElementById("account-members-open");
   if (membersOpenBtnEl) {
     membersOpenBtnEl.addEventListener("click", () => window.__astronomyOpenMembersDialog());
@@ -1186,7 +1235,10 @@
     if (seq !== loadAccountSeq) return false;
     if (!response.ok) throw new Error("Status akun tidak dapat dimuat.");
     const result = await response.json();
-    if (seq !== loadAccountSeq || window.__astronomyFreshResetInFlight) {
+    if (seq !== loadAccountSeq) {
+      return false;
+    }
+    if (window.__astronomyFreshResetInFlight) {
       setUser(null);
       return false;
     }

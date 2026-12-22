@@ -6,7 +6,7 @@ import {
   resolveUserRole,
   withAccountLock,
 } from "@/lib/auth";
-import { isCloudKvEnabled } from "@/lib/cloud-kv";
+import { getCloudKvStatus, isCloudKvEnabled } from "@/lib/cloud-kv";
 import { jsonResponse } from "@/lib/storage";
 
 export async function GET(request: Request) {
@@ -63,6 +63,7 @@ export async function GET(request: Request) {
             hasPhoto,
             photoUrl: hasPhoto ? `/api/admin/members/${encodeURIComponent(id)}/photo` : null,
             moderation,
+            lastLoginAt: typeof user.lastLoginAt === "number" ? user.lastLoginAt : null,
           };
         })
         .sort((a, b) => {
@@ -72,7 +73,12 @@ export async function GET(request: Request) {
         });
     });
 
-    return jsonResponse(200, { members, cloudDb: isCloudKvEnabled() });
+    const kvStatus = getCloudKvStatus();
+    return jsonResponse(200, {
+      members,
+      cloudDb: isCloudKvEnabled(),
+      cloudDbSource: kvStatus.source,
+    });
   } catch (error) {
     return jsonResponse(500, {
       error: error instanceof Error ? error.message : String(error),

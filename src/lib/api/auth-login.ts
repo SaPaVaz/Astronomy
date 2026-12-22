@@ -41,9 +41,12 @@ export async function POST(request: Request) {
   try {
     const result = await withAccountLock(async () => {
       const store = await readAccountStore();
-      const match = Object.entries(store.users).find(
-        ([, user]) => user && typeof user === "object" && user.username === username
-      );
+      const match = Object.entries(store.users).find(([, user]) => {
+        if (!user || typeof user !== "object") return false;
+        const u = typeof user.username === "string" ? user.username.trim().toLowerCase() : "";
+        const e = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+        return u === username || e === username;
+      });
       if (!match) {
         hashPassword(password, Buffer.alloc(16));
         return { unauthorized: true as const };
@@ -62,6 +65,7 @@ export async function POST(request: Request) {
         return { unauthorized: true as const };
       }
       const moderation = getActiveModeration(user);
+      user.lastLoginAt = Date.now();
       const cookieHeader = issueSessionCookie(store, userId, request);
       if (moderation) {
         return { blocked: true as const, moderation, cookieHeader };

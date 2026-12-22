@@ -42,10 +42,13 @@ export async function POST(request: Request) {
 
   const userId = crypto.randomBytes(16).toString("hex");
   const salt = crypto.randomBytes(16);
+  const now = Date.now();
   const user = {
     username,
     name,
     role: isOwnerAccount(username) ? ("admin" as const) : ("member" as const),
+    createdAt: now,
+    lastLoginAt: now,
     password_salt: salt.toString("hex"),
     password_hash: hashPassword(password, salt).toString("hex"),
     photo: null,

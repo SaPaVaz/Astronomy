@@ -1496,26 +1496,41 @@
         });
       }
     }
-    async function loadAdminMembers(force = false) {
+    let adminMembersSignature = "";
+    async function loadAdminMembers(force = false, silent = false) {
       if (!isAdmin()) return;
       if (adminMembersLoaded && !force) return;
-      adminMembersError = "";
+      if (!silent) adminMembersError = "";
       try {
         const res = await fetch("/api/admin/members", { cache: "no-store", credentials: "same-origin" });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Gagal memuat daftar member.");
-        const isDeleted = typeof window.__astronomyIsDeletedMember === "function" ? window.__astronomyIsDeletedMember : () => false;
-        const rawMembers = (Array.isArray(data.members) ? data.members : []).filter(m => !isDeleted(m.id));
         adminCloudDbActive = Boolean(data.cloudDb);
-        adminMembersList = typeof window.__astronomySyncOwnerRoles === "function"
-          ? window.__astronomySyncOwnerRoles(rawMembers, adminCloudDbActive)
-          : rawMembers;
+        const mergedMembers = typeof window.__astronomyMergeMembers === "function"
+          ? window.__astronomyMergeMembers(data.members, adminCloudDbActive)
+          : (Array.isArray(data.members) ? data.members : []);
+        const nextList = typeof window.__astronomySyncOwnerRoles === "function"
+          ? window.__astronomySyncOwnerRoles(mergedMembers, adminCloudDbActive)
+          : mergedMembers;
+        const nextSig = JSON.stringify({ cloudDb: adminCloudDbActive, members: nextList });
+        const changed = nextSig !== adminMembersSignature || !adminMembersLoaded || Boolean(adminMembersError);
+        adminMembersSignature = nextSig;
+        adminMembersList = nextList;
+        adminMembersError = "";
         adminMembersLoaded = true;
+        if (view === "members" && (!silent || changed)) renderMembers();
       } catch (err) {
-        adminMembersError = err.message || "Gagal memuat daftar member.";
+        if (!silent) {
+          adminMembersError = err.message || "Gagal memuat daftar member.";
+          if (view === "members") renderMembers();
+        }
       }
-      if (view === "members") renderMembers();
     }
+    setInterval(() => {
+      if (view === "members" && isAdmin() && document.visibilityState === "visible" && navigator.onLine !== false) {
+        loadAdminMembers(true, true);
+      }
+    }, 5000);
     function escapeHtml(text) {
       return String(text || "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
     }
@@ -1586,9 +1601,9 @@
               </article>`;
             }).join("");
       const dbNotice = adminCloudDbActive === true
-        ? `<p style="margin:0 0 12px;color:#83dfb0;font-size:12px"><strong>✓ Cloud Database Aktif:</strong> Semua akun, status Admin/Member, dan Ban tersimpan permanen.</p>`
+        ? `<p style="margin:0 0 12px;color:#83dfb0;font-size:12px"><strong>✓ Cloud Database Aktif:</strong> Semua akun yang login/daftar langsung muncul permanen di Daftar Member walaupun halaman di-refresh.</p>`
         : adminCloudDbActive === false
-          ? `<p style="margin:0 0 12px;color:#ffd085;font-size:12px"><strong>⚠ Cloud Database belum terhubung di Vercel:</strong> Data masih di memori sementara server sehingga bisa berubah saat reload. Hubungkan <strong>Upstash for Redis (Free)</strong> di Vercel → Storage lalu Redeploy agar 100% permanen.</p>`
+          ? `<p style="margin:0 0 12px;color:#ffd085;font-size:12px"><strong>⚠ Cloud Database belum terhubung di Vercel:</strong> Akun teman yang login dari HP/perangkat lain disimpan di memori sementara server sehingga bisa hilang saat refresh. Hubungkan <strong>Upstash for Redis</strong> atau <strong>Redis (Free)</strong> di <strong>Vercel → Storage → Connect Project</strong> lalu <strong>Redeploy</strong> agar 100% permanen.</p>`
           : "";
       screen.innerHTML = `<div class="section-head"><div><div class="eyebrow">Panel Khusus Admin</div><h1>Daftar Member &amp; Admin</h1></div><p>${adminMembersList.length} akun · ${totalAdmin} Admin · ${totalMember} Member</p></div>
         <section class="panel">
